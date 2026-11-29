@@ -1,4 +1,5 @@
 DEF MAP_NAME_SIGN_START EQU $c0
+DEF NUM_SIGN_TILES EQU 8
 
 ; wLandmarkSignTimer
 DEF MAPSIGNSTAGE_1_SLIDEOLD EQU $63
@@ -10,11 +11,6 @@ DEF MAPSIGNSTAGE_5_SLIDEOUT EQU $0c
 InitMapNameSign::
 	xor a
 	ldh [hBGMapMode], a
-;	farcall .inefficient_farcall ; this is a waste of 6 ROM bytes and 6 stack bytes
-;	ret
-
-; should have just been a fallthrough
-;.inefficient_farcall
 	ld a, [wMapGroup]
 	ld b, a
 	ld a, [wMapNumber]
@@ -53,6 +49,15 @@ InitMapNameSign::
 ; $47-$0c: Remains visible
 ; $0b-$00: Sliding out
 	ld a, [wLandmarkSignTimer]
+	and a
+	jr nz, .sign_in_progress
+	; A warp can zero the timer without hiding the window. Hide the old
+	; sign now so it cannot show over the new map while the timer restarts.
+	ld a, SCREEN_HEIGHT_PX
+	ldh [rWY], a
+	ldh [hWY], a
+	xor a
+.sign_in_progress
 	sub MAPSIGNSTAGE_2_LOADGFX
 	jr nc, .stage_1_sliding_out
 	add MAPSIGNSTAGE_2_LOADGFX
@@ -76,7 +81,9 @@ InitMapNameSign::
 	jr .value_ok
 
 .stage_4_visible
-	ld a, MAPSIGNSTAGE_1_SLIDEOLD
+; The sign tiles share VRAM with the overworld font, which map setup has
+; already overwritten. Hide now and let LoadMapNameSignGFX rebuild them.
+	ld a, MAPSIGNSTAGE_2_LOADGFX
 .value_ok
 	ld [wLandmarkSignTimer], a
 	ret
@@ -88,7 +95,7 @@ InitMapNameSign::
 	ldh [rWY], a
 	ldh [hWY], a
 	ld a, RETI_INSTRUCTION
-	ld [hFunctionInstruction], a
+	ldh [hFunctionInstruction], a
 	xor a
 	ldh [hLCDCPointer], a
 	ret
@@ -144,7 +151,7 @@ PlaceMapNameSign::
 	ret nc
 	sub MAPSIGNSTAGE_3_SLIDEIN
 	jr c, .graphics_ok
-	ret nz
+	jr nz, LoadMapNameSignGFX
 	push hl
 	call InitMapNameFrame
 	call PlaceMapNameCenterAlign
@@ -169,23 +176,58 @@ PlaceMapNameSign::
 .stage_5_sliding_out
 	add a
 	cpl
-	add SCREEN_HEIGHT_PX + TILE_WIDTH + 1 ; a = SCREEN_HEIGHT_PX + TILE_WIDTH - a
+	add SCREEN_HEIGHT_PX + 1 ; a = SCREEN_HEIGHT_PX - 2 * old a
 .got_value
 	ldh [rWY], a
 	ldh [hWY], a
-;	ld a, RETI_INSTRUCTION
-;	ld [hFunctionInstruction], a
-;	xor a
-;	ldh [hLCDCPointer], a
-;	ret
 	sub SCREEN_HEIGHT_PX
 	ret nz
 	ldh [hLCDCPointer], a
 	ret
 
+LoadMapNameSignGFX::
+	; Hide the sign before replacing its tiles or palette.
+	ld a, SCREEN_HEIGHT_PX
+	ldh [rWY], a
+	ldh [hWY], a
+
+	; Clear the blank tile used by the name row.  Overworld font loads
+	; overwrite this VRAM range, so this must happen on every sign load.
+	ld hl, vTiles0 tile MAP_NAME_SIGN_START
+	ld bc, TILE_SIZE
+	xor a
+	call ByteFill
+
+	; Rewrite every frame tile from the selected sign.
+	ld hl, Signs
+	ld bc, 2
+	ld a, [wSign]
+	call AddNTimes
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld de, vTiles0 tile (MAP_NAME_SIGN_START + 1)
+	ld a, BANK(Signs)
+	ld b, a
+	ld c, NUM_SIGN_TILES
+	call DecompressRequest2bpp
+
+	; Rewrite PAL_BG_TEXT from the selected sign on both CGB palettes.
+	ld hl, SignPals
+	ld bc, 1 palettes
+	ld a, [wSign]
+	call AddNTimes
+	ld de, wBGPals1 palette PAL_BG_TEXT
+	call FarCopyColorWRAM
+	ld hl, wBGPals1 palette PAL_BG_TEXT
+	ld de, wBGPals2 palette PAL_BG_TEXT
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
 InitMapNameFrame:
-	hlcoord 0, 0, wAttrmap
-	lb bc, 3, SCREEN_WIDTH
 	call InitMapSignAttrmap
 	call PlaceMapNameFrame
 	ret
@@ -223,55 +265,55 @@ PlaceMapNameCenterAlign:
 	ret
 
 InitMapSignAttrmap:
+	hlcoord 0, 0, wAttrmap
 	ld a, PAL_BG_TEXT | OAM_PRIO
-.loop
-	push bc
-.inner_loop
+	ld bc, SCREEN_WIDTH - 1
+	call ByteFill
+	or OAM_XFLIP
 	ld [hli], a
-	dec c
-	jr nz, .inner_loop
-	pop bc
-	dec b
-	jr nz, .loop
+	and ~OAM_XFLIP
+	ld [hli], a
+	ld bc, SCREEN_WIDTH - 2
+	call ByteFill
+	or OAM_XFLIP
+	ld [hli], a
+	and ~OAM_XFLIP
+	ld bc, SCREEN_WIDTH - 1
+	call ByteFill
+	or OAM_XFLIP
+	ld [hl], a
 	ret
 
 PlaceMapNameFrame:
 	hlcoord 0, 0
 	; top left
-	ld a, MAP_NAME_SIGN_START + 1
+	ld a, MAP_NAME_SIGN_START + 1 ; $c1
 	ld [hli], a
 	; top row
-	ld a, MAP_NAME_SIGN_START + 2
+	inc a
 	call .FillTopBottom
-	; top right
-	ld a, MAP_NAME_SIGN_START + 4
+	; top right (flipped copy of the top left)
+	dec a
 	ld [hli], a
-	; left, first line
-	ld a, MAP_NAME_SIGN_START + 5
+	; middle left
+	ld a, MAP_NAME_SIGN_START + 4 ; $c4
 	ld [hli], a
-	; first line
-	call .FillMiddle
-	; right, first line
-	ld a, MAP_NAME_SIGN_START + 12
+	; clear the whole name row so no letters from the previous sign remain
+	ld a, MAP_NAME_SIGN_START ; blank tile, loaded with the sign palette
+	ld bc, SCREEN_WIDTH - 2
+	call ByteFill
+	; middle right (flipped copy of the middle left)
+	ld a, MAP_NAME_SIGN_START + 5 ; $c5
 	ld [hli], a
 	; bottom left
-	ld a, MAP_NAME_SIGN_START + 7
+	inc a ; $c6
 	ld [hli], a
-	; bottom
-	ld a, MAP_NAME_SIGN_START + 8
+	; bottom row
+	inc a ; $c7
 	call .FillTopBottom
-	; bottom right
-	ld a, MAP_NAME_SIGN_START + 10
+	; bottom right (flipped copy of the bottom left)
+	dec a ; $c6
 	ld [hl], a
-	ret
-
-.FillMiddle:
-	ld c, SCREEN_WIDTH - 2
-	ld a, MAP_NAME_SIGN_START + 13
-.loop
-	ld [hli], a
-	dec c
-	jr nz, .loop
 	ret
 
 .FillTopBottom:
@@ -290,3 +332,5 @@ PlaceMapNameFrame:
 	dec c
 	jr nz, .continueloop
 	ret
+
+INCLUDE "gfx/signs.asm"

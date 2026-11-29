@@ -41,6 +41,7 @@ CloseText::
 	call UpdatePlayerSprite
 	farcall InitMapNameSign
 	farcall LoadOverworldFont
+	farcall LoadMapNameSignGFX
 	ret
 
 OpenText::

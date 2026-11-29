@@ -153,7 +153,7 @@ wPlayerNextMovement:: db
 wPlayerMovement:: db
 
 wLinkOtherPlayerGender:: db
-	ds 1
+wSign:: db
 
 wMovementObject::
 	db

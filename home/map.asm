@@ -2108,6 +2108,15 @@ CopyMapPartial::
 	ld bc, wMapPartialEnd - wMapPartial
 	call CopyBytes
 
+	; unpack the location sign from the high nibble of the environment byte
+	ld a, [wEnvironment]
+	and $f0
+	swap a
+	ld [wSign], a
+	ld a, [wEnvironment]
+	and $f
+	ld [wEnvironment], a
+
 	pop af
 	rst Bankswitch
 	ret
@@ -2166,6 +2175,7 @@ GetMapEnvironment::
 	ld de, MAP_ENVIRONMENT
 	call GetMapField
 	ld a, c
+	and $f
 	jp PopBCDEHL
 
 GetAnyMapEnvironment::
@@ -2175,6 +2185,7 @@ GetAnyMapEnvironment::
 	ld de, MAP_ENVIRONMENT
 	call GetAnyMapField
 	ld a, c
+	and $f
 	jp PopBCDEHL
 
 GetAnyMapTileset::
