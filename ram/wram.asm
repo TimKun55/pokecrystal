@@ -3647,7 +3647,10 @@ wMagnetTrainPlayerSpriteInitX:: db
 wPalFadeDelayFrames:: db
 wPalFadeDelay:: db
 
-	ds 104
+; Sign palette kept while the old sign slides down after a map change.
+wPrevSignPals:: ds 1 palettes
+
+	ds 96
 
 	align 8
 UNION

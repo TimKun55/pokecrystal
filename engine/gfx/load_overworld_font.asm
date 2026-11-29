@@ -18,8 +18,11 @@ LoadOverworldFont::
 .font_small
 	ld de, .OverworldFontSmallGFX
 .finish
+; The compact font contains only the glyphs used by landmark signs: A-Z, a-z,
+; 's, ., and digits. It loads contiguously to $80-$bf; unused punctuation and
+; blank box-drawing tiles were removed so the PNG width can stay at 128 px.
 	ld hl, vTiles1
-	lb bc, BANK(LoadOverworldFont), $80
+	lb bc, BANK(LoadOverworldFont), OVERWORLD_FONT_TILE_COUNT
 	call Get2bpp
 	ld de, .OverworldFontSpaceGFX
 	ld hl, vTiles2 tile ' '

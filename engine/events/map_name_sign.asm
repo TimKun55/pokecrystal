@@ -1,5 +1,6 @@
-DEF MAP_NAME_SIGN_START EQU $c0
-DEF NUM_SIGN_TILES EQU 8
+DEF POPUP_MAP_FRAME_START EQU $c0
+DEF NUM_SIGN_TILES        EQU 8
+DEF POPUP_MAP_FRAME_SPACE EQU POPUP_MAP_FRAME_START + NUM_SIGN_TILES
 
 ; wLandmarkSignTimer
 DEF MAPSIGNSTAGE_1_SLIDEOLD EQU $63
@@ -42,21 +43,28 @@ InitMapNameSign::
 	call .CheckSpecialMap
 	jr z, .dont_do_map_sign
 
-; Landmark sign timer: descends $64-$00
-; $62-$57: Sliding out (old sign)
-; $56-$54: Loading new graphics
-; $53-$48: Sliding in
+; Landmark sign timer: descends $63-$00
+; $63-$57: Sliding out (old sign)
+; $56-$55: Loading new graphics
+; $54-$48: Sliding in
 ; $47-$0c: Remains visible
 ; $0b-$00: Sliding out
 	ld a, [wLandmarkSignTimer]
 	and a
-	jr nz, .sign_in_progress
+	jr nz, .sign_in_progress_with_palette
 	; A warp can zero the timer without hiding the window. Hide the old
 	; sign now so it cannot show over the new map while the timer restarts.
 	ld a, SCREEN_HEIGHT_PX
 	ldh [rWY], a
 	ldh [hWY], a
 	xor a
+	jr .sign_in_progress
+.sign_in_progress_with_palette
+	; Keep the outgoing sign's palette while any part of its animation is
+	; still visible. Map setup overwrites PAL_BG_TEXT before this point.
+	push af
+	call .RestorePrevSignPalette
+	pop af
 .sign_in_progress
 	sub MAPSIGNSTAGE_2_LOADGFX
 	jr nc, .stage_1_sliding_out
@@ -81,11 +89,22 @@ InitMapNameSign::
 	jr .value_ok
 
 .stage_4_visible
-; The sign tiles share VRAM with the overworld font, which map setup has
-; already overwritten. Hide now and let LoadMapNameSignGFX rebuild them.
-	ld a, MAPSIGNSTAGE_2_LOADGFX
+	ld a, MAPSIGNSTAGE_1_SLIDEOLD
 .value_ok
 	ld [wLandmarkSignTimer], a
+	ret
+
+.RestorePrevSignPalette:
+	ld hl, wPrevSignPals
+	ld de, wBGPals1 palette PAL_BG_TEXT
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
+	ld hl, wPrevSignPals
+	ld de, wBGPals2 palette PAL_BG_TEXT
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
 	ret
 
 .dont_do_map_sign
@@ -191,14 +210,9 @@ LoadMapNameSignGFX::
 	ldh [rWY], a
 	ldh [hWY], a
 
-	; Clear the blank tile used by the name row.  Overworld font loads
-	; overwrite this VRAM range, so this must happen on every sign load.
-	ld hl, vTiles0 tile MAP_NAME_SIGN_START
-	ld bc, TILE_SIZE
-	xor a
-	call ByteFill
-
-	; Rewrite every frame tile from the selected sign.
+	; Decompress the sign frame into SRAM, append a zero tile after it, then
+	; upload all nine tiles with one VBlank-safe request.  This avoids both a
+	; per-sign blank asset and a second VRAM transfer.
 	ld hl, Signs
 	ld bc, 2
 	ld a, [wSign]
@@ -206,11 +220,24 @@ LoadMapNameSignGFX::
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld de, vTiles0 tile (MAP_NAME_SIGN_START + 1)
+
+	ld a, BANK(sScratch)
+	call OpenSRAM
+	ld de, sScratch
 	ld a, BANK(Signs)
-	ld b, a
-	ld c, NUM_SIGN_TILES
-	call DecompressRequest2bpp
+	call FarDecompress
+
+	ld hl, sScratch + NUM_SIGN_TILES * TILE_SIZE
+	ld bc, TILE_SIZE
+	xor a
+	call ByteFill
+
+	ld hl, vTiles0 tile POPUP_MAP_FRAME_START
+	ld de, sScratch
+	ld b, BANK(Signs)
+	ld c, NUM_SIGN_TILES + 1
+	call Request2bpp
+	call CloseSRAM
 
 	; Rewrite PAL_BG_TEXT from the selected sign on both CGB palettes.
 	ld hl, SignPals
@@ -223,6 +250,14 @@ LoadMapNameSignGFX::
 	ld de, wBGPals2 palette PAL_BG_TEXT
 	ld bc, 1 palettes
 	call FarCopyColorWRAM
+
+	; Save it for the next visible-to-visible sign transition, where the
+	; outgoing sign must keep these colors while it slides down.
+	ld hl, wBGPals1 palette PAL_BG_TEXT
+	ld de, wPrevSignPals
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
+
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
 	ret
@@ -245,21 +280,65 @@ PlaceMapNameCenterAlign:
 	hlcoord 0, 1
 	add hl, bc
 	ld de, wStringBuffer1
-	call PlaceString
+.printloop
+	ld a, [de]
+	cp '@'
+	ret z
+	inc de
+	cp '<WBR>'
+	jr z, .printloop
+	call .GetCompactTile
+	ld [hli], a
+	jr .printloop
+
+; Translate original charmap codes to the compact font's VRAM tiles ($80-$bf).
+.GetCompactTile:
+	; Spaces, <BSP>, and unsupported codes are below the font range.
+	cp OVERWORLD_FONT_START
+	jr c, .blank
+	cp $9a ; punctuation ($9a-$9f) was removed
+	jr c, .uppercase ; $80-$99
+	cp $a0
+	jr c, .blank ; $9a-$9f
+	cp $ba ; box-drawing blanks ($ba-$bf) were removed
+	jr c, .lowercase ; $a0-$b9
+	cp $d4 ; 's
+	jr z, .apostrophe_s
+	cp $e8 ; .
+	jr z, .period
+	cp $f6 ; 0
+	jr c, .blank
+	sub $f6
+	add OVERWORLD_FONT_DIGITS
+	ret
+.uppercase
+	ret
+.lowercase
+	sub $a0
+	add OVERWORLD_FONT_LOWERCASE
+	ret
+.apostrophe_s
+	ld a, OVERWORLD_FONT_APOSTROPHE_S
+	ret
+.period
+	ld a, OVERWORLD_FONT_PERIOD
+	ret
+.blank
+	ld a, POPUP_MAP_FRAME_SPACE
 	ret
 
 .GetNameLength:
 	ld c, 0
 	push hl
 	ld hl, wStringBuffer1
-.loop
+.lengthloop
 	ld a, [hli]
 	cp '@'
 	jr z, .stop
 	cp '<WBR>'
-	jr z, .loop
+	jr z, .lengthloop
 	inc c
-	jr .loop
+	jr .lengthloop
 .stop
 	pop hl
 	ret
@@ -287,7 +366,7 @@ InitMapSignAttrmap:
 PlaceMapNameFrame:
 	hlcoord 0, 0
 	; top left
-	ld a, MAP_NAME_SIGN_START + 1 ; $c1
+	ld a, POPUP_MAP_FRAME_START
 	ld [hli], a
 	; top row
 	inc a
@@ -296,23 +375,23 @@ PlaceMapNameFrame:
 	dec a
 	ld [hli], a
 	; middle left
-	ld a, MAP_NAME_SIGN_START + 4 ; $c4
+	ld a, POPUP_MAP_FRAME_START + 3
 	ld [hli], a
 	; clear the whole name row so no letters from the previous sign remain
-	ld a, MAP_NAME_SIGN_START ; blank tile, loaded with the sign palette
+	ld a, POPUP_MAP_FRAME_SPACE
 	ld bc, SCREEN_WIDTH - 2
 	call ByteFill
 	; middle right (flipped copy of the middle left)
-	ld a, MAP_NAME_SIGN_START + 5 ; $c5
+	ld a, POPUP_MAP_FRAME_START + 4
 	ld [hli], a
 	; bottom left
-	inc a ; $c6
+	inc a
 	ld [hli], a
 	; bottom row
-	inc a ; $c7
+	inc a
 	call .FillTopBottom
 	; bottom right (flipped copy of the bottom left)
-	dec a ; $c6
+	dec a
 	ld [hl], a
 	ret
 

@@ -1,5 +1,14 @@
 DEF TILE_1BPP_SIZE EQU TILE_SIZE / 2 ; bytes
 
+; Compact overworld font, loaded contiguously from vTiles1.
+; Layout: A-Z ($80-$99), a-z ($9a-$b3), 's ($b4), . ($b5), digits ($b6-$bf).
+DEF OVERWORLD_FONT_START         EQU $80
+DEF OVERWORLD_FONT_TILE_COUNT    EQU 64
+DEF OVERWORLD_FONT_LOWERCASE     EQU $9a
+DEF OVERWORLD_FONT_APOSTROPHE_S  EQU $b4
+DEF OVERWORLD_FONT_PERIOD        EQU $b5
+DEF OVERWORLD_FONT_DIGITS        EQU $b6
+
 DEF PALRGB_WHITE EQU palred 31 + palgreen 31 + palblue 31 ; $7fff
 
 DEF METATILE_WIDTH EQU 4 ; tiles

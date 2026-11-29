@@ -91,8 +91,11 @@ MapSetupScript_Connection:
 	mapsetup FadeToMapMusic
 	mapsetup LoadMapPalettes
 	mapsetup EnableDynPalUpdates
-	mapsetup InitMapNameSign
+	; ApplyMapPalettes must run before InitMapNameSign: it rewrites BG
+	; palettes, including the sign palette slot, and InitMapNameSign
+	; restores the outgoing sign palette after that.
 	mapsetup ApplyMapPalettes
+	mapsetup InitMapNameSign
 	mapsetup LoadWildMonData
 	mapsetup UpdateRoamMons
 	mapsetup ActivateMapAnims
