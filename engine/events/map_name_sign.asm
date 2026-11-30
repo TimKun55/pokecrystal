@@ -258,9 +258,23 @@ LoadMapNameSignGFX::
 	ld bc, 1 palettes
 	call FarCopyColorWRAM
 
+	; During a weather fade the fade source must also use the new sign palette,
+	; or the next fade tick lerps the map-name box away from its final colors.
+	ld a, [wWeatherFlags]
+	bit WEATHER_FADE_ACTIVE_F, a
+	jr z, .no_fade
+	ld hl, wBGPals1 palette PAL_BG_TEXT
+	ld de, wWeatherFadeStartBGPals palette PAL_BG_TEXT
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
+.no_fade
+
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
 	ret
+
+	assert BANK(wWeatherFadeStartBGPals) == BANK("GBC Video"), \
+		"LoadMapNameSignGFX copies between wBGPals1 and wWeatherFadeStartBGPals"
 
 InitMapNameFrame:
 	call InitMapSignAttrmap

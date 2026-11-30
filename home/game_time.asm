@@ -67,7 +67,7 @@ GameTimer::
 	ldh [rWBK], a
 	ld a, b
 	bit NO_RTC, a
-	jr z, .done
+	jr z, .real_time_clock
 ; wBattleMode lives in WRAM bank 1, so switch banks to read it.
 	ld a, 1
 	ldh [rWBK], a
@@ -83,10 +83,16 @@ GameTimer::
 	jr nz, .once
 rept NO_RTC_SPEEDUP
 	call UpdateNoRTC
+	call TickWeatherRerollSeconds
 endr
 	jr .done
 .once
 	call UpdateNoRTC
+	call TickWeatherRerollSeconds
+	jr .done
+.real_time_clock
+; With the RTC on, the in-game clock advances once per real second.
+	call TickWeatherRerollSeconds
 .done
 ; +1 second
 	ld hl, wGameTimeSeconds
@@ -174,4 +180,21 @@ UpdateNoRTC::
 
 ; +1 day (FixDays keeps the day count inside its 140 day loop)
 	inc [hl]
+	ret
+
+TickWeatherRerollSeconds:
+; Decrement the weather reroll timer once per in-game second. Callers handle
+; clock mode: with the RTC off this runs once per NO_RTC_SPEEDUP tick, and
+; with the RTC on it runs once per real second.
+	ld hl, wWeatherRerollSeconds
+	ld a, [hli]
+	or [hl]
+	ret z
+	dec hl
+	ld a, [hl]
+	sub 1
+	ld [hli], a
+	ld a, [hl]
+	sbc 0
+	ld [hl], a
 	ret

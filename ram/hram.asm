@@ -11,7 +11,7 @@ hRTCHours::   db
 hRTCMinutes:: db
 hRTCSeconds:: db
 
-	ds 2
+hWeatherRandom:: dw
 
 hHours:: db
 	ds 1
@@ -24,7 +24,7 @@ hSeconds:: db
 
 hVBlankCounter:: db
 
-	ds 1
+hWeatherFadeProgress:: db
 
 hROMBank:: db
 hVBlank:: db

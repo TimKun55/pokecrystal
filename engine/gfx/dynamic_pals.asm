@@ -39,6 +39,29 @@ CheckForUsedObjPals::
 	xor a
 	ld [wUsedObjectPals], a
 
+	; Reserve the weather's object palette slot so the allocator
+	; never hands it out.
+	ld a, [wWeatherPalSlot]
+	cp NUM_OVERWORLD_OBJ_PALETTES
+	jr nc, .no_weather_pal
+	ld b, a
+	inc b
+	ld a, 1
+.weather_shift
+	dec b
+	jr z, .weather_mask_done
+	add a, a
+	jr .weather_shift
+.weather_mask_done
+	ld [wUsedObjectPals], a
+	ld a, [wWeatherPalSlot]
+	ld c, a
+	ld b, 0
+	ld hl, wLoadedObjPal0
+	add hl, bc
+	ld [hl], -1
+.no_weather_pal
+
 	; Scan for active objects first and mark those pals still in use.
 	ld hl, wPalFlags
 	set SCAN_OBJECTS_FIRST_F, [hl]

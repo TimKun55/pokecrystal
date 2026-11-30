@@ -1866,6 +1866,32 @@ wDaysSince:: db
 
 wItemIconPatchCorners:: db
 
+; Overworld weather state
+wOverworldWeatherState::
+wPreviousFieldWeather:: db
+wWeatherFlags:: db
+wOverworldWeatherTimer:: db
+wOverworldWeatherCooldown:: db
+wWeatherPalSlot:: db ; physical OBJ palette, or WEATHER_PAL_SLOT_NONE
+wPalTintWeather:: db
+wPrevPalTintWeather:: db
+wWeatherFadeSteps:: db
+wWeatherFadeFrame:: db
+wOverworldWeatherStateEnd::
+assert wOverworldWeatherStateEnd - wOverworldWeatherState == OVERWORLD_WEATHER_STATE_SIZE
+
+; The outdoor weather is retained across visits to buildings on the same map.
+wFieldWeather:: db
+wLastWeatherMapGroup:: db
+wLastWeatherMapNumber:: db
+wGroupWeather:: db
+wWeatherCondition:: db ; condition signature used by wGroupWeather
+wWeatherRerollSeconds:: dw ; reroll interval; see WEATHER_REROLL_SECONDS
+
+; Sunny overworld shimmer
+wSunShimmerTimer:: db
+wSunShimmerLevel:: db
+
 
 SECTION "WRAM 1", WRAMX
 
@@ -3757,7 +3783,20 @@ ENDU
 
 SECTION "WRAM 5", WRAMX
 
-	ds $400 ; unused
+; BG palettes at the start of a map connection. OBJ palettes are applied
+; immediately, so they do not need a saved fade source.
+wWeatherFadeStartPalettes::
+wWeatherFadeStartBGPals:: ds 8 palettes
+wWeatherFadeStartPalettesEnd::
+assert wWeatherFadeStartPalettesEnd - wWeatherFadeStartPalettes == WEATHER_FADE_BUFFER_SIZE
+
+; Sunny overworld shimmer: shimmered copies of the water palette's colors
+; 0-2 for AnimateWaterPalette (same WRAM bank as wBGPals1).
+wSunShimmerWaterActive:: db ; nonzero: AnimateWaterPalette reads wSunShimmerWaterColors
+wSunShimmerWaterColors:: ds 3 * PAL_COLOR_SIZE
+wWaterPalColor:: db ; water palette color AnimateWaterPalette last showed (0-2), -1 = none
+
+	ds $400 - WEATHER_FADE_BUFFER_SIZE - (2 + 3 * PAL_COLOR_SIZE) ; unused
 w5_dc00:: ds $d
 	ds $3d ; unused (was the mobile opponent battle messages)
 

@@ -109,6 +109,7 @@ DoBattle:
 
 .not_linked_2
 	call StartAutomaticBattleWeather
+	newfarcall FieldWeather
 	jp BattleTurn
 
 .tutorial

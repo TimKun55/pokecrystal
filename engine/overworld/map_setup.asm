@@ -78,11 +78,184 @@ SuspendMapAnims:
 LoadMapObjects:
 	ld a, MAPCALLBACK_OBJECTS
 	call RunMapCallback
+	; Object callbacks can reveal or hide legendaries, so re-check the
+	; map weather now that their event flags reflect the current state.
+	call HandleMapDefaultWeather
 	farcall LoadObjectMasks
 	farcall InitializeVisibleSprites
+	; Map callbacks can override the default weather.
+	newfarcall SetCurrentWeather
+	newfarcall SelectWeatherObjPalette
+	newfarjp LoadWeatherGraphics
+
+; Conditional weighted pools live in the weather bank.
+
+; Re-roll on a new outdoor map and every WEATHER_REROLL_SECONDS of in-game
+; time spent in the same area. Building visits retain the outdoor roll.
+HandleMapDefaultWeather:
+	ld a, [wMapGroup]
+	ld b, a
+	ld a, [wMapNumber]
+	ld c, a
+	call GetMapEnvironment
+	cp ROUTE
+	jr z, .outdoor
+	cp TOWN
+	jr z, .outdoor
+	ld a, WEATHER_NONE
+	jp .done
+
+.outdoor
+	ld a, [wMapGroup]
+	ld hl, wLastWeatherMapGroup
+	cp [hl]
+	jr nz, .roll
+	ld a, [wMapNumber]
+	ld hl, wLastWeatherMapNumber
+	cp [hl]
+	jr z, .same_map
+
+.roll
+	ld a, [wMapGroup]
+	ld [wLastWeatherMapGroup], a
+	ld a, [wMapNumber]
+	ld [wLastWeatherMapNumber], a
+	call .RollMapWeather
+	ld a, WEATHER_REROLL_SECONDS & $ff
+	ld [wWeatherRerollSeconds], a
+	ld a, WEATHER_REROLL_SECONDS >> 8
+	ld [wWeatherRerollSeconds + 1], a
+	jr .same_map
+
+.RollMapWeather:
+; Weighted/conditional map pools live in the weather bank.
+	ld hl, wWeatherFlags
+	res WEATHER_PERMANENT_SUN_F, [hl]
+	newfarcall GetTableMapWeather
+	jr c, .save_group
+; Cherrygrove City and Bellchime Trail: 35% rain, 65% cherry blossoms.
+; Sun and clear are intentionally absent from these two maps.
+	ld a, [wMapGroup]
+	cp MAPGROUP_CHERRYGROVE
+	jr nz, .not_cherry_map
+	ld a, [wMapNumber]
+	cp MAP_CHERRYGROVE_CITY
+	jr z, .cherry_roll
+	jr .not_cherry_map
+.not_cherry_map
+	ld a, [wMapGroup]
+	cp MAPGROUP_ECRUTEAK
+	jr nz, .normal_roll
+	ld a, [wMapNumber]
+	cp MAP_BELLCHIME_TRAIL
+	jr nz, .normal_roll
+.cherry_roll
+	call Random
+	cp 35 percent
+	jr c, .rain
+	ld a, WEATHER_CHERRY_BLOSSOMS
+	jr .save_group
+; Other outdoor maps: 35% rain, 35% sun, 30% clear.
+.normal_roll
+	call Random
+	cp 35 percent
+	jr c, .rain
+	cp 70 percent
+	jr c, .sun
+	ld a, WEATHER_NONE
+	jr .save_group
+
+.rain
+	ld a, WEATHER_RAIN
+	jr .save_group
+
+.sun
+	ld a, WEATHER_SUN
+.save_group
+	ld [wGroupWeather], a
 	ret
 
-MapSetup_DummyFunction: ; unreferenced
+.same_map
+; A legendary appearing or disappearing on this same map must replace the
+; stored roll immediately. Check only the condition first so an unchanged
+; map does not consume RNG.
+	ld a, [wWeatherCondition]
+	push af
+	newfarcall CheckMapWeatherConditionSignature
+	ld c, a ; current condition id
+	pop af ; previous condition id
+	ld b, a
+	ld a, c
+	cp b
+	jr z, .same_condition
+	call .RollMapWeather
+	jr .condition_updated
+
+.same_condition
+	call .GetGroupWeather
+	jr .done
+
+.condition_updated
+	call .GetGroupWeather
+	jr .done
+
+.GetGroupWeather:
+	ld hl, wWeatherFlags
+	bit WEATHER_PERMANENT_SUN_F, [hl]
+	jr nz, .permanent
+	ld a, [wGroupWeather]
+	cp WEATHER_SUN
+	ret nz
+; Sun becomes clear weather at night and in the evening. NITE_F is
+; ordered before EVE_F, so compare against NITE_F to catch both.
+	ld a, [wTimeOfDay]
+	cp NITE_F
+	jr nc, .clear
+	ld a, WEATHER_SUN
+	ret
+
+.clear
+	ld a, WEATHER_NONE
+	ret
+
+.permanent
+	ld a, [wGroupWeather]
+	ret
+
+.done
+	ld [wFieldWeather], a
+	ret
+
+RerollMapWeather::
+	call HandleMapDefaultWeather.RollMapWeather
+	call HandleMapDefaultWeather.GetGroupWeather
+	ld b, a
+	ld a, [wFieldWeather]
+	cp b
+	jr z, .restart
+	ld a, b
+	push af
+	newfarcall SaveWeatherFadeSource
+	pop af
+	ld [wFieldWeather], a
+	newfarcall SetCurrentWeather
+	newfarcall SelectWeatherObjPalette
+	newfarcall LoadMapPals
+	; Reload dynamic object palettes after the new map tint.
+	; This also reserves the weather particle slot.
+	newfarcall CheckForUsedObjPals
+	newfarcall ApplyOBPals
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	newfarcall MapConnWeatherFade
+.restart
+	ld a, WEATHER_REROLL_SECONDS & $ff
+	ld [wWeatherRerollSeconds], a
+	ld a, WEATHER_REROLL_SECONDS >> 8
+	ld [wWeatherRerollSeconds + 1], a
+	ret
+
+MapSetup_DummyFunction: ; reserved map setup slot
 	ret
 
 ResetPlayerObjectAction:

@@ -175,6 +175,7 @@ ROMX $40
 	"Sprites 3"
 ROMX $41
 	"bank41"
+	"Overworld Weather"
 ROMX $42
 	"Intro Logo"
 	"Pics 21"

@@ -504,6 +504,11 @@ INCLUDE "engine/battle/used_move_text.asm"
 INCLUDE "engine/gfx/load_overworld_font.asm"
 
 
+SECTION "Overworld Weather", ROMX
+
+INCLUDE "engine/overworld/weather.asm"
+
+
 SECTION "Title", ROMX
 
 INCLUDE "engine/movie/title.asm"

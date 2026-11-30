@@ -11,6 +11,7 @@
 	const STARTMENUITEM_QUIT     ; 8
 
 StartMenu::
+	newfarcall PrepareWeatherForFullScreen
 	call ClearWindowData
 
 	ld de, SFX_MENU

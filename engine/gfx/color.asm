@@ -1078,6 +1078,8 @@ TMHMTypeIconPals:
 INCLUDE "gfx/tm_hm_types.pal"
 
 LoadMapPals:
+	; new map colors: the sunny shimmer's water copies are stale
+	newfarcall SunShimmerResetWater
 	farcall LoadSpecialMapPalette
 	jr c, .got_pals
 
@@ -1146,7 +1148,7 @@ LoadMapPals:
 	cp TOWN
 	jr z, .outside
 	cp ROUTE
-	ret nz
+	jp nz, .finish
 .outside
 	ld a, [wMapGroup]
 	add a
@@ -1176,11 +1178,11 @@ LoadMapPals:
 	; Day Care outdoor palettes
 	ld a, [wMapGroup]
 	cp GROUP_ROUTE_34
-	ret nz
+	jr nz, .finish
 
 	ld a, [wMapNumber]
 	cp MAP_ROUTE_34
-	ret nz
+	jr nz, .finish
 
 	ld a, BANK(wBreedMon1Species)
 	ld hl, wBreedMon1Species
@@ -1223,7 +1225,7 @@ LoadMapPals:
 	ld hl, wBreedMon2Species
 	call GetFarWRAMByte
 	and a
-	ret z
+	jr z, .finish
 	ld [wCurPartySpecies], a
 
 	ld hl, wBreedMon2DVs ; HL now points to the params of the wBreedMon2, which is needed by GetMenuMonIconPalette to determine if it's shiny.
@@ -1254,7 +1256,9 @@ LoadMapPals:
 	ld bc, 1 palettes - 2
 	ld a, BANK(wOBPals1)
 	call FarCopyWRAM
-	ret
+
+.finish
+	newfarjp ApplyMapWeatherPalettes
 
 INCLUDE "gfx/type_pals.asm"
 

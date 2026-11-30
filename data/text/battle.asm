@@ -1141,6 +1141,26 @@ ItStartedToHailText:
 	line "to hail!"
 	prompt
 
+FieldWeatherRainText:
+	text "Rain is"
+	line "falling here!"
+	prompt
+
+FieldWeatherSunText:
+	text "The sun is"
+	line "shining here!"
+	prompt
+
+FieldWeatherSandText:
+	text "A sandstorm"
+	line "is raging!"
+	prompt
+
+FieldWeatherHailText:
+	text "Hail is"
+	line "falling here!"
+	prompt
+
 PeltedByHailText:
 	text "<USER>"
 	line "is pelted by Hail!"

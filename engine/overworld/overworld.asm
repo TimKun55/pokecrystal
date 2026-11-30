@@ -150,6 +150,9 @@ LoadMiscTiles:
 	ld c, EMOTE_GRASS_RUSTLE
 	farcall LoadEmote
 	ld c, EMOTE_PUDDLE_SPLASH
+	call LoadEmote
+	newfarjp LoadWeatherGraphics
+
 .load_emote
  	farcall LoadEmote
  	ret
