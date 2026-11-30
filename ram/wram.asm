@@ -1887,6 +1887,8 @@ wLastWeatherMapNumber:: db
 wGroupWeather:: db
 wWeatherCondition:: db ; condition signature used by wGroupWeather
 wWeatherRerollSeconds:: dw ; reroll interval; see WEATHER_REROLL_SECONDS
+wRainLightningTimer:: dw ; 30 fps ticks until forced thunder, 0 = reseed
+wRainLightningHold:: db ; frames left in the white lightning flash
 
 ; Sunny overworld shimmer
 wSunShimmerTimer:: db

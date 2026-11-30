@@ -5,6 +5,7 @@ UpdateOverworldWeatherFrame::
 	call CheckWeatherReroll
 	call DoOverworldWeather
 	call SunShimmerFrame
+	call RainLightningStep
 	jp WeatherFadeStep
 
 CheckWeatherReroll:
@@ -344,6 +345,11 @@ MapWeatherTable:
 	db WEATHER_NONE
 	db -1
 
+; Zapdos' Nest: permanent rain while Zapdos is present.
+	db GROUP_ROUTE_4_ZAPDOS_NEST, MAP_ROUTE_4_ZAPDOS_NEST
+	db MAPWEATHER_COND_ZAPDOS
+	db WEATHER_RAIN, -1
+
 	db -1 ; end
 
 DoOverworldWeather::
@@ -591,6 +597,10 @@ FieldWeather::
 ; Map setup
 
 SetCurrentWeather::
+	call CancelRainLightning
+	xor a
+	ld [wRainLightningTimer], a
+	ld [wRainLightningTimer + 1], a
 	ld a, [wPreviousFieldWeather]
 	ld b, a
 	ld a, [wFieldWeather]
@@ -613,6 +623,7 @@ SetCurrentWeather::
 	jp EnsureWeatherObjectPalette
 
 ClearWeather::
+	call CancelRainLightning
 	call GetActiveOverworldWeather
 	jr z, .no_particles
 	call ClearWeatherSprites
@@ -623,6 +634,9 @@ ClearWeather::
 	ld [wOverworldWeatherCooldown], a
 	ld [wWeatherFadeSteps], a
 	ld [wWeatherFadeFrame], a
+	ld [wRainLightningTimer], a
+	ld [wRainLightningTimer + 1], a
+	ld [wRainLightningHold], a
 	ld [wPreviousFieldWeather], a
 	ld [wPalTintWeather], a
 	ld [wPrevPalTintWeather], a
@@ -892,7 +906,7 @@ EnsureWeatherObjectPalette:
 	call GetActiveOverworldWeather
 	ret z
 	ld a, [wWeatherFlags]
-	bit WEATHER_FADE_ACTIVE_F, a
+	and (1 << WEATHER_FADE_ACTIVE_F) | (1 << WEATHER_LIGHTNING_F)
 	ret nz
 	ld a, [wWeatherPalSlot]
 	cp NUM_OVERWORLD_OBJ_PALETTES
@@ -1156,7 +1170,183 @@ ForEachWeatherSprite:
 
 ; Rain
 
+TryRainLightning:
+	call IsRainThunderstormMap
+	jr c, .thunderstorm
+	; Ordinary rain: 25% check once per weather timer wrap.
+	ld a, [wOverworldWeatherTimer]
+	cp RAIN_LIGHTNING_CHECK_FRAME
+	ret nz
+	call RainCanLightning
+	ret nc
+	call WeatherRandom
+	cp RAIN_LIGHTNING_CHANCE
+	ret nc
+	jp RainLightning
+
+.thunderstorm
+	call RainCanLightning
+	ret nc
+	call TickRainLightningTimer
+	ret nc
+	; fallthrough
+
+RainLightning:
+; White flash of all BG and OBJ palettes. The display is rebuilt from wBGPals1/
+; wOBPals1 afterwards, so dynamicallyreloaded NPC palettes are preserved.
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBGPals2)
+	ldh [rSVBK], a
+	ld a, $ff
+	ld hl, wBGPals2
+	ld bc, 16 palettes
+	call ByteFill
+	pop af
+	ldh [rSVBK], a
+	ld a, RAIN_LIGHTNING_FLASH_FRAMES
+	ld [wRainLightningHold], a
+	ld hl, wWeatherFlags
+	set WEATHER_LIGHTNING_F, [hl]
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ld de, SFX_THUNDER_OW
+	jp PlaySFX
+
+RainCanLightning:
+	ld a, [wFieldWeather]
+	cp WEATHER_RAIN
+	jr nz, .no
+	ldh a, [hCGB]
+	and a
+	jr z, .no
+	ld a, [wWeatherFlags]
+	and (1 << WEATHER_PAUSED_F) | (1 << WEATHER_FADE_ACTIVE_F) | (1 << WEATHER_IGNORE_PLAYER_Y_F) | (1 << WEATHER_LIGHTNING_F)
+	jr nz, .no
+	ld a, [wOverworldWeatherCooldown]
+	and a
+	jr nz, .no
+	ld a, [wScriptRunning]
+	and a
+	jr nz, .no
+	scf
+	ret
+.no
+	and a
+	ret
+
+RainLightningStep:
+	ld a, [wWeatherFlags]
+	bit WEATHER_LIGHTNING_F, a
+	ret z
+	ld a, [wRainLightningHold]
+	and a
+	jr z, CancelRainLightning
+	dec a
+	ld [wRainLightningHold], a
+	ret
+
+CancelRainLightning:
+; Never leave a white flash behind when a menu, script, or map change
+; interrupts the weather.
+	ld a, [wWeatherFlags]
+	bit WEATHER_LIGHTNING_F, a
+	ret z
+	push bc
+	push de
+	push hl
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rSVBK], a
+	ld hl, wBGPals1
+	ld de, wBGPals2
+	ld bc, 16 palettes
+	call CopyBytes
+	pop af
+	ldh [rSVBK], a
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ld hl, wWeatherFlags
+	res WEATHER_LIGHTNING_F, [hl]
+	xor a
+	ld [wRainLightningHold], a
+	pop hl
+	pop de
+	pop bc
+	ret
+
+IsRainThunderstormMap:
+; Carry set on maps that always flash while their legendary is present.
+	ld a, [wMapGroup]
+	cp GROUP_LAKE_OF_RAGE
+	jr nz, .zapdos_nest
+	ld a, [wMapNumber]
+	cp MAP_LAKE_OF_RAGE
+	jr nz, .no
+	ld b, CHECK_FLAG
+	ld de, EVENT_LAKE_OF_RAGE_RAIKOU
+	farcall EventFlagAction
+	jr z, .yes
+	jr .no
+
+.zapdos_nest
+	ld a, [wMapGroup]
+	cp GROUP_ROUTE_4_ZAPDOS_NEST
+	jr nz, .no
+	ld a, [wMapNumber]
+	cp MAP_ROUTE_4_ZAPDOS_NEST
+	jr nz, .no
+	ld b, CHECK_FLAG
+	ld de, EVENT_ZAPDOS_NEST_ZAPDOS
+	farcall EventFlagAction
+	jr z, .yes
+.no
+	and a
+	ret
+.yes
+	scf
+	ret
+
+TickRainLightningTimer:
+; Count down at 30 fps. Returns carry when it is time to flash.
+	ld hl, wRainLightningTimer
+	ld a, [hli]
+	ld b, a
+	ld a, [hl]
+	or b
+	jr z, .seed
+	dec hl
+	ld a, [hl]
+	sub 1
+	ld [hli], a
+	ld a, [hl]
+	sbc 0
+	ld [hl], a
+	or a
+	jr nz, .not_due
+	dec hl
+	ld a, [hl]
+	or a
+	jr nz, .not_due
+	call .seed
+	scf
+	ret
+.not_due
+	and a
+	ret
+.seed
+	ld a, RAIN_LIGHTNING_STORM_RANGE
+	call WeatherRandomRange
+	add LOW(RAIN_LIGHTNING_STORM_MIN_TICKS)
+	ld [wRainLightningTimer], a
+	ld a, 0
+	adc HIGH(RAIN_LIGHTNING_STORM_MIN_TICKS)
+	ld [wRainLightningTimer + 1], a
+	ret
+
 DoOverworldRain:
+	call TryRainLightning
 rept 3
 	call ScanForEmptyOAM
 	jr c, .done_spawning
@@ -2040,6 +2230,7 @@ SaveWeatherFadeSource::
 	push bc
 	push de
 	push hl
+	call CancelRainLightning
 	call GetWeatherTint
 	ld [wPrevPalTintWeather], a
 	ld [wPalTintWeather], a
@@ -2073,6 +2264,7 @@ MapConnWeatherFade::
 ; Local map setup applies the new palettes before InitMapNameSign, and calls
 ; this afterward. The displayed palettes already match the connected map, so
 ; an unchanged weather tint needs no palette copy here.
+	call CancelRainLightning
 	call RecordMapPalsWeather
 	ld a, [wPrevPalTintWeather]
 	ld b, a
@@ -2127,6 +2319,7 @@ MapConnWeatherFade::
 	ret
 
 CancelWeatherFade::
+	call CancelRainLightning
 	xor a
 	ld [wWeatherFadeSteps], a
 	ld [wWeatherFadeFrame], a

@@ -100,6 +100,11 @@ CopySpritePal::
 	ret
 
 ApplyOBPals:
+	; Keep the white lightning flash intact if a sprite palette is loaded
+	; during it. CancelRainLightning rebuilds wOBPals2 from wOBPals1.
+	ld a, [wWeatherFlags]
+	bit WEATHER_LIGHTNING_F, a
+	ret nz
 	ld hl, wOBPals1
 	ld de, wOBPals2
 	ld bc, 8 palettes

@@ -217,4 +217,5 @@ SFX:
 	dba Sfx_SurfingFlip
 	dba Sfx_SurfingCrash
 	dba Sfx_SurfingLand
+	dba Sfx_Thunder_OW
 	assert_table_length NUM_SFX

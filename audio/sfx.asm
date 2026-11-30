@@ -5235,3 +5235,17 @@ Sfx_GlassTing2_Ch6:
 	duty_cycle 2
 	square_note 16, 13, 1, 2013
 	sound_ret
+
+Sfx_Thunder_OW:
+	channel_count 1
+	channel 8, Sfx_Thunder_OW_Ch8
+
+Sfx_Thunder_OW_Ch8:
+	noise_note 10, 8, -7, 80
+	noise_note 15, 8, -7, 81
+	noise_note 8, 8, 2, 81
+	noise_note 6, 8, -7, 82
+	noise_note 6, 8, -7, 83
+	noise_note 8, 8, -7, 84
+	noise_note 15, 8, 2, 84
+	sound_ret

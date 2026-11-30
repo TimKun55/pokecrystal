@@ -216,4 +216,5 @@
 	const SFX_SURFING_FLIP                ; d4
 	const SFX_SURFING_CRASH               ; d5
 	const SFX_SURFING_LAND                ; d6
+	const SFX_THUNDER_OW                  ; d7
 DEF NUM_SFX EQU const_value
