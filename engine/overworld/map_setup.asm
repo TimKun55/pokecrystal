@@ -102,6 +102,23 @@ HandleMapDefaultWeather:
 	jr z, .outdoor
 	cp TOWN
 	jr z, .outdoor
+	; Legendary chambers that keep overworld weather
+	ld a, [wMapGroup]
+	cp GROUP_CINNABAR_MOLTRES_NEST
+	jr nz, .check_dungeons
+	ld a, [wMapNumber]
+	cp MAP_CINNABAR_MOLTRES_NEST
+	jr z, .outdoor
+	cp MAP_SEAFOAM_ISLANDS_B4F
+	jr z, .outdoor
+.check_dungeons
+	ld a, [wMapGroup]
+	cp GROUP_WHIRL_ISLAND_LUGIA_CHAMBER
+	jr nz, .not_weather_map
+	ld a, [wMapNumber]
+	cp MAP_WHIRL_ISLAND_LUGIA_CHAMBER
+	jr z, .outdoor
+.not_weather_map
 	ld a, WEATHER_NONE
 	jp .done
 
@@ -133,6 +150,15 @@ HandleMapDefaultWeather:
 	res WEATHER_PERMANENT_SUN_F, [hl]
 	newfarcall GetTableMapWeather
 	jr c, .save_group
+	; Non-outdoor weather maps fall back to no weather, not the outdoor pool.
+	call GetMapEnvironment
+	cp ROUTE
+	jr z, .outdoor_default
+	cp TOWN
+	jr z, .outdoor_default
+	ld a, WEATHER_NONE
+	jr .save_group
+.outdoor_default
 ; Cherrygrove City and Bellchime Trail: 35% rain, 65% cherry blossoms.
 ; Sun and clear are intentionally absent from these two maps.
 	ld a, [wMapGroup]

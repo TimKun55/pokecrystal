@@ -162,6 +162,8 @@ CheckMapWeatherCondition:
 	jr z, .zapdos
 	cp MAPWEATHER_COND_MOLTRES
 	jr z, .moltres
+	cp MAPWEATHER_COND_LUGIA
+	jr z, .lugia
 	and a
 	ret
 
@@ -207,6 +209,22 @@ CheckMapWeatherCondition:
 .moltres
 	ld b, CHECK_FLAG
 	ld de, EVENT_MOLTRES_NEST_MOLTRES
+	farcall EventFlagAction
+	jr nz, .not_met
+	; permanent sun only on the nest map
+	ld a, [wMapGroup]
+	cp GROUP_CINNABAR_MOLTRES_NEST
+	jr nz, .met
+	ld a, [wMapNumber]
+	cp MAP_CINNABAR_MOLTRES_NEST
+	jr nz, .met
+	ld hl, wWeatherFlags
+	set WEATHER_PERMANENT_SUN_F, [hl]
+	jr .met
+
+.lugia
+	ld b, CHECK_FLAG
+	ld de, EVENT_WHIRL_ISLAND_LUGIA_CHAMBER_LUGIA
 	farcall EventFlagAction
 	jr z, .met
 	jr .not_met
@@ -348,6 +366,21 @@ MapWeatherTable:
 ; Zapdos' Nest: permanent rain while Zapdos is present.
 	db GROUP_ROUTE_4_ZAPDOS_NEST, MAP_ROUTE_4_ZAPDOS_NEST
 	db MAPWEATHER_COND_ZAPDOS
+	db WEATHER_RAIN, -1
+
+; Cinnabar Moltres Nest: permanent sun while Moltres is present.
+	db GROUP_CINNABAR_MOLTRES_NEST, MAP_CINNABAR_MOLTRES_NEST
+	db MAPWEATHER_COND_MOLTRES
+	db WEATHER_SUN, -1
+
+; Seafoam Islands B4F: permanent hail while Articuno is present.
+	db GROUP_SEAFOAM_ISLANDS_B4F, MAP_SEAFOAM_ISLANDS_B4F
+	db MAPWEATHER_COND_ARTICUNO
+	db WEATHER_HAIL, -1
+
+; Whirl Island Lugia Chamber: permanent rain while Lugia is present.
+	db GROUP_WHIRL_ISLAND_LUGIA_CHAMBER, MAP_WHIRL_ISLAND_LUGIA_CHAMBER
+	db MAPWEATHER_COND_LUGIA
 	db WEATHER_RAIN, -1
 
 	db -1 ; end
