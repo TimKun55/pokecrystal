@@ -288,7 +288,7 @@ MegaDrainDescription:
 LeechLifeDescription:
 GigaDrainDescription:
 DrainKissDescription:
-	db   "Steals 1/2 of the"
+	db   "Steals 3/4 of the"
 	line "damage inflicted.@"
 
 MegaPunchDescription:
