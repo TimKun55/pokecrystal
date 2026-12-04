@@ -187,6 +187,11 @@ FindNest:
 
 TryWildEncounter::
 ; Try to trigger a wild encounter.
+if DEF(_DEBUG)
+	ldh a, [hJoyDown]
+	and PAD_A
+	jr nz, .no_battle
+endc
 	call .EncounterRate
 	jr nc, .no_battle
 	call ChooseWildEncounter
