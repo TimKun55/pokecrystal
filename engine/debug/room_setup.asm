@@ -1,10 +1,10 @@
 DebugRadioSetup::
 	opentext
-	givepoke MAGIKARP, 49
-	loadmem wPartyMon1Moves + 0, SPLASH
-	loadmem wPartyMon1Moves + 1, TACKLE
-	loadmem wPartyMon1Moves + 2, WATER_GUN
-	loadmem wPartyMon1Moves + 3, EXTREMESPEED
+	givepoke MEW, 49
+	loadmem wPartyMon1Moves + 0, FLY
+	loadmem wPartyMon1Moves + 1, SURF
+	loadmem wPartyMon1Moves + 2, CUT
+	loadmem wPartyMon1Moves + 3, THUNDERBOLT
 	loadmem wPartyMon1PP + 0, 40
 	loadmem wPartyMon1PP + 1, 35
 	loadmem wPartyMon1PP + 2, 25
