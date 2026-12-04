@@ -64,3 +64,4 @@ MapSetupCommands:
 	add_mapsetup MapSetup_DummyFunction ; 39 (reserved)
 	add_mapsetup ResumeWeather ; 3a
 	add_mapsetup PrepareWeatherForFullScreen ; 3b
+	add_mapsetup DecompressMetatiles ; 3c

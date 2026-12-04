@@ -2507,6 +2507,7 @@ wEnvironment:: db
 wMapAttributesPointer:: dw
 wMapPartialEnd::
 
+
 wMapAttributes::
 wMapBorderBlock:: db
 ; width/height are in blocks (2x2 walkable tiles, 4x4 graphics tiles)
@@ -3641,10 +3642,25 @@ w3_de00:: ds $200
 ENDU
 
 
-SECTION "Surrounding Data", WRAMX
+SECTION "Metatiles", WRAMX
 
-wSurroundingTiles:: ds SURROUNDING_WIDTH * SURROUNDING_HEIGHT
-wSurroundingAttributes:: ds SURROUNDING_WIDTH * SURROUNDING_HEIGHT
+; The current tileset's full metatile table, decompressed by the
+; DecompressMetatiles mapsetup command; _LoadOverworldTilemap draws the
+; screen directly from it. The mobile news script buffer (w4_d000) shares
+; this bank; they are never used at the same time.
+UNION
+wDecompressedMetatiles:: ds 256 * 16
+
+NEXTU
+w4_d000:: ds $1000
+ENDU
+
+SECTION "Attributes", WRAMX
+
+; The current tileset's metatile attribute table, decompressed by the
+; DecompressMetatiles mapsetup command. Placed at $d000 in bank 2 by
+; layout.link ("Pic Animations" was moved to bank 5 to make room).
+wDecompressedAttributes:: ds 256 * 16
 
 SECTION "WRAM 4 RM", WRAMX[$d200], BANK [4]
 
