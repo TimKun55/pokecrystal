@@ -2078,32 +2078,22 @@ ApplyWeatherTint::
 	ld a, BANK(wFieldWeather)
 	ldh [rSVBK], a
 	call GetWeatherTint
-	jp z, .done
-	; de = table row: ((tint - 1) * NUM_DAYTIMES + daytime) * 96
+	jr z, .done
+	; Table rows are 128 bytes (96 used), 128-byte aligned, so a row's address
+	; is d = HIGH(WeatherTintTables) + row / 2, e = (row & 1) * $80, and
+	; any entry in the row is just h = d, l = e | offset (no carry).
 	dec a
 	add a
 	add a ; * NUM_DAYTIMES
 	ld b, a
 	ld a, [wTimeOfDayPal]
 	maskbits NUM_DAYTIMES
-	add b
-	push hl
-	ld l, a
-	ld h, 0
-	add hl, hl
-	add hl, hl
-	add hl, hl
-	add hl, hl
-	add hl, hl ; * 32
-	ld d, h
-	ld e, l
-	add hl, hl
-	add hl, de ; * 96
-	ld de, WeatherTintTables
-	add hl, de
-	ld d, h
-	ld e, l
-	pop hl
+	add b ; row
+	srl a
+	ld e, 0
+	rr e ; (row & 1) * $80
+	add HIGH(WeatherTintTables)
+	ld d, a
 
 	ld a, BANK(wBGPals1)
 	ldh [rSVBK], a
@@ -2117,11 +2107,14 @@ ApplyWeatherTint::
 	ld a, [hld]
 	ld c, a ; c = high byte: 0bbbbbgg
 	push hl
+	ld h, d
 
 	; red
 	ld a, b
 	and %11111
-	call .Lookup
+	or e
+	ld l, a
+	ld a, [hl]
 	ldh [hProduct], a
 
 	; green
@@ -2130,14 +2123,16 @@ ApplyWeatherTint::
 	add a
 	add a
 	add a
-	ld h, a
+	ld l, a
 	ld a, b
 	swap a
 	rrca
 	and %111
-	or h
+	or l
 	add 32
-	call .Lookup
+	or e
+	ld l, a
+	ld a, [hl]
 	ldh [hProduct + 1], a
 
 	; blue
@@ -2146,7 +2141,9 @@ ApplyWeatherTint::
 	rrca
 	and %11111
 	add 64
-	call .Lookup
+	or e
+	ld l, a
+	ld a, [hl]
 
 	; high byte: 0bbbbbgg
 	add a
@@ -2187,16 +2184,6 @@ ApplyWeatherTint::
 	pop af
 	ret
 
-.Lookup:
-; a = offset into the table row at de; return the byte there
-	add e
-	ld l, a
-	adc d
-	sub l
-	ld h, a
-	ld a, [hl]
-	ret
-
 ; For each weather tint and time of day: three 32-byte tables (red, green,
 ; blue) holding min(31, (channel * multiplier + 8) / 16 + add).
 MACRO tint_channel_table ; multiplier, add
@@ -2214,31 +2201,8 @@ MACRO weather_tint
 	tint_channel_table \1, \2
 	tint_channel_table \3, \4
 	tint_channel_table \5, \6
+	ds 32 ; pad each row to 128 bytes
 ENDM
-
-WeatherTintTables:
-	table_width 96
-; rain
-	weather_tint 9, 2, 10, 1, 8, 4 ; morn
-	weather_tint 10, 2, 10, 1, 9, 3 ; day
-	weather_tint 10, 1, 10, 1, 9, 1 ; nite
-	weather_tint 8, 2, 11, 0, 9, 3 ; eve
-; snow
-	weather_tint 12, 2, 12, 3, 12, 6 ; morn
-	weather_tint 12, 2, 12, 3, 12, 6 ; day
-	weather_tint 11, 1, 11, 1, 11, 3 ; nite
-	weather_tint 12, 2, 12, 2, 12, 4 ; eve
-; sandstorm
-	weather_tint 11, 7, 10, 5,  8, 1 ; morn
-	weather_tint 11, 7, 10, 5,  8, 1 ; day
-	weather_tint 10, 3, 9, 2, 8, 0 ; nite
-	weather_tint 11, 6, 10, 4,  8, 1 ; eve
-; sun
-	weather_tint 16, 2, 16, 2, 16, 1 ; morn
-	weather_tint 16, 2, 16, 2, 16, 2 ; day
-	weather_tint 16, 1, 16, 1, 16, 1 ; nite
-	weather_tint 16, 2, 16, 1, 16, 0 ; eve
-	assert_table_length (NUM_WEATHER_TINTS - 1) * NUM_DAYTIMES
 
 ; Map connection fade
 
@@ -2667,3 +2631,29 @@ CherryBlossomGFX: INCBIN "gfx/overworld/cherry_blossom.2bpp"
 CherryBlossomGFXEnd:
 	assert CherryBlossomGFXEnd - CherryBlossomGFX == 1 tiles
 	assert BANK(RainGFX) == BANK(SnowGFX) && BANK(RainGFX) == BANK(SandGFX) && BANK(RainGFX) == BANK(CherryBlossomGFX)
+
+SECTION "Weather Tint Tables", ROMX, ALIGN[7]
+
+WeatherTintTables:
+	table_width 128
+; rain
+	weather_tint 9, 2, 10, 1, 8, 4 ; morn
+	weather_tint 10, 2, 10, 1, 9, 3 ; day
+	weather_tint 10, 1, 10, 1, 9, 1 ; nite
+	weather_tint 8, 2, 11, 0, 9, 3 ; eve
+; snow
+	weather_tint 12, 2, 12, 3, 12, 6 ; morn
+	weather_tint 12, 2, 12, 3, 12, 6 ; day
+	weather_tint 11, 1, 11, 1, 11, 3 ; nite
+	weather_tint 12, 2, 12, 2, 12, 4 ; eve
+; sandstorm
+	weather_tint 11, 7, 10, 5,  8, 1 ; morn
+	weather_tint 11, 7, 10, 5,  8, 1 ; day
+	weather_tint 10, 3, 9, 2, 8, 0 ; nite
+	weather_tint 11, 6, 10, 4,  8, 1 ; eve
+; sun
+	weather_tint 16, 2, 16, 2, 16, 1 ; morn
+	weather_tint 16, 2, 16, 2, 16, 2 ; day
+	weather_tint 16, 1, 16, 1, 16, 1 ; nite
+	weather_tint 16, 2, 16, 1, 16, 0 ; eve
+	assert_table_length (NUM_WEATHER_TINTS - 1) * NUM_DAYTIMES
