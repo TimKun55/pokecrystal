@@ -10,6 +10,11 @@ DEF VS_INTRO_SHAKE_RADIUS_INIT EQU 20
 DEF VS_INTRO_SHAKE_RADIUS EQU 3
 DEF VS_INTRO_SHAKE_RATE EQU 2
 DEF VS_INTRO_SCROLL_RATE EQU 11
+; VRAM bank 1 layout: 7x7 portrait $80-$b0, blank $b1, VS logo $b2-$f1.
+; $fe-$ff stay free for the Poke Ball transition tiles, and $7f (' ')
+; belongs to the overworld tileset, which is still visible.
+DEF VS_INTRO_BLANK_TILE EQU $b1
+DEF VS_INTRO_LOGO_TILE EQU $b2 ; must be even for 8x16 sprites
 
 MACRO vs_wait_hblank
 .wait_no\@
@@ -53,11 +58,11 @@ BattleVSIntro:
 	ld a, 1
 	ldh [rVBK], a
 	ld de, VSIntroGraphic
-	ld hl, vTiles4 tile $40
+	ld hl, vTiles4 tile (VS_INTRO_LOGO_TILE - $80)
 	lb bc, BANK(VSIntroGraphic), $40
 	call Get2bpp
 	ld de, .SpaceTile
-	ld hl, vTiles5 tile ' '
+	ld hl, vTiles4 tile (VS_INTRO_BLANK_TILE - $80)
 	lb bc, BANK(@), 1
 	call Get2bpp
 	xor a
@@ -66,7 +71,7 @@ BattleVSIntro:
 	; Prism stages the portrait and caption just beyond the right edge.
 	hlbgcoord 20, 5
 	ld bc, BG_MAP_WIDTH - 12
-	lb de, 8, ' '
+	lb de, 8, VS_INTRO_BLANK_TILE
 .blank_rows
 	call .Fill12
 	dec d
@@ -530,7 +535,7 @@ endr
 	inc de
 	pop hl
 	pop bc
-	ld a, $80
+	ld a, (VS_INTRO_LOGO_TILE / 2) + 32
 	sub c
 	add a
 	ld [de], a
