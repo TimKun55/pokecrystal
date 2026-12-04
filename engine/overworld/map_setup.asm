@@ -159,26 +159,25 @@ HandleMapDefaultWeather:
 	ld a, WEATHER_NONE
 	jr .save_group
 .outdoor_default
-; Cherrygrove City and Bellchime Trail: 35% rain, 65% cherry blossoms.
-; Sun and clear are intentionally absent from these two maps.
+; Cherrygrove City: 35% rain, 65% cherry blossoms.
+; Bellchime Trail: always cherry blossoms.
 	ld a, [wMapGroup]
 	cp MAPGROUP_CHERRYGROVE
 	jr nz, .not_cherry_map
 	ld a, [wMapNumber]
 	cp MAP_CHERRYGROVE_CITY
-	jr z, .cherry_roll
-	jr .not_cherry_map
+	jr nz, .normal_roll
+	call Random
+	cp 35 percent
+	jr c, .rain
+	jr .blossoms
 .not_cherry_map
-	ld a, [wMapGroup]
 	cp MAPGROUP_ECRUTEAK
 	jr nz, .normal_roll
 	ld a, [wMapNumber]
 	cp MAP_BELLCHIME_TRAIL
 	jr nz, .normal_roll
-.cherry_roll
-	call Random
-	cp 35 percent
-	jr c, .rain
+.blossoms
 	ld a, WEATHER_CHERRY_BLOSSOMS
 	jr .save_group
 ; Other outdoor maps: 35% rain, 35% sun, 30% clear.
