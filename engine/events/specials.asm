@@ -513,6 +513,8 @@ RespawnRoamingSuicune:
 
 if DEF(_DEBUG)
 SetAllUnownCaught:
+	ld a, UNOWN_A
+	ld [wFirstUnownSeen], a
 	ld hl, wUnownDex
 	ld b, NUM_UNOWN
 	ld a, UNOWN_A
@@ -522,10 +524,13 @@ SetAllUnownCaught:
 	dec b
 	jr nz, .loop
 	ld hl, wStatusFlags
+	set STATUSFLAGS_POKEDEX_F, [hl]
 	set STATUSFLAGS_UNOWN_DEX_F, [hl]
 	ret
 
 FillPokedex:
+	ld hl, wStatusFlags
+	set STATUSFLAGS_POKEDEX_F, [hl]
 	ld a, UNOWN_A
 	ld [wFirstUnownSeen], a
 	ld a, 1
