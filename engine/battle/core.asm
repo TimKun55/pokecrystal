@@ -680,15 +680,15 @@ ParsePlayerAction:
 	ld [wFXAnimID], a
 	call MoveSelectionScreen
 	push af
-	call SafeLoadTempTilemapToTilemap
-	; GetCGBLayout (below) re-inits palette 5 to the text palette,
-	; and the icon strip (rows 13-14) is pointed at BG7, so no
-	; palette contents need to be restored for the closed box.
-	ld b, CGB_BATTLE_COLORS
-	call GetCGBLayout
-	; GetCGBLayout/ApplyPals does not set hCGBPalUpdate, so queue the
-	; restored palette for the atomic copy below.
-	call SetDefaultBGPAndOBP
+	; Restore the tilemap in WRAM only (hBGMapMode 0), so VBlank can't
+	; copy part of it before the palettes and attrmap below.
+	xor a
+	ldh [hBGMapMode], a
+	call LoadTempTilemapToTilemap
+	; Re-init palette 5 to the text palette without GetCGBLayout's
+	; ApplyAttrmap, which would recolor the icon tiles still in VRAM
+	; (black type icon) for 2 frames before the copy below.
+	farcall LoadBattleColorsNoAttrmap
 	; Point the icon strip (rows 13-14) at BG7, not BG5. A palette
 	; copy is only a snapshot: any later effect that rewrites BG7
 	; (GetCGBLayout/InitPartyMenuBGPal7, anim palette changes) would
@@ -708,12 +708,10 @@ ParsePlayerAction:
 	; last): the icon tiles in the bottom third would render in
 	; the text palette for ~2 frames (the solid-black flash).
 	; _SafeCopyTilemapAtOnce copies all three in one VBlank7.
-	ld a, 1 ; TRANSFER_TILEMAP
-	ldh [hBGMapMode], a
-	; Force b = 3 (attrmap included): the sprite-updates branch
-	; would give b = 11 (tilemap only) in battle, so the strip
-	; attrmap change above would never reach VRAM.
-	ld b, 3
+	; b = 2: attrmap included (the sprite-updates branch would give
+	; tilemap only in battle), and it queues the palettes itself so
+	; an earlier VBlank can't apply them before the tiles.
+	ld b, 2
 	newfarcall _SafeCopyTilemapAtOnce
 	ld a, [wCurPlayerMove]
 	cp STRUGGLE
@@ -5287,16 +5285,14 @@ MoveSelectionScreen:
 .place_textbox_start_over
 	push hl
 	call ClearSprites
-	ld b, CGB_BATTLE_COLORS
-	call GetCGBLayout
-	; Sync-restore the battle tilemap so the icon tiles leave VRAM
-	; BEFORE the text palette flush lands. GetCGBLayout has staged
-	; the strip (rows 13-14) at BG5 in the soft attrmap.
-	call SafeLoadTempTilemapToTilemap
-	; Point the icon strip at BG7, then copy tilemap+attrmap to
-	; VRAM synchronously (CopyTilemapAtOnce, not WaitBGMap thirds:
-	; ApplyTilemap skips the attrmap in battle because sprite
-	; updates are disabled, so the strip would stay BG5 in VRAM).
+	; Same atomic close as ParsePlayerAction: restore the tilemap in
+	; WRAM only, reload the battle palettes without ApplyAttrmap, point
+	; the icon strip at BG7, then copy palettes, attrmap and tilemap
+	; together so the icons never show in the text palette.
+	xor a
+	ldh [hBGMapMode], a
+	call LoadTempTilemapToTilemap
+	farcall LoadBattleColorsNoAttrmap
 	hlcoord 1, 13, wAttrmap ; type icon strip -> text palette
 	ld bc, 4
 	ld a, PAL_BATTLE_BG_TEXT
@@ -5305,8 +5301,10 @@ MoveSelectionScreen:
 	ld bc, 2
 	ld a, PAL_BATTLE_BG_TEXT
 	call ByteFill
-	call CopyTilemapAtOnce
-	call SetDefaultBGPAndOBP ; flush palette 5 (text) onto restored tiles
+	ld b, 2 ; attrmap included, palettes queued inside
+	newfarcall _SafeCopyTilemapAtOnce
+	ld a, 1
+	ldh [hBGMapMode], a
 	pop hl
 	call StdBattleTextbox
 	call SafeLoadTempTilemapToTilemap
@@ -5610,6 +5608,11 @@ MoveInfoBox:
 .effect_chance_done
 .type_effectiveness
 ; display type effectiveness in battle menu
+	; row 14 is outside the info box, so clear the previous move's "×n"
+	hlcoord 1, 14
+	ld a, ' '
+	ld [hli], a
+	ld [hl], a
 	; check if move has no power
 	; or not a special move like counter, mirror coat or seismic toss
 	; and bail

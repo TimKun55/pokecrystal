@@ -158,7 +158,21 @@ SetBattlePal_Text:
 	ld a, BANK(wBGPals1)
 	jp FarCopyWRAM
 
+_CGB_FinishBattleScreenLayout:
+	call _CGB_FinishBattleScreenLayoutNoAttrmap
+	jp ApplyAttrmap
+
 _CGB_BattleColors:
+	call _CGB_BattleColorsNoAttrmap
+	jp ApplyAttrmap
+
+LoadBattleColorsNoAttrmap::
+; CGB_BATTLE_COLORS without ApplyAttrmap, for callers that copy the
+; attrmap together with the tilemap and palettes in one VBlank.
+; ApplyAttrmap's 2-frame copy would otherwise recolor the MoveInfoBox
+; icon tiles (still in VRAM) with the text palette before they're replaced.
+	call ResetBGPals
+_CGB_BattleColorsNoAttrmap:
 	ld de, wBGPals1
 	call SetBattlePal_Player
 	call SetBattlePal_Enemy
@@ -182,7 +196,8 @@ _CGB_BattleColors:
 	ld a, CGB_BATTLE_COLORS
 	ld [wDefaultCGBLayout], a
 	call ApplyPals
-_CGB_FinishBattleScreenLayout:
+	; fallthrough
+_CGB_FinishBattleScreenLayoutNoAttrmap:
 	call InitPartyMenuBGPal7
 	hlcoord 0, 0, wAttrmap
 	ld bc, SCREEN_AREA
@@ -247,9 +262,7 @@ _CGB_FinishBattleScreenLayout:
 	ld de, wOBPals1 palette PAL_BATTLE_OB_GRAY
 	ld bc, 6 palettes
 	ld a, BANK(wOBPals1)
-	call FarCopyWRAM
-	call ApplyAttrmap
-	ret
+	jp FarCopyWRAM
 
 InitPartyMenuBGPal7:
 	ld hl, PartyMenuBGPalette
