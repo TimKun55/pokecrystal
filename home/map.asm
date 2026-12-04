@@ -1372,7 +1372,7 @@ SaveScreen::
 	ld de, wScreenSave
 	ld a, [wMapWidth]
 	add 6
-	ldh [hMapObjectIndex], a
+	ldh [hConnectionStripLength], a
 	ld a, [wPlayerStepDirection]
 	and a
 	jr z, .down
@@ -1386,7 +1386,7 @@ SaveScreen::
 
 .up
 	ld de, wScreenSave + SCREEN_META_WIDTH
-	ldh a, [hMapObjectIndex]
+	ldh a, [hConnectionStripLength]
 	ld c, a
 	ld b, 0
 	add hl, bc
