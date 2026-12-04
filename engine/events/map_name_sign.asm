@@ -1,6 +1,5 @@
 DEF POPUP_MAP_FRAME_START EQU $c0
 DEF NUM_SIGN_TILES        EQU 8
-DEF POPUP_MAP_FRAME_SPACE EQU POPUP_MAP_FRAME_START + NUM_SIGN_TILES
 
 ; wLandmarkSignTimer
 DEF MAPSIGNSTAGE_1_SLIDEOLD EQU $63
@@ -210,9 +209,9 @@ LoadMapNameSignGFX::
 	ldh [rWY], a
 	ldh [hWY], a
 
-	; Decompress the sign frame into SRAM, append a zero tile after it, then
-	; upload all nine tiles with one VBlank-safe request.  This avoids both a
-	; per-sign blank asset and a second VRAM transfer.
+	; Decompress the sign frame into SRAM and upload its eight tiles with one
+	; VBlank-safe request. The name row's blanks use the overworld font's
+	; space tile, whose non-zero color keeps sprites behind the sign.
 	ld hl, Signs
 	ld bc, 2
 	ld a, [wSign]
@@ -227,15 +226,10 @@ LoadMapNameSignGFX::
 	ld a, BANK(Signs)
 	call FarDecompress
 
-	ld hl, sScratch + NUM_SIGN_TILES * TILE_SIZE
-	ld bc, TILE_SIZE
-	xor a
-	call ByteFill
-
 	ld hl, vTiles0 tile POPUP_MAP_FRAME_START
 	ld de, sScratch
 	ld b, BANK(Signs)
-	ld c, NUM_SIGN_TILES + 1
+	ld c, NUM_SIGN_TILES
 	call Request2bpp
 	call CloseSRAM
 
@@ -338,7 +332,7 @@ PlaceMapNameCenterAlign:
 	ld a, OVERWORLD_FONT_PERIOD
 	ret
 .blank
-	ld a, POPUP_MAP_FRAME_SPACE
+	ld a, ' '
 	ret
 
 .GetNameLength:
@@ -392,7 +386,7 @@ PlaceMapNameFrame:
 	ld a, POPUP_MAP_FRAME_START + 3
 	ld [hli], a
 	; clear the whole name row so no letters from the previous sign remain
-	ld a, POPUP_MAP_FRAME_SPACE
+	ld a, ' '
 	ld bc, SCREEN_WIDTH - 2
 	call ByteFill
 	; middle right (flipped copy of the middle left)
