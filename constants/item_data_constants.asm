@@ -66,6 +66,14 @@ DEF MAIL_STRUCT_LENGTH    EQU $2f ; mailmsg struct
 DEF MAIL_STRUCT_LENGTH_JP EQU $2a ; mailmsg_jp struct
 
 
+; held item icon types (see gfx/summary/held_items.png)
+	const_def
+	const HELDTYPE_ITEM       ; 0
+	const HELDTYPE_INERT_ITEM ; 1
+	const HELDTYPE_MAIL       ; 2
+	const HELDTYPE_BERRY      ; 3
+DEF NUM_HELD_ITEM_TYPES EQU const_value
+
 ; held item effects
 	const_def
 	const HELD_NONE

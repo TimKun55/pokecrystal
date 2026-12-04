@@ -51,41 +51,39 @@ LoadPartyMenuMonIconColors:
 	ld a, [wPartyCount]
 	sub c
 	ld [wCurPartyMon], a
-	ld e, a
-	ld d, 0
 
+; Find this mon's first OAM slot. Each party icon uses 4 slots, plus a
+; leading held item slot (which sets its own palette) if holding an item.
+	ld b, a ; mons before this one
+	ld c, 0 ; slot count
 	ld hl, wPartyMon1Item
-	call GetPartyLocation
+	ld de, PARTYMON_STRUCT_LENGTH
+.count_loop
 	ld a, [hl]
-	ld [wCurIconMonHasItemOrMail], a
+	and a
+	jr z, .no_item
+	inc c
+.no_item
+	ld a, b
+	and a
+	jr z, .got_slot
+	dec b
+	ld a, c
+	add 4
+	ld c, a
+	add hl, de
+	jr .count_loop
 
-	ld a, [wCurPartyMon]
-	add 2 ; mon minis use palette [wCurPartyMon]+2
-	push af
-	ld a, [wCurPartyMon]
-	swap a
+.got_slot
+	ld a, c
+	add a
+	add a ; * OBJ_SIZE
 	ld e, a
 	ld d, 0
 	ld hl, wShadowOAMSprite00Attributes
 	add hl, de
-	pop af
-
-	ld de, 4
-	ld [hl], a ; top left
-	add hl, de
-	ld [hl], a ; top right
-	add hl, de
-	ld [hl], a ; bottom right
-	add hl, de
-	ld [hl], a ; bottom left
-	ld a, [wCurIconMonHasItemOrMail]
-	and a
-	jr z, _FinishMenuMonIconColor
-	ld de, -4
-	add hl, de
-	xor a ; item or mail uses palette 0
-	ld [hl], a
-	jr _FinishMenuMonIconColor
+	ld a, [wCurPartyMon]
+	add 2 ; mon minis use palette [wCurPartyMon]+2
 
 _ApplyMenuMonIconColor:
 	ld c, 4
@@ -592,9 +590,43 @@ SetOWFlyMonColor:
 	ret
 
 
-HeldItemIcons:
-INCBIN "gfx/summary/mail.2bpp"
-INCBIN "gfx/summary/item.2bpp"
+GetHeldItemIconType::
+; input: a = item id (nonzero)
+; output: a = HELDTYPE_* constant
+	push hl
+	push de
+	push bc
+	ld e, a
+	call ItemIsMail_a
+	ld a, HELDTYPE_MAIL
+	jr c, .done
+	ld a, e
+	dec a
+	ld hl, ItemAttributes + ITEMATTR_EFFECT
+	ld bc, ITEMATTR_STRUCT_LENGTH
+	call AddNTimes
+	ld a, BANK(ItemAttributes)
+	call GetFarByte
+	ld d, a
+	ld bc, ITEMATTR_POCKET - ITEMATTR_EFFECT
+	add hl, bc
+	ld a, BANK(ItemAttributes)
+	call GetFarByte
+	and $f
+	cp BERRIES
+	ld a, HELDTYPE_BERRY
+	jr z, .done
+	ld a, d
+	and a
+	ld a, HELDTYPE_INERT_ITEM
+	jr z, .done
+	ld a, HELDTYPE_ITEM
+.done
+	jp PopBCDEHL
+
+HeldItemIcons::
+; entries correspond to HELDTYPE_* constants
+INCBIN "gfx/summary/held_items.2bpp"
 
 
 GetIcon_a:
@@ -661,15 +693,30 @@ GetIconBank:
 	ret
 
 GetMiniGFX:
-; Load the mini for wCurIcon into VRAM starting from tile a, followed by the held item tiles.
+; Load the mini for wCurIcon into VRAM starting from tile a, followed by
+; the held item icon tile for party mon [hObjectStructIndex].
 ; de = DVs
 	ld l, a
 	ld h, 0
 	call GetMini
 	ld de, 8 tiles
 	add hl, de
-	ld de, HeldItemIcons
-	lb bc, BANK(HeldItemIcons), 2
+	push hl
+	ldh a, [hObjectStructIndex]
+	ld hl, wPartyMon1Item
+	call GetPartyLocation
+	ld a, [hl]
+	pop hl
+	and a
+	ret z
+	call GetHeldItemIconType
+	swap a ; * TILE_SIZE
+	add LOW(HeldItemIcons)
+	ld e, a
+	adc HIGH(HeldItemIcons)
+	sub e
+	ld d, a
+	lb bc, BANK(HeldItemIcons), 1
 	jp Get2bppViaHDMA
 
 GetMiniNoItem:

@@ -122,11 +122,13 @@ BillsPC_LoadUI:
 
 	call BillsPC_BlankCursorItem
 
-	; Held item icon
+	; Held item icons
 	ld hl, vTiles3 tile $1c
 	ld de, HeldItemIcons
-	lb bc, BANK(HeldItemIcons), 2
+	lb bc, BANK(HeldItemIcons), NUM_HELD_ITEM_TYPES
 	call BillsPC_Get2bpp
+	assert $1c + NUM_HELD_ITEM_TYPES <= $20, \
+		"held item icons overlap tile $20 (item for mon cursor is hovering)"
 
 	; Cursor mode and Pack sprites
 	ld hl, BillsPC_ObjGFX
@@ -1099,10 +1101,11 @@ _GetCursorMon:
 	and a
 	ld de, wBillsPC_Blank2bppTiles
 	jr z, .got_item_tile
-	call ItemIsMail_a
-	ld de, vTiles3 tile $1c
-	jr c, .got_item_tile
-	ld de, vTiles3 tile $1d
+	newfarcall GetHeldItemIconType
+	swap a ; * TILE_SIZE
+	add LOW(vTiles3 tile $1c)
+	ld e, a
+	ld d, HIGH(vTiles3 tile $1c)
 .got_item_tile
 	ld hl, vTiles3 tile $20
 	ld c, 1
@@ -2416,11 +2419,13 @@ BillsPC_LoadCursorItemIcon:
 	lb bc, BANK(HeldItemIcons), 1
 
 	ld a, [wBillsPC_CursorItem]
-	call ItemIsMail_a
-	ld de, HeldItemIcons ; mail icon
-	jr c, .got_item_tile
-	ld de, HeldItemIcons tile 1 ; regular item icon
-.got_item_tile
+	newfarcall GetHeldItemIconType
+	swap a ; * TILE_SIZE
+	add LOW(HeldItemIcons)
+	ld e, a
+	adc HIGH(HeldItemIcons)
+	sub e
+	ld d, a
 	jp BillsPC_SafeGet2bpp
 
 BillsPC_BagItem:
