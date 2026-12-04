@@ -1258,7 +1258,7 @@ LoadMapPals:
 	call FarCopyWRAM
 
 .finish
-	newfarjp ApplyMapWeatherPalettes
+	farjp ApplyMapWeatherPalettes
 
 INCLUDE "gfx/type_pals.asm"
 

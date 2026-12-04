@@ -86,7 +86,7 @@ LoadMapObjects:
 	; Map callbacks can override the default weather.
 	newfarcall SetCurrentWeather
 	newfarcall SelectWeatherObjPalette
-	newfarjp LoadWeatherGraphics
+	farjp LoadWeatherGraphics
 
 ; Conditional weighted pools live in the weather bank.
 

@@ -74,3 +74,8 @@ DEF x = @ - {CURRENT_WATER_WILDMONS_LABEL}
 	assert WATER_WILDDATA_LENGTH == x, \
 		"def_water_wildmons {CURRENT_WATER_WILDMONS_MAP}: expected {d:WATER_WILDDATA_LENGTH} bytes, got {d:x}"
 ENDM
+
+MACRO jmp
+	jp \#
+	assert warn, (\<_NARG>) - @ > 127 || (\<_NARG>) - @ < -129, "jmp can be jr"
+ENDM
