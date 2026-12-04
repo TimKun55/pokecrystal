@@ -64,6 +64,65 @@ VBlank_Normal::
 	; inc frame counter
 	ld hl, hVBlankCounter
 	inc [hl]
+	; Keep the camera moving while a same-tileset connection loads. $80-$83
+	; count setup VBlanks; $84 follows the step until movement stops.
+	ldh a, [hDelayFrameLY]
+	cp $84
+	jr nz, .setup_connection_scroll
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wMapStatus)
+	ldh [rSVBK], a
+	ld a, [wMapStatus]
+	cp MAPSTATUS_HANDLE
+	jr nz, .stop_connection_scroll
+	ld a, [wScriptRunning]
+	and a
+	jr nz, .stop_connection_scroll
+	pop af
+	ldh [rSVBK], a
+	jr .scroll_connection
+.stop_connection_scroll
+	pop af
+	ldh [rSVBK], a
+	ld a, $85
+	ldh [hDelayFrameLY], a
+	jr .no_connection_scroll
+.setup_connection_scroll
+	bit 7, a
+	jr z, .no_connection_scroll
+	cp $83
+	jr nc, .no_connection_scroll
+	inc a
+	ldh [hDelayFrameLY], a
+	cp $81
+	jr z, .no_connection_scroll
+.scroll_connection
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wPlayerStepVectorX)
+	ldh [rSVBK], a
+	ld a, [wPlayerStepVectorX]
+	ld b, a
+	ld a, [wPlayerStepVectorY]
+	ld c, a
+	pop af
+	ldh [rSVBK], a
+	ldh a, [hSCX]
+	add b
+	ldh [hSCX], a
+	ldh a, [hSCY]
+	add c
+	ldh [hSCY], a
+	ldh a, [hDelayFrameLY]
+	cp $84
+	jr nz, .no_connection_scroll
+	ld a, b
+	or c
+	jr nz, .no_connection_scroll
+	ld a, $85
+	ldh [hDelayFrameLY], a
+.no_connection_scroll
 
 	ldh a, [hVBlankHookFunction]
 	and a

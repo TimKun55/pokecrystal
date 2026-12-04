@@ -169,6 +169,7 @@ hFunctionTarget::
 hFunctionTargetLo:: db
 hFunctionTargetHi:: db
 
+; Also tracks seamless connection scrolling ($80-$85).
 hDelayFrameLY:: db
 
 hVBlankHookFunction::

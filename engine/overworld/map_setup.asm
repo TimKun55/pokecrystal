@@ -393,6 +393,17 @@ ForceMapMusic:
 	call TryRestartMapMusic
 	ret
 
+BeginConnectionScroll:
+; The connection strip is ready. Keep scrolling while the rest of map setup
+; runs, but only when the destination uses the already loaded tileset.
+	ldh a, [hDecompressedTileset]
+	ld hl, wMapTileset
+	cp [hl]
+	ret nz
+	ld a, $80
+	ldh [hDelayFrameLY], a
+	ret
+
 DecompressMetatiles:
 ; Copy this tileset's tables into WRAM once, so the screen can be drawn from them.
 	ldh a, [hDecompressedTileset]

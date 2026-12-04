@@ -33,6 +33,15 @@ _HandlePlayerStep::
 	ret
 
 ScrollScreen::
+	ldh a, [hDelayFrameLY]
+	cp $84
+	ret z
+	cp $85
+	jr nz, .scroll
+	xor a
+	ldh [hDelayFrameLY], a
+	ret
+.scroll
 	ld a, [wPlayerStepVectorX]
 	ld d, a
 	ld a, [wPlayerStepVectorY]

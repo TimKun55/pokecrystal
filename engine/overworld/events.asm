@@ -74,8 +74,41 @@ EnterMap:
 	xor a
 	ld [wXYComparePointer], a
 	ld [wXYComparePointer + 1], a
+	ldh [hDelayFrameLY], a
 	call SetUpFiveStepWildEncounterCooldown
 	farcall RunMapSetupScript
+	ldh a, [hDelayFrameLY]
+	bit 7, a
+	jr z, .no_connection_scroll
+	; The first VBlank belongs to the step that triggered the connection.
+	and $7f
+	jr z, .clear_connection_scroll
+	cp 1
+	jr nz, .connection_scroll_ready
+	call DelayFrame
+.connection_scroll_ready
+	ldh a, [hDelayFrameLY]
+	and $7f
+	dec a
+	ld b, a
+	ld a, b
+	and a
+	jr z, .clear_connection_scroll
+	xor a
+	ldh [hDelayFrameLY], a
+.catch_up_connection
+	push bc
+	call HandleMapObjects
+	pop bc
+	dec b
+	jr nz, .catch_up_connection
+	ld a, $84
+	ldh [hDelayFrameLY], a
+	jr .no_connection_scroll
+.clear_connection_scroll
+	xor a
+	ldh [hDelayFrameLY], a
+.no_connection_scroll
 	call DisableEvents
 
 	ldh a, [hMapEntryMethod]
