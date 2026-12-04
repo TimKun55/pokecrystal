@@ -168,6 +168,7 @@ INCLUDE "audio/music/ceruleancity.asm"
 INCLUDE "audio/music/nuggetbridge.asm"
 INCLUDE "audio/music/cianwoodcity.asm"
 INCLUDE "audio/music/surfing_pikachu.asm"
+INCLUDE "audio/music/finalpokemon_bw.asm"
 
 INCLUDE "data/music/musicplayer_songs.asm"
 

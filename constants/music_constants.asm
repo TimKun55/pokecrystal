@@ -121,6 +121,7 @@
 	const MUSIC_ROUTE_24                     ; 75
 	const MUSIC_CIANWOOD_CITY                ; 76
 	const MUSIC_SURFING_PIKACHU              ; 77
+	const MUSIC_FINAL_POKEMON_BW             ; 78
 DEF NUM_MUSIC_SONGS EQU const_value
 
 ; GetMapMusic picks music for these values (see home/map.asm)

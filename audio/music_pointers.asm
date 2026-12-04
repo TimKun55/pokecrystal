@@ -123,4 +123,5 @@ Music:
 	dba Music_NuggetBridgeHGSS
 	dba Music_CianwoodCityHGSS
 	dba Music_SurfingPikachu
+	dba Music_FinalPokemonBW
 	assert_table_length NUM_MUSIC_SONGS
