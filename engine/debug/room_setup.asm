@@ -1,4 +1,5 @@
 DebugRadioSetup::
+	opentext
 	givepoke MAGIKARP, 49
 	loadmem wPartyMon1Moves + 0, SPLASH
 	loadmem wPartyMon1Moves + 1, TACKLE
@@ -8,6 +9,7 @@ DebugRadioSetup::
 	loadmem wPartyMon1PP + 1, 35
 	loadmem wPartyMon1PP + 2, 25
 	loadmem wPartyMon1PP + 3, 5
+	closetext
 	callasm DebugGiveTenOfEachTM
 
 	setflag ENGINE_FLYPOINT_PLAYERS_HOUSE

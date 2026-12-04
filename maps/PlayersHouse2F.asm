@@ -53,7 +53,7 @@ PlayersHousePosterScript:
 
 PlayersHouseRadioScript:
 if DEF(_DEBUG)
-	jump DebugRadioSetup
+	farsjump DebugRadioSetup
 endc
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue .NormalRadio
