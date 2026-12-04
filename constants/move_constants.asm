@@ -293,6 +293,7 @@ DEF CANNOT_MOVE EQU $ff
 	const ANIM_IN_HAIL           ; 116
 	const ANIM_STAT_UP           ; 117
 	const ANIM_STAT_DOWN         ; 118
+	const ANIM_HELD_ITEM_TRIGGER ; 119
 DEF NUM_BATTLE_ANIMS EQU const_value - 1
 
 ; wNumHits uses offsets from ANIM_MISS

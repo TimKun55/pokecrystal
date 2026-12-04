@@ -64,6 +64,7 @@ AnimObjGFX:
 	anim_obj_gfx 16, AnimObjMoonGFX
 	anim_obj_gfx 24, AnimObjSwirlGFX
 	anim_obj_gfx 32, AnimObjVortexGFX
+	anim_obj_gfx 12, AnimObjBerryGFX
 	assert_table_length NUM_BATTLE_ANIM_GFX + 1
 
 AnimBallObjGFX:

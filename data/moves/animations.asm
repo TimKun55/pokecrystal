@@ -285,6 +285,7 @@ BattleAnimations::
 	dw BattleAnim_InHail
 	dw BattleAnim_StatUp
 	dw BattleAnim_StatDown
+	dw BattleAnim_HeldItemTrigger
 	assert_table_length NUM_BATTLE_ANIMS + 1
 
 BattleAnim_Miss:
@@ -641,6 +642,38 @@ BattleAnim_StatDown:
 	anim_wait 8
 	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_BLACK_REPEATING
 	anim_ret
+
+BattleAnim_HeldItemTrigger:
+; wBattleAnimParam: 1 = berry (eating animation), else default Recover
+	anim_if_param_equal 1, .berry
+	anim_jump BattleAnim_Recover
+
+.berry
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_BERRY
+	anim_3gfx BATTLE_ANIM_GFX_BERRY, BATTLE_ANIM_GFX_BUBBLE, BATTLE_ANIM_GFX_SHINE
+	anim_sound 0, 0, SFX_SWITCH_POKEMON
+	anim_obj BATTLE_ANIM_OBJ_BERRY, 60, 104, $10
+	anim_wait 48
+	anim_sound 0, 0, SFX_BITE
+	anim_wait 24
+	anim_sound 0, 0, SFX_BITE
+	anim_wait 24
+	anim_sound 0, 0, SFX_BITE
+	anim_wait 16
+	anim_sound 0, 0, SFX_FULL_HEAL
+	anim_bgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING, $0, BG_EFFECT_USER, $40
+	anim_obj BATTLE_ANIM_OBJ_RECOVER, 44, 88, $30
+	anim_obj BATTLE_ANIM_OBJ_RECOVER, 44, 88, $31
+	anim_obj BATTLE_ANIM_OBJ_RECOVER, 44, 88, $32
+	anim_obj BATTLE_ANIM_OBJ_RECOVER, 44, 88, $33
+	anim_obj BATTLE_ANIM_OBJ_RECOVER, 44, 88, $34
+	anim_obj BATTLE_ANIM_OBJ_RECOVER, 44, 88, $35
+	anim_obj BATTLE_ANIM_OBJ_RECOVER, 44, 88, $36
+	anim_obj BATTLE_ANIM_OBJ_RECOVER, 44, 88, $37
+	anim_wait 64
+	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $0, $0
+	anim_jump BattleAnimSub_Glimmer2
 
 BattleAnim_EnergyBall:
 	anim_3gfx BATTLE_ANIM_GFX_CHARGE, BATTLE_ANIM_GFX_EGG, BATTLE_ANIM_GFX_EXPLOSION

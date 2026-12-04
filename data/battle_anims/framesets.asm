@@ -185,6 +185,7 @@ BattleAnimFrameData:
 	dw .Frameset_BubbleSplash        ; BATTLE_ANIM_FRAMESET_BUBBLE_SPLASH
 	dw .Frameset_SparkleLong         ; BATTLE_ANIM_FRAMESET_SPARKLE_LONG
 	dw .Frameset_PulsingSparkle      ; BATTLE_ANIM_FRAMESET_PULSING_SPARKLE
+	dw .Frameset_Berry               ; BATTLE_ANIM_FRAMESET_BERRY
 	assert_table_length NUM_BATTLE_ANIM_FRAMESETS
 
 .Frameset_HitBig:
@@ -1227,4 +1228,10 @@ BattleAnimFrameData:
 	oamframe BATTLE_ANIM_OAMSET_74,  1
 	oamframe BATTLE_ANIM_OAMSET_15,  1
 	oamframe BATTLE_ANIM_OAMSET_14,  1
+	oamdelete
+
+.Frameset_Berry:
+	oamframe BATTLE_ANIM_OAMSET_1B, 48
+	oamframe BATTLE_ANIM_OAMSET_94, 24
+	oamframe BATTLE_ANIM_OAMSET_7F, 24
 	oamdelete

@@ -238,6 +238,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const BATTLE_ANIM_OBJ_RISING_SPARKLE      ; cb
 	const BATTLE_ANIM_OBJ_GLIMMER_YFIX        ; cc
 	const BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX ; cd
+	const BATTLE_ANIM_OBJ_BERRY               ; ce
 DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -513,6 +514,7 @@ DEF NUM_BATTLE_ANIM_FUNCS EQU const_value
 	const BATTLE_ANIM_FRAMESET_BUBBLE_SPLASH         ; b5
 	const BATTLE_ANIM_FRAMESET_SPARKLE_LONG          ; b6
 	const BATTLE_ANIM_FRAMESET_PULSING_SPARKLE       ; b7
+	const BATTLE_ANIM_FRAMESET_BERRY                 ; b8
 DEF NUM_BATTLE_ANIM_FRAMESETS EQU const_value
 
 ; BattleAnimOAMData indexes (see data/battle_anims/oam.asm)
@@ -844,6 +846,7 @@ assert NUM_BATTLE_ANIM_OAMSETS <= FIRST_OAM_CMD, \
 	const BATTLE_ANIM_GFX_MOON        ; 36
 	const BATTLE_ANIM_GFX_SWIRL       ; 37
 	const BATTLE_ANIM_GFX_VORTEX      ; 38
+	const BATTLE_ANIM_GFX_BERRY       ; 39
 DEF NUM_BATTLE_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
@@ -914,6 +917,7 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_ZAP_CANNON   ; 16
 	const PAL_BTLCUSTOM_LIGHTSCREEN  ; 17
 	const PAL_BTLCUSTOM_REFLECT      ; 18
+	const PAL_BTLCUSTOM_BERRY        ; 19
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1

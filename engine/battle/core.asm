@@ -4139,14 +4139,41 @@ ItemRecoveryAnim:
 	push de
 	push bc
 	call EmptyBattleTextbox
-	ld a, RECOVER
+; the item holder is the opponent here; if its item was already
+; cleared (PP restore), fall back to wNamedObjectIndex
+	callfar GetOpponentItem
+	ld a, [hl]
+	and a
+	jr nz, .got_item
+	ld a, [wNamedObjectIndex]
+.got_item
+	ld b, a
+	ld a, [wCurItem]
+	push af
+	ld a, b
+	ld [wCurItem], a
+	callfar CheckItemPocket
+	pop af
+	ld [wCurItem], a
+; wBattleAnimParam = 1 for berries (eating animation)
+	ld a, [wItemAttributeValue]
+	cp BERRIES
+	ld a, 0
+	jr nz, .got_param
+	inc a
+.got_param
+	ld [wBattleAnimParam], a
+	ld a, LOW(ANIM_HELD_ITEM_TRIGGER)
 	ld [wFXAnimID], a
+	ld a, HIGH(ANIM_HELD_ITEM_TRIGGER)
+	ld [wFXAnimID + 1], a
 	call SwitchTurnCore
 	xor a
 	ld [wNumHits], a
-	ld [wFXAnimID + 1], a
 	predef PlayBattleAnim
 	call SwitchTurnCore
+	xor a
+	ld [wBattleAnimParam], a
 	pop bc
 	pop de
 	pop hl

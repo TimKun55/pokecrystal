@@ -52,6 +52,7 @@ AnimObjPetalsGFX::    INCBIN "gfx/battle_anims/petals.2bpp.lz"
 AnimObjMoonGFX::     INCBIN "gfx/battle_anims/moon.2bpp.lz"
 AnimObjSwirlGFX:      INCBIN "gfx/battle_anims/swirl.2bpp.lz"
 AnimObjVortexGFX:     INCBIN "gfx/battle_anims/vortex.2bpp.lz"
+AnimObjBerryGFX:      INCBIN "gfx/battle_anims/berry.2bpp.lz"
 
 
 SECTION "Battle Ball Icons", ROMX
