@@ -2052,132 +2052,11 @@ ApplyMapWeatherPalettes::
 	push hl
 	ld hl, wBGPals1
 	ld c, PAL_BG_TEXT
-	call ApplyWeatherTint
+	newfarcall ApplyWeatherTint
 	ld hl, wOBPals1
 	ld c, NUM_OVERWORLD_OBJ_PALETTES
-	call ApplyWeatherTint
+	newfarcall ApplyWeatherTint
 	call LoadWeatherObjectPalette
-	pop hl
-	pop de
-	pop bc
-	pop af
-	ret
-
-ApplyWeatherTint::
-; hl = first palette, c = number of palettes
-; Tints each color through precomputed per-channel tables (WeatherTintTables):
-; this runs for every color of 15 palettes whenever map palettes are
-; rebuilt (e.g. crossing into a connected map), so it has to be quick.
-	push af
-	push bc
-	push de
-	push hl
-	ldh a, [rSVBK]
-	push af
-
-	ld a, BANK(wFieldWeather)
-	ldh [rSVBK], a
-	call GetWeatherTint
-	jr z, .done
-	; Table rows are 128 bytes (96 used), 128-byte aligned, so a row's address
-	; is d = HIGH(WeatherTintTables) + row / 2, e = (row & 1) * $80, and
-	; any entry in the row is just h = d, l = e | offset (no carry).
-	dec a
-	add a
-	add a ; * NUM_DAYTIMES
-	ld b, a
-	ld a, [wTimeOfDayPal]
-	maskbits NUM_DAYTIMES
-	add b ; row
-	srl a
-	ld e, 0
-	rr e ; (row & 1) * $80
-	add HIGH(WeatherTintTables)
-	ld d, a
-
-	ld a, BANK(wBGPals1)
-	ldh [rSVBK], a
-	ld a, c
-	add a
-	add a ; 4 colors per palette
-	ldh [hProduct + 2], a
-.color_loop
-	ld a, [hli]
-	ld b, a ; b = low byte: gggrrrrr
-	ld a, [hld]
-	ld c, a ; c = high byte: 0bbbbbgg
-	push hl
-	ld h, d
-
-	; red
-	ld a, b
-	and %11111
-	or e
-	ld l, a
-	ld a, [hl]
-	ldh [hProduct], a
-
-	; green
-	ld a, c
-	and %11
-	add a
-	add a
-	add a
-	ld l, a
-	ld a, b
-	swap a
-	rrca
-	and %111
-	or l
-	add 32
-	or e
-	ld l, a
-	ld a, [hl]
-	ldh [hProduct + 1], a
-
-	; blue
-	ld a, c
-	rrca
-	rrca
-	and %11111
-	add 64
-	or e
-	ld l, a
-	ld a, [hl]
-
-	; high byte: 0bbbbbgg
-	add a
-	add a
-	ld c, a
-	ldh a, [hProduct + 1]
-	ld b, a
-	rrca
-	rrca
-	rrca
-	and %11
-	or c
-	ld c, a
-	; low byte: gggrrrrr
-	ld a, b
-	and %111
-	swap a
-	add a
-	ld b, a
-	ldh a, [hProduct]
-	or b
-
-	pop hl
-	ld [hli], a
-	ld a, c
-	ld [hli], a
-	ldh a, [hProduct + 2]
-	dec a
-	ldh [hProduct + 2], a
-	jr nz, .color_loop
-
-.done
-	pop af
-	ldh [rSVBK], a
 	pop hl
 	pop de
 	pop bc
@@ -2657,3 +2536,125 @@ WeatherTintTables:
 	weather_tint 16, 1, 16, 1, 16, 1 ; nite
 	weather_tint 16, 2, 16, 1, 16, 0 ; eve
 	assert_table_length (NUM_WEATHER_TINTS - 1) * NUM_DAYTIMES
+
+; Read tint entries from the current ROM bank.
+ApplyWeatherTint::
+; hl = first palette, c = number of palettes
+; Tints each color through precomputed per-channel tables (WeatherTintTables):
+; this runs for every color of 15 palettes whenever map palettes are
+; rebuilt (e.g. crossing into a connected map), so it has to be quick.
+	push af
+	push bc
+	push de
+	push hl
+	ldh a, [rSVBK]
+	push af
+
+	ld a, BANK(wFieldWeather)
+	ldh [rSVBK], a
+	newfarcall GetWeatherTint
+	jr z, .done
+	; Table rows are 128 bytes (96 used), 128-byte aligned, so a row's address
+	; is d = HIGH(WeatherTintTables) + row / 2, e = (row & 1) * $80, and
+	; any entry in the row is just h = d, l = e | offset (no carry).
+	dec a
+	add a
+	add a ; * NUM_DAYTIMES
+	ld b, a
+	ld a, [wTimeOfDayPal]
+	maskbits NUM_DAYTIMES
+	add b ; row
+	srl a
+	ld e, 0
+	rr e ; (row & 1) * $80
+	add HIGH(WeatherTintTables)
+	ld d, a
+
+	ld a, BANK(wBGPals1)
+	ldh [rSVBK], a
+	ld a, c
+	add a
+	add a ; 4 colors per palette
+	ldh [hProduct + 2], a
+.color_loop
+	ld a, [hli]
+	ld b, a ; b = low byte: gggrrrrr
+	ld a, [hld]
+	ld c, a ; c = high byte: 0bbbbbgg
+	push hl
+	ld h, d
+
+	; red
+	ld a, b
+	and %11111
+	or e
+	ld l, a
+	ld a, [hl]
+	ldh [hProduct], a
+
+	; green
+	ld a, c
+	and %11
+	add a
+	add a
+	add a
+	ld l, a
+	ld a, b
+	swap a
+	rrca
+	and %111
+	or l
+	add 32
+	or e
+	ld l, a
+	ld a, [hl]
+	ldh [hProduct + 1], a
+
+	; blue
+	ld a, c
+	rrca
+	rrca
+	and %11111
+	add 64
+	or e
+	ld l, a
+	ld a, [hl]
+
+	; high byte: 0bbbbbgg
+	add a
+	add a
+	ld c, a
+	ldh a, [hProduct + 1]
+	ld b, a
+	rrca
+	rrca
+	rrca
+	and %11
+	or c
+	ld c, a
+	; low byte: gggrrrrr
+	ld a, b
+	and %111
+	swap a
+	add a
+	ld b, a
+	ldh a, [hProduct]
+	or b
+
+	pop hl
+	ld [hli], a
+	ld a, c
+	ld [hli], a
+	ldh a, [hProduct + 2]
+	dec a
+	ldh [hProduct + 2], a
+	jr nz, .color_loop
+
+.done
+	pop af
+	ldh [rSVBK], a
+	pop hl
+	pop de
+	pop bc
+	pop af
+	ret
