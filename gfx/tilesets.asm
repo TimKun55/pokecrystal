@@ -15,7 +15,7 @@ INCLUDE "data/tilesets/kanto_collision.asm"
 
 Tileset0GFX::
 TilesetJohtoGFX::
-INCBIN "gfx/tilesets/johto.2bpp.lz"
+INCBIN "gfx/tilesets/johto.2bpp"
 
 
 SECTION "Tileset Data 2", ROMX
@@ -97,7 +97,7 @@ TilesetBattleTowerInsideColl::
 INCLUDE "data/tilesets/battle_tower_inside_collision.asm"
 
 TilesetJohtoModernGFX::
-INCBIN "gfx/tilesets/johto_modern.2bpp.lz"
+INCBIN "gfx/tilesets/johto_modern.2bpp"
 
 
 

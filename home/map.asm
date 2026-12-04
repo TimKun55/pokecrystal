@@ -1275,6 +1275,10 @@ UpdateBGMapColumn::
 	ret
 
 LoadTilesetGFX::
+	ld a, [wMapTileset]
+	cp TILESET_JOHTO_MODERN + 1
+	jr c, .raw
+
 	ld hl, wTilesetAddress
 	ld a, [hli]
 	ld h, [hl]
@@ -1311,6 +1315,37 @@ LoadTilesetGFX::
 
 	pop af
 	ldh [rWBK], a
+	jr .loaded
+
+.raw
+	ldh a, [hROMBank]
+	push af
+	ld a, [wTilesetBank]
+	rst Bankswitch
+
+	ld hl, wTilesetAddress
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld de, vTiles2
+	ld bc, $7f tiles
+	call CopyBytes
+	ld bc, 1 tiles
+	add hl, bc
+
+	ldh a, [rVBK]
+	push af
+	ld a, BANK(vTiles5)
+	ldh [rVBK], a
+	ld de, vTiles5
+	ld bc, $80 tiles
+	call CopyBytes
+	pop af
+	ldh [rVBK], a
+
+	pop af
+	rst Bankswitch
+.loaded
 
 ; These tilesets support dynamic per-mapgroup roof tiles.
 	ld a, [wMapTileset]
