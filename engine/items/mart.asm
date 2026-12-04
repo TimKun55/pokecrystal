@@ -29,8 +29,7 @@ MartDialog:
 	ld [wMartType], a
 	xor a ; STANDARDMART_HOWMAYIHELPYOU
 	ld [wMartJumptableIndex], a
-	call StandardMart
-	ret
+	jmp StandardMart
 
 HerbShop:
 	call FarReadMart
@@ -39,8 +38,7 @@ HerbShop:
 	call MartTextbox
 	call BuyMenu
 	ld hl, HerbalLadyComeAgainText
-	call MartTextbox
-	ret
+	jmp MartTextbox
 
 BargainShop:
 	ld b, BANK(BargainShopData)
@@ -60,8 +58,7 @@ BargainShop:
 
 .skip_set
 	ld hl, BargainShopComeAgainText
-	call MartTextbox
-	ret
+	jmp MartTextbox
 
 Pharmacist:
 	call FarReadMart
@@ -70,8 +67,7 @@ Pharmacist:
 	call MartTextbox
 	call BuyMenu
 	ld hl, PharmacyComeAgainText
-	call MartTextbox
-	ret
+	jmp MartTextbox
 
 MadamItems:
 	call FarReadMart
@@ -99,8 +95,7 @@ RooftopSale:
 	call MartTextbox
 	call BuyMenu
 	ld hl, MartComeAgainText
-	call MartTextbox
-	ret
+	jmp MartTextbox
 
 INCLUDE "data/items/rooftop_sale.asm"
 
@@ -349,8 +344,7 @@ BuyMenu:
 .loop
 	call BuyMenuLoop ; menu loop
 	jr nc, .loop
-	call ReturnToMapWithSpeechTextbox
-	ret
+	jmp ReturnToMapWithSpeechTextbox
 
 BuyMenu_InitGFX:
 	xor a
@@ -395,8 +389,7 @@ BuyMenu_InitGFX:
 	ld [wMenuScrollPositionBackup], a
 	ld a, 1
 	ld [wMenuCursorPositionBackup], a
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 .BuyLeftColumnTilemapString:
 	db $18, $18, $18, $18, $18, 0 ; Background
@@ -429,8 +422,7 @@ LoadBuyMenuText:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	call PrintText
-	ret
+	jmp PrintText
 
 MartAskPurchaseQuantity:
 	ld a, [wCurItem]
@@ -639,15 +631,13 @@ StandardMartAskPurchaseQuantity:
 	ld a, MARTTEXT_HOW_MANY
 	call LoadBuyMenuText
 	farcall SelectQuantityToBuy
-	call ExitMenu
-	ret
+	jmp ExitMenu
 
 MartConfirmPurchase:
 	predef PartyMonItemName
 	ld a, MARTTEXT_COSTS_THIS_MUCH
 	call LoadBuyMenuText
-	call YesNoBox
-	ret
+	jmp YesNoBox
 
 BargainShopAskPurchaseQuantity:
 	ld a, 1
@@ -694,8 +684,7 @@ RooftopSaleAskPurchaseQuantity:
 	call LoadBuyMenuText
 	call .GetSalePrice
 	farcall RooftopSale_SelectQuantityToBuy
-	call ExitMenu
-	ret
+	jmp ExitMenu
 
 .GetSalePrice:
 	ld a, [wMartItemID]
@@ -753,8 +742,7 @@ MenuHeader_Buy:
 	ld bc, SCREEN_WIDTH - 4
 	add hl, bc
 	ld c, PRINTNUM_LEADINGZEROS | PRINTNUM_MONEY | 3
-	call PrintBCDNumber
-	ret
+	jmp PrintBCDNumber
 
 HerbShopLadyIntroText:
 	text_far _HerbShopLadyIntroText
@@ -1017,11 +1005,9 @@ MartBoughtText:
 PlayTransactionSound:
 	call WaitSFX
 	ld de, SFX_TRANSACTION
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 MartTextbox:
 	call MenuTextbox
 	call JoyWaitAorB
-	call ExitMenu
-	ret
+	jmp ExitMenu

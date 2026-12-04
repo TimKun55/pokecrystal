@@ -66,8 +66,7 @@ Pack:
 	call Pack_InitGFX
 	ld a, [wPackJumptableIndex]
 	ld [wJumptableIndex], a
-	call Pack_InitColors
-	ret
+	jmp Pack_InitColors
 
 .InitItemsPocket:
 	xor a ; ITEM_POCKET
@@ -75,8 +74,7 @@ Pack:
 	call ClearPocketList
 ;	call DrawPocketName
 	call WaitBGMap_DrawPackGFX
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .ItemsPocketMenu:
 	ld hl, ItemsPocketMenuHeader
@@ -94,8 +92,7 @@ Pack:
 	ld c, PACKSTATE_INITMEDICINEPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	call .ItemBallsKey_LoadSubmenu
-	ret
+	jmp .ItemBallsKey_LoadSubmenu
 
 .InitKeyItemsPocket:
 	ld a, KEY_ITEM_POCKET
@@ -103,8 +100,7 @@ Pack:
 	call ClearPocketList
 ;	call DrawPocketName
 	call WaitBGMap_DrawPackGFX
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .KeyItemsPocketMenu:
 	ld hl, KeyItemsPocketMenuHeader
@@ -122,8 +118,7 @@ Pack:
 	ld c, PACKSTATE_INITTMHMPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	call .ItemBallsKey_LoadSubmenu
-	ret
+	jmp .ItemBallsKey_LoadSubmenu
 
 .InitTMHMPocket:
 	ld a, TM_HM_POCKET
@@ -133,8 +128,7 @@ Pack:
 	xor a
 	ldh [hBGMapMode], a
 	call WaitBGMap_DrawPackGFX
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .TMHMPocketMenu:
 	farcall TMHMPocket
@@ -216,8 +210,7 @@ Pack:
 	ldh [hBGMapMode], a
 	call Pack_InitGFX
 	call WaitBGMap_DrawPackGFX
-	call Pack_InitColors
-	ret
+	jmp Pack_InitColors
 
 .InitBallsPocket:
 	ld a, BALL_POCKET
@@ -225,8 +218,7 @@ Pack:
 	call ClearPocketList
 ;	call DrawPocketName
 	call WaitBGMap_DrawPackGFX
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .BallsPocketMenu:
 	ld hl, BallsPocketMenuHeader
@@ -244,8 +236,7 @@ Pack:
 	ld c, PACKSTATE_INITBERRYPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	call .ItemBallsKey_LoadSubmenu
-	ret
+	jmp .ItemBallsKey_LoadSubmenu
 	
 .InitBerryPocket:
 	ld a, BERRY_POCKET
@@ -253,8 +244,7 @@ Pack:
 	call ClearPocketList
 ;	call DrawPocketName
 	call WaitBGMap_DrawPackGFX
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .BerryPocketMenu:
 	ld hl, BerryPocketMenuHeader
@@ -272,8 +262,7 @@ Pack:
 	ld c, PACKSTATE_INITKEYITEMSPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	call .ItemBallsKey_LoadSubmenu
-	ret	
+	jmp .ItemBallsKey_LoadSubmenu
 	
 .InitMedicinePocket:
 	ld a, MEDICINE_POCKET
@@ -281,8 +270,7 @@ Pack:
 	call ClearPocketList
 ;	call DrawPocketName
 	call WaitBGMap_DrawPackGFX
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .MedicinePocketMenu:
 	ld hl, MedicinePocketMenuHeader
@@ -300,8 +288,7 @@ Pack:
 	ld c, PACKSTATE_INITBALLSPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	call .ItemBallsKey_LoadSubmenu
-	ret
+	jmp .ItemBallsKey_LoadSubmenu
 
 .ItemBallsKey_LoadSubmenu:
 	farcall _CheckTossableItem
@@ -505,12 +492,10 @@ UseItem:
 
 .Oak:
 	ld hl, OakThisIsntTheTimeText
-	call Pack_PrintTextNoScroll
-	ret
+	jmp Pack_PrintTextNoScroll
 
 .Current:
-	call DoItemEffect
-	ret
+	jmp DoItemEffect
 
 .Party:
 	ld a, [wPartyCount]
@@ -521,13 +506,11 @@ UseItem:
 	ldh [hBGMapMode], a
 	call Pack_InitGFX
 	call WaitBGMap_DrawPackGFX
-	call Pack_InitColors
-	ret
+	jmp Pack_InitColors
 
 .NoPokemon:
 	ld hl, YouDontHaveAMonText
-	call Pack_PrintTextNoScroll
-	ret
+	jmp Pack_PrintTextNoScroll
 
 .Field:
 	call DoItemEffect
@@ -584,13 +567,11 @@ RegisterItem:
 	ld de, SFX_FULL_HEAL
 	call WaitPlaySFX
 	ld hl, RegisteredItemText
-	call Pack_PrintTextNoScroll
-	ret
+	jmp Pack_PrintTextNoScroll
 
 .cant_register
 	ld hl, CantRegisterText
-	call Pack_PrintTextNoScroll
-	ret
+	jmp Pack_PrintTextNoScroll
 
 GiveItem:
 	ld a, [wPartyCount]
@@ -643,13 +624,11 @@ GiveItem:
 	ldh [hBGMapMode], a
 	call Pack_InitGFX
 	call WaitBGMap_DrawPackGFX
-	call Pack_InitColors
-	ret
+	jmp Pack_InitColors
 
 .NoPokemon:
 	ld hl, YouDontHaveAMonText
-	call Pack_PrintTextNoScroll
-	ret
+	jmp Pack_PrintTextNoScroll
 .AnEggCantHoldAnItemText:
 	text_far _AnEggCantHoldAnItemText
 	text_end
@@ -707,8 +686,7 @@ BattlePack:
 	call Pack_InitGFX
 	ld a, [wPackJumptableIndex]
 	ld [wJumptableIndex], a
-	call Pack_InitColors
-	ret
+	jmp Pack_InitColors
 
 .InitItemsPocket:
 	xor a ; ITEM_POCKET
@@ -716,8 +694,7 @@ BattlePack:
 	call ClearPocketList
 ;	call DrawPocketName
 	call WaitBGMap_DrawPackGFX
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .ItemsPocketMenu:
 	ld hl, ItemsPocketMenuHeader
@@ -735,8 +712,7 @@ BattlePack:
 	ld c, PACKSTATE_INITMEDICINEPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	call ItemSubmenu
-	ret
+	jmp ItemSubmenu
 
 .InitKeyItemsPocket:
 	ld a, KEY_ITEM_POCKET
@@ -744,8 +720,7 @@ BattlePack:
 	call ClearPocketList
 ;	call DrawPocketName
 	call WaitBGMap_DrawPackGFX
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .KeyItemsPocketMenu:
 	ld hl, KeyItemsPocketMenuHeader
@@ -763,8 +738,7 @@ BattlePack:
 	ld c, PACKSTATE_INITTMHMPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	call ItemSubmenu
-	ret
+	jmp ItemSubmenu
 
 .InitTMHMPocket:
 	ld a, TM_HM_POCKET
@@ -776,8 +750,7 @@ BattlePack:
 	call WaitBGMap_DrawPackGFX
 	ld hl, PackEmptyText
 	call Pack_PrintTextNoScroll
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .TMHMPocketMenu:
 	farcall TMHMPocket
@@ -786,8 +759,7 @@ BattlePack:
 	call Pack_InterpretJoypad
 	ret c
 	xor a
-	call TMHMSubmenu
-	ret
+	jmp TMHMSubmenu
 
 .InitBallsPocket:
 	ld a, BALL_POCKET
@@ -795,8 +767,7 @@ BattlePack:
 	call ClearPocketList
 ;	call DrawPocketName
 	call WaitBGMap_DrawPackGFX
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .BallsPocketMenu:
 	ld hl, BallsPocketMenuHeader
@@ -814,8 +785,7 @@ BattlePack:
 	ld c, PACKSTATE_INITBERRYPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	call ItemSubmenu
-	ret
+	jmp ItemSubmenu
 	
 .InitBerryPocket:
 	ld a, BERRY_POCKET
@@ -823,8 +793,7 @@ BattlePack:
 	call ClearPocketList
 ;	call DrawPocketName
 	call WaitBGMap_DrawPackGFX
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .BerryPocketMenu:
 	ld hl, BerryPocketMenuHeader
@@ -842,8 +811,7 @@ BattlePack:
 	ld c, PACKSTATE_INITKEYITEMSPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	call ItemSubmenu
-	ret
+	jmp ItemSubmenu
 
 .InitMedicinePocket:
 	ld a, MEDICINE_POCKET
@@ -851,8 +819,7 @@ BattlePack:
 	call ClearPocketList
 ;	call DrawPocketName
 	call WaitBGMap_DrawPackGFX
-	call Pack_JumptableNext
-	ret
+	jmp Pack_JumptableNext
 
 .MedicinePocketMenu:
 	ld hl, MedicinePocketMenuHeader
@@ -870,8 +837,7 @@ BattlePack:
 	ld c, PACKSTATE_INITBALLSPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	call ItemSubmenu
-	ret
+	jmp ItemSubmenu
 
 ItemSubmenu:
 	farcall CheckItemContext
@@ -947,8 +913,7 @@ TMHMSubmenu:
 
 .Oak:
 	ld hl, OakThisIsntTheTimeText
-	call Pack_PrintTextNoScroll
-	ret
+	jmp Pack_PrintTextNoScroll
 
 .Unused:
 	call DoItemEffect
@@ -966,8 +931,7 @@ TMHMSubmenu:
 	ldh [hBGMapMode], a
 	call Pack_InitGFX
 	call WaitBGMap_DrawPackGFX
-	call Pack_InitColors
-	ret
+	jmp Pack_InitColors
 
 .ReturnToBattle:
 	call ClearBGPalettes
@@ -1018,8 +982,7 @@ DepositSellInitPackBuffers:
 	ld [wPackUsedItem], a
 	ld [wSwitchItem], a
 	call Pack_InitGFX
-	call Pack_InitColors
-	ret
+	jmp Pack_InitColors
 
 DepositSellPack:
 .loop
@@ -1136,8 +1099,7 @@ InitPocket:
 	ld [wCurPocket], a
 	call ClearPocketList
 ;	call DrawPocketName
-	call WaitBGMap_DrawPackGFX
-	ret
+	jmp WaitBGMap_DrawPackGFX
 
 DepositSellTutorial_InterpretJoypad:
 	ld hl, wMenuJoypad
@@ -1356,8 +1318,7 @@ TutorialPack:
 	call InitPocket
 	pop hl
 	call CopyMenuHeader
-	call ScrollingMenu
-	ret
+	jmp ScrollingMenu
 
 Pack_JumptableNext:
 	ld hl, wJumptableIndex
@@ -1419,8 +1380,7 @@ DrawPackGFX:
 	ld d, [hl]
 	ld hl, vTiles2 tile $27
 	lb bc, BANK(PackGFX), 25
-	call Request2bpp
-	ret
+	jmp Request2bpp
 
 .female
 	farjp DrawKrisPackGFX
@@ -1585,8 +1545,7 @@ Pack_InitGFX:
 	lb bc, 4, SCREEN_WIDTH - 2
 	call Textbox
 	call EnableLCD
-	call DrawPackGFX
-	ret
+	jmp DrawPackGFX
 
 .PackLeftSideTilemapString:
 	db $17, $18, $18, $18, $19, 0 ; Top of pack image
@@ -1656,21 +1615,18 @@ Pack_GetItemName:
 	ld a, [wCurItem]
 	ld [wNamedObjectIndex], a
 	call GetItemName
-	call CopyName1
-	ret
+	jmp CopyName1
 
 ClearPocketList:
 	hlcoord 5, 2
 	lb bc, 10, SCREEN_WIDTH - 5
-	call ClearBox
-	ret
+	jmp ClearBox
 
 Pack_InitColors:
 	call ApplyTilemapInVBlank
 	ld b, CGB_PACKPALS
 	call GetCGBLayout
-	call SetDefaultBGPAndOBP
-	ret
+	jmp SetDefaultBGPAndOBP
 
 ItemsPocketMenuHeader:
 	db MENU_BACKUP_TILES ; flags

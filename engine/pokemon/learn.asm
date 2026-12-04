@@ -301,8 +301,7 @@ ChooseMoveToForget:
 	call WaitBGMap
 	call SetDefaultBGPAndOBP
 	call SpeechTextbox
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 Text_1_2_and_Poof:
 	text_far Text_MoveForgetCount ; 1, 2 and…

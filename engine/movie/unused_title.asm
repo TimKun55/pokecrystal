@@ -92,9 +92,8 @@ UnusedTitleScreen: ; unreferenced
 	ldh [hCGBPalUpdate], a
 
 	ld de, MUSIC_TITLE
-	call PlayMusic
+	jmp PlayMusic
 
-	ret
 
 UnusedTitleBG_GFX:
 INCBIN "gfx/title/old_bg.2bpp"

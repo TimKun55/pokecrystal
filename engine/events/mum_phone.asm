@@ -154,8 +154,7 @@ Mum_GiveItemOrDoll:
 	ld a, 1
 	ld [wItemQuantityChange], a
 	ld hl, wNumPCItems
-	call ReceiveItem
-	ret
+	jmp ReceiveItem
 
 Mum_GetScriptPointer:
 	call GetItemFromMum

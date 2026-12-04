@@ -145,8 +145,7 @@ DisplayUnownWords:
 	call WaitBGMap2
 	call JoyWaitAorB
 	call PlayClickSFX
-	call CloseWindow
-	ret
+	jmp CloseWindow
 
 pushc unown
 

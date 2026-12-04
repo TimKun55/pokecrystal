@@ -44,8 +44,7 @@ _PlayBattleAnim:
 
 	ld c, 3
 	call DelayFrames
-	call WaitSFX
-	ret
+	jmp WaitSFX
 
 BattleAnimRunScript:
 	ld a, [wFXAnimID + 1]
@@ -94,8 +93,7 @@ BattleAnimRunScript:
 	call BattleAnim_RestoreCustomPals
 
 .done
-	call BattleAnim_RevertPals
-	ret
+	jmp BattleAnim_RevertPals
 
 RunBattleAnimScript:
 	call ClearBattleAnims
@@ -135,8 +133,7 @@ RunBattleAnimScript:
 	bit BATTLEANIM_STOP_F, a
 	jr z, .playframe
 
-	call BattleAnim_ClearOAM
-	ret
+	jmp BattleAnim_ClearOAM
 
 BattleAnimClearHud:
 	call DelayFrame
@@ -145,8 +142,7 @@ BattleAnimClearHud:
 	ld a, $1
 	ldh [hBGMapMode], a
 	call Delay3
-	call FinishBGMapTransfer
-	ret
+	jmp FinishBGMapTransfer
 
 BattleAnimRestoreHuds:
 	call DelayFrame
@@ -165,8 +161,7 @@ BattleAnimRestoreHuds:
 	ld a, $1
 	ldh [hBGMapMode], a
 	call Delay3
-	call FinishBGMapTransfer
-	ret
+	jmp FinishBGMapTransfer
 
 BattleAnimRequestPals:
 	ldh a, [hCGB]
@@ -193,14 +188,12 @@ ClearActorHud:
 
 	hlcoord 1, 0
 	lb bc, 4, 10
-	call ClearBox
-	ret
+	jmp ClearBox
 
 .player
 	hlcoord 9, 7
 	lb bc, 5, 11
-	call ClearBox
-	ret
+	jmp ClearBox
 
 PlaceWindowOverBattleTextbox: ; unreferenced
 	xor a
@@ -253,8 +246,7 @@ endr
 RunBattleAnimCommand:
 	call .CheckTimer
 	ret nc
-	call .RunScript
-	ret
+	jmp .RunScript
 
 .CheckTimer:
 	ld a, [wBattleAnimDelay]
@@ -593,8 +585,7 @@ BattleAnimCmd_Obj:
 	ld [wBattleObjectTempYCoord], a
 	call GetBattleAnimByte
 	ld [wBattleObjectTempParam], a
-	call QueueBattleAnimation
-	ret
+	jmp QueueBattleAnimation
 
 BattleAnimCmd_BGEffect:
 	call GetBattleAnimByte
@@ -605,8 +596,7 @@ BattleAnimCmd_BGEffect:
 	ld [wBattleBGEffectTempTurn], a
 	call GetBattleAnimByte
 	ld [wBattleBGEffectTempParam], a
-	call _QueueBGEffect
-	ret
+	jmp _QueueBGEffect
 
 BattleAnimCmd_BGP:
 	call GetBattleAnimByte
@@ -789,8 +779,7 @@ BattleAnimCmd_BattlerGFX_1Row:
 	ld a, 6 tiles ; Player pic height
 	ld [wBattleAnimGFXTempPicHeight], a
 	ld a, 6 ; Copy 6x1 tiles
-	call .LoadFeet
-	ret
+	jmp .LoadFeet
 
 .LoadFeet:
 	push af
@@ -843,8 +832,7 @@ BattleAnimCmd_BattlerGFX_2Row:
 	ld a, 6 tiles ; Player pic height
 	ld [wBattleAnimGFXTempPicHeight], a
 	ld a, 6 ; Copy 6x2 tiles
-	call .LoadHead
-	ret
+	jmp .LoadHead
 
 .LoadHead:
 	push af
@@ -942,15 +930,13 @@ BattleAnimCmd_UpdateActorPic:
 	ld hl, vTiles2 tile $00
 	ld b, 0
 	ld c, 7 * 7
-	call Request2bpp
-	ret
+	jmp Request2bpp
 
 .player
 	ld hl, vTiles2 tile $31
 	ld b, 0
 	ld c, 6 * 6
-	call Request2bpp
-	ret
+	jmp Request2bpp
 
 BattleAnimCmd_RaiseSub:
 	ldh a, [rWBK]
@@ -1030,8 +1016,7 @@ CopyMinimizePic:
 	ld hl, MinimizePic
 	ld bc, $10
 	ld a, BANK(MinimizePic)
-	call FarCopyBytes
-	ret
+	jmp FarCopyBytes
 
 MinimizePic:
 INCBIN "gfx/battle/minimize.2bpp"
@@ -1427,8 +1412,7 @@ PlayHitSound:
 	ld de, SFX_NOT_VERY_EFFECTIVE
 
 .play
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 BattleAnimAssignPals:
 	ldh a, [hCGB]
@@ -1454,8 +1438,7 @@ BattleAnimAssignPals:
 	ld [wOBP1], a
 	call DmgToCgbBGPals
 	lb de, %11100100, %11100100
-	call DmgToCgbObjPals
-	ret
+	jmp DmgToCgbObjPals
 
 ClearBattleAnims::
 ; Clear animation block
@@ -1519,8 +1502,7 @@ BattleAnim_RestoreCustomPals:
 	jr .loop
 
 .done
-	call ClearBattleAnimCustomPals
-	ret
+	jmp ClearBattleAnimCustomPals
 
 BattleAnim_RevertPals:
 	call FinishBGMapTransfer

@@ -370,8 +370,7 @@ LinkTimeout:
 	call ClearScreen
 	ld b, CGB_GENERIC
 	call GetCGBLayout
-	call WaitBGMap2
-	ret
+	jmp WaitBGMap2
 
 .LinkTimeoutText:
 	text_far _LinkTimeoutText
@@ -1510,8 +1509,7 @@ LoadTradeScreenBorderGFX:
 
 SetTradeRoomBGPals:
 	farcall LoadTradeRoomBGPals ; just a nested farcall; so wasteful
-	call SetDefaultBGPAndOBP
-	ret
+	jmp SetDefaultBGPAndOBP
 
 PlaceTradeScreenTextbox: ; unreferenced
 	hlcoord 0, 0

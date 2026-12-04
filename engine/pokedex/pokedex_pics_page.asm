@@ -10,8 +10,7 @@ Pokedex_PlaceAnimatedFrontpic:
 	ld bc, wTempSpecies
 	call SetDefaultBGPAndOBP
 	call .AnimateMon
-	call SetDefaultBGPAndOBP
-	ret
+	jmp SetDefaultBGPAndOBP
 
 .AnimateMon:
 	ld hl, wSummaryScreenFlags

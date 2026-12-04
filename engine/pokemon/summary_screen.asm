@@ -160,8 +160,7 @@ SummaryScreen_WaitAnim:
 	jr nz, .try_anim
 	bit 5, [hl]
 	jr nz, .finish
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 .try_anim
 	farcall SetUpPokeAnim
@@ -199,13 +198,11 @@ MonSummaryInit:
 	ld hl, wSummaryScreenFlags
 	set 4, [hl]
 	ld h, 4
-	call SummaryScreen_SetJumptableIndex
-	ret
+	jmp SummaryScreen_SetJumptableIndex
 
 .egg
 	ld h, 1
-	call SummaryScreen_SetJumptableIndex
-	ret
+	jmp SummaryScreen_SetJumptableIndex
 
 EggSummaryInit:
 	call EggSummaryScreen
@@ -227,8 +224,7 @@ endc
 
 .quit
 	ld h, 7
-	call SummaryScreen_SetJumptableIndex
-	ret
+	jmp SummaryScreen_SetJumptableIndex
 
 if DEF(_DEBUG)
 .hatch
@@ -276,8 +272,7 @@ MonSummaryJoypad:
 	call SummaryScreen_GetJoypad
 	jr nc, .next
 	ld h, 0
-	call SummaryScreen_SetJumptableIndex
-	ret
+	jmp SummaryScreen_SetJumptableIndex
 
 .next
 	and PAD_DOWN | PAD_UP | PAD_LEFT | PAD_RIGHT | PAD_A | PAD_B
@@ -420,8 +415,7 @@ SummaryScreen_JoypadAction:
 	or c
 	ld [wSummaryScreenFlags], a
 	ld h, 4
-	call SummaryScreen_SetJumptableIndex
-	ret
+	jmp SummaryScreen_SetJumptableIndex
 
 .next_storage
 	newfarcall NextStorageBoxMon
@@ -434,13 +428,11 @@ SummaryScreen_JoypadAction:
 	ld hl, wSummaryScreenFlags
 	res BLUE_EVS_BIT, [hl]
 	ld h, 0
-	call SummaryScreen_SetJumptableIndex
-	ret
+	jmp SummaryScreen_SetJumptableIndex
 
 .b_button
 	ld h, 7
-	call SummaryScreen_SetJumptableIndex
-	ret
+	jmp SummaryScreen_SetJumptableIndex
 
 .press_a:
 ; On the green page it opens the move screen.
@@ -460,8 +452,7 @@ SummaryScreen_JoypadAction:
 	res BLUE_EVS_BIT, [hl]
 .blue_reload:
 	ld h, 4
-	call SummaryScreen_SetJumptableIndex
-	ret
+	jmp SummaryScreen_SetJumptableIndex
 
 .move_screen:
 	ld a, [wMonType]
@@ -508,8 +499,7 @@ SummaryScreen_InitUpperHalf:
 	ld [hl], a
 	
 .done_status
-	call SummaryScreen_PlacePageSwitchArrows
-	ret
+	jmp SummaryScreen_PlacePageSwitchArrows
 
 .PlaceHPBar:
 	ld hl, wTempMonHP
@@ -525,8 +515,7 @@ SummaryScreen_InitUpperHalf:
 	call SetHPPal
 	ld b, CGB_SUMMARY_SCREEN_HP_PALS
 	call GetCGBLayout
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 .PlaceLevelAndGender:
 	hlcoord 2, 8
@@ -702,8 +691,7 @@ SummaryScreen_LoadGFX:
 
 	hlcoord 0, 10
 	lb bc, 8, 20
-	call ClearBox
-	ret
+	jmp ClearBox
 
 .LoadPals:
 	ld a, c
@@ -916,8 +904,7 @@ LoadPinkPage:
 	ld de, .ToStr
 	hlcoord 13, 17
 	call PlaceString
-	call .PrintNextLevel
-	ret
+	jmp .PrintNextLevel
 
 .NicknamePointers:
 	dw wPartyMonNicknames
@@ -1106,8 +1093,7 @@ LoadGreenPage:
 	call .GetItemName
 	hlcoord 1, 13
 	call PlaceString
-	call .PrintItemDescription
-	ret
+	jmp .PrintItemDescription
 
 .PlaceInfoPrompt:
 	ld hl, vTiles2 tile INFO_TILE_FIRST
@@ -1182,8 +1168,7 @@ LoadGreenPage:
 	ret z
 	ld b, a
 	ld [wNamedObjectIndex], a
-	call GetItemName
-	ret
+	jmp GetItemName
 
 .NoHeldItem:
 	db "No Held Item@"
@@ -1249,12 +1234,10 @@ LoadBluePage:
 	ld hl, wSummaryScreenFlags
 	bit BLUE_EVS_BIT, [hl]
 	jr nz, .print_evs
-	call SummaryScreen_PrintDVs
-	ret
+	jmp SummaryScreen_PrintDVs
 
 .print_evs
-	call SummaryScreen_PrintEVs
-	ret
+	jmp SummaryScreen_PrintEVs
 
 .HPString:
 	db "HP@"
@@ -1276,8 +1259,7 @@ LoadBluePage:
 
 .PrintTempMonStats:
 	lb bc, 2, 3
-	call PrintNum
-	ret
+	jmp PrintNum
 
 .PlaceNatureArrows:
 ; Both arrows are already resident from the initial sheet load ($4B and $31).
@@ -1485,8 +1467,7 @@ SummaryScreen_PrintEVs:
 	ld de, wTempMonSpdEV
 	call PrintNum
 	hlcoord 18, 14
-	call .MaybeEVStar
-	ret
+	jmp .MaybeEVStar
 .MaybeEVStar
 	ld a, [de]
 	cp MAX_EV
@@ -1557,8 +1538,7 @@ SummaryScreen_PrintDVs:
 	call .PrintDV
 	ld a, [wTempMonDVs + 2]
 	hlcoord 15, 16
-	call .PrintDV
-	ret
+	jmp .PrintDV
 
 .PrintDV:
 ; a = packed DV byte; hl = tilemap destination
@@ -1568,8 +1548,7 @@ SummaryScreen_PrintDVs:
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2 ; bytes, digits
 	call PrintNum
 	; PrintNum leaves hl just past the two digits, where the star goes.
-	call .MaybeDVStar
-	ret
+	jmp .MaybeDVStar
 
 .MaybeDVStar
 	ld a, [wPokedexStatus]
@@ -1666,8 +1645,7 @@ SummaryScreen_PrintHappiness:
 	call PlaceString
 	ld de, .outofMaxLoveString
 	hlcoord 14, 4
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .HappinessString:
 	db "Happiness@"
@@ -1713,8 +1691,7 @@ SummaryScreen_PrintHiddenPower:
 
 	ld de, wStringBuffer1
 	ld c, HIDDEN_POWER_TYPE_TILE
-	call .PlaceGlyphs
-	ret
+	jmp .PlaceGlyphs
 
 .HiddenPowerDashesString:
 	db "-    -@"
@@ -1816,19 +1793,16 @@ SummaryScreen_placeCaughtLocation:
 	farcall GetLandmarkName
 	ld de, wStringBuffer1
 	hlcoord 0, 16
-	call SummaryScreen_CenterString
-	ret	
+	jmp SummaryScreen_CenterString
 
 .was_gift:
 	ld de, .GiftString
 	hlcoord 0, 16
-	call SummaryScreen_CenterString
-	ret
+	jmp SummaryScreen_CenterString
 .unknown_location:
 	ld de, .MetUnknownMapString
 	hlcoord 0, 16
-	call SummaryScreen_CenterString
-	ret
+	jmp SummaryScreen_CenterString
 
 .MetUnknownMapString:
 	db "Via Trade@"
@@ -1850,8 +1824,7 @@ SummaryScreen_placeCaughtVerb:
 	ld de, .caughtString
 .print
 	hlcoord 0, 13
-	call SummaryScreen_CenterString
-	ret
+	jmp SummaryScreen_CenterString
 
 .tradedString:
 	db "- Traded -@"
@@ -1903,8 +1876,7 @@ SummaryScreen_placeCaughtTime:
 
 	; Level, after the space at x11.
 	ld c, 12
-	call .PrintLevelAtC
-	ret
+	jmp .PrintLevelAtC
 
 .PrintLevelAtC:
 ; Print the encounter level at column c on row 14.
@@ -1924,8 +1896,7 @@ SummaryScreen_placeCaughtTime:
 	inc hl
 	ld de, wTextDecimalByte
 	lb bc, PRINTNUM_LEFTALIGN | 1, 3
-	call PrintNum
-	ret
+	jmp PrintNum
 
 .unknown_level
 	ld de, .MetUnknownLevelString
@@ -1957,20 +1928,17 @@ SummaryScreen_PlaceFrontpic:
 
 .egg
 	call .AnimateEgg
-	call SetDefaultBGPAndOBP
-	ret
+	jmp SetDefaultBGPAndOBP
 
 .no_cry
 	call .AnimateMon
-	call SetDefaultBGPAndOBP
-	ret
+	jmp SetDefaultBGPAndOBP
 
 .cry
 	call SetDefaultBGPAndOBP
 	call .AnimateMon
 	ld a, [wCurPartySpecies]
-	call PlayMonCry2
-	ret
+	jmp PlayMonCry2
 
 .AnimateMon:
 	ld hl, wSummaryScreenFlags
@@ -1979,15 +1947,13 @@ SummaryScreen_PlaceFrontpic:
 	cp UNOWN
 	jr z, .unown
 	hlcoord 0, 1
-	call PrepMonFrontpic
-	ret
+	jmp PrepMonFrontpic
 
 .unown
 	xor a
 	ld [wBoxAlignment], a
 	hlcoord 0, 1
-	call _PrepMonFrontpic
-	ret
+	jmp _PrepMonFrontpic
 
 .AnimateEgg:
 	ld a, [wCurPartySpecies]
@@ -1995,14 +1961,12 @@ SummaryScreen_PlaceFrontpic:
 	jr z, .unownegg
 	ld a, TRUE
 	ld [wBoxAlignment], a
-	call .get_animation
-	ret
+	jmp .get_animation
 
 .unownegg
 	xor a
 	ld [wBoxAlignment], a
-	call .get_animation
-	ret
+	jmp .get_animation
 
 .get_animation
 	ld a, [wCurPartySpecies]
@@ -2171,8 +2135,7 @@ endc
 	cp 6
 	ret nc
 	ld de, SFX_2_BOOPS
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 EggString:
 	db "Egg@"

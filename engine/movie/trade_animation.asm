@@ -208,8 +208,7 @@ RunTradeAnimScript:
 	ld a, [wOTTrademonSpecies]
 	ld de, wOTTrademonSpeciesName
 	call TradeAnim_GetNicknamename
-	call TradeAnim_NormalPals
-	ret
+	jmp TradeAnim_NormalPals
 
 DoTradeAnimation:
 	ld a, [wJumptableIndex]
@@ -569,8 +568,7 @@ TradeAnim_TubeToOT3:
 ; setup for next wait
 	ld a, 90
 	ld [wFrameCounter], a
-	call TradeAnim_IncrementJumptableIndex
-	ret
+	jmp TradeAnim_IncrementJumptableIndex
 
 TradeAnim_TubeToOT6:
 TradeAnim_TubeToOT4:
@@ -598,15 +596,13 @@ TradeAnim_TubeToPlayer3:
 	ldh [hSCY], a
 	and a
 	ret nz
-	call TradeAnim_IncrementJumptableIndex
-	ret
+	jmp TradeAnim_IncrementJumptableIndex
 
 TradeAnim_TubeToPlayer4:
 	call TradeAnim_FlashBGPals
 	ld a, 128 + 60
 	ld [wFrameCounter], a
-	call TradeAnim_IncrementJumptableIndex
-	ret
+	jmp TradeAnim_IncrementJumptableIndex
 
 TradeAnim_TubeToOT8:
 TradeAnim_TubeToPlayer8:
@@ -639,8 +635,7 @@ TradeAnim_TubeToPlayer8:
 	call LoadTradeBallAndCableGFX
 	call WaitBGMap
 	call TradeAnim_NormalPals
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_TubeToPlayer2:
 TradeAnim_TubeToPlayer5:
@@ -652,8 +647,7 @@ TradeAnim_TubeToPlayer5:
 	dec [hl]
 	ret
 .done
-	call TradeAnim_IncrementJumptableIndex
-	ret
+	jmp TradeAnim_IncrementJumptableIndex
 
 TradeAnim_TubeToPlayer6:
 TradeAnim_TubeToPlayer7:
@@ -662,14 +656,12 @@ TradeAnim_TubeToPlayer7:
 TradeAnim_GiveTrademonSFX:
 	call TradeAnim_AdvanceScriptPointer
 	ld de, SFX_GIVE_TRADEMON
-	call WaitPlaySFX
-	ret
+	jmp WaitPlaySFX
 
 TradeAnim_GetTrademonSFX:
 	call TradeAnim_AdvanceScriptPointer
 	ld de, SFX_GET_TRADEMON
-	call WaitPlaySFX
-	ret
+	jmp WaitPlaySFX
 
 TradeAnim_PlaceTrademonStatsOnTubeAnim:
 	hlbgcoord 10, 11
@@ -702,8 +694,7 @@ TradeAnim_EnterLinkTube1:
 
 	ld de, SFX_POTION
 	call PlaySFX
-	call TradeAnim_IncrementJumptableIndex
-	ret
+	jmp TradeAnim_IncrementJumptableIndex
 
 .TubePal
 	RGB 31,31,31, 31,31,00, 31,15,00, 00,00,00
@@ -719,8 +710,7 @@ TradeAnim_EnterLinkTube2:
 .done
 	ld c, 80
 	call DelayFrames
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_ExitLinkTube:
 	ldh a, [hSCX]
@@ -734,8 +724,7 @@ TradeAnim_ExitLinkTube:
 	call ClearTilemap
 	xor a
 	ldh [hSCX], a
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_SetupGivemonScroll:
 	ld a, $8f
@@ -744,8 +733,7 @@ TradeAnim_SetupGivemonScroll:
 	ldh [hSCX], a
 	ld a, $50
 	ldh [hWY], a
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_DoGivemonScroll:
 	ldh a, [hWX]
@@ -763,24 +751,21 @@ TradeAnim_DoGivemonScroll:
 	ldh [hWX], a
 	xor a
 	ldh [hSCX], a
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_FrontpicScrollStart:
 	ld a, $7
 	ldh [hWX], a
 	ld a, $50
 	ldh [hWY], a
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_TextboxScrollStart:
 	ld a, $7
 	ldh [hWX], a
 	ld a, $90
 	ldh [hWY], a
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_ScrollOutRight:
 	call FinishBGMapTransfer
@@ -796,8 +781,7 @@ TradeAnim_ScrollOutRight:
 	ld a, HIGH(vTilemap0)
 	ldh [hBGMapAddress + 1], a
 	call ClearTilemap
-	call TradeAnim_IncrementJumptableIndex
-	ret
+	jmp TradeAnim_IncrementJumptableIndex
 
 TradeAnim_ScrollOutRight2:
 	ldh a, [hWX]
@@ -817,8 +801,7 @@ TradeAnim_ScrollOutRight2:
 	ldh [hWY], a
 	ld a, HIGH(vTilemap0)
 	ldh [hBGMapAddress + 1], a
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_ShowGivemonData:
 	call ShowPlayerTrademonStats
@@ -842,8 +825,7 @@ TradeAnim_ShowGivemonData:
 	call PlayCry
 .skip_cry
 
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_ShowGetmonData:
 	call ShowOTTrademonStats
@@ -858,13 +840,11 @@ TradeAnim_ShowGetmonData:
 	ld a, %11100100 ; 3,2,1,0
 	call DmgToCgbBGPals
 	call TradeAnim_ShowGetmonFrontpic
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_AnimateFrontpic:
 	farcall AnimateTrademonFrontpic
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_GetFrontpic:
 	push de
@@ -885,8 +865,7 @@ TradeAnim_GetNicknamename:
 	ld hl, wStringBuffer1
 	pop de
 	ld bc, NAME_LENGTH
-	call CopyBytes
-	ret
+	jmp CopyBytes
 
 TradeAnim_ShowGivemonFrontpic:
 	ld de, vTiles0
@@ -904,8 +883,7 @@ TradeAnim_ShowGetmonFrontpic:
 	ldh [hGraphicStartTile], a
 	lb bc, 7, 7
 	predef PlaceGraphic
-	call WaitBGMap
-	ret
+	jmp WaitBGMap
 
 TradeAnim_ShowFrontpic:
 	call DelayFrame
@@ -919,40 +897,34 @@ TradeAnim_ShowFrontpic:
 	ldh [hGraphicStartTile], a
 	lb bc, 7, 7
 	predef PlaceGraphic
-	call WaitBGMap
-	ret
+	jmp WaitBGMap
 
 TradeAnim_Wait80:
 	ld c, 80
 	call DelayFrames
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_Wait40:
 	ld c, 40
 	call DelayFrames
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_Wait96:
 	ld c, 96
 	call DelayFrames
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_Wait80IfOTEgg:
 	call IsOTTrademonEgg
 	ret nz
 	ld c, 80
-	call DelayFrames
-	ret
+	jmp DelayFrames
 
 TradeAnim_Wait180IfOTEgg:
 	call IsOTTrademonEgg
 	ret nz
 	ld c, 180
-	call DelayFrames
-	ret
+	jmp DelayFrames
 
 IsOTTrademonEgg:
 	call TradeAnim_AdvanceScriptPointer
@@ -975,8 +947,7 @@ ShowPlayerTrademonStats:
 	call TrademonStats_PrintOTName
 	ld de, wPlayerTrademonID
 	call TrademonStats_PrintTrademonID
-	call TrademonStats_WaitBGMap
-	ret
+	jmp TrademonStats_WaitBGMap
 
 ShowOTTrademonStats:
 	ld de, wOTTrademonSpecies
@@ -993,8 +964,7 @@ ShowOTTrademonStats:
 	call TrademonStats_PrintOTName
 	ld de, wOTTrademonID
 	call TrademonStats_PrintTrademonID
-	call TrademonStats_WaitBGMap
-	ret
+	jmp TrademonStats_WaitBGMap
 
 TrademonStats_MonTemplate:
 	call FinishBGMapTransfer
@@ -1007,8 +977,7 @@ TrademonStats_MonTemplate:
 	call Textbox
 	hlcoord 4, 0
 	ld de, .OTMonData
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .OTMonData:
 	db   "─── №."
@@ -1028,8 +997,7 @@ TrademonStats_Egg:
 	hlcoord 4, 2
 	ld de, .EggData
 	call PlaceString
-	call TrademonStats_WaitBGMap
-	ret
+	jmp TrademonStats_WaitBGMap
 
 .EggData:
 	db   "EGG"
@@ -1052,8 +1020,7 @@ TrademonStats_PrintSpeciesNumber:
 
 TrademonStats_PrintSpeciesName:
 	hlcoord 4, 2
-	call PlaceString
-	ret
+	jmp PlaceString
 
 TrademonStats_PrintOTName:
 	cp 3
@@ -1079,8 +1046,7 @@ TrademonStats_PrintOTName:
 TrademonStats_PrintTrademonID:
 	hlcoord 7, 6
 	lb bc, PRINTNUM_LEADINGZEROS | 2, 5
-	call PrintNum
-	ret
+	jmp PrintNum
 
 TradeAnim_RockingBall:
 	; make sure the pokeball uses its red palette
@@ -1138,8 +1104,7 @@ TradeAnim_Poof:
 	call FarCopyWRAM
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
-	call DelayFrame
-	ret
+	jmp DelayFrame
 .PoofPal
 	RGB 31,31,31, 27,27,27, 16,16,16, 00,00,00
 
@@ -1224,11 +1189,10 @@ TradeAnim_AnimateTrademonInTube:
 	inc [hl]
 	ret
 .done_move_down
-	call .JumptableNext
+	jmp .JumptableNext
 	;ld hl, SPRITEANIMSTRUCT_INDEX
 	;add hl, bc
 	;ld [hl], $0
-	ret
 
 .MoveRight:
 	ld hl, SPRITEANIMSTRUCT_XCOORD
@@ -1239,8 +1203,7 @@ TradeAnim_AnimateTrademonInTube:
 	inc [hl]
 	ret
 .done_move_right
-	call .JumptableNext
-	ret
+	jmp .JumptableNext
 
 .InitTimer:
 	call .JumptableNext
@@ -1294,8 +1257,7 @@ TradeAnim_SentToOTText:
 	call TradeAnim_Wait80Frames
 	ld c, 128
 	call DelayFrames
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 
 .MonWasSentToText:
@@ -1313,8 +1275,7 @@ TradeAnim_OTBidsFarewell:
 	ld hl, .MonNameBidsFarewellText
 	call PrintText
 	call TradeAnim_Wait80Frames
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 .BidsFarewellToMonText:
 	text_far _BidsFarewellToMonText
@@ -1334,8 +1295,7 @@ TradeAnim_TakeCareOfText:
 	ld hl, .TakeGoodCareOfMonText
 	call PrintText
 	call TradeAnim_Wait80Frames
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 .TakeGoodCareOfMonText:
 	text_far _TakeGoodCareOfMonText
@@ -1350,8 +1310,7 @@ TradeAnim_OTSendsText1:
 	call TradeAnim_Wait80Frames
 	ld c, 14
 	call DelayFrames
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 .ForYourMonSendsText:
 	text_far _ForYourMonSendsText
@@ -1370,8 +1329,7 @@ TradeAnim_OTSendsText2:
 	call TradeAnim_Wait80Frames
 	ld c, 14
 	call DelayFrames
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 .WillTradeText:
 	text_far _WillTradeText
@@ -1383,15 +1341,13 @@ TradeAnim_OTSendsText2:
 
 TradeAnim_Wait80Frames:
 	ld c, 80
-	call DelayFrames
-	ret
+	jmp DelayFrames
 
 TradeAnim_BlankTilemap:
 	hlcoord 0, 0
 	ld bc, SCREEN_AREA
 	ld a, ' '
-	call ByteFill
-	ret
+	jmp ByteFill
 
 TradeAnim_CopyBoxFromDEtoHL:
 .row
@@ -1425,8 +1381,7 @@ LinkTradeAnim_LoadTradePlayerNames:
 	pop hl
 	ld de, wLinkPlayer2Name
 	ld bc, NAME_LENGTH
-	call CopyBytes
-	ret
+	jmp CopyBytes
 
 LinkTradeAnim_LoadTradeMonSpecies:
 	ld a, [hl]
@@ -1581,8 +1536,7 @@ TradeAnim_WaitAnim:
 	ret
 
 .done
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 TradeAnim_WaitAnim2:
 	ld hl, wFrameCounter
@@ -1593,8 +1547,7 @@ TradeAnim_WaitAnim2:
 	ret
 
 .done
-	call TradeAnim_AdvanceScriptPointer
-	ret
+	jmp TradeAnim_AdvanceScriptPointer
 
 DebugTrade: ; unreferenced
 ; This function was meant for use in Japanese versions, so the

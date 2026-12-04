@@ -2009,8 +2009,7 @@ WinTrainerBattle:
 	or [hl]
 	ret nz
 	call ClearTilemap
-	call ClearBGPalettes
-	ret
+	jmp ClearBGPalettes
 
 .give_money
 	ld a, [wAmuletCoin]
@@ -2403,8 +2402,7 @@ JumpToPartyMenuAndPrintText:
 	farcall PlacePartyMenuText
 	call WaitBGMap
 	call SetDefaultBGPAndOBP
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 SelectBattleMon:
 	farjp PartyMenuSelect
@@ -2547,8 +2545,7 @@ LostBattle:
 	farcall BattleTowerText
 	call WaitPressAorB_BlinkCursor
 	call ClearTilemap
-	call ClearBGPalettes
-	ret
+	jmp ClearBGPalettes
 
 .no_loss_text
 	ld a, [wLinkMode]
@@ -2701,8 +2698,7 @@ ForceEnemySwitch:
 	call ResetEnemyStatLevels
 	call ShowSetEnemyMonAndSendOutAnimation
 	call BreakAttraction
-	call ResetBattleParticipants
-	ret
+	jmp ResetBattleParticipants
 
 EnemySwitch:
 	call CheckWhetherToAskSwitch
@@ -3616,8 +3612,7 @@ InitBattleMon:
 	ld de, wPlayerStats
 	ld bc, PARTYMON_STRUCT_LENGTH - MON_ATK
 	call CopyBytes
-	call ApplyStatusEffectOnPlayerStats
-	ret
+	jmp ApplyStatusEffectOnPlayerStats
 
 BattleCheckPlayerShininess:
 	call GetPartyMonDVs
@@ -4644,13 +4639,11 @@ DrawEnemyHUD:
 	ld [wWhichHPBar], a
 	hlcoord 1, 2
 	ld b, 0
-	call DrawBattleHPBar
-	ret
+	jmp DrawBattleHPBar
 
 UpdateEnemyHPPal:
 	ld hl, wEnemyHPPal
-	call UpdateHPPal
-	ret
+	jmp UpdateHPPal
 
 UpdateHPPal:
 	ld b, [hl]
@@ -4763,8 +4756,7 @@ BattleMenu_Pack:
 	call DoItemEffect
 
 .got_item
-	call .UseItem
-	ret
+	jmp .UseItem
 
 .didnt_use_item
 	call ClearPalettes
@@ -4926,8 +4918,7 @@ Battle_SummaryScreen:
 	ld bc, $31 tiles
 	call CopyBytes
 
-	call EnableLCD
-	ret
+	jmp EnableLCD
 
 TryPlayerSwitch:
 	ld a, [wCurBattleMon]
@@ -5001,8 +4992,7 @@ PlayerSwitch:
 	jp c, .switch
 	cp BATTLEACTION_FORFEIT
 	jr nz, .dont_run
-	call WildFled_EnemyFled_LinkBattleCanceled
-	ret
+	jmp WildFled_EnemyFled_LinkBattleCanceled
 
 .dont_run
 	ldh a, [hSerialConnectionStatus]
@@ -6024,8 +6014,7 @@ LoadEnemyMon:
 	bit 0, a
 	jr z, .not_battle_tower
 	call InitEnemyMon
-	call RecalcBattleTowerMonStats
-	ret
+	jmp RecalcBattleTowerMonStats
 
 .not_battle_tower
 
@@ -6529,8 +6518,7 @@ LoadEnemyMon:
 	ld bc, NUM_BATTLE_STATS * 2
 	call CopyBytes
 
-	call ApplyStatusEffectOnEnemyStats
-	ret
+	jmp ApplyStatusEffectOnEnemyStats
 
 .GeneratePersonality:
 ; a = personality flags; uses wTempEnemyMonSpecies and wCurForm
@@ -8228,8 +8216,7 @@ StartBattle:
 	ret
 
 CallDoBattle: ; unreferenced
-	call DoBattle
-	ret
+	jmp DoBattle
 
 BattleIntro:
 	call LoadTrainerOrWildMonPic
@@ -8443,8 +8430,7 @@ FillEnemyMovesFromMoveIndicesBuffer: ; unreferenced
 ExitBattle:
 	farcall UpdatePartyStats
 	call .HandleEndOfBattle
-	call CleanUpBattleRAM
-	ret
+	jmp CleanUpBattleRAM
 
 .HandleEndOfBattle:
 	ld a, [wLinkMode]
@@ -8453,8 +8439,7 @@ ExitBattle:
 	call ShowLinkBattleParticipantsAfterEnd
 	ld c, 150
 	call DelayFrames
-	call DisplayLinkBattleResult
-	ret
+	jmp DisplayLinkBattleResult
 
 .not_linked
 	ld a, [wBattleResult]
@@ -8495,8 +8480,7 @@ CleanUpBattleRAM:
 	ld [hli], a
 	dec b
 	jr nz, .loop
-	call WaitSFX
-	ret
+	jmp WaitSFX
 
 CheckPayDay:
 	ld hl, wPayDayMoney
@@ -8530,8 +8514,7 @@ CheckPayDay:
 	bit 0, a
 	ret z
 	call ClearTilemap
-	call ClearBGPalettes
-	ret
+	jmp ClearBGPalettes
 
 ShowLinkBattleParticipantsAfterEnd:
 	ld a, [wCurOTMon]
@@ -8576,8 +8559,7 @@ DisplayLinkBattleResult:
 	call CloseSRAM
 
 	call WaitPressAorB_BlinkCursor
-	call ClearTilemap
-	ret
+	jmp ClearTilemap
 
 .YouWin:
 	db "YOU WIN@"
@@ -8603,8 +8585,7 @@ _DisplayLinkRecord:
 	call SetDefaultBGPAndOBP
 	ld c, 8
 	call DelayFrames
-	call WaitPressAorB_BlinkCursor
-	ret
+	jmp WaitPressAorB_BlinkCursor
 
 ReadAndPrintLinkBattleRecord:
 	call ClearTilemap
@@ -8890,8 +8871,7 @@ AddLastLinkBattleToLinkRecord:
 
 .done
 	call .StoreResult
-	call .FindOpponentAndAppendRecord
-	ret
+	jmp .FindOpponentAndAppendRecord
 
 .StoreResult:
 	ld a, [wBattleResult]
@@ -9013,8 +8993,7 @@ AddLastLinkBattleToLinkRecord:
 	ld hl, wLinkBattleRecordBuffer
 	ld bc, LINK_BATTLE_RECORD_LENGTH
 	pop de
-	call CopyBytes
-	ret
+	jmp CopyBytes
 
 .LoadPointer:
 	ld e, $0
@@ -9108,8 +9087,7 @@ InitBattleDisplay:
 
 .InitBackPic:
 	farcall GetTrainerBackpic
-	call CopyBackpic
-	ret
+	jmp CopyBackpic
 
 CopyBackpic:
 ; Also load the backpic into vTiles0 for the OAM copy. Loading it from
@@ -9233,5 +9211,4 @@ BattleStartMessage:
 	push hl
 	farcall BattleStart_TrainerHuds
 	pop hl
-	call StdBattleTextbox
-	ret
+	jmp StdBattleTextbox

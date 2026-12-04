@@ -63,8 +63,7 @@ OverworldBGMap:
 BattleBGMap:
 	ld b, CGB_BATTLE_GRAYSCALE
 	call GetCGBLayout
-	call SetDefaultBGPAndOBP
-	ret
+	jmp SetDefaultBGPAndOBP
 
 LoseWhiteOutMoney:
 	xor a

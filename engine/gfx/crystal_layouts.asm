@@ -20,8 +20,7 @@ LoadOW_BGPal7::
 	ld de, wBGPals1 palette PAL_BG_TEXT
 	ld bc, 1 palettes
 	ld a, BANK(wBGPals1)
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 Palette_TextBG7:
 INCLUDE "gfx/font/bg_text.pal"
@@ -90,8 +89,7 @@ LoadBattleInfoBoxPals::
 	lb bc, 2, 4 ; height, width
 	ld a, $6 ; enemy type icon palette
 	call Crystal_FillBoxCGB
-	call WaitBGMap2
-	ret
+	jmp WaitBGMap2
 
 BattleTextBoxPalettes:
 INCLUDE "gfx/battle/battle_info_box.pal"
@@ -101,8 +99,7 @@ Function49420::
 	ld de, wBGPals1 palette PAL_BG_ROOF
 	ld bc, 1 palettes
 	ld a, BANK(wBGPals1)
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 INCLUDE "engine/tilesets/tileset_palettes.asm"
 
@@ -154,8 +151,7 @@ _InitMG_Mobile_LinkTradePalMap:
 	hlcoord 2, 17, wAttrmap
 	ld a, $3
 	ld bc, 6
-	call ByteFill
-	ret
+	jmp ByteFill
 
 _LoadTradeRoomBGPals:
 	ld hl, TradeRoomPalette
@@ -169,5 +165,4 @@ TradeRoomPalette:
 INCLUDE "gfx/trade/border.pal"
 
 InitMG_Mobile_LinkTradePalMap:
-	call _InitMG_Mobile_LinkTradePalMap
-	ret
+	jmp _InitMG_Mobile_LinkTradePalMap

@@ -6,8 +6,7 @@ _LinkBattleSendReceiveAction:
 	ld [wLinkBattleSentAction], a
 	vc_hook Wireless_start_exchange
 	farcall PlaceWaitingText
-	call .LinkBattle_SendReceiveAction
-	ret
+	jmp .LinkBattle_SendReceiveAction
 
 .StageForSend:
 	ld a, [wBattlePlayerAction]

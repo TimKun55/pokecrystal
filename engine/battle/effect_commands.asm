@@ -1038,8 +1038,7 @@ BattleCommand_DoTurn:
 
 .mimic
 	ld hl, wWildMonPP
-	call .consume_pp
-	ret
+	jmp .consume_pp
 
 .out_of_pp
 	call BattleCommand_MoveDelay
@@ -1195,8 +1194,7 @@ INCLUDE "engine/battle/move_effects/triple_kick.asm"
 
 GetNextTypeMatchupsByte:
    ld a, BANK(TypeMatchups)
-   call GetFarByte
-   ret
+   jmp GetFarByte
 
 BattleCommand_Stab:
 ; STAB = Same Type Attack Bonus
@@ -3356,8 +3354,7 @@ FiftyPercentBoost:
 	ld a, 2
 	ldh [hDivisor], a
 	ld b, 4
-	call Divide
-	ret
+	jmp Divide
 
 TenPercentBoost:
     ld a, 11
@@ -3366,8 +3363,7 @@ TenPercentBoost:
 	ld a, 10
 	ldh [hDivisor], a
 	ld b, 4
-	call Divide
-	ret
+	jmp Divide
 
 INCLUDE "data/types/type_boost_items.asm"
 
@@ -3917,8 +3913,7 @@ BattleCommand_Poison:
 	call UpdateBattleHuds
 	ld c, 3
 	call DelayFrames
-	call WaitBGMap
-	ret
+	jmp WaitBGMap
 
 .check_toxic
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
@@ -4957,8 +4952,7 @@ BattleCommand_Burn:
 	call UpdateBattleHuds
 	ld c, 3
 	call DelayFrames
-	call WaitBGMap
-	ret
+	jmp WaitBGMap
 
 BurnOpponent:
 	ld a, BATTLE_VARS_STATUS_OPP

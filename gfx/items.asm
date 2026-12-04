@@ -11,8 +11,7 @@ _UpdateItemIcon:
 	call DecompressItemIcon
 	farcall LoadItemIconPalette
 	call SetDefaultBGPAndOBP
-	call ApplyTilemapInVBlank
-	ret
+	jmp ApplyTilemapInVBlank
 
 UpdatePCItemIconAndDescription::
 	farcall UpdateItemDescription
@@ -22,8 +21,7 @@ UpdatePCItemIconAndDescription::
 	call DecompressItemIcon
 	farcall LoadItemIconPalette
 	call SetDefaultBGPAndOBP
-	call ApplyTilemapInVBlank
-	ret
+	jmp ApplyTilemapInVBlank
 
 DecompressItemIcon::
 	ld a, c
@@ -46,15 +44,13 @@ LoadTMHMIcon::
 	ld hl, TMHMIcon
 	lb bc, BANK(TMHMIcon), 9
 	ld de, vTiles2 tile $1d
-	call DecompressRequest2bpp
-	ret
+	jmp DecompressRequest2bpp
 
 ClearTMHMIcon::
 	ld hl, NoItemIcon
 	lb bc, BANK(NoItemIcon), 9
 	ld de, vTiles2 tile $1d
-	call DecompressRequest2bpp
-	ret
+	jmp DecompressRequest2bpp
 
 ItemIconPointers:
     dw NoItemIcon

@@ -3,8 +3,7 @@ Core2_NewTurnEndEffects:
 	call HandleLeppaberry
 	call HandleSafeguard
 	call HandleMist
-	call HandleScreens
-	ret
+	jmp HandleScreens
 
 HandleLeftovers:
 	ldh a, [hSerialConnectionStatus]
@@ -495,8 +494,7 @@ HandleFutureSight:
 CheckRedsPikachu:
 ;CheckBoostingAbilities:
 	call HandleRedsPikachuOffenses
-	call HandleRedsPikachuDefenses
-	ret
+	jmp HandleRedsPikachuDefenses
 
 HandleRedsPikachuOffenses:
 	; Only apply on enemy turn (Red's side)
@@ -1550,8 +1548,7 @@ LoadBattleBoxArrowsGFX:
 	ld hl, BattleBoxArrowsGFX
 	ld de, vTiles2 tile $10
 	lb bc, BANK(BattleBoxArrowsGFX), 2
-	call DecompressRequest2bpp
-	ret
+	jmp DecompressRequest2bpp
 
 BattleBoxArrowsGFX:
 INCBIN "gfx/battle/battle_box_stat_arrows.2bpp.lz"

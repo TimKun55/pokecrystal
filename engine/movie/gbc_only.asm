@@ -56,9 +56,8 @@ DrawGBCOnlyScreen:
 
 	ld de, GBCOnlyString
 	hlcoord 1, 10
-	call PlaceString
+	jmp PlaceString
 
-	ret
 
 DrawGBCOnlyBorder:
 	hlcoord 0, 0

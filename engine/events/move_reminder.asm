@@ -442,8 +442,7 @@ ChooseMoveToLearn:
 	ld [wPutativeTMHMMove], a
 	and a
 	ld b, CGB_MOVE_LIST
-	call GetCGBLayout
-	ret
+	jmp GetCGBLayout
 
 ; Sets the carry flag and returns from
 ; this subroutine. Setting the carry

@@ -101,8 +101,7 @@ TrainerCard_Page1_LoadGFX:
 	call Request2bpp
 
 	call TrainerCard_Page1_PrintDexCaught_GameTime
-	call TrainerCard_IncrementJumptable
-	ret
+	jmp TrainerCard_IncrementJumptable
 
 TrainerCard_Page1_Joypad:
 	call TrainerCard_Page1_PrintGameTime
@@ -135,8 +134,7 @@ TrainerCard_Page2_LoadGFX:
 	call Request2bpp
 	ld hl, TrainerCard_JohtoBadgesOAM
 	call TrainerCard_Page2_3_InitObjectsAndStrings
-	call TrainerCard_IncrementJumptable
-	ret
+	jmp TrainerCard_IncrementJumptable
 
 TrainerCard_Page2_Joypad:
 	ld hl, TrainerCard_JohtoBadgesOAM
@@ -192,8 +190,7 @@ TrainerCard_Page3_LoadGFX:
 	call Request2bpp
 	ld hl, TrainerCard_KantoBadgesOAM
 	call TrainerCard_Page2_3_InitObjectsAndStrings
-	call TrainerCard_IncrementJumptable
-	ret
+	jmp TrainerCard_IncrementJumptable
 
 TrainerCard_Page3_Joypad:
 	ld hl, TrainerCard_KantoBadgesOAM
@@ -304,8 +301,7 @@ TrainerCard_PrintTopHalfOfCard:
 TrainerCardSetup_ClearBottomHalf:
 	hlcoord 1, 9
 	lb bc, 8, 18
-	call ClearBox
-	ret
+	jmp ClearBox
 
 TrainerCard_Page1_PrintDexCaught_GameTime:
 	hlcoord 2, 10
@@ -412,8 +408,7 @@ endr
 	xor a
 	ld [wTrainerCardBadgeFrameCounter], a
 	pop hl
-	call TrainerCard_Page2_3_OAMUpdate
-	ret
+	jmp TrainerCard_Page2_3_OAMUpdate
 
 TrainerCardSetup_PlaceTilemapString:
 .loop
@@ -480,9 +475,8 @@ TrainerCard_InitBorder:
 
 	hlcoord 19, 8
 	ld de, .RightMiddle
-	call TrainerCardSetup_PlaceTilemapString
+	jmp TrainerCardSetup_PlaceTilemapString
 
-	ret
 
 .LeftMiddle:
 	db $2b, -1

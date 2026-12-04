@@ -7,8 +7,7 @@ DEF NAMINGSCREEN_UNDERLINE  EQU '☎' ; $d9
 _NamingScreen:
 	call DisableSpriteUpdates
 	call NamingScreen
-	call ReturnToMapWithSpeechTextbox
-	ret
+	jmp ReturnToMapWithSpeechTextbox
 
 NamingScreen:
 	ld hl, wNamingScreenDestinationPointer
@@ -40,8 +39,7 @@ NamingScreen:
 	ldh [hMapAnims], a
 	pop af
 	ld [wOptions], a
-	call ClearJoypad
-	ret
+	jmp ClearJoypad
 
 .SetUpNamingScreen:
 	ld c, 15
@@ -58,8 +56,7 @@ NamingScreen:
 	call WaitBGMap
 	call FinishBGMapTransfer
 	call SetDefaultBGPAndOBP
-	call NamingScreen_InitNameEntry
-	ret
+	jmp NamingScreen_InitNameEntry
 
 .GetNamingScreenSetup:
 	ld a, [wNamingScreenType]
@@ -121,8 +118,7 @@ NamingScreen:
 	hlcoord 1, 2
 	ld [hl], a
 .genderless
-	call .StoreMonIconParams
-	ret
+	jmp .StoreMonIconParams
 
 .Player:
 	farcall GetPlayerIcon
@@ -130,8 +126,7 @@ NamingScreen:
 	hlcoord 5, 2
 	ld de, .PlayerNameString
 	call PlaceString
-	call .StoreSpriteIconParams
-	ret
+	jmp .StoreSpriteIconParams
 
 .PlayerNameString:
 	db "Your Name?@"
@@ -143,8 +138,7 @@ NamingScreen:
 	hlcoord 5, 2
 	ld de, .RivalNameString
 	call PlaceString
-	call .StoreSpriteIconParams
-	ret
+	jmp .StoreSpriteIconParams
 
 .RivalNameString:
 	db "Rival's Name?@"
@@ -156,8 +150,7 @@ NamingScreen:
 	hlcoord 5, 2
 	ld de, .MumNameString
 	call PlaceString
-	call .StoreSpriteIconParams
-	ret
+	jmp .StoreSpriteIconParams
 
 .MumNameString:
 	db "Mother's Name?@"
@@ -180,8 +173,7 @@ NamingScreen:
 	hlcoord 5, 2
 	ld de, .BoxNameString
 	call PlaceString
-	call .StoreBoxIconParams
-	ret
+	jmp .StoreBoxIconParams
 
 .BoxNameString:
 	db "Box Name?@"
@@ -190,8 +182,7 @@ NamingScreen:
 	hlcoord 3, 2
 	ld de, .oTomodachi_no_namae_sutoringu
 	call PlaceString
-	call .StoreSpriteIconParams
-	ret
+	jmp .StoreSpriteIconParams
 
 .oTomodachi_no_namae_sutoringu
 	db "おともだち　の　なまえは？@"
@@ -225,8 +216,7 @@ NamingScreen:
 .not_kris
 	ld a, b
 	depixel 4, 4, 4, 0
-	call InitSpriteAnimStruct
-	ret
+	jmp InitSpriteAnimStruct
 
 .StoreMonIconParams:
 	ld a, MON_NAME_LENGTH - 1
@@ -439,8 +429,7 @@ NamingScreenJoypadLoop:
 	ld [hl], a
 	jr z, .upper
 	ld de, NameInputLower
-	call NamingScreen_ApplyTextInputMode
-	ret
+	jmp NamingScreen_ApplyTextInputMode
 
 .end
 	call NamingScreen_StoreEntry
@@ -450,8 +439,7 @@ NamingScreenJoypadLoop:
 
 .upper
 	ld de, NameInputUpper
-	call NamingScreen_ApplyTextInputMode
-	ret
+	jmp NamingScreen_ApplyTextInputMode
 
 .GetCursorPosition:
 	ld hl, wNamingScreenCursorObjectPointer
@@ -1114,13 +1102,11 @@ INCBIN "gfx/naming_screen/mail.2bpp"
 	ld [hl], a
 	jr nz, .switch_to_lowercase
 	ld de, MailEntry_Uppercase
-	call .PlaceMailCharset
-	ret
+	jmp .PlaceMailCharset
 
 .switch_to_lowercase
 	ld de, MailEntry_Lowercase
-	call .PlaceMailCharset
-	ret
+	jmp .PlaceMailCharset
 
 ; called from engine/sprite_anims/functions.asm
 
@@ -1358,8 +1344,7 @@ NamingScreen_DrawBorders:
 	call .DrawBox
 	hlcoord 2, SCREEN_HEIGHT - 2
 	ld de, .ShiftDelEnd
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .DrawBox:
 	ld de, .Frame

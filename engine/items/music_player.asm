@@ -79,8 +79,7 @@ _MusicPlayer:
 	and a
 	ret z
 	; Only restart the area's BGM if the player actually previewed a song.
-	call RestartMapMusic
-	ret
+	jmp RestartMapMusic
 
 .PreviousSong:
 	ld a, [wTempByteValue]
@@ -107,8 +106,7 @@ _MusicPlayer:
 .GetSongCount:
 	ld hl, MusicPlayerSongs
 	ld a, BANK(MusicPlayerSongs)
-	call GetFarByte
-	ret
+	jmp GetFarByte
 
 .GetSelectedSongID:
 	ld a, [wTempByteValue]
@@ -118,8 +116,7 @@ _MusicPlayer:
 	ld hl, MusicPlayerSongs + 1
 	add hl, bc
 	ld a, BANK(MusicPlayerSongs)
-	call GetFarByte
-	ret
+	jmp GetFarByte
 
 .PlaySelectedSong:
 	call .GetSelectedSongID
@@ -127,8 +124,7 @@ _MusicPlayer:
 	ld d, 0
 	ld a, 1
 	ld [wUnusedScriptByte], a
-	call PlayMusic2
-	ret
+	jmp PlayMusic2
 
 .SavePersistentBattleSong:
 	call .GetSelectedSongID
@@ -149,8 +145,7 @@ _MusicPlayer:
 	call ClearBox
 	call .GetCurrentSongName
 	hlcoord 1, 6
-	call FarPlaceString
-	ret
+	jmp FarPlaceString
 
 .PlaceSavedSongName:
 	hlcoord 1, 9
@@ -164,21 +159,18 @@ _MusicPlayer:
 	jr nz, .saved_song
 	ld de, .DefaultName
 	hlcoord 7, 9
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .saved_song
 	ld a, [wPersistentBattleMusicOverride]
 	call .GetSongName
 	hlcoord 1, 9
-	call FarPlaceString
-	ret
+	jmp FarPlaceString
 
 .RefreshSongName:
 	call .PlaceCurrentSongName
 	call .PlaceSavedSongName
-	call ApplyTilemap
-	ret
+	jmp ApplyTilemap
 
 .GetCurrentSongName:
 	call .GetSelectedSongID
@@ -223,8 +215,7 @@ _MusicPlayer:
 	hlcoord 1, 16
 	ld de, .SelectButton
 	call PlaceString
-	call ApplyTilemap
-	ret
+	jmp ApplyTilemap
 
 .GetMusicPlayerJoypad:
 .wait

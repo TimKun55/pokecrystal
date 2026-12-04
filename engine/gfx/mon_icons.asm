@@ -156,8 +156,7 @@ LoadMenuMonIcon:
 PartyMenu_InitAnimatedMonIcon:
 	call InitPartyMenuIcon
 	call .SpawnItemIcon
-	call SetPartyMonIconAnimSpeed
-	ret
+	jmp SetPartyMonIconAnimSpeed
 
 .SpawnItemIcon:
 	push bc
@@ -522,8 +521,7 @@ Trade_LoadMonIconGFX:
 	ld a, [wUnownLetter]
 	ld [wCurIconForm], a
 .skip_form
-	call Trade_LoadMonMask
-	ret
+	jmp Trade_LoadMonMask
 
 Trade_SetMiniPalette:
 ; a = species, bc = DV-block pointer. Writes the mini's colours to OBJ palette 0.
@@ -923,16 +921,14 @@ FlyMap_LoadMiniGFX::
 	ld a, [wUnownLetter]
 	ld [wCurIconForm], a
 .skip_form
-	call FlyMap_LoadSilhouetteGFX
-	ret
+	jmp FlyMap_LoadSilhouetteGFX
 
 FlyMap_LoadSilhouetteGFX:
 ; Loads the mask for wCurIcon (wCurIconForm for Unown) to vTiles0 tile $18.
 	call LoadStorageMask
 	ld c, 8
 	ld hl, vTiles0 tile $18
-	call Get2bppViaHDMA
-	ret
+	jmp Get2bppViaHDMA
 
 FlyMap_SetMiniPalette::
 ; Gives the picker's mini OBJ palette 4. Call after PokegearOBPals has been copied.
