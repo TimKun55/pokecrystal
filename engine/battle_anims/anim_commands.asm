@@ -1304,9 +1304,8 @@ BattleAnimCmd_Sound:
 	call GetBattleAnimByte
 	ld e, a
 	ld d, 0
-	callfar PlayStereoSFX
+	farjp PlayStereoSFX
 
-	ret
 
 .GetPanning:
 	db $f0, $0f, $f0, $0f

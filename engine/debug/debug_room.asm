@@ -1231,8 +1231,7 @@ DebugRoom_SavePokemon:
 	ld [wMonType], a
 	ld a, [wDebugRoomMonSpecies]
 	ld [wCurPartySpecies], a
-	farcall _OpenPartySummary
-	ret
+	farjp _OpenPartySummary
 
 ; Used to reference old box data, now dummied out.
 ;	call YesNoBox

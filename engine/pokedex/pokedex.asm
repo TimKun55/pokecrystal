@@ -410,8 +410,7 @@ Pokedex_UpdateDexEntryScreen:
 Pokedex_Page:
 	call Pokedex_GetSelectedMon
 	ld [wPrevDexEntry], a
-	farcall DisplayDexEntry
-	ret
+	farjp DisplayDexEntry
 
 Pokedex_toggle_shininess_Entry:
 	call Pokedex_toggle_shininess1
@@ -607,8 +606,7 @@ Pokedex_RestoreAreaTodIcons:
 	cp DEXENTRY_AREA_NONE
 	ret c
 	farcall Set_area_tod_icon_attrs
-	farcall ApplyAttrmap
-	ret
+	farjp ApplyAttrmap
 
 DexEntryScreen_ArrowCursorData:
 	db PAD_RIGHT | PAD_LEFT, 6
@@ -629,8 +627,7 @@ DexEntryScreen_MenuActionJumptable:
 
 BaseStat_Page:
 	call Pokedex_GetSelectedMon
-	farcall DisplayDexMonStats
-	ret
+	farjp DisplayDexMonStats
 
 Moves_Page:
 	call Pokedex_GetSelectedMon
@@ -3330,8 +3327,7 @@ Pokedex_LoadSelectedMonTiles:
 	call GetBaseData
 	ld de, vTiles2
 	predef GetMonFrontpic
-	farcall LoadDexTypeIconTiles
-	ret
+	farjp LoadDexTypeIconTiles
 
 .QuestionMark:
 	ld a, BANK(sScratch)

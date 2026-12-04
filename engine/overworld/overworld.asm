@@ -154,8 +154,7 @@ LoadMiscTiles:
 	farjp LoadWeatherGraphics
 
 .load_emote
- 	farcall LoadEmote
- 	ret
+ 	farjp LoadEmote
 
 SafeGetSprite:
 	push hl

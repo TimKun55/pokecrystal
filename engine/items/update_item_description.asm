@@ -10,8 +10,7 @@ UpdateItemDescription:
 	cp -1
 	ret z
 	decoord 1, 14
-	farcall PrintItemDescription
-	ret
+	farjp PrintItemDescription
 
 _MartPlaceInBagQuantity:
 	farcall UpdateItemDescription
@@ -70,6 +69,5 @@ _MartPlaceInBagQuantity:
 	ld [wMenuSelectionQuantity], a
 	and a
 
-	farcall PlaceItemInBagQuantity
-	ret
+	farjp PlaceItemInBagQuantity
 

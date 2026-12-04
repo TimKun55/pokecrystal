@@ -17,8 +17,7 @@ HiddenPowerDamage:
 	or SPECIAL
 	ld [hl], a
 
-	farcall BattleCommand_DamageStats
-	ret
+	farjp BattleCommand_DamageStats
 
 GetHiddenPowerType:
 ; Return the Hidden Power type in a and b from the three DVs at de.

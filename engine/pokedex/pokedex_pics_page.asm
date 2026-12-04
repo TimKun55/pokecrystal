@@ -63,8 +63,7 @@ Pokedex_StepFrontpicAnim:
 .finish
 	ld hl, wSummaryScreenFlags
 	res 5, [hl]
-	farcall HDMATransferTilemapToWRAMBank3
-	ret
+	farjp HDMATransferTilemapToWRAMBank3
 
 Pokedex_PlaceBackPic:
 	ld a, $1

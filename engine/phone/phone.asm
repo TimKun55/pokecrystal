@@ -144,8 +144,7 @@ CheckPhoneCall::
 	ret
 
 .timecheck
-	farcall CheckReceiveCallTimer
-	ret
+	farjp CheckReceiveCallTimer
 
 CheckPhoneContactTimeOfDay:
 	push hl
@@ -562,8 +561,7 @@ Phone_StartRinging:
 	call PlaySFX
 	call Phone_CallerTextbox
 	call UpdateSprites
-	farcall PhoneRing_CopyTilemapAtOnce
-	ret
+	farjp PhoneRing_CopyTilemapAtOnce
 
 HangUp_Wait20Frames:
 	jr Phone_Wait20Frames
@@ -571,8 +569,7 @@ HangUp_Wait20Frames:
 Phone_Wait20Frames:
 	ld c, 20
 	call DelayFrames
-	farcall PhoneRing_CopyTilemapAtOnce
-	ret
+	farjp PhoneRing_CopyTilemapAtOnce
 
 Phone_TextboxWithName:
 	push bc

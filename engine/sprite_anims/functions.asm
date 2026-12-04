@@ -135,20 +135,16 @@ SpriteAnimFunc_PartyMonSelected:
 	ret
 
 SpriteAnimFunc_NamingScreenCursor:
-	callfar NamingScreen_AnimateCursor
-	ret
+	farjp NamingScreen_AnimateCursor
 
 SpriteAnimFunc_MailCursor:
-	callfar ComposeMail_AnimateCursor
-	ret
+	farjp ComposeMail_AnimateCursor
 
 SpriteAnimFunc_GameFreakLogo:
-	callfar GameFreakLogoSpriteAnim
-	ret
+	farjp GameFreakLogoSpriteAnim
 
 SpriteAnimFunc_SlotsGolem:
-	callfar Slots_AnimateGolem
-	ret
+	farjp Slots_AnimateGolem
 
 SpriteAnimFunc_SlotsChansey:
 	callfar Slots_AnimateChansey
@@ -195,12 +191,10 @@ SpriteAnimFunc_SlotsChanseyEgg:
 	ret
 
 SpriteAnimFunc_PokegearArrow:
-	callfar AnimatePokegearModeIndicatorArrow
-	ret
+	farjp AnimatePokegearModeIndicatorArrow
 
 SpriteAnimFunc_MemoryGameCursor:
-	callfar MemoryGame_InterpretJoypad_AnimateCursor
-	ret
+	farjp MemoryGame_InterpretJoypad_AnimateCursor
 
 SpriteAnimFunc_TradePokeBall:
 	call AnimSeqs_AnonJumptable
@@ -345,8 +339,7 @@ SpriteAnimFunc_TradeTubeBulge:
 	ret
 
 SpriteAnimFunc_TrademonInTube:
-	callfar TradeAnim_AnimateTrademonInTube
-	ret
+	farjp TradeAnim_AnimateTrademonInTube
 
 SpriteAnimFunc_RevealNewMon:
 	ld hl, SPRITEANIMSTRUCT_VAR1
@@ -386,8 +379,7 @@ SpriteAnimFunc_RevealNewMon:
 	ret
 
 SpriteAnimFunc_RadioTuningKnob:
-	callfar AnimateTuningKnob
-	ret
+	farjp AnimateTuningKnob
 
 SpriteAnimFunc_CutLeaves:
 	ld hl, SPRITEANIMSTRUCT_VAR2
@@ -618,8 +610,7 @@ SpriteAnimFunc_IntroSuicuneAway:
 	ret
 
 SpriteAnimFunc_Celebi:
-	farcall UpdateCelebiPosition
-	ret
+	farjp UpdateCelebiPosition
 
 AnimSeqs_AnonJumptable:
 	ld hl, sp+0
@@ -829,17 +820,13 @@ SpriteAnimFunc_Surf_Nop:
 	ret
 
 SpriteAnimFunc_Surf_Pikachu:
-	farcall SurfingMinigameAnimatedObjectFn_Pikachu
-	ret
+	farjp SurfingMinigameAnimatedObjectFn_Pikachu
 
 SpriteAnimFunc_Surf_MoveBanner:
-	farcall SurfingMinigame_MoveBannerToCenter
-	ret
+	farjp SurfingMinigame_MoveBannerToCenter
 
 SpriteAnimFunc_Surf_FlippingPika:
-	farcall SurfingMinigameAnimatedObjectFn_FlippingPika
-	ret
+	farjp SurfingMinigameAnimatedObjectFn_FlippingPika
 
 SpriteAnimFunc_Surf_IntroPikachu:
-	farcall SurfingMinigameAnimatedObjectFn_IntroAnimationPikachu
-	ret
+	farjp SurfingMinigameAnimatedObjectFn_IntroAnimationPikachu

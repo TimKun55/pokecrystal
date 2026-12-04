@@ -2396,8 +2396,7 @@ SetUpBattlePartyMenu_Loop: ; switch to fullscreen menu?
 	farcall LoadPartyMenuGFX
 	farcall InitPartyMenuWithCancel
 	farcall InitPartyMenuBGPal7
-	farcall InitPartyMenuGFX
-	ret
+	farjp InitPartyMenuGFX
 
 JumpToPartyMenuAndPrintText:
 	farcall WritePartyMenuTilemap
@@ -2408,8 +2407,7 @@ JumpToPartyMenuAndPrintText:
 	ret
 
 SelectBattleMon:
-	farcall PartyMenuSelect
-	ret
+	farjp PartyMenuSelect
 
 BattleMenuPKMN_ReturnFromSummary_Forced:
 	call Battle_SummaryScreen
@@ -3631,8 +3629,7 @@ BattleCheckEnemyShininess:
 BattleCheckShininess:
 	ld b, h
 	ld c, l
-	callfar CheckShininess
-	ret
+	farjp CheckShininess
 
 GetPartyMonDVs:
 	ld hl, wBattleMonDVs
@@ -4336,8 +4333,7 @@ HandleStatBoostingHeldItems:
 	call GetItemName
 	ld hl, BattleText_UsersStringBuffer1Eaten
 	call StdBattleTextbox
-	callfar BattleCommand_StatUpMessage
-	ret
+	farjp BattleCommand_StatUpMessage
 
 .finish
 	pop bc
@@ -4894,8 +4890,7 @@ BattleMenuPKMN_Loop:
 	jp BattleMenu
 
 .GetMenu:
-	farcall BattleMonMenu
-	ret
+	farjp BattleMonMenu
 
 Battle_SummaryScreen:
 	call DisableLCD
@@ -6004,8 +5999,7 @@ CheckEnemyLockedIn:
 	ret
 
 LinkBattleSendReceiveAction:
-	farcall _LinkBattleSendReceiveAction
-	ret
+	farjp _LinkBattleSendReceiveAction
 
 LoadEnemyMon:
 ; Initialize enemy monster parameters
@@ -6545,8 +6539,7 @@ LoadEnemyMon:
 	ld b, a
 	ld a, [wCurForm]
 	ld c, a
-	farcall GeneratePersonality
-	ret
+	farjp GeneratePersonality
 
 ApplyLegendaryDVs::
 ; hl points at the last DV byte (wDVAndPersonalityBuffer + 2).
@@ -6991,12 +6984,10 @@ StatLevelMultipliers_Applied:
 INCLUDE "data/battle/stat_multipliers.asm"
 
 _LoadBattleFontsHPBar:
-	callfar LoadBattleFontsHPBar
-	ret
+	farjp LoadBattleFontsHPBar
 
 _LoadHPBar:
-	callfar LoadHPBar
-	ret
+	farjp LoadHPBar
 
 EmptyBattleTextbox:
 	ld hl, .empty
@@ -8473,8 +8464,7 @@ ExitBattle:
 	xor a
 	ld [wForceEvolution], a
 	predef EvolveAfterBattle
-	farcall GivePokerusAndConvertBerries
-	ret
+	farjp GivePokerusAndConvertBerries
 
 CleanUpBattleRAM:
 	call BattleEnd_HandleRoamMons
@@ -8550,8 +8540,7 @@ ShowLinkBattleParticipantsAfterEnd:
 	ld a, [wEnemyMonStatus]
 	ld [hl], a
 	call ClearTilemap
-	farcall _ShowLinkBattleParticipants
-	ret
+	farjp _ShowLinkBattleParticipants
 
 DisplayLinkBattleResult:
 	farcall DetermineLinkBattleResult
@@ -8777,8 +8766,7 @@ BattleEnd_HandleRoamMons:
 	ret nz
 
 .update_roam_mons
-	callfar UpdateRoamMons
-	ret
+	farjp UpdateRoamMons
 
 GetRoamMonMapGroup:
 	ld a, [wTempEnemyMonSpecies]

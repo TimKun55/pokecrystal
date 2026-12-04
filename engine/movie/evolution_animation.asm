@@ -261,8 +261,7 @@ EvolutionAnimation:
 	call GetPartyLocation
 	ld b, h
 	ld c, l
-	farcall CheckFaintedSlp
-	ret
+	farjp CheckFaintedSlp
 
 .PlayEvolvedSFX:
 	ld a, [wEvolutionCanceled]

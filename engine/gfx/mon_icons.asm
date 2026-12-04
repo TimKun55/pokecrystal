@@ -588,8 +588,7 @@ SetOWFlyMonColor:
 	add a
 	add a
 	ld e, a
-	farcall SetFirstOBJPalette
-	ret
+	farjp SetFirstOBJPalette
 
 
 HeldItemIcons:

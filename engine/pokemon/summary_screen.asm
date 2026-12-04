@@ -171,8 +171,7 @@ SummaryScreen_WaitAnim:
 .finish
 	ld hl, wSummaryScreenFlags
 	res 5, [hl]
-	farcall HDMATransferTilemapToWRAMBank3
-	ret
+	farjp HDMATransferTilemapToWRAMBank3
 
 SummaryScreen_SetJumptableIndex:
 	ld a, [wJumptableIndex]
@@ -1174,8 +1173,7 @@ LoadGreenPage:
 	ret z
 	ld [wCurSpecies], a
 	decoord 1, 15
-	farcall PrintItemDescription
-	ret
+	farjp PrintItemDescription
 
 .GetItemName:
 	ld de, .NoHeldItem

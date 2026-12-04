@@ -396,8 +396,7 @@ _TrainerBattleInfo:
 	call WaitBGMap
 	call GetMemCGBLayout
 	call SetDefaultBGPAndOBP
-	farcall GetWeatherImage
-	ret
+	farjp GetWeatherImage
 
 _BattleTypeChart:
 	; only do this during a battle
@@ -434,8 +433,7 @@ _BattleTypeChart:
 	call WaitBGMap2 ; transfer the attrmap as well as the tilemap
 	call GetMemCGBLayout
 	call SetDefaultBGPAndOBP
-	farcall GetWeatherImage
-	ret
+	farjp GetWeatherImage
 
 _2DMenuInterpretJoypad:
 	call GetMenuJoypad

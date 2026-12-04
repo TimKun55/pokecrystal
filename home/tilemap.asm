@@ -82,8 +82,7 @@ CopyTilemapAtOnce::
 	jr _CopyTilemapAtOnce
 
 CopyAttrmapAndTilemapToWRAMBank3: ; unreferenced
-	farcall HDMATransferAttrmapAndTilemapToWRAMBank3
-	ret
+	farjp HDMATransferAttrmapAndTilemapToWRAMBank3
 
 _CopyTilemapAtOnce:
 	ldh a, [hBGMapMode]

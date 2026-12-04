@@ -1423,8 +1423,7 @@ DrawPackGFX:
 	ret
 
 .female
-	farcall DrawKrisPackGFX
-	ret
+	farjp DrawKrisPackGFX
 
 PackGFXPointers:
 	dw PackGFX + (25 tiles) * 1 ; ITEM_POCKET

@@ -4,8 +4,7 @@ DEF NUM_ODD_EGG_SPECIES EQU 7
 DEF ODD_EGG_STRUCT_LENGTH EQU 1 + NUM_MOVES
 
 GiveOddEgg:
-	farcall _GiveOddEgg
-	ret
+	farjp _GiveOddEgg
 
 _GiveOddEgg:
 	; Figure out which egg to give.
@@ -147,8 +146,7 @@ _GiveOddEgg:
 	ld bc, MON_NAME_LENGTH
 	call CopyBytes
 
-	farcall AddOddEggToParty
-	ret
+	farjp AddOddEggToParty
 
 .Odd:
 	dname "Odd", MON_NAME_LENGTH + 1

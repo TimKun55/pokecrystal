@@ -284,8 +284,7 @@ ChooseMoveToForget:
 	farcall _LoadBattleFontsHPBar
 	call UpdateSprites
 	call SafeLoadTempTilemapToTilemap
-	farcall FinishBattleAnim ; battle colours, then a frame
-	ret
+	farjp FinishBattleAnim ; battle colours, then a frame
 
 .overworld
 ; Back to the party menu

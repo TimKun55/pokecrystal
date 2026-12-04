@@ -371,8 +371,7 @@ FadeOutMapMusic:
 	ret
 
 ApplyMapPalettes:
-	farcall _UpdateTimePals
-	ret
+	farjp _UpdateTimePals
 
 FadeMapMusicAndPalettes:
 	ld e, LOW(MUSIC_NONE)
@@ -381,8 +380,7 @@ FadeMapMusicAndPalettes:
 	ld a, [wMusicFadeID + 1]
 	ld a, $4
 	ld [wMusicFade], a
-	farcall FadeOutPalettes
-	ret
+	farjp FadeOutPalettes
 
 ForceMapMusic:
 	ld a, [wPlayerState]

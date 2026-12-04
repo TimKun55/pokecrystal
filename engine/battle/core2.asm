@@ -354,8 +354,7 @@ GetTrainerBackpicToDE:
 	jr z, .Ethan
 
 ; It's a girl.
-	farcall GetKrisBackpic
-	ret
+	farjp GetKrisBackpic
 
 .Ethan:
 ; It's a boy.

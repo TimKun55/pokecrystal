@@ -91,8 +91,7 @@ InitCrystalData:
 	ret
 
 Option:
-	farcall _Option
-	ret
+	farjp _Option
 
 NewGame:
 	xor a
@@ -116,8 +115,7 @@ NewGame:
 
 if DEF(_DEBUG)
 DebugRoom: ; unreferenced
-	farcall _DebugRoom
-	ret
+	farjp _DebugRoom
 endc
 
 ResetWRAM:
@@ -292,8 +290,7 @@ InitializeNPCNames:
 InitializeWorld:
 	call ShrinkPlayer
 	farcall SpawnPlayer
-	farcall _InitializeStartDay
-	ret
+	farjp _InitializeStartDay
 
 LoadOrRegenerateLuckyIDNumber:
 	ld a, BANK(sLuckyIDNumber)
@@ -1257,8 +1254,7 @@ StartTitleScreen:
 	dw ResetClock
 
 .TitleScreen:
-	farcall _TitleScreen
-	ret
+	farjp _TitleScreen
 
 RunTitleScreen:
 	ld a, [wJumptableIndex]
@@ -1337,8 +1333,7 @@ TitleScreenEntrance:
 	dec b
 	jr nz, .loop
 
-	farcall AnimateTitleCrystal
-	ret
+	farjp AnimateTitleCrystal
 
 .done
 ; Next scene

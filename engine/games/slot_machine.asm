@@ -575,8 +575,7 @@ ENDM
 	ret nz
 	ld a, TRUE
 	ld [wKeepSevenBiasChance], a ; 12.5% chance
-	callfar DoNextFrameForFirst16Sprites
-	ret
+	farjp DoNextFrameForFirst16Sprites
 
 Slots_AddTopCoverSprites:
 	depixel 2, 5

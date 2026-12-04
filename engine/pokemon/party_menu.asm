@@ -40,8 +40,7 @@ LoadPartyMenuGFX:
 	call LoadExpBarGFX
 	callfar InitPartyMenuPalettes
 	callfar ClearSpriteAnims2
-	callfar DeinitializeAllSprites
-	ret
+	farjp DeinitializeAllSprites
 
 WritePartyMenuTilemap:
 	ld hl, wOptions
@@ -599,8 +598,7 @@ InitPartyMenuGFX:
 	pop bc
 	dec c
 	jr nz, .loop
-	callfar PlaySpriteAnimations
-	ret
+	farjp PlaySpriteAnimations
 
 InitPartyMenuWithCancel:
 ; with cancel

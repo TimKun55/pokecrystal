@@ -90,8 +90,7 @@ endc
 
 if DEF(_DEBUG)
 MainMenu_DebugRoom:
-	farcall _DebugRoom
-	ret
+	farjp _DebugRoom
 endc
 
 MainMenu_GetWhichMenu:
@@ -235,13 +234,10 @@ ClearTilemapEtc:
 	ret
 
 MainMenu_NewGame:
-	farcall NewGame
-	ret
+	farjp NewGame
 
 MainMenu_Option:
-	farcall Option
-	ret
+	farjp Option
 
 MainMenu_Continue:
-	farcall Continue
-	ret
+	farjp Continue
