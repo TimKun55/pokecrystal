@@ -3,6 +3,11 @@
 	const PLAYERSHOUSE2F_DOLL_1
 	const PLAYERSHOUSE2F_DOLL_2
 	const PLAYERSHOUSE2F_BIG_DOLL
+if DEF(_DEBUG)
+	const PLAYERSHOUSE2F_TEST_MON_REGULAR
+	const PLAYERSHOUSE2F_TEST_MON_SHINY
+	const PLAYERSHOUSE2F_DEBUG_OPTIONS
+endc
 
 PlayersHouse2F_MapScripts:
 	def_scene_scripts
@@ -109,6 +114,107 @@ PlayersRadioText4:
 	line "#mon Channel…"
 	done
 
+if DEF(_DEBUG)
+RegularMonScript:
+	faceplayer
+	special HealParty
+	loadwildmon MAGIKARP, 10
+	startbattle
+	reloadmap
+	special HealParty
+	end
+
+ShinyMonScript:
+	faceplayer
+	special HealParty
+	loadwildmon MAGIKARP, 10
+	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
+	startbattle
+	reloadmap
+	special HealParty
+	end
+
+DebugOptions:
+	opentext
+	writetext DebugOptionsText
+	loadmenu .MenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .AllBadges
+	ifequal 2, .FillPokedex
+	ifequal 3, .ViewUnown
+	ifequal 4, .ViewAnimations
+	closetext
+	end
+
+.MenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 19, 11
+	dw .MenuData
+	db 1
+.MenuData:
+	db STATICMENU_CURSOR | STATICMENU_WRAP
+	db 4
+	db "All Badges@"
+	db "Complete #dex@"
+	db "View Unown@"
+	db "Move Animations@"
+
+.AllBadges:
+	setflag ENGINE_ZEPHYRBADGE
+	setflag ENGINE_HIVEBADGE
+	setflag ENGINE_PLAINBADGE
+	setflag ENGINE_FOGBADGE
+	setflag ENGINE_STORMBADGE
+	setflag ENGINE_MINERALBADGE
+	setflag ENGINE_GLACIERBADGE
+	setflag ENGINE_RISINGBADGE
+	setflag ENGINE_THUNDERBADGE
+	setflag ENGINE_MARSHBADGE
+	setflag ENGINE_CASCADEBADGE
+	setflag ENGINE_RAINBOWBADGE
+	setflag ENGINE_SOULBADGE
+	setflag ENGINE_BOULDERBADGE
+	setflag ENGINE_VOLCANOBADGE
+	setflag ENGINE_EARTHBADGE
+	closetext
+	end
+
+.FillPokedex:
+	special FillPokedex
+	closetext
+	end
+
+.ViewUnown:
+	special SetAllUnownCaught
+	closetext
+	special ViewUnown
+	end
+
+.ViewAnimations:
+	writetext DebugAnimationsText
+	yesorno
+	iffalse .Done
+	closetext
+	special SetDebugAnimationBattle
+	loadwildmon HOOTHOOT, 5
+	startbattle
+	reloadmap
+	end
+.Done:
+	closetext
+	end
+
+DebugOptionsText:
+	text "Debug options."
+	done
+
+DebugAnimationsText:
+	text "Play every move's"
+	line "animation?"
+	done
+endc
+
 PlayersHouse2F_MapEvents:
 
 	def_warp_events
@@ -127,3 +233,8 @@ PlayersHouse2F_MapEvents:
 	object_event  4,  4, SPRITE_DOLL_1, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PlayersHouseDoll1Script, EVENT_PLAYERS_HOUSE_2F_DOLL_1
 	object_event  5,  4, SPRITE_DOLL_2, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PlayersHouseDoll2Script, EVENT_PLAYERS_HOUSE_2F_DOLL_2
 	object_event  0,  1, SPRITE_BIG_DOLL, SPRITEMOVEDATA_BIGDOLL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PlayersHouseBigDollScript, EVENT_PLAYERS_HOUSE_2F_BIG_DOLL
+if DEF(_DEBUG)
+	object_event  3,  5, SPRITE_MAGIKARP, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RegularMonScript, -1
+	object_event  2,  5, SPRITE_MAGIKARP, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ShinyMonScript, -1
+	object_event  7,  5, SPRITE_BALL_BOOK_POKEDEX, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_TEAL, OBJECTTYPE_SCRIPT, 0, DebugOptions, -1
+endc
