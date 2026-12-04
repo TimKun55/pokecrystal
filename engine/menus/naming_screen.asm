@@ -173,7 +173,7 @@ NamingScreen:
 	hlcoord 5, 2
 	ld de, .BoxNameString
 	call PlaceString
-	jmp .StoreBoxIconParams
+	jr .StoreBoxIconParams
 
 .BoxNameString:
 	db "Box Name?@"
@@ -182,7 +182,7 @@ NamingScreen:
 	hlcoord 3, 2
 	ld de, .oTomodachi_no_namae_sutoringu
 	call PlaceString
-	jmp .StoreSpriteIconParams
+	jr .StoreSpriteIconParams
 
 .oTomodachi_no_namae_sutoringu
 	db "おともだち　の　なまえは？@"

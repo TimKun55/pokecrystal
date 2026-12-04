@@ -6,7 +6,7 @@ BattleTowerRoomMenu:
 BattleTowerBattle:
 	xor a ; FALSE
 	ld [wBattleTowerBattleEnded], a
-	jmp _BattleTowerBattle
+	jr _BattleTowerBattle
 
 InitBattleTowerChallengeRAM:
 	xor a
@@ -193,7 +193,7 @@ ReadBTTrainerParty:
 	jr nz, .otpartymon_loop
 	ld a, -1
 	ld [bc], a
-	jmp RecalcBattleTowerOTPartyStats
+	jr RecalcBattleTowerOTPartyStats
 
 RecalcBattleTowerOTPartyStats:
 ; Compact Battle Tower rows store no HP, battle stats or PP. Rebuild those

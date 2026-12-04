@@ -101,7 +101,7 @@ TrainerCard_Page1_LoadGFX:
 	call Request2bpp
 
 	call TrainerCard_Page1_PrintDexCaught_GameTime
-	jmp TrainerCard_IncrementJumptable
+	jr TrainerCard_IncrementJumptable
 
 TrainerCard_Page1_Joypad:
 	call TrainerCard_Page1_PrintGameTime
@@ -134,7 +134,7 @@ TrainerCard_Page2_LoadGFX:
 	call Request2bpp
 	ld hl, TrainerCard_JohtoBadgesOAM
 	call TrainerCard_Page2_3_InitObjectsAndStrings
-	jmp TrainerCard_IncrementJumptable
+	jr TrainerCard_IncrementJumptable
 
 TrainerCard_Page2_Joypad:
 	ld hl, TrainerCard_JohtoBadgesOAM
@@ -475,7 +475,7 @@ TrainerCard_InitBorder:
 
 	hlcoord 19, 8
 	ld de, .RightMiddle
-	jmp TrainerCardSetup_PlaceTilemapString
+	jr TrainerCardSetup_PlaceTilemapString
 
 
 .LeftMiddle:

@@ -964,7 +964,7 @@ ShowOTTrademonStats:
 	call TrademonStats_PrintOTName
 	ld de, wOTTrademonID
 	call TrademonStats_PrintTrademonID
-	jmp TrademonStats_WaitBGMap
+	jr TrademonStats_WaitBGMap
 
 TrademonStats_MonTemplate:
 	call FinishBGMapTransfer
@@ -997,7 +997,7 @@ TrademonStats_Egg:
 	hlcoord 4, 2
 	ld de, .EggData
 	call PlaceString
-	jmp TrademonStats_WaitBGMap
+	jr TrademonStats_WaitBGMap
 
 .EggData:
 	db   "EGG"
@@ -1189,7 +1189,7 @@ TradeAnim_AnimateTrademonInTube:
 	inc [hl]
 	ret
 .done_move_down
-	jmp .JumptableNext
+	jr .JumptableNext
 	;ld hl, SPRITEANIMSTRUCT_INDEX
 	;add hl, bc
 	;ld [hl], $0
@@ -1203,7 +1203,7 @@ TradeAnim_AnimateTrademonInTube:
 	inc [hl]
 	ret
 .done_move_right
-	jmp .JumptableNext
+	jr .JumptableNext
 
 .InitTimer:
 	call .JumptableNext

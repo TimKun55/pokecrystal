@@ -179,7 +179,7 @@ HandleMapTimeAndJoypad:
 HandleMapObjects:
 	farcall HandleNPCStep
 	farcall _HandlePlayerStep
-	jmp _CheckObjectEnteringVisibleRange
+	jr _CheckObjectEnteringVisibleRange
 
 HandleMapBackground:
 	farcall _UpdateSprites

@@ -923,7 +923,7 @@ Options_StartDescriptionPage:
 	ld [wOptionsMenuDescriptionDelay], a
 	ld a, OPTDESCSTATE_TYPING
 	ld [wOptionsMenuDescriptionState], a
-	jmp Options_RedrawTypingPage
+	jr Options_RedrawTypingPage
 
 .instant
 	jp Options_PlaceDescriptionText

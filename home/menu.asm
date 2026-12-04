@@ -24,11 +24,11 @@ Load2DMenuData::
 
 StaticMenuJoypad::
 	callfar _StaticMenuJoypad
-	jmp GetMenuJoypad
+	jr GetMenuJoypad
 
 ScrollingMenuJoypad::
 	callfar _ScrollingMenuJoypad
-	jmp GetMenuJoypad
+	jr GetMenuJoypad
 
 GetMenuJoypad::
 	push bc
@@ -85,7 +85,7 @@ RestoreTileBackup::
 	call MenuBoxCoord2Tile
 	call .copy
 	call MenuBoxCoord2Attr
-	jmp .copy
+	jr .copy
 
 .copy
 	call GetMenuBoxDims
@@ -324,7 +324,7 @@ Menu_DummyFunction:: ; unreferenced
 
 LoadMenuTextbox::
 	ld hl, .MenuHeader
-	jmp LoadMenuHeader
+	jr LoadMenuHeader
 
 .MenuHeader:
 	db MENU_BACKUP_TILES ; flags
@@ -338,7 +338,7 @@ MenuTextboxBackup::
 
 LoadStandardMenuHeader::
 	ld hl, .MenuHeader
-	jmp LoadMenuHeader
+	jr LoadMenuHeader
 
 .MenuHeader:
 	db MENU_BACKUP_TILES ; flags

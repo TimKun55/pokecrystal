@@ -158,7 +158,7 @@ GetMonSubmenuItems:
 	call AddMonMenuItem
 
 .ok2
-	jmp TerminateMonSubmenu
+	jr TerminateMonSubmenu
 
 .egg
 	ld a, MONMENUITEM_SUMMARY
@@ -167,7 +167,7 @@ GetMonSubmenuItems:
 	call AddMonMenuItem
 	ld a, MONMENUITEM_CANCEL
 	call AddMonMenuItem
-	jmp TerminateMonSubmenu
+	jr TerminateMonSubmenu
 
 IsFieldMove:
 	ld b, a

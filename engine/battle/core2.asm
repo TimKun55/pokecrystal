@@ -494,7 +494,7 @@ HandleFutureSight:
 CheckRedsPikachu:
 ;CheckBoostingAbilities:
 	call HandleRedsPikachuOffenses
-	jmp HandleRedsPikachuDefenses
+	jr HandleRedsPikachuDefenses
 
 HandleRedsPikachuOffenses:
 	; Only apply on enemy turn (Red's side)

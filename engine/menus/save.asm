@@ -32,7 +32,7 @@ SaveAfterLinkTrade:
 	call SaveBackupChecksum
 	farcall BackupPartyMonMail
 	farcall SaveRTC
-	jmp ResumeGameLogic
+	jr ResumeGameLogic
 
 Link_SaveGame:
 	call AskOverwriteSaveFile
@@ -330,7 +330,7 @@ HallOfFame_InitSaveIfNeeded:
 	ld a, [wSavedAtLeastOnce]
 	and a
 	ret nz
-	jmp ErasePreviousSave
+	jr ErasePreviousSave
 
 ValidateSave:
 	ld a, BANK(sCheckValue1) ; aka BANK(sCheckValue2)

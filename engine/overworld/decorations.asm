@@ -1140,7 +1140,7 @@ ToggleDecorationsVisibility:
 	ld de, EVENT_PLAYERS_HOUSE_2F_BIG_DOLL
 	ld hl, wVariableSprites + SPRITE_BIG_DOLL - SPRITE_VARS
 	ld a, [wDecoBigDoll]
-	jmp ToggleDecorationVisibility
+	jr ToggleDecorationVisibility
 
 ToggleDecorationVisibility:
 	and a

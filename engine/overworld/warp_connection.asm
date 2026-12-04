@@ -234,7 +234,7 @@ LoadMapTimeOfDay:
 	farcall UpdateTimeOfDayPal
 	call LoadOverworldTilemapAndAttrmapPals
 	call .ClearBGMap
-	jmp .PushAttrmap
+	jr .PushAttrmap
 
 .ClearBGMap:
 	ld a, HIGH(vTilemap0)

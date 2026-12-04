@@ -1943,7 +1943,7 @@ RemoveHP:
 	ld [hld], a
 	ld [hl], a
 .okay
-	jmp LoadCurHPIntoBuffer3
+	jr LoadCurHPIntoBuffer3
 
 IsMonFainted:
 	push de
@@ -2573,7 +2573,7 @@ SacredAshEffect:
 	ld a, [wItemEffectSucceeded]
 	cp $1
 	ret nz
-	jmp UseDisposableItem
+	jr UseDisposableItem
 
 NoEffect:
 	jp IsntTheTimeMessage

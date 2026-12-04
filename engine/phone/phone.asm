@@ -445,7 +445,7 @@ Script_SpecialElmCall: ; unreferenced
 
 RingTwice_StartCall:
 	call .Ring
-	jmp .Ring
+	jr .Ring
 
 .Ring:
 	call Phone_StartRinging
@@ -454,7 +454,7 @@ RingTwice_StartCall:
 	call Phone_Wait20Frames
 	call Phone_CallerTextbox
 	call Phone_Wait20Frames
-	jmp .CallerTextboxWithName
+	jr .CallerTextboxWithName
 
 .CallerTextboxWithName:
 	ld a, [wCurCaller]
@@ -469,7 +469,7 @@ PhoneCall::
 	ld a, d
 	ld [wPhoneCaller + 1], a
 	call .Ring
-	jmp .Ring
+	jr .Ring
 
 .Ring:
 	call Phone_StartRinging
@@ -478,7 +478,7 @@ PhoneCall::
 	call Phone_Wait20Frames
 	call Phone_CallerTextbox
 	call Phone_Wait20Frames
-	jmp .CallerTextboxWithName
+	jr .CallerTextboxWithName
 
 .CallerTextboxWithName:
 	call Phone_CallerTextbox
@@ -513,7 +513,7 @@ Phone_CallEnd:
 	call HangUp_BoopOn
 	call HangUp_Wait20Frames
 	call HangUp_BoopOff
-	jmp HangUp_Wait20Frames
+	jr HangUp_Wait20Frames
 
 HangUp_ShutDown: ; unreferenced
 	ld de, SFX_SHUT_DOWN_PC
@@ -566,7 +566,7 @@ Phone_TextboxWithName:
 	ld d, h
 	ld e, l
 	pop bc
-	jmp GetCallerClassAndName
+	jr GetCallerClassAndName
 
 Phone_CallerTextbox:
 	hlcoord 0, 0
@@ -579,7 +579,7 @@ GetCallerClassAndName:
 	ld l, e
 	ld a, b
 	call GetCallerTrainerClass
-	jmp GetCallerName
+	jr GetCallerName
 
 CheckCanDeletePhoneNumber:
 	ld a, c

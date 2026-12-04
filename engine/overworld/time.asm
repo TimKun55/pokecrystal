@@ -214,7 +214,7 @@ CheckUnusedTwoDayTimer:
 	call CalcDaysSince
 	call GetDaysSince
 	ld hl, wUnusedTwoDayTimer
-	jmp UpdateTimeRemaining
+	jr UpdateTimeRemaining
 
 RestartLuckyNumberCountdown:
 	call .GetDaysUntilNextFriday

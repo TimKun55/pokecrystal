@@ -66,7 +66,7 @@ DisplayDexMonMoves::
 	ld a, DEXENTRY_LVLUP
 	ld [wPokedexEntryType], a
 	call Pokedex_Calc_LvlMovesPtr
-	jmp Pokedex_Print_NextLvlMoves
+	jr Pokedex_Print_NextLvlMoves
 .EggMoves
 ; place category name
 	ld de, String_EGG_text

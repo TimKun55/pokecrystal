@@ -698,7 +698,7 @@ DebugColor_TMHMJoypad:
 	ld a, [hl]
 	and PAD_B
 	jr nz, .cancel
-	jmp .scroll
+	jr .scroll
 
 .cancel
 	ld a, DEBUGCOLORMAIN_INITSCREEN
@@ -743,7 +743,7 @@ DebugColor_TMHMJoypad:
 
 .done
 	ld [wDebugColorCurTMHM], a
-	jmp DebugColor_PrintTMHMMove
+	jr DebugColor_PrintTMHMMove
 
 DebugColor_PrintTMHMMove:
 	hlcoord 10, 11
@@ -958,7 +958,7 @@ DebugColor_PlaceCursor:
 	ld de, wDebugGreenChannel
 	call .placesprite
 	ld de, wDebugBlueChannel
-	jmp .placesprite
+	jr .placesprite
 
 .placesprite:
 	ld a, b

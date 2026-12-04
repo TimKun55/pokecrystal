@@ -236,7 +236,7 @@ Pack:
 	ld c, PACKSTATE_INITBERRYPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	jmp .ItemBallsKey_LoadSubmenu
+	jr .ItemBallsKey_LoadSubmenu
 	
 .InitBerryPocket:
 	ld a, BERRY_POCKET
@@ -262,7 +262,7 @@ Pack:
 	ld c, PACKSTATE_INITKEYITEMSPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	jmp .ItemBallsKey_LoadSubmenu
+	jr .ItemBallsKey_LoadSubmenu
 	
 .InitMedicinePocket:
 	ld a, MEDICINE_POCKET
@@ -288,7 +288,7 @@ Pack:
 	ld c, PACKSTATE_INITBALLSPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	jmp .ItemBallsKey_LoadSubmenu
+	jr .ItemBallsKey_LoadSubmenu
 
 .ItemBallsKey_LoadSubmenu:
 	farcall _CheckTossableItem
@@ -785,7 +785,7 @@ BattlePack:
 	ld c, PACKSTATE_INITBERRYPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	jmp ItemSubmenu
+	jr ItemSubmenu
 	
 .InitBerryPocket:
 	ld a, BERRY_POCKET
@@ -811,7 +811,7 @@ BattlePack:
 	ld c, PACKSTATE_INITKEYITEMSPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	jmp ItemSubmenu
+	jr ItemSubmenu
 
 .InitMedicinePocket:
 	ld a, MEDICINE_POCKET
@@ -837,7 +837,7 @@ BattlePack:
 	ld c, PACKSTATE_INITBALLSPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	jmp ItemSubmenu
+	jr ItemSubmenu
 
 ItemSubmenu:
 	farcall CheckItemContext

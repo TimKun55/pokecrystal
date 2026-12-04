@@ -26,7 +26,7 @@ ResetFlashIfOutOfCave::
 
 EventFlagAction::
 	ld hl, wEventFlags
-	jmp FlagAction
+	jr FlagAction
 
 FlagAction::
 ; Perform action b on bit de in flag array hl.

@@ -95,7 +95,7 @@ Function1040d4: ; unreferenced
 	ldh [rVDMA_DEST_LOW], a
 	ld a, $23
 	ldh [hDMATransfer], a
-	jmp WaitDMATransfer
+	jr WaitDMATransfer
 
 Function1040fb: ; unreferenced
 	ld hl, .Function
@@ -107,7 +107,7 @@ Function1040fb: ; unreferenced
 	ld a, BANK(w3_d800)
 	ldh [rWBK], a
 	ld hl, w3_d800
-	jmp HDMATransferToWRAMBank3
+	jr HDMATransferToWRAMBank3
 
 _HDMATransferTilemapAndAttrmap_Menu::
 	ld hl, .Function

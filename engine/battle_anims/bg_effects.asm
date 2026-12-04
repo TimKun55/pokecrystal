@@ -1109,7 +1109,7 @@ BattleBGEffect_DoubleTeam:
 	cp $10
 	jr nc, .next
 	inc [hl]
-	jmp .UpdateLYOverrides
+	jr .UpdateLYOverrides
 
 .three
 	ld hl, BG_EFFECT_STRUCT_PARAM
@@ -1118,7 +1118,7 @@ BattleBGEffect_DoubleTeam:
 	cp $ff
 	jr z, .next
 	dec [hl]
-	jmp .UpdateLYOverrides
+	jr .UpdateLYOverrides
 
 .next
 	jp BattleBGEffects_IncAnonJumptableIndex

@@ -6,7 +6,7 @@ _2DMenu_::
 	call Draw2DMenu
 	call UpdateSprites
 	call ApplyTilemap
-	jmp Get2DMenuSelection
+	jr Get2DMenuSelection
 
 _InterpretBattleMenu::
 	ld hl, CopyMenuData
@@ -40,7 +40,7 @@ Draw2DMenu:
 	xor a
 	ldh [hBGMapMode], a
 	call MenuBox
-	jmp Place2DMenuItemStrings
+	jr Place2DMenuItemStrings
 
 ; Computes wMenuCursorPosition from the 2D cursor and returns with carry set
 ; if the menu was quit instead of a selection being made.

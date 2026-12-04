@@ -126,7 +126,7 @@ LoadUsedSpritesGFX:
 	ld a, MAPCALLBACK_SPRITES
 	call RunMapCallback
 	call GetUsedSprites
-	jmp LoadMiscTiles
+	jr LoadMiscTiles
 
 LoadMiscTiles:
 	ld a, [wSpriteFlags]

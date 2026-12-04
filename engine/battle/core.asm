@@ -4643,7 +4643,7 @@ DrawEnemyHUD:
 
 UpdateEnemyHPPal:
 	ld hl, wEnemyHPPal
-	jmp UpdateHPPal
+	jr UpdateHPPal
 
 UpdateHPPal:
 	ld b, [hl]
@@ -4756,7 +4756,7 @@ BattleMenu_Pack:
 	call DoItemEffect
 
 .got_item
-	jmp .UseItem
+	jr .UseItem
 
 .didnt_use_item
 	call ClearPalettes
@@ -8430,7 +8430,7 @@ FillEnemyMovesFromMoveIndicesBuffer: ; unreferenced
 ExitBattle:
 	farcall UpdatePartyStats
 	call .HandleEndOfBattle
-	jmp CleanUpBattleRAM
+	jr CleanUpBattleRAM
 
 .HandleEndOfBattle:
 	ld a, [wLinkMode]
@@ -8871,7 +8871,7 @@ AddLastLinkBattleToLinkRecord:
 
 .done
 	call .StoreResult
-	jmp .FindOpponentAndAppendRecord
+	jr .FindOpponentAndAppendRecord
 
 .StoreResult:
 	ld a, [wBattleResult]
@@ -9087,7 +9087,7 @@ InitBattleDisplay:
 
 .InitBackPic:
 	farcall GetTrainerBackpic
-	jmp CopyBackpic
+	jr CopyBackpic
 
 CopyBackpic:
 ; Also load the backpic into vTiles0 for the OAM copy. Loading it from

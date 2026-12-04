@@ -198,11 +198,11 @@ MonSummaryInit:
 	ld hl, wSummaryScreenFlags
 	set 4, [hl]
 	ld h, 4
-	jmp SummaryScreen_SetJumptableIndex
+	jr SummaryScreen_SetJumptableIndex
 
 .egg
 	ld h, 1
-	jmp SummaryScreen_SetJumptableIndex
+	jr SummaryScreen_SetJumptableIndex
 
 EggSummaryInit:
 	call EggSummaryScreen
@@ -224,7 +224,7 @@ endc
 
 .quit
 	ld h, 7
-	jmp SummaryScreen_SetJumptableIndex
+	jr SummaryScreen_SetJumptableIndex
 
 if DEF(_DEBUG)
 .hatch
@@ -272,7 +272,11 @@ MonSummaryJoypad:
 	call SummaryScreen_GetJoypad
 	jr nc, .next
 	ld h, 0
+if DEF(_DEBUG)
 	jmp SummaryScreen_SetJumptableIndex
+else
+	jr SummaryScreen_SetJumptableIndex
+endc
 
 .next
 	and PAD_DOWN | PAD_UP | PAD_LEFT | PAD_RIGHT | PAD_A | PAD_B
@@ -499,7 +503,7 @@ SummaryScreen_InitUpperHalf:
 	ld [hl], a
 	
 .done_status
-	jmp SummaryScreen_PlacePageSwitchArrows
+	jr SummaryScreen_PlacePageSwitchArrows
 
 .PlaceHPBar:
 	ld hl, wTempMonHP
@@ -904,7 +908,7 @@ LoadPinkPage:
 	ld de, .ToStr
 	hlcoord 13, 17
 	call PlaceString
-	jmp .PrintNextLevel
+	jr .PrintNextLevel
 
 .NicknamePointers:
 	dw wPartyMonNicknames
@@ -1093,7 +1097,7 @@ LoadGreenPage:
 	call .GetItemName
 	hlcoord 1, 13
 	call PlaceString
-	jmp .PrintItemDescription
+	jr .PrintItemDescription
 
 .PlaceInfoPrompt:
 	ld hl, vTiles2 tile INFO_TILE_FIRST
@@ -1467,7 +1471,7 @@ SummaryScreen_PrintEVs:
 	ld de, wTempMonSpdEV
 	call PrintNum
 	hlcoord 18, 14
-	jmp .MaybeEVStar
+	jr .MaybeEVStar
 .MaybeEVStar
 	ld a, [de]
 	cp MAX_EV
@@ -1538,7 +1542,7 @@ SummaryScreen_PrintDVs:
 	call .PrintDV
 	ld a, [wTempMonDVs + 2]
 	hlcoord 15, 16
-	jmp .PrintDV
+	jr .PrintDV
 
 .PrintDV:
 ; a = packed DV byte; hl = tilemap destination
@@ -1548,7 +1552,7 @@ SummaryScreen_PrintDVs:
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2 ; bytes, digits
 	call PrintNum
 	; PrintNum leaves hl just past the two digits, where the star goes.
-	jmp .MaybeDVStar
+	jr .MaybeDVStar
 
 .MaybeDVStar
 	ld a, [wPokedexStatus]
@@ -1691,7 +1695,7 @@ SummaryScreen_PrintHiddenPower:
 
 	ld de, wStringBuffer1
 	ld c, HIDDEN_POWER_TYPE_TILE
-	jmp .PlaceGlyphs
+	jr .PlaceGlyphs
 
 .HiddenPowerDashesString:
 	db "-    -@"
@@ -1793,16 +1797,16 @@ SummaryScreen_placeCaughtLocation:
 	farcall GetLandmarkName
 	ld de, wStringBuffer1
 	hlcoord 0, 16
-	jmp SummaryScreen_CenterString
+	jr SummaryScreen_CenterString
 
 .was_gift:
 	ld de, .GiftString
 	hlcoord 0, 16
-	jmp SummaryScreen_CenterString
+	jr SummaryScreen_CenterString
 .unknown_location:
 	ld de, .MetUnknownMapString
 	hlcoord 0, 16
-	jmp SummaryScreen_CenterString
+	jr SummaryScreen_CenterString
 
 .MetUnknownMapString:
 	db "Via Trade@"
@@ -1824,7 +1828,7 @@ SummaryScreen_placeCaughtVerb:
 	ld de, .caughtString
 .print
 	hlcoord 0, 13
-	jmp SummaryScreen_CenterString
+	jr SummaryScreen_CenterString
 
 .tradedString:
 	db "- Traded -@"
@@ -1876,7 +1880,7 @@ SummaryScreen_placeCaughtTime:
 
 	; Level, after the space at x11.
 	ld c, 12
-	jmp .PrintLevelAtC
+	jr .PrintLevelAtC
 
 .PrintLevelAtC:
 ; Print the encounter level at column c on row 14.
@@ -1961,12 +1965,12 @@ SummaryScreen_PlaceFrontpic:
 	jr z, .unownegg
 	ld a, TRUE
 	ld [wBoxAlignment], a
-	jmp .get_animation
+	jr .get_animation
 
 .unownegg
 	xor a
 	ld [wBoxAlignment], a
-	jmp .get_animation
+	jr .get_animation
 
 .get_animation
 	ld a, [wCurPartySpecies]

@@ -211,7 +211,7 @@ CopyCoordsTileToLastCoordsTile:
 	ld hl, OBJECT_TILE_COLLISION
 	add hl, bc
 	ld a, [hl]
-	jmp UselessAndA
+	jr UselessAndA
 
 CopyLastCoordsToCoords:
 	ld hl, OBJECT_LAST_MAP_X
@@ -246,7 +246,7 @@ UpdateTallGrassFlags:
 	ld hl, OBJECT_LAST_TILE
 	add hl, bc
 	ld a, [hl]
-	jmp UselessAndA
+	jr UselessAndA
 
 SetTallGrassFlags:
 	call CheckSuperTallGrassTile
@@ -2314,7 +2314,7 @@ RespawnObject:
 	call GetObjectStruct
 	call DoesObjectHaveASprite
 	ret z
-	jmp UpdateRespawnedObjectFrozen
+	jr UpdateRespawnedObjectFrozen
 
 HideAllObjects:
 	xor a
@@ -2566,7 +2566,7 @@ RefreshPlayerSprite:
 	call TryResetPlayerAction
 	farcall CheckWarpFacingDown
 	call c, SpawnInFacingDown
-	jmp SpawnInCustomFacing
+	jr SpawnInCustomFacing
 
 TryResetPlayerAction:
 	ld hl, wPlayerSpriteSetupFlags
@@ -2610,7 +2610,7 @@ SetLeaderIfVisible:
 
 StopFollow::
 	call ResetLeader
-	jmp ResetFollower
+	jr ResetFollower
 
 ResetLeader:
 	ld a, -1
@@ -2848,7 +2848,7 @@ InitSprites:
 	ld c, PRIORITY_NORM
 	call .InitSpritesByPriority
 	ld c, PRIORITY_LOW
-	jmp .InitSpritesByPriority
+	jr .InitSpritesByPriority
 
 .DeterminePriorities:
 	xor a

@@ -133,7 +133,7 @@ RunBattleAnimScript:
 	bit BATTLEANIM_STOP_F, a
 	jr z, .playframe
 
-	jmp BattleAnim_ClearOAM
+	jr BattleAnim_ClearOAM
 
 BattleAnimClearHud:
 	call DelayFrame
@@ -246,7 +246,7 @@ endr
 RunBattleAnimCommand:
 	call .CheckTimer
 	ret nc
-	jmp .RunScript
+	jr .RunScript
 
 .CheckTimer:
 	ld a, [wBattleAnimDelay]
@@ -779,7 +779,7 @@ BattleAnimCmd_BattlerGFX_1Row:
 	ld a, 6 tiles ; Player pic height
 	ld [wBattleAnimGFXTempPicHeight], a
 	ld a, 6 ; Copy 6x1 tiles
-	jmp .LoadFeet
+	jr .LoadFeet
 
 .LoadFeet:
 	push af
@@ -832,7 +832,7 @@ BattleAnimCmd_BattlerGFX_2Row:
 	ld a, 6 tiles ; Player pic height
 	ld [wBattleAnimGFXTempPicHeight], a
 	ld a, 6 ; Copy 6x2 tiles
-	jmp .LoadHead
+	jr .LoadHead
 
 .LoadHead:
 	push af
@@ -1502,7 +1502,7 @@ BattleAnim_RestoreCustomPals:
 	jr .loop
 
 .done
-	jmp ClearBattleAnimCustomPals
+	jr ClearBattleAnimCustomPals
 
 BattleAnim_RevertPals:
 	call FinishBGMapTransfer

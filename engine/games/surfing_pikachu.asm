@@ -2158,7 +2158,7 @@ SurfingMinigame_DrawResultsScreen:
 	hlcoord 1, 9
 	lb de, $3c, $3d
 	ld a, $3f
-	jmp .placeRow
+	jr .placeRow
 
 .placeRow:
 	ld [hl], d
@@ -2951,7 +2951,7 @@ SurfingMinigame_PrintTitleHiScore:
 	ld a, [wSurfingMinigameHiScore + 1]
 	call SurfingMinigame_PrintBCDByte
 	ld a, [wSurfingMinigameHiScore]
-	jmp SurfingMinigame_PrintBCDByte
+	jr SurfingMinigame_PrintBCDByte
 
 ; a = BCD byte, hl = destination; writes two digit tiles and advances hl by 2
 SurfingMinigame_PrintBCDByte:

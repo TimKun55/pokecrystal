@@ -186,7 +186,7 @@ CheckBTRule_PartyCountEq3:
 
 CheckBTRule_PartySpeciesAreUnique:
 	ld hl, wPartyMon1Species
-	jmp CheckPartyValueIsUnique
+	jr CheckPartyValueIsUnique
 
 CheckPartyValueIsUnique:
 	ld de, wPartyCount
@@ -251,7 +251,7 @@ CheckPartyValueIsUnique:
 
 CheckBTRule_PartyItemsAreUnique:
 	ld hl, wPartyMon1Item
-	jmp CheckPartyValueIsUnique
+	jr CheckPartyValueIsUnique
 
 CheckBTRule_HasPartyAnEgg:
 	ld hl, wPartyCount

@@ -156,7 +156,7 @@ LoadMenuMonIcon:
 PartyMenu_InitAnimatedMonIcon:
 	call InitPartyMenuIcon
 	call .SpawnItemIcon
-	jmp SetPartyMonIconAnimSpeed
+	jr SetPartyMonIconAnimSpeed
 
 .SpawnItemIcon:
 	push bc
@@ -921,7 +921,7 @@ FlyMap_LoadMiniGFX::
 	ld a, [wUnownLetter]
 	ld [wCurIconForm], a
 .skip_form
-	jmp FlyMap_LoadSilhouetteGFX
+	jr FlyMap_LoadSilhouetteGFX
 
 FlyMap_LoadSilhouetteGFX:
 ; Loads the mask for wCurIcon (wCurIconForm for Unown) to vTiles0 tile $18.

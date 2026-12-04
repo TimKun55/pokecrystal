@@ -128,7 +128,7 @@ PlayMonCry2::
 	ld [wStereoPanningMask], a
 	ld [wCryTracks], a
 	pop af
-	jmp _PlayMonCry
+	jr _PlayMonCry
 
 _PlayMonCry::
 	push hl

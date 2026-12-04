@@ -269,7 +269,7 @@ Pokedex_InitMainScreen:
 	ld a, 7
 	ld [wDexListingHeight], a
 	call Pokedex_PrintListing
-	jmp Pokedex_IncrementDexPointer
+	jr Pokedex_IncrementDexPointer
 
 Pokedex_UpdateMainScreen:
 	ld hl, hJoyPressed
@@ -422,7 +422,7 @@ Pokedex_toggle_shininess_Entry:
 .shinyicon_set
 	ld [hl], ' '
 .done	
-	jmp Pokedex_toggle_shininess2
+	jr Pokedex_toggle_shininess2
 
 Pokedex_toggle_shininess_Pics:
 	call Pokedex_toggle_shininess1
@@ -443,7 +443,7 @@ Pokedex_toggle_shininess_Pics:
 	xor a
 	ldh [hObjectStructIndex], a
 	farcall Pokedex_ReapplyPicsMini
-	jmp Pokedex_toggle_shininess2
+	jr Pokedex_toggle_shininess2
 
 Pokedex_toggle_shininess1:
 ; toggle the current shininess setting
@@ -1392,7 +1392,7 @@ Pokedex_UpdateUnownMode:
 	ld a, [hl]
 	and PAD_A | PAD_B
 	jr nz, .a_b
-	jmp Pokedex_UnownModeHandleDPadInput
+	jr Pokedex_UnownModeHandleDPadInput
 
 .a_b
 	call Pokedex_BlackOutBG
@@ -2573,7 +2573,7 @@ Pokedex_OrderMonsByMode:
 	ld [hli], a
 	dec c
 	jr nz, .loopnew
-	jmp .FindLastSeen
+	jr .FindLastSeen
 
 .NationalMode:
 	ld de, NationalPokedexOrder
@@ -3007,7 +3007,7 @@ Pokedex_UpdateSearchResultsCursorOAM:
 	cp DEXMODE_NATIONAL
 	jp z, Pokedex_PutNationalModeCursorOAM
 	ld hl, .CursorOAM
-	jmp Pokedex_LoadCursorOAM
+	jr Pokedex_LoadCursorOAM
 
 .CursorOAM:
 	dbsprite  9,  3, -1,  3, $30, 7
@@ -3362,7 +3362,7 @@ Pokedex_LoadAllGFX:
 	ld de, vTiles0 tile 15
 	lb bc, BANK(vTiles0), 1 ; tile
 	call Get2bpp
-	jmp Pokedex_Enable_LCD
+	jr Pokedex_Enable_LCD
 
 Pokedex_Enable_LCD:
 	ld a, 6

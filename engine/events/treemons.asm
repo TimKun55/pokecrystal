@@ -160,7 +160,7 @@ GetTreeMon:
 	ld a, [hli]
 	cp -1
 	jr nz, .skip
-	jmp SelectTreeMon
+	jr SelectTreeMon
 
 GetRockMons:
 ; Return the address of TreeMon table a in hl.

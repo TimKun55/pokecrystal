@@ -278,7 +278,7 @@ IsObjectFacingSomeoneElse: ; unreferenced
 	ldh a, [hMapObjectIndex]
 	call GetObjectStruct
 	call .GetFacingCoords
-	jmp IsNPCAtCoord
+	jr IsNPCAtCoord
 
 .GetFacingCoords:
 	ld hl, OBJECT_MAP_X

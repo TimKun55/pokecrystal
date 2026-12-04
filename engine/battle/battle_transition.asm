@@ -91,7 +91,7 @@ DoBattleTransition:
 .LoadBattleTransitionTiles:
 	call LoadBattleTransitionGFX
 	hlbgcoord 0, 0
-	jmp InitBattleTransitionBGMap
+	jr InitBattleTransitionBGMap
 
 LoadBattleTransitionGFX::
 ; Load the tiles used in the Pokeball Graphic that fills the screen
@@ -346,7 +346,7 @@ StartTrainerBattle_SineWave:
 	ld a, [wBattleTransitionCounter]
 	cp $60
 	jr nc, .end
-	jmp .DoSineWave
+	jr .DoSineWave
 
 .end
 	ld a, BATTLETRANSITION_FINISH

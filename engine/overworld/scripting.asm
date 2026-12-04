@@ -896,7 +896,7 @@ Script_faceplayer:
 	ld e, a
 	ldh a, [hLastTalked]
 	ld d, a
-	jmp ApplyObjectFacing
+	jr ApplyObjectFacing
 
 Script_faceobject:
 	call GetScriptByte
@@ -922,7 +922,7 @@ Script_faceobject:
 	add a
 	ld e, a
 	ld d, c
-	jmp ApplyObjectFacing
+	jr ApplyObjectFacing
 
 Script_turnobject:
 	call GetScriptByte
@@ -936,7 +936,7 @@ Script_turnobject:
 	add a
 	add a
 	ld e, a
-	jmp ApplyObjectFacing
+	jr ApplyObjectFacing
 
 ApplyObjectFacing:
 	ld a, d
@@ -999,7 +999,7 @@ Script_appear:
 	call UnmaskCopyMapObjectStruct
 	ldh a, [hMapObjectIndex]
 	ld b, 0 ; clear
-	jmp ApplyEventActionAppearDisappear
+	jr ApplyEventActionAppearDisappear
 
 Script_disappear:
 	call GetScriptByte
@@ -2009,7 +2009,7 @@ Script_setflag:
 	call GetScriptByte
 	ld d, a
 	ld b, SET_FLAG
-	jmp _EngineFlagAction
+	jr _EngineFlagAction
 
 Script_clearflag:
 	call GetScriptByte
@@ -2017,7 +2017,7 @@ Script_clearflag:
 	call GetScriptByte
 	ld d, a
 	ld b, RESET_FLAG
-	jmp _EngineFlagAction
+	jr _EngineFlagAction
 
 Script_checkflag:
 	call GetScriptByte

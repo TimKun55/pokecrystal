@@ -396,7 +396,7 @@ Pokegear_FinishTilemap:
 	call nz, .PlaceRadioIcon
 	hlcoord 0, 0
 	ld a, $56
-	jmp .PlacePokegearCardIcon
+	jr .PlacePokegearCardIcon
 
 .PlaceMapIcon:
 	hlcoord 2, 0
@@ -740,7 +740,7 @@ PokegearMap_ContinueMap:
 	ld a, [hl]
 	and PAD_LEFT
 	jr nz, .left
-	jmp .DPad
+	jr .DPad
 
 .right
 	ld a, [wPokegearFlags]
@@ -809,7 +809,7 @@ PokegearMap_ContinueMap:
 	ld a, [wPokegearMapCursorObjectPointer + 1]
 	ld b, a
 	ld a, [wPokegearMapCursorLandmark]
-	jmp PokegearMap_UpdateCursorPosition
+	jr PokegearMap_UpdateCursorPosition
 
 PokegearMap_InitPlayerIcon:
 	push af
@@ -1216,7 +1216,7 @@ PokegearPhone_UpdateDisplayList:
 	ld [wPokegearPhoneDisplayPosition], a
 	cp PHONE_DISPLAY_HEIGHT
 	jr c, .loop
-	jmp PokegearPhone_UpdateCursor
+	jr PokegearPhone_UpdateCursor
 
 PokegearPhone_DeletePhoneNumber:
 	ld hl, wPhoneList
@@ -1450,7 +1450,7 @@ Pokegear_SwitchPage:
 	ld [wJumptableIndex], a
 	ld a, b
 	ld [wPokegearCard], a
-	jmp DeleteSpriteAnimStruct2ToEnd
+	jr DeleteSpriteAnimStruct2ToEnd
 
 ExitPokegearRadio_HandleMusic:
 	ld a, [wPokegearRadioMusicPlaying]
@@ -2587,7 +2587,7 @@ Pokedex_GetArea:
 	ld a, SCREEN_HEIGHT_PX
 	ldh [hWY], a
 	xor a ; JOHTO_REGION
-	jmp .GetAndPlaceNest
+	jr .GetAndPlaceNest
 
 .right
 ; only reveal Kanto map if beaten league: disabled
@@ -2601,7 +2601,7 @@ Pokedex_GetArea:
 	xor a
 	ldh [hWY], a
 	ld a, KANTO_REGION
-	jmp .GetAndPlaceNest
+	jr .GetAndPlaceNest
 
 .BlinkNestIcons:
 	ldh a, [hVBlankCounter]

@@ -1038,7 +1038,7 @@ BattleCommand_DoTurn:
 
 .mimic
 	ld hl, wWildMonPP
-	jmp .consume_pp
+	jr .consume_pp
 
 .out_of_pp
 	call BattleCommand_MoveDelay
