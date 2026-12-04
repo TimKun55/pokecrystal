@@ -396,10 +396,7 @@ ForceMapMusic:
 	ret
 
 DecompressMetatiles:
-; Decompress the current tileset's metatile and attribute tables into WRAM,
-; so _LoadOverworldTilemap can draw the screen directly from them.
-; Skipped when the tileset did not change (e.g. most connection crossings),
-; so crossing a map border while walking stays hitch-free.
+; Copy this tileset's tables into WRAM once, so the screen can be drawn from them.
 	ldh a, [hDecompressedTileset]
 	ld hl, wMapTileset
 	cp [hl]
@@ -410,25 +407,24 @@ DecompressMetatiles:
 	ld hl, wTilesetBlocksBank
 	ld c, BANK(wDecompressedMetatiles)
 	ld de, wDecompressedMetatiles
-	call .Decompress
+	call .Load
 
 	ld hl, wTilesetAttributesBank
 	ld c, BANK(wDecompressedAttributes)
 	ld de, wDecompressedAttributes
 
-.Decompress:
+.Load:
 	ld a, [hli]
 	ld b, a
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld a, [rSVBK]
+	ldh a, [rSVBK]
 	push af
 	ld a, c
-	ld [rSVBK], a
+	ldh [rSVBK], a
 	ld a, b
-	ld bc, $1000
-	call FarDecompress
+	call FarCopyTable
 	pop af
-	ld [rSVBK], a
+	ldh [rSVBK], a
 	ret
