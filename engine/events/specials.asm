@@ -512,22 +512,6 @@ RespawnRoamingSuicune:
 	ret
 
 if DEF(_DEBUG)
-SetAllUnownCaught:
-	ld a, UNOWN_A
-	ld [wFirstUnownSeen], a
-	ld hl, wUnownDex
-	ld b, NUM_UNOWN
-	ld a, UNOWN_A
-.loop
-	ld [hli], a
-	inc a
-	dec b
-	jr nz, .loop
-	ld hl, wStatusFlags
-	set STATUSFLAGS_POKEDEX_F, [hl]
-	set STATUSFLAGS_UNOWN_DEX_F, [hl]
-	ret
-
 FillPokedex:
 	ld hl, wStatusFlags
 	set STATUSFLAGS_POKEDEX_F, [hl]
@@ -546,6 +530,4 @@ FillPokedex:
 	ld [wScriptVar], a
 	jr .loop
 
-ViewUnown:
-	farjp Pokedex
 endc

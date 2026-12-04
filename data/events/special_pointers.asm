@@ -156,8 +156,6 @@ SpecialsPointers::
 	add_special FadeInPalettes_EnableDynNoApply
 
 if DEF(_DEBUG)
-	add_special SetAllUnownCaught
 	add_special FillPokedex
-	add_special ViewUnown
 	add_special SetDebugAnimationBattle
 endc

@@ -145,22 +145,20 @@ DebugOptions:
 	closewindow
 	ifequal 1, .AllBadges
 	ifequal 2, .FillPokedex
-	ifequal 3, .ViewUnown
-	ifequal 4, .ViewAnimations
+	ifequal 3, .ViewAnimations
 	closetext
 	end
 
 .MenuHeader:
 	db MENU_BACKUP_TILES
-	menu_coords 0, 0, 19, 11
+	menu_coords 0, 0, 19, 9
 	dw .MenuData
 	db 1
 .MenuData:
 	db STATICMENU_CURSOR | STATICMENU_WRAP
-	db 4
+	db 3
 	db "All Badges@"
 	db "Complete #dex@"
-	db "View Unown@"
 	db "Move Animations@"
 
 .AllBadges:
@@ -186,12 +184,6 @@ DebugOptions:
 .FillPokedex:
 	special FillPokedex
 	closetext
-	end
-
-.ViewUnown:
-	special SetAllUnownCaught
-	closetext
-	special ViewUnown
 	end
 
 .ViewAnimations:
