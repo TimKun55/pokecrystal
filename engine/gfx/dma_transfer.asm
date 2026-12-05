@@ -16,8 +16,7 @@ HDMATransferAttrmapAndTilemapToWRAMBank3::
 	ld a, $1
 	ldh [rVBK], a
 	ld hl, wScratchAttrmap
-	call HDMATransferToWRAMBank3
-	ret
+	jmp HDMATransferToWRAMBank3
 
 HDMATransferTilemapToWRAMBank3::
 	ld hl, .Function
@@ -30,8 +29,7 @@ HDMATransferTilemapToWRAMBank3::
 	ld a, $0
 	ldh [rVBK], a
 	ld hl, wScratchTilemap
-	call HDMATransferToWRAMBank3
-	ret
+	jmp HDMATransferToWRAMBank3
 
 HDMATransferAttrmapToWRAMBank3:
 	ld hl, .Function
@@ -44,8 +42,7 @@ HDMATransferAttrmapToWRAMBank3:
 	ld a, $1
 	ldh [rVBK], a
 	ld hl, wScratchAttrmap
-	call HDMATransferToWRAMBank3
-	ret
+	jmp HDMATransferToWRAMBank3
 
 HDMATransferTilemapAndAttrmap_Overworld::
 	ld hl, .Function
@@ -98,8 +95,7 @@ Function1040d4: ; unreferenced
 	ldh [rVDMA_DEST_LOW], a
 	ld a, $23
 	ldh [hDMATransfer], a
-	call WaitDMATransfer
-	ret
+	jr WaitDMATransfer
 
 Function1040fb: ; unreferenced
 	ld hl, .Function
@@ -111,8 +107,7 @@ Function1040fb: ; unreferenced
 	ld a, BANK(w3_d800)
 	ldh [rWBK], a
 	ld hl, w3_d800
-	call HDMATransferToWRAMBank3
-	ret
+	jr HDMATransferToWRAMBank3
 
 _HDMATransferTilemapAndAttrmap_Menu::
 	ld hl, .Function

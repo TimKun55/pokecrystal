@@ -62,7 +62,7 @@ ApplyTilemap::
 	bit 7, [hl]
 	pop hl
 	jr z, .regular_cgb
-	newfarjp BillsPC_ApplyTilemap
+	farjp BillsPC_ApplyTilemap
 
 .regular_cgb
 	ld a, 1
@@ -82,8 +82,7 @@ CopyTilemapAtOnce::
 	jr _CopyTilemapAtOnce
 
 CopyAttrmapAndTilemapToWRAMBank3: ; unreferenced
-	farcall HDMATransferAttrmapAndTilemapToWRAMBank3
-	ret
+	farjp HDMATransferAttrmapAndTilemapToWRAMBank3
 
 _CopyTilemapAtOnce:
 	ldh a, [hBGMapMode]

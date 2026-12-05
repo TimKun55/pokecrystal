@@ -333,8 +333,7 @@ LoadBattleTowerInsidePalette:
 	ld de, wBGPals1
 	ld hl, BattleTowerInsidePalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 BattleTowerInsidePalette:
 INCLUDE "gfx/tilesets/battle_tower_inside.pal"
@@ -344,8 +343,7 @@ LoadIcePathPalette:
 	ld de, wBGPals1
 	ld hl, IcePathPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 IcePathPalette:
 INCLUDE "gfx/tilesets/ice_path.pal"
@@ -355,8 +353,7 @@ LoadRadioTowerPalette:
 	ld de, wBGPals1
 	ld hl, RadioTowerPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 RadioTowerPalette:
 INCLUDE "gfx/tilesets/radio_tower.pal"
@@ -366,8 +363,7 @@ LoadMansionPalette:
 	ld de, wBGPals1
 	ld hl, MansionPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 MansionPalette:
 INCLUDE "gfx/tilesets/mansion.pal"
@@ -377,8 +373,7 @@ LoadPokeCenterPalette:
 	ld de, wBGPals1
 	ld hl, PokeCenterPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 PokeCenterPalette:
 INCLUDE "gfx/tilesets/pokecenter.pal"
@@ -388,8 +383,7 @@ LoadMartPalette:
 	ld de, wBGPals1
 	ld hl, MartPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 MartPalette:
 INCLUDE "gfx/tilesets/mart.pal"
@@ -399,8 +393,7 @@ LoadRuinsOfAlphPalette:
 	ld de, wBGPals1
 	ld hl, RuinsOfAlphPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 RuinsOfAlphPalette:
 INCLUDE "gfx/tilesets/ruins_of_alph.pal"
@@ -410,8 +403,7 @@ LoadMuseumPalette:
 	ld de, wBGPals1
 	ld hl, MuseumPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 MuseumPalette:
 INCLUDE "gfx/tilesets/museum.pal"
@@ -421,8 +413,7 @@ LoadGymPalette:
 	ld de, wBGPals1
 	ld hl, GymPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 GymPalette:
 INCLUDE "gfx/tilesets/gym_palette.pal"	
@@ -432,8 +423,7 @@ LoadTowerPalette:
 	ld de, wBGPals1
 	ld hl, TowerPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 TowerPalette:
 INCLUDE "gfx/tilesets/tower_palette.pal"	
@@ -443,8 +433,7 @@ LoadFarawayPalette:
 	ld de, wBGPals1
 	ld hl, FarawayPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 FarawayPalette:
 INCLUDE "gfx/tilesets/faraway_palette.pal"
@@ -454,8 +443,7 @@ LoadCaveVolcanoPalette:
 	ld de, wBGPals1
 	ld hl, CaveVolcanoPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 CaveVolcanoPalette:
 INCLUDE "gfx/tilesets/cavevolcano_palette.pal"
@@ -465,8 +453,7 @@ LoadForestPalette:
 	ld de, wBGPals1
 	ld hl, ForestPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 ForestPalette:
 INCLUDE "gfx/tilesets/forest_palette.pal"
@@ -476,8 +463,7 @@ LoadCharcoalKilnPalette:
 	ld de, wBGPals1
 	ld hl, CharcoalKilnPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 CharcoalKilnPalette:
 INCLUDE "gfx/tilesets/charcoalkiln_palette.pal"
@@ -487,8 +473,7 @@ LoadViridianGymPalette:
 	ld de, wBGPals1
 	ld hl, ViridianGymPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 ViridianGymPalette:
 INCLUDE "gfx/tilesets/viridian_gym_palette.pal"
@@ -498,8 +483,7 @@ LoadCianwoodGymPalette:
 	ld de, wBGPals1
 	ld hl, CianwoodGymPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 CianwoodGymPalette:
 INCLUDE "gfx/tilesets/cianwood_gym_palette.pal"
@@ -509,8 +493,7 @@ LoadOlivineVioletGymPalette:
 	ld de, wBGPals1
 	ld hl, OlivineVioletGymPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 OlivineVioletGymPalette:
 INCLUDE "gfx/tilesets/olivine_violet_gym_palette.pal"
@@ -520,8 +503,7 @@ LoadMahoganyGymPalette:
 	ld de, wBGPals1
 	ld hl, MahoganyGymPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 MahoganyGymPalette:
 INCLUDE "gfx/tilesets/mahogany_gym_palette.pal"
@@ -531,8 +513,7 @@ LoadBlackthornGymPalette:
 	ld de, wBGPals1
 	ld hl, BlackthornGymPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 BlackthornGymPalette:
 INCLUDE "gfx/tilesets/blackthorn_gym_palette.pal"
@@ -542,8 +523,7 @@ LoadEcruteakGymPalette:
 	ld de, wBGPals1
 	ld hl, EcruteakGymPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 EcruteakGymPalette:
 INCLUDE "gfx/tilesets/ecruteak_gym_palette.pal"
@@ -553,8 +533,7 @@ LoadSaffronGymPalette:
 	ld de, wBGPals1
 	ld hl, SaffronGymPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 SaffronGymPalette:
 INCLUDE "gfx/tilesets/saffron_gym_palette.pal"
@@ -564,8 +543,7 @@ LoadSilphCoPalette:
 	ld de, wBGPals1
 	ld hl, SilphCoPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 SilphCoPalette:
 INCLUDE "gfx/tilesets/silph_co_palette.pal"
@@ -575,8 +553,7 @@ LoadCeruleanGymPalette:
 	ld de, wBGPals1
 	ld hl, CeruleanGymPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 CeruleanGymPalette:
 INCLUDE "gfx/tilesets/cerulean_gym_palette.pal"
@@ -586,8 +563,7 @@ LoadEliteFourPalette:
 	ld de, wBGPals1
 	ld hl, EliteFourPalette
 	ld bc, 8 palettes
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 	
 EliteFourPalette:
 INCLUDE "gfx/tilesets/elite_four_palette.pal"

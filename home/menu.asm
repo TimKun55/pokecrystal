@@ -24,13 +24,11 @@ Load2DMenuData::
 
 StaticMenuJoypad::
 	callfar _StaticMenuJoypad
-	call GetMenuJoypad
-	ret
+	jr GetMenuJoypad
 
 ScrollingMenuJoypad::
 	callfar _ScrollingMenuJoypad
-	call GetMenuJoypad
-	ret
+	jr GetMenuJoypad
 
 GetMenuJoypad::
 	push bc
@@ -64,8 +62,7 @@ HideCursor::
 	ret
 
 PushWindow::
-	callfar _PushWindow
-	ret
+	farjp _PushWindow
 
 ExitMenu::
 	push af
@@ -74,8 +71,7 @@ ExitMenu::
 	ret
 
 InitVerticalMenuCursor::
-	callfar _InitVerticalMenuCursor
-	ret
+	farjp _InitVerticalMenuCursor
 
 CloseWindow::
 	push af
@@ -89,8 +85,7 @@ RestoreTileBackup::
 	call MenuBoxCoord2Tile
 	call .copy
 	call MenuBoxCoord2Attr
-	call .copy
-	ret
+	jr .copy
 
 .copy
 	call GetMenuBoxDims
@@ -237,16 +232,14 @@ ClearMenuBoxInterior::
 	call GetMenuBoxDims
 	dec b
 	dec c
-	call ClearBox
-	ret
+	jmp ClearBox
 
 ClearWholeMenuBox::
 	call MenuBoxCoord2Tile
 	call GetMenuBoxDims
 	inc c
 	inc b
-	call ClearBox
-	ret
+	jmp ClearBox
 
 MenuBoxCoord2Tile::
 	ld a, [wMenuBorderLeftCoord]
@@ -306,8 +299,7 @@ Coord2Attr:: ; unreferenced
 
 LoadMenuHeader::
 	call CopyMenuHeader
-	call PushWindow
-	ret
+	jmp PushWindow
 
 CopyMenuHeader::
 	ld de, wMenuHeader
@@ -332,8 +324,7 @@ Menu_DummyFunction:: ; unreferenced
 
 LoadMenuTextbox::
 	ld hl, .MenuHeader
-	call LoadMenuHeader
-	ret
+	jr LoadMenuHeader
 
 .MenuHeader:
 	db MENU_BACKUP_TILES ; flags
@@ -343,13 +334,11 @@ LoadMenuTextbox::
 
 MenuTextboxBackup::
 	call MenuTextbox
-	call CloseWindow
-	ret
+	jmp CloseWindow
 
 LoadStandardMenuHeader::
 	ld hl, .MenuHeader
-	call LoadMenuHeader
-	ret
+	jr LoadMenuHeader
 
 .MenuHeader:
 	db MENU_BACKUP_TILES ; flags
@@ -358,8 +347,7 @@ LoadStandardMenuHeader::
 	db 1 ; default option
 
 Call_ExitMenu::
-	call ExitMenu
-	ret
+	jmp ExitMenu
 
 VerticalMenu::
 	xor a
@@ -422,7 +410,7 @@ PlaceGenericTwoOptionBox:: ; unreferenced
 	jr InterpretTwoOptionMenu
 
 NoYesBox::
-	newfarjp _NoYesBox
+	farjp _NoYesBox
 
 _YesNoBox::
 ; Return nc (yes) or c (no).
@@ -483,8 +471,7 @@ YesNoMenuHeader::
 
 OffsetMenuHeader::
 	call _OffsetMenuHeader
-	call PushWindow
-	ret
+	jmp PushWindow
 
 _OffsetMenuHeader::
 	push de
@@ -516,8 +503,7 @@ DoNthMenu::
 	call InitMenuCursorAndButtonPermissions
 	call GetStaticMenuJoypad
 	call GetMenuJoypad
-	call MenuClickSound
-	ret
+	jmp MenuClickSound
 
 SetUpMenu::
 	call DrawVariableLengthMenuBox
@@ -531,8 +517,7 @@ DrawVariableLengthMenuBox::
 	call CopyMenuData
 	call GetMenuIndexSet
 	call AutomaticGetMenuBottomCoord
-	call MenuBox
-	ret
+	jmp MenuBox
 
 MenuWriteText::
 	xor a
@@ -706,8 +691,7 @@ PlaceMenuStrings::
 	ld d, h
 	ld e, l
 	pop hl
-	call PlaceString
-	ret
+	jmp PlaceString
 
 PlaceNthMenuStrings::
 	push de
@@ -719,8 +703,7 @@ PlaceNthMenuStrings::
 	ld d, [hl]
 	ld e, a
 	pop hl
-	call PlaceString
-	ret
+	jmp PlaceString
 
 MenuJumptable::
 	ld a, [wMenuSelection]
@@ -777,8 +760,7 @@ ClearWindowData::
 	assert wMenuMetadataEnd - wMenuMetadata == wMenuDataEnd - wMenuData
 	assert wMenuMetadataEnd - wMenuMetadata == wMoreMenuDataEnd - wMoreMenuData
 	xor a
-	call ByteFill
-	ret
+	jmp ByteFill
 
 MenuClickSound::
 	push af
@@ -802,8 +784,7 @@ PlayClickSFX::
 MenuTextboxWaitButton::
 	call MenuTextbox
 	call WaitButton
-	call ExitMenu
-	ret
+	jmp ExitMenu
 
 Place2DMenuItemName::
 	ldh [hTempBank], a

@@ -10,8 +10,7 @@ RunMapSetupScript::
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	call ReadMapSetupScript
-	ret
+	jmp ReadMapSetupScript
 
 INCLUDE "data/maps/setup_scripts.asm"
 
@@ -86,7 +85,7 @@ LoadMapObjects:
 	; Map callbacks can override the default weather.
 	newfarcall SetCurrentWeather
 	newfarcall SelectWeatherObjPalette
-	newfarjp LoadWeatherGraphics
+	farjp LoadWeatherGraphics
 
 ; Conditional weighted pools live in the weather bank.
 
@@ -304,8 +303,7 @@ CheckUpdatePlayerSprite:
 	ret
 
 .ok
-	call UpdatePlayerSprite
-	ret
+	jmp UpdatePlayerSprite
 
 .CheckForcedBiking:
 	and a
@@ -367,12 +365,10 @@ CheckUpdatePlayerSprite:
 
 FadeOutMapMusic:
 	ld a, 6
-	call SkipMusic
-	ret
+	jmp SkipMusic
 
 ApplyMapPalettes:
-	farcall _UpdateTimePals
-	ret
+	farjp _UpdateTimePals
 
 FadeMapMusicAndPalettes:
 	ld e, LOW(MUSIC_NONE)
@@ -381,8 +377,7 @@ FadeMapMusicAndPalettes:
 	ld a, [wMusicFadeID + 1]
 	ld a, $4
 	ld [wMusicFade], a
-	farcall FadeOutPalettes
-	ret
+	farjp FadeOutPalettes
 
 ForceMapMusic:
 	ld a, [wPlayerState]
@@ -392,5 +387,38 @@ ForceMapMusic:
 	ld a, $88
 	ld [wMusicFade], a
 .notbiking
-	call TryRestartMapMusic
+	jmp TryRestartMapMusic
+
+DecompressMetatiles:
+; Copy this tileset's tables into WRAM once, so the screen can be drawn from them.
+	ldh a, [hDecompressedTileset]
+	ld hl, wMapTileset
+	cp [hl]
+	ret z
+	ld a, [hl]
+	ldh [hDecompressedTileset], a
+
+	ld hl, wTilesetBlocksBank
+	ld c, BANK(wDecompressedMetatiles)
+	ld de, wDecompressedMetatiles
+	call .Load
+
+	ld hl, wTilesetAttributesBank
+	ld c, BANK(wDecompressedAttributes)
+	ld de, wDecompressedAttributes
+
+.Load:
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ldh a, [rSVBK]
+	push af
+	ld a, c
+	ldh [rSVBK], a
+	ld a, b
+	call FarCopyTable
+	pop af
+	ldh [rSVBK], a
 	ret

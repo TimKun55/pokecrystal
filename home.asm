@@ -3,7 +3,7 @@ NULL::
 
 INCLUDE "home/header.asm"
 
-SECTION "Home", ROM0
+SECTION FRAGMENT "Home", ROM0
 
 INCLUDE "home/init.asm"
 INCLUDE "home/vblank.asm"
@@ -34,7 +34,13 @@ INCLUDE "home/string.asm"
 INCLUDE "home/region.asm"
 INCLUDE "home/item.asm"
 INCLUDE "home/random.asm"
+if DEF(_DEBUG)
+SECTION "Debug SRAM", ROM0
+endc
 INCLUDE "home/sram.asm"
+if DEF(_DEBUG)
+SECTION FRAGMENT "Home", ROM0
+endc
 INCLUDE "home/call_regs.asm"
 INCLUDE "home/double_speed.asm"
 INCLUDE "home/clear_sprites.asm"

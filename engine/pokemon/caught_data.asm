@@ -204,12 +204,12 @@ SetBoxMonCaughtData:
 	ld hl, wBufferMonCaughtBall
 	call SetCaughtBall
 	call SetBoxmonOrEggmonCaughtData
-	newfarjp UpdateStorageBoxMonFromTemp
+	farjp UpdateStorageBoxMonFromTemp
 
 SetGiftBoxMonCaughtData:
 	ld hl, wBufferMonCaughtBall
 	call SetGiftMonCaughtData
-	newfarjp UpdateStorageBoxMonFromTemp
+	farjp UpdateStorageBoxMonFromTemp
 
 SetGiftPartyMonCaughtData:
 	ld a, [wPartyCount]

@@ -95,8 +95,7 @@ EnterMap:
 	ldh [hMapEntryMethod], a
 	ld a, MAPSTATUS_HANDLE
 	ld [wMapStatus], a
-	farcall DeleteSavedMusic
-	ret
+	farjp DeleteSavedMusic
 
 HandleMap:
 	call HandleMapTimeAndJoypad
@@ -123,8 +122,7 @@ MapEvents:
 	ret nz
 	call PlayerEvents
 	call DisableEvents
-	farcall ScriptEvents
-	ret
+	farjp ScriptEvents
 
 NextOverworldFrame:
 	; If we haven't already performed a delay outside DelayFrame as a result
@@ -143,20 +141,17 @@ HandleMapTimeAndJoypad:
 
 	call UpdateTime
 	call GetJoypad
-	call TimeOfDayPals
-	ret
+	jmp TimeOfDayPals
 
 HandleMapObjects:
 	farcall HandleNPCStep
 	farcall _HandlePlayerStep
-	call _CheckObjectEnteringVisibleRange
-	ret
+	jr _CheckObjectEnteringVisibleRange
 
 HandleMapBackground:
 	farcall _UpdateSprites
 	farcall ScrollScreen
-	farcall PlaceMapNameSign
-	ret
+	farjp PlaceMapNameSign
 
 CheckPlayerState:
 ; treat an in-progress turn like an unfinished step
@@ -187,8 +182,7 @@ _CheckObjectEnteringVisibleRange:
 	ld hl, wPlayerStepFlags
 	bit PLAYERSTEP_STOP_F, [hl]
 	ret z
-	farcall CheckObjectEnteringVisibleRange
-	ret
+	farjp CheckObjectEnteringVisibleRange
 
 PlayerEvents:
 	xor a
@@ -324,8 +318,7 @@ CheckTileEvent:
 	ld h, [hl]
 	ld l, a
 	call GetMapScriptsBank
-	call CallScript
-	ret
+	jmp CallScript
 
 CheckWildEncounterCooldown::
 	ld hl, wWildEncounterCooldown
@@ -355,8 +348,7 @@ SetMinTwoStepWildEncounterCooldown:
 Dummy_CheckEnabledMapEventsBit5:
 	call CheckEnabledMapEventsBit5
 	ret z
-	call SetXYCompareFlags
-	ret
+	jmp SetXYCompareFlags
 
 RunSceneScript:
 	ld a, [wCurMapSceneScriptCount]
@@ -550,8 +542,7 @@ ObjectEventTypeArray:
 	ld h, [hl]
 	ld l, a
 	call GetMapScriptsBank
-	call CallScript
-	ret
+	jmp CallScript
 
 .itemball
 	ld hl, MAPOBJECT_SCRIPT_POINTER
@@ -1214,8 +1205,7 @@ _TryWildEncounter_BugContest:
 	call TryWildEncounter_BugContest
 	ret nc
 	call ChooseWildEncounter_BugContest
-	farcall CheckRepelEffect
-	ret
+	farjp CheckRepelEffect
 
 ChooseWildEncounter_BugContest::
 ; Pick a random mon out of ContestMons.

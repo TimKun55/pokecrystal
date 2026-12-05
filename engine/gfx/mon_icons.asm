@@ -154,8 +154,7 @@ LoadMenuMonIcon:
 PartyMenu_InitAnimatedMonIcon:
 	call InitPartyMenuIcon
 	call .SpawnItemIcon
-	call SetPartyMonIconAnimSpeed
-	ret
+	jr SetPartyMonIconAnimSpeed
 
 .SpawnItemIcon:
 	push bc
@@ -520,8 +519,7 @@ Trade_LoadMonIconGFX:
 	ld a, [wUnownLetter]
 	ld [wCurIconForm], a
 .skip_form
-	call Trade_LoadMonMask
-	ret
+	jmp Trade_LoadMonMask
 
 Trade_SetMiniPalette:
 ; a = species, bc = DV-block pointer. Writes the mini's colours to OBJ palette 0.
@@ -586,8 +584,7 @@ SetOWFlyMonColor:
 	add a
 	add a
 	ld e, a
-	farcall SetFirstOBJPalette
-	ret
+	farjp SetFirstOBJPalette
 
 
 GetHeldItemIconType::
@@ -801,7 +798,7 @@ GetStorageIcon:
 	push hl
 	call LoadStorageMini
 	pop hl
-	newfarjp BillsPC_SafeGet2bpp
+	farjp BillsPC_SafeGet2bpp
 
 LoadStorageMini:
 ; Output: b = bank, de = frame 1 of the mini for wCurIcon (wCurIconForm for Unown), c = 4 tiles
@@ -971,16 +968,14 @@ FlyMap_LoadMiniGFX::
 	ld a, [wUnownLetter]
 	ld [wCurIconForm], a
 .skip_form
-	call FlyMap_LoadSilhouetteGFX
-	ret
+	jr FlyMap_LoadSilhouetteGFX
 
 FlyMap_LoadSilhouetteGFX:
 ; Loads the mask for wCurIcon (wCurIconForm for Unown) to vTiles0 tile $18.
 	call LoadStorageMask
 	ld c, 8
 	ld hl, vTiles0 tile $18
-	call Get2bppViaHDMA
-	ret
+	jmp Get2bppViaHDMA
 
 FlyMap_SetMiniPalette::
 ; Gives the picker's mini OBJ palette 4. Call after PokegearOBPals has been copied.

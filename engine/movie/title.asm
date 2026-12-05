@@ -197,8 +197,7 @@ _TitleScreen:
 ; Play starting sound effect
 	call SFXChannelsOff
 	ld de, SFX_TITLE_SCREEN_ENTRANCE
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 SuicuneFrameIterator:
 	ld hl, wSuicuneFrame
@@ -323,8 +322,7 @@ InitializeBackground:
 	ld hl, .OverlappingSprites
 	ld de, wShadowOAMSprite30
 	ld bc, 6 * OBJ_SIZE
-	call CopyBytes
-	ret
+	jmp CopyBytes
 
 .InitColumn:
 	ld c, $6

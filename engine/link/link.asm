@@ -370,8 +370,7 @@ LinkTimeout:
 	call ClearScreen
 	ld b, CGB_GENERIC
 	call GetCGBLayout
-	call WaitBGMap2
-	ret
+	jmp WaitBGMap2
 
 .LinkTimeoutText:
 	text_far _LinkTimeoutText
@@ -1503,17 +1502,14 @@ String_TooBadTheTradeWasCanceled:
 LinkTextboxAtHL:
 	ld d, h
 	ld e, l
-	farcall LinkTextbox
-	ret
+	farjp LinkTextbox
 
 LoadTradeScreenBorderGFX:
-	farcall _LoadTradeScreenBorderGFX
-	ret
+	farjp _LoadTradeScreenBorderGFX
 
 SetTradeRoomBGPals:
 	farcall LoadTradeRoomBGPals ; just a nested farcall; so wasteful
-	call SetDefaultBGPAndOBP
-	ret
+	jmp SetDefaultBGPAndOBP
 
 PlaceTradeScreenTextbox: ; unreferenced
 	hlcoord 0, 0
@@ -1524,8 +1520,7 @@ PlaceTradeScreenTextbox: ; unreferenced
 	ld b, 6
 	ld c, 18
 	call LinkTextboxAtHL
-	farcall PlaceTradePartnerNamesAndParty
-	ret
+	farjp PlaceTradePartnerNamesAndParty
 
 INCLUDE "engine/movie/trade_animation.asm"
 

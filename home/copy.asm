@@ -14,6 +14,30 @@ CopyBytes::
 	jr nz, .CopyByte
 	ret
 
+CopyBytesInBlocksOfEight::
+; Copy bc bytes from hl to de; bc must be a multiple of eight.
+	push af
+rept 3
+	srl b
+	rr c
+endr
+	pop af
+	inc b
+	inc c
+	jr .HandleLoop
+.CopyBlock:
+rept 8
+	ld a, [hli]
+	ld [de], a
+	inc de
+endr
+.HandleLoop:
+	dec c
+	jr nz, .CopyBlock
+	dec b
+	jr nz, .CopyBlock
+	ret
+
 SwapBytes::
 ; swap bc bytes between hl and de
 .Loop:

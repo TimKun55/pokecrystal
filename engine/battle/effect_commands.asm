@@ -901,8 +901,7 @@ IgnoreSleepOnly:
 	ret
 
 BattleCommand_UsedMoveText:
-	farcall DisplayUsedMoveText
-	ret
+	farjp DisplayUsedMoveText
 
 CheckUserIsCharging:
 	ldh a, [hBattleTurn]
@@ -1039,8 +1038,7 @@ BattleCommand_DoTurn:
 
 .mimic
 	ld hl, wWildMonPP
-	call .consume_pp
-	ret
+	jr .consume_pp
 
 .out_of_pp
 	call BattleCommand_MoveDelay
@@ -1196,8 +1194,7 @@ INCLUDE "engine/battle/move_effects/triple_kick.asm"
 
 GetNextTypeMatchupsByte:
    ld a, BANK(TypeMatchups)
-   call GetFarByte
-   ret
+   jmp GetFarByte
 
 BattleCommand_Stab:
 ; STAB = Same Type Attack Bonus
@@ -3357,8 +3354,7 @@ FiftyPercentBoost:
 	ld a, 2
 	ldh [hDivisor], a
 	ld b, 4
-	call Divide
-	ret
+	jmp Divide
 
 TenPercentBoost:
     ld a, 11
@@ -3367,8 +3363,7 @@ TenPercentBoost:
 	ld a, 10
 	ldh [hDivisor], a
 	ld b, 4
-	call Divide
-	ret
+	jmp Divide
 
 INCLUDE "data/types/type_boost_items.asm"
 
@@ -3575,8 +3570,7 @@ PlayFXAnimID:
 
 	ld c, 3
 	call DelayFrames
-	callfar PlayBattleAnim
-	ret
+	farjp PlayBattleAnim
 
 DoEnemyDamage:
 	ldh a, [hBattleTurn]
@@ -3839,8 +3833,7 @@ BattleCommand_PoisonTarget:
 	ld hl, WasPoisonedText
 	call StdBattleTextbox
 
-	farcall UseHeldStatusHealingItem
-	ret
+	farjp UseHeldStatusHealingItem
 
 BattleCommand_Poison:
 	ld hl, DoesntAffectText
@@ -3902,8 +3895,7 @@ BattleCommand_Poison:
 	call StdBattleTextbox
 
 .finished
-	farcall UseHeldStatusHealingItem
-	ret
+	farjp UseHeldStatusHealingItem
 
 .failed
 	push hl
@@ -3921,8 +3913,7 @@ BattleCommand_Poison:
 	call UpdateBattleHuds
 	ld c, 3
 	call DelayFrames
-	call WaitBGMap
-	ret
+	jmp WaitBGMap
 
 .check_toxic
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
@@ -4105,8 +4096,7 @@ BattleCommand_BurnTarget:
 	ld hl, WasBurnedText
 	call StdBattleTextbox
 
-	farcall UseHeldStatusHealingItem
-	ret
+	farjp UseHeldStatusHealingItem
 
 Defrost:
 	ld a, [hl]
@@ -4180,8 +4170,7 @@ BattleCommand_FreezeTarget:
 	ld hl, GotAFrostbiteText
 	call StdBattleTextbox
 
-	farcall UseHeldStatusHealingItem
-	ret
+	farjp UseHeldStatusHealingItem
 
 BattleCommand_ParalyzeTarget:
 	xor a
@@ -4945,8 +4934,7 @@ BattleCommand_Burn:
 	call .apply_burn
 	ld hl, WasBurnedText
 	call StdBattleTextbox
-	farcall UseHeldStatusHealingItem
-	ret
+	farjp UseHeldStatusHealingItem
 
 .failed
 	push hl
@@ -4964,8 +4952,7 @@ BattleCommand_Burn:
 	call UpdateBattleHuds
 	ld c, 3
 	call DelayFrames
-	call WaitBGMap
-	ret
+	jmp WaitBGMap
 
 BurnOpponent:
 	ld a, BATTLE_VARS_STATUS_OPP
@@ -6866,16 +6853,13 @@ GetMoveByte:
 	jp GetFarByte
 
 DisappearUser:
-	farcall _DisappearUser
-	ret
+	farjp _DisappearUser
 
 AppearUserLowerSub:
-	farcall _AppearUserLowerSub
-	ret
+	farjp _AppearUserLowerSub
 
 AppearUserRaiseSub:
-	farcall _AppearUserRaiseSub
-	ret
+	farjp _AppearUserRaiseSub
 
 _CheckBattleScene:
 ; Checks the options.  Returns carry if battle animations are disabled.

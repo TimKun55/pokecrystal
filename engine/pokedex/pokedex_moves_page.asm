@@ -66,8 +66,7 @@ DisplayDexMonMoves::
 	ld a, DEXENTRY_LVLUP
 	ld [wPokedexEntryType], a
 	call Pokedex_Calc_LvlMovesPtr
-	call Pokedex_Print_NextLvlMoves
-	ret
+	jr Pokedex_Print_NextLvlMoves
 .EggMoves
 ; place category name
 	ld de, String_EGG_text
@@ -77,8 +76,7 @@ DisplayDexMonMoves::
 	ld [wPokedexEntryType], a
 	call Pokedex_Calc_EggMovesPtr
 	ret z
-	call Pokedex_Print_Egg_moves
-	ret
+	jmp Pokedex_Print_Egg_moves
 .Field_Moves
 ; place category name
 	ld de, String_FIELD_text
@@ -86,8 +84,7 @@ DisplayDexMonMoves::
 
 	ld a, DEXENTRY_FIELD
 	ld [wPokedexEntryType], a
-	call Pokedex_PrintFieldMoves
-	ret
+	jmp Pokedex_PrintFieldMoves
 .TMs
 ; place category name
 	ld de, String_TECH_text
@@ -96,8 +93,7 @@ DisplayDexMonMoves::
 
 	ld a, DEXENTRY_TMS
 	ld [wPokedexEntryType], a
-	call Pokedex_PrintTMs
-	ret
+	jmp Pokedex_PrintTMs
 ; .HMs
 ; 	ld a, DEXENTRY_HMS
 ; 	ld [wPokedexEntryType], a
@@ -111,8 +107,7 @@ DisplayDexMonMoves::
 
 	ld a, DEXENTRY_MTS
 	ld [wPokedexEntryType], a
-	call Pokedex_PrintMTs
-	ret
+	jmp Pokedex_PrintMTs
 
 Pokedex_Calc_LvlMovesPtr:
 	ld a, [wTempSpecies]
@@ -188,12 +183,10 @@ Pokedex_Print_NextLvlMoves:
 	call GetFarByte
 	and a
 	jr z, .FoundEnd
-	call DexEntry_IncPageNum
-	ret
+	jmp DexEntry_IncPageNum
 .FoundEnd
 	ld a, DEXENTRY_FIELD
-	call DexEntry_NextCategory
-	ret
+	jmp DexEntry_NextCategory
 
 Pokedex_PrintFieldMoves:
 ; CheckLvlUpMoves, 1 for fail, 0 for yes, in c
@@ -288,8 +281,7 @@ Pokedex_PrintFieldMoves:
 	call Pokedex_anymoreFieldMoves
 	jr z, .done ; there are no moves left
 	; moves left
-	call DexEntry_IncPageNum
-	ret
+	jmp DexEntry_IncPageNum
 .notcompatible
 	ld a, NUM_FIELD_MOVES - 1
 	cp b
@@ -306,8 +298,7 @@ Pokedex_PrintFieldMoves:
 	ret nz ; we've had at least one HM Move
 	hlcoord 4, 9
 	ld de, DexEntry_NONE_text
-	call PlaceString
-	ret
+	jmp PlaceString
 .both_no_more_room
 	pop af
 	jr .inc_line_count	
@@ -503,8 +494,7 @@ Pokedex_Calc_EggMovesPtr:
 	;print NONE
 	hlcoord 3, 9
 	ld de, DexEntry_NONE_text
-	call PlaceString
-	ret
+	jmp PlaceString
 
 Pokedex_Print_Egg_moves:
 ; Print No more than MAX_NUM_MOVES moves
@@ -596,8 +586,7 @@ Pokedex_PrintTMs:
 	call Pokedex_anymoreTMs
 	jr z, .done ; there are no moves left
 	; moves left
-	call DexEntry_IncPageNum
-	ret
+	jmp DexEntry_IncPageNum
 .notcompatible
 	ld a, NUM_TMS - 1
 	cp b
@@ -614,8 +603,7 @@ Pokedex_PrintTMs:
 	ret nz ; we've had at least one HM Move
 	hlcoord 4, 9
 	ld de, DexEntry_NONE_text
-	call PlaceString
-	ret
+	jmp PlaceString
 
 Pokedex_anymoreTMs:
 	; b has the current HM index
@@ -685,8 +673,7 @@ Pokedex_PrintMTs:
 	call Pokedex_anymoreMTs
 	jr z, .done ; there are no moves left
 	; moves left
-	call DexEntry_IncPageNum
-	ret
+	jmp DexEntry_IncPageNum
 .notcompatible
 	ld a, NUM_TUTORS - 1
 	cp b
@@ -703,8 +690,7 @@ Pokedex_PrintMTs:
 	ret nz ; we've had at least one HM Move
 	hlcoord 4, 9
 	ld de, DexEntry_NONE_text
-	call PlaceString
-	ret
+	jmp PlaceString
 
 Pokedex_anymoreMTs:
 	ld a, NUM_TUTORS - 1

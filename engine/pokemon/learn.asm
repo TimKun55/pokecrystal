@@ -284,8 +284,7 @@ ChooseMoveToForget:
 	farcall _LoadBattleFontsHPBar
 	call UpdateSprites
 	call SafeLoadTempTilemapToTilemap
-	farcall FinishBattleAnim ; battle colours, then a frame
-	ret
+	farjp FinishBattleAnim ; battle colours, then a frame
 
 .overworld
 ; Back to the party menu
@@ -302,8 +301,7 @@ ChooseMoveToForget:
 	call WaitBGMap
 	call SetDefaultBGPAndOBP
 	call SpeechTextbox
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 Text_1_2_and_Poof:
 	text_far Text_MoveForgetCount ; 1, 2 and…

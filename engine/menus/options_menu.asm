@@ -635,8 +635,7 @@ Options_RealTimeClock:
 	jr z, .Place
 	ld de, Options_OffText
 .Place:
-	call Options_DisplayValue
-	ret
+	jmp Options_DisplayValue
 
 Options_OnText::  db "On @"
 Options_OffText:: db "Off@"
@@ -924,8 +923,7 @@ Options_StartDescriptionPage:
 	ld [wOptionsMenuDescriptionDelay], a
 	ld a, OPTDESCSTATE_TYPING
 	ld [wOptionsMenuDescriptionState], a
-	call Options_RedrawTypingPage
-	ret
+	jr Options_RedrawTypingPage
 
 .instant
 	jp Options_PlaceDescriptionText

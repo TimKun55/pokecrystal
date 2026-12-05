@@ -96,8 +96,7 @@ LoadFrame:
 	ld hl, vTiles2 tile ' ' ; $7f
 	ld de, TextboxSpaceGFX
 	lb bc, BANK(TextboxSpaceGFX), 1
-	call Get1bppViaHDMA
-	ret
+	jmp Get1bppViaHDMA
 
 LoadBattleFontsHPBar:
 	ld de, FontBattleExtra
@@ -111,8 +110,7 @@ LoadHPBar:
 	ld de, EnemyHPBarBorderGFX
 	ld hl, vTiles2 tile $6c
 	lb bc, BANK(EnemyHPBarBorderGFX), 4
-	call Get1bppViaHDMA
-	ret
+	jmp Get1bppViaHDMA
 
 SummaryScreen_LoadFont:
 	call _LoadFontsBattleExtra
@@ -126,5 +124,4 @@ LoadSummaryScreenPageTilesGFX:
 	ld de, SummaryScreenPageTilesGFX
 	ld hl, vTiles2 tile $31
 	lb bc, BANK(SummaryScreenPageTilesGFX), 32 ; Loading More Tiles than in Vanilla
-	call Get2bppViaHDMA
-	ret
+	jmp Get2bppViaHDMA

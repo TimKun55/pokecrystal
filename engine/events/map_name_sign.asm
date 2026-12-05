@@ -272,8 +272,7 @@ LoadMapNameSignGFX::
 
 InitMapNameFrame:
 	call InitMapSignAttrmap
-	call PlaceMapNameFrame
-	ret
+	jmp PlaceMapNameFrame
 
 PlaceMapNameCenterAlign:
 	ld a, [wCurLandmark]

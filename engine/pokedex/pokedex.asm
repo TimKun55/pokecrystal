@@ -111,8 +111,7 @@ InitPokedex:
 	call Pokedex_InitCursorPosition
 	call Pokedex_GetLandmark
 	farcall DrawDexEntryScreenRightEdge
-	call Pokedex_ResetBGMapMode
-	ret
+	jmp Pokedex_ResetBGMapMode
 
 Pokedex_CheckUnlockedUnownMode:
 	ld a, [wStatusFlags]
@@ -270,8 +269,7 @@ Pokedex_InitMainScreen:
 	ld a, 7
 	ld [wDexListingHeight], a
 	call Pokedex_PrintListing
-	call Pokedex_IncrementDexPointer
-	ret
+	jr Pokedex_IncrementDexPointer
 
 Pokedex_UpdateMainScreen:
 	ld hl, hJoyPressed
@@ -294,8 +292,7 @@ Pokedex_UpdateMainScreen:
 	ldh [hBGMapMode], a
 	call Pokedex_PrintListing
 	call Pokedex_SetBGMapMode3
-	call Pokedex_ResetBGMapMode
-	ret
+	jmp Pokedex_ResetBGMapMode
 
 .a
 	call Pokedex_GetSelectedMon
@@ -315,8 +312,7 @@ Pokedex_UpdateMainScreen:
 	ldh [hSCX], a
 	ld a, $a7
 	ldh [hWX], a
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 .start
 	call Pokedex_BlackOutBG
@@ -326,8 +322,7 @@ Pokedex_UpdateMainScreen:
 	ldh [hSCX], a
 	ld a, $a7
 	ldh [hWX], a
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 .b
 	ld a, DEXSTATE_EXIT
@@ -365,8 +360,7 @@ Pokedex_InitDexEntryScreen:
 	ldh [hWX], a
 	ld a, [wCurPartySpecies]
 	call PlayMonCry
-	call Pokedex_IncrementDexPointer
-	ret
+	jmp Pokedex_IncrementDexPointer
 
 Pokedex_UpdateDexEntryScreen:
 	ld de, DexEntryScreen_ArrowCursorData
@@ -386,8 +380,7 @@ Pokedex_UpdateDexEntryScreen:
 	call nz, Pokedex_toggle_shininess_Entry
 	call Pokedex_NextOrPreviousDexEntry
 	ret nc
-	call Pokedex_IncrementDexPointer
-	ret
+	jmp Pokedex_IncrementDexPointer
 
 .do_menu_action
 	ld a, [wDexArrowCursorPosIndex]
@@ -410,8 +403,7 @@ Pokedex_UpdateDexEntryScreen:
 Pokedex_Page:
 	call Pokedex_GetSelectedMon
 	ld [wPrevDexEntry], a
-	farcall DisplayDexEntry
-	ret
+	farjp DisplayDexEntry
 
 Pokedex_toggle_shininess_Entry:
 	call Pokedex_toggle_shininess1
@@ -430,8 +422,7 @@ Pokedex_toggle_shininess_Entry:
 .shinyicon_set
 	ld [hl], ' '
 .done	
-	call Pokedex_toggle_shininess2
-	ret
+	jr Pokedex_toggle_shininess2
 
 Pokedex_toggle_shininess_Pics:
 	call Pokedex_toggle_shininess1
@@ -452,8 +443,7 @@ Pokedex_toggle_shininess_Pics:
 	xor a
 	ldh [hObjectStructIndex], a
 	farcall Pokedex_ReapplyPicsMini
-	call Pokedex_toggle_shininess2
-	ret
+	jr Pokedex_toggle_shininess2
 
 Pokedex_toggle_shininess1:
 ; toggle the current shininess setting
@@ -476,8 +466,7 @@ Pokedex_toggle_shininess2:
 	ld de, SFX_SHINE
 .got_sound
 	call PlaySFX
-	call WaitSFX
-	ret
+	jmp WaitSFX
 
 Pokedex_ReinitDexEntryScreen:
 ; Reinitialize the Pokédex entry screen after changing the selected mon.
@@ -607,8 +596,7 @@ Pokedex_RestoreAreaTodIcons:
 	cp DEXENTRY_AREA_NONE
 	ret c
 	farcall Set_area_tod_icon_attrs
-	farcall ApplyAttrmap
-	ret
+	farjp ApplyAttrmap
 
 DexEntryScreen_ArrowCursorData:
 	db PAD_RIGHT | PAD_LEFT, 6
@@ -629,8 +617,7 @@ DexEntryScreen_MenuActionJumptable:
 
 BaseStat_Page:
 	call Pokedex_GetSelectedMon
-	farcall DisplayDexMonStats
-	ret
+	farjp DisplayDexMonStats
 
 Moves_Page:
 	call Pokedex_GetSelectedMon
@@ -846,8 +833,7 @@ Evos_Page:
 	ld [wCurPartySpecies], a
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
-	call Pokedex_RestoreAreaTodIcons
-	ret
+	jmp Pokedex_RestoreAreaTodIcons
 
 .flip_page
 ; Flipping to the next set of four only changes the slots, so tell
@@ -1075,8 +1061,7 @@ Pics_Page:
 	ld [wCurPartySpecies], a
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
-	call Pokedex_RestoreAreaTodIcons
-	ret
+	jmp Pokedex_RestoreAreaTodIcons
 .toggle_shininess:
 	xor a
 	ldh [hBGMapMode], a
@@ -1090,15 +1075,13 @@ Pics_Page:
 	call GetCryIndex
 	ld e, c
 	ld d, b
-	call PlayCry
-	ret
+	jmp PlayCry
 
 Pokedex_RedisplayDexEntry:
 	call Pokedex_DrawDexEntryScreenBG
 	call Pokedex_GetSelectedMon
 	call SafeLoadTempTilemapToTilemap
-	call Pokedex_DrawFootprint
-	ret
+	jmp Pokedex_DrawFootprint
 
 Pokedex_InitOptionScreen:
 	xor a
@@ -1111,8 +1094,7 @@ Pokedex_InitOptionScreen:
 	call WaitBGMap
 	ld a, CGB_POKEDEX_SEARCH_OPTION
 	call Pokedex_GetCGBLayout
-	call Pokedex_IncrementDexPointer
-	ret
+	jmp Pokedex_IncrementDexPointer
 
 Pokedex_UpdateOptionScreen:
 	ld a, [wUnlockedUnownMode]
@@ -1229,8 +1211,7 @@ Pokedex_InitSearchScreen:
 	ld a, CGB_POKEDEX_SEARCH_OPTION
 	call Pokedex_GetCGBLayout
 	farcall DoDexSearchSlowpokeFrame
-	call Pokedex_IncrementDexPointer
-	ret
+	jmp Pokedex_IncrementDexPointer
 
 Pokedex_UpdateSearchScreen:
 	ld de, .ArrowCursorData
@@ -1273,8 +1254,7 @@ Pokedex_UpdateSearchScreen:
 
 .MenuAction_MonSearchType:
 	call Pokedex_NextSearchMonType
-	call Pokedex_PlaceSearchScreenTypeStrings
-	ret
+	jmp Pokedex_PlaceSearchScreenTypeStrings
 
 .MenuAction_BeginSearch:
 	call Pokedex_SearchForMons
@@ -1291,8 +1271,7 @@ Pokedex_UpdateSearchScreen:
 	call Pokedex_DrawSearchScreenBG
 	call Pokedex_InitArrowCursor
 	call Pokedex_PlaceSearchScreenTypeStrings
-	call WaitBGMap
-	ret
+	jmp WaitBGMap
 
 .show_search_results
 	ld [wDexListingEnd], a
@@ -1348,8 +1327,7 @@ Pokedex_InitSearchResultsScreen:
 	ld [wCurPartySpecies], a
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
-	call Pokedex_IncrementDexPointer
-	ret
+	jmp Pokedex_IncrementDexPointer
 
 Pokedex_UpdateSearchResultsScreen:
 	ld hl, hJoyPressed
@@ -1366,8 +1344,7 @@ Pokedex_UpdateSearchResultsScreen:
 	ldh [hBGMapMode], a
 	call Pokedex_PrintListing
 	call Pokedex_SetBGMapMode3
-	call Pokedex_ResetBGMapMode
-	ret
+	jmp Pokedex_ResetBGMapMode
 
 .go_to_dex_entry
 	call Pokedex_GetSelectedMon
@@ -1408,16 +1385,14 @@ Pokedex_InitUnownMode:
 	call WaitBGMap
 	ld a, CGB_POKEDEX_UNOWN_MODE
 	call Pokedex_GetCGBLayout
-	call Pokedex_IncrementDexPointer
-	ret
+	jmp Pokedex_IncrementDexPointer
 
 Pokedex_UpdateUnownMode:
 	ld hl, hJoyPressed
 	ld a, [hl]
 	and PAD_A | PAD_B
 	jr nz, .a_b
-	call Pokedex_UnownModeHandleDPadInput
-	ret
+	jr Pokedex_UnownModeHandleDPadInput
 
 .a_b
 	call Pokedex_BlackOutBG
@@ -1485,8 +1460,7 @@ Pokedex_UnownModeHandleDPadInput:
 	ld a, $1
 	ldh [hBGMapMode], a
 	call DelayFrame
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 Pokedex_UnownModeEraseCursor:
 	ld c, ' '
@@ -1728,8 +1702,7 @@ Pokedex_DrawMainScreenBG:
 ;	ld [hl], $54
 	hlcoord 8, 16
 	ld [hl], $5b
-	call Pokedex_PlaceFrontpicTopLeftCorner
-	ret
+	jmp Pokedex_PlaceFrontpicTopLeftCorner
 
 String_SEEN:
 	db "Seen", -1
@@ -1949,8 +1922,7 @@ Pokedex_DrawOptionScreenBG:
 	ret z
 	hlcoord 3, 9
 	ld de, .UnownMode
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .Title:
 	db "Option@"
@@ -2158,8 +2130,7 @@ Pokedex_DrawSearchScreenBG:
 	call PlaceString
 	hlcoord 3, 13
 	ld de, .Menu
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .Title:
 	db "Search@"
@@ -2204,8 +2175,7 @@ Pokedex_DrawSearchResultsScreenBG:
 	ld [hl], $54
 	hlcoord 8, 10
 	ld [hl], $5b
-	call Pokedex_PlaceFrontpicTopLeftCorner
-	ret
+	jmp Pokedex_PlaceFrontpicTopLeftCorner
 
 .BottomWindowText:
 	db   "Search Results"
@@ -2319,8 +2289,7 @@ Pokedex_FillBackgroundColor2:
 	hlcoord 0, 0
 	ld a, $32
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	call ByteFill
-	ret
+	jmp ByteFill
 
 Pokedex_PlaceFrontpicTopLeftCorner:
 	hlcoord 1, 1
@@ -2447,8 +2416,7 @@ Pokedex_PrintListing:
 	pop af
 	dec a
 	jr nz, .loop
-	call Pokedex_LoadSelectedMonTiles
-	ret
+	jmp Pokedex_LoadSelectedMonTiles
 
 .PrintEntry:
 ; Prints one entry in the list of Pokémon on the main Pokédex screen.
@@ -2461,8 +2429,7 @@ Pokedex_PrintListing:
 	push hl
 	call GetPokemonName
 	pop hl
-	call PlaceString
-	ret
+	jmp PlaceString
 
 Pokedex_PrintNumberIfNationalMode:
 	ld a, [wCurDexMode]
@@ -2606,8 +2573,7 @@ Pokedex_OrderMonsByMode:
 	ld [hli], a
 	dec c
 	jr nz, .loopnew
-	call .FindLastSeen
-	ret
+	jr .FindLastSeen
 
 .NationalMode:
 	ld de, NationalPokedexOrder
@@ -2732,8 +2698,7 @@ Pokedex_DisplayChangingModesMessage:
 	ld de, SFX_CHANGE_DEX_MODE
 	call PlaySFX
 	ld c, 64
-	call DelayFrames
-	ret
+	jmp DelayFrames
 
 String_ChangingModesPleaseWait:
 	db   "Changing modes."
@@ -2838,8 +2803,7 @@ endr
 	ld e, l
 	ld d, h
 	pop hl
-	call PlaceString
-	ret
+	jmp PlaceString
 
 INCLUDE "data/types/search_strings.asm"
 
@@ -2933,8 +2897,7 @@ Pokedex_DisplayTypeNotFoundMessage:
 	ld a, $1
 	ldh [hBGMapMode], a
 	ld c, $80
-	call DelayFrames
-	ret
+	jmp DelayFrames
 
 .TypeNotFound:
 	db   "The specified type"
@@ -2945,8 +2908,7 @@ Pokedex_UpdateCursorOAM:
 	cp DEXMODE_NATIONAL
 	jp z, Pokedex_PutNationalModeCursorOAM
 	call Pokedex_PutJohtoModeABCModeCursorOAM
-	call Pokedex_PutScrollbarOAM
-	ret
+	jmp Pokedex_PutScrollbarOAM
 
 Pokedex_PutNationalModeCursorOAM:
 	ld hl, .CursorOAM
@@ -2955,8 +2917,7 @@ Pokedex_PutNationalModeCursorOAM:
 	jr nz, .okay
 	ld hl, .CursorAtTopOAM
 .okay
-	call Pokedex_LoadCursorOAM
-	ret
+	jmp Pokedex_LoadCursorOAM
 
 .CursorOAM:
 	dbsprite  9,  3, -1,  0, $30, 7
@@ -3016,8 +2977,7 @@ Pokedex_PutNationalModeCursorOAM:
 
 Pokedex_PutJohtoModeABCModeCursorOAM:
 	ld hl, .CursorOAM
-	call Pokedex_LoadCursorOAM
-	ret
+	jmp Pokedex_LoadCursorOAM
 
 .CursorOAM:
 	dbsprite  9,  3, -1,  3, $30, 7
@@ -3047,8 +3007,7 @@ Pokedex_UpdateSearchResultsCursorOAM:
 	cp DEXMODE_NATIONAL
 	jp z, Pokedex_PutNationalModeCursorOAM
 	ld hl, .CursorOAM
-	call Pokedex_LoadCursorOAM
-	ret
+	jr Pokedex_LoadCursorOAM
 
 .CursorOAM:
 	dbsprite  9,  3, -1,  3, $30, 7
@@ -3292,8 +3251,7 @@ Pokedex_BlackOutBG:
 Pokedex_ApplyPrintPals:
 	ld a, $ff
 	call DmgToCgbBGPals
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 Pokedex_GetCGBLayout:
 	ld b, a
@@ -3302,8 +3260,7 @@ Pokedex_GetCGBLayout:
 Pokedex_ApplyUsualPals:
 ; This applies the palettes used for most Pokédex screens.
 	ld a, $e4
-	call DmgToCgbBGPals
-	ret
+	jmp DmgToCgbBGPals
 
 Pokedex_LoadPointer:
 	ld e, a
@@ -3330,8 +3287,7 @@ Pokedex_LoadSelectedMonTiles:
 	call GetBaseData
 	ld de, vTiles2
 	predef GetMonFrontpic
-	farcall LoadDexTypeIconTiles
-	ret
+	farjp LoadDexTypeIconTiles
 
 .QuestionMark:
 	ld a, BANK(sScratch)
@@ -3343,8 +3299,7 @@ Pokedex_LoadSelectedMonTiles:
 	ldh a, [hROMBank]
 	ld b, a
 	call Get2bpp
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 Pokedex_LoadCurrentFootprint:
 	call Pokedex_GetSelectedMon
@@ -3373,8 +3328,7 @@ Pokedex_LoadAnyFootprint:
 	ld d, h
 	ld hl, vTiles2 tile $6d ; $62 is vanilla location for footprints
 	lb bc, BANK(Footprints), 4
-	call Request1bpp
-	ret
+	jmp Request1bpp
 
 Pokedex_LoadAllGFX:
 	call DisableLCD
@@ -3408,14 +3362,12 @@ Pokedex_LoadAllGFX:
 	ld de, vTiles0 tile 15
 	lb bc, BANK(vTiles0), 1 ; tile
 	call Get2bpp
-	call Pokedex_Enable_LCD
-	ret
+	jr Pokedex_Enable_LCD
 
 Pokedex_Enable_LCD:
 	ld a, 6
 	call SkipMusic
-	call EnableLCD
-	ret
+	jmp EnableLCD
 
 Pokedex_LoadGFX:
 IF USE_COMPRESSED_POKEDEX_GFX == FALSE
@@ -3582,9 +3534,8 @@ Pokedex_InvertTiles:
 	lb bc, BANK(Pokedex_MathTiles), 5 ; 5 tiles
 	ld de, Pokedex_MathTiles
 	ld a, BANK(Pokedex_MathTiles)
-	call Get1bpp
+	jmp Get1bpp
 
-	ret
 
 Pokedex_CheckDMG:
 	ldh a, [hCGB]
@@ -3610,8 +3561,7 @@ Pokedex_LoadUnownFont:
 	ld hl, vTiles2 tile FIRST_UNOWN_CHAR
 	lb bc, BANK(Pokedex_LoadUnownFont), NUM_UNOWN + 1
 	call Request2bpp
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 Pokedex_LoadUnownFrontpicTiles:
 	ld a, [wUnownLetter]
@@ -3666,8 +3616,7 @@ _NewPokedexEntry:
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
 	ld a, [wCurPartySpecies]
-	call PlayMonCry
-	ret
+	jmp PlayMonCry
 
 Pokedex_SetBGMapMode3:
 ; Copy the tilemap to vBGMap1 (the list window) in one go

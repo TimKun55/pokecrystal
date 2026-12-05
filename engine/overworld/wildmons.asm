@@ -52,8 +52,7 @@ FindNest:
 	ld hl, JohtoWaterWildMons
 	call .FindWater
 	call .RoamMon1
-	call .RoamMon2
-	ret
+	jmp .RoamMon2
 
 .kanto
 	decoord 0, 0
@@ -187,6 +186,11 @@ FindNest:
 
 TryWildEncounter::
 ; Try to trigger a wild encounter.
+if DEF(_DEBUG)
+	ldh a, [hJoyDown]
+	and PAD_A
+	jr nz, .no_battle
+endc
 	call .EncounterRate
 	jr nc, .no_battle
 	call ChooseWildEncounter

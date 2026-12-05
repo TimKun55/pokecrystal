@@ -20,8 +20,7 @@ LoadPoisonBGPals:
 	call DmgToCgbBGPals
 	ld c, 4
 	call DelayFrames
-	farcall _UpdateTimePals
-	ret
+	farjp _UpdateTimePals
 
 .cgb
 	ldh a, [rWBK]
@@ -43,5 +42,4 @@ LoadPoisonBGPals:
 	ldh [hCGBPalUpdate], a
 	ld c, 4
 	call DelayFrames
-	farcall _UpdateTimePals
-	ret
+	farjp _UpdateTimePals

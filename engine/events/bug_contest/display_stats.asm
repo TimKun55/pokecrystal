@@ -76,8 +76,7 @@ DisplayCaughtContestMonStats:
 	call WaitBGMap
 	ld b, CGB_GENERIC
 	call GetCGBLayout
-	call SetDefaultBGPAndOBP
-	ret
+	jmp SetDefaultBGPAndOBP
 
 .Health:
 	db "Health@"

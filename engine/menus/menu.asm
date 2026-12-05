@@ -6,8 +6,7 @@ _2DMenu_::
 	call Draw2DMenu
 	call UpdateSprites
 	call ApplyTilemap
-	call Get2DMenuSelection
-	ret
+	jr Get2DMenuSelection
 
 _InterpretBattleMenu::
 	ld hl, CopyMenuData
@@ -41,8 +40,7 @@ Draw2DMenu:
 	xor a
 	ldh [hBGMapMode], a
 	call MenuBox
-	call Place2DMenuItemStrings
-	ret
+	jr Place2DMenuItemStrings
 
 ; Computes wMenuCursorPosition from the 2D cursor and returns with carry set
 ; if the menu was quit instead of a selection being made.
@@ -396,8 +394,7 @@ _TrainerBattleInfo:
 	call WaitBGMap
 	call GetMemCGBLayout
 	call SetDefaultBGPAndOBP
-	farcall GetWeatherImage
-	ret
+	farjp GetWeatherImage
 
 _BattleTypeChart:
 	; only do this during a battle
@@ -434,8 +431,7 @@ _BattleTypeChart:
 	call WaitBGMap2 ; transfer the attrmap as well as the tilemap
 	call GetMemCGBLayout
 	call SetDefaultBGPAndOBP
-	farcall GetWeatherImage
-	ret
+	farjp GetWeatherImage
 
 _2DMenuInterpretJoypad:
 	call GetMenuJoypad
@@ -791,8 +787,7 @@ RestoreOverworldMapTiles: ; unreferenced
 	ld a, c
 	or b
 	jr nz, .loop
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 Error_Cant_ExitMenu:
 	ld hl, .WindowPoppingErrorText

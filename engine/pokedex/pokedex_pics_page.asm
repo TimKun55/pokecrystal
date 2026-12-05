@@ -10,8 +10,7 @@ Pokedex_PlaceAnimatedFrontpic:
 	ld bc, wTempSpecies
 	call SetDefaultBGPAndOBP
 	call .AnimateMon
-	call SetDefaultBGPAndOBP
-	ret
+	jmp SetDefaultBGPAndOBP
 
 .AnimateMon:
 	ld hl, wSummaryScreenFlags
@@ -63,8 +62,7 @@ Pokedex_StepFrontpicAnim:
 .finish
 	ld hl, wSummaryScreenFlags
 	res 5, [hl]
-	farcall HDMATransferTilemapToWRAMBank3
-	ret
+	farjp HDMATransferTilemapToWRAMBank3
 
 Pokedex_PlaceBackPic:
 	ld a, $1

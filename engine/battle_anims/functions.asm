@@ -3473,8 +3473,7 @@ BattleAnimFunc_BetaPursuit:
 	ret
 
 .three
-	call DeinitBattleAnimation
-	ret
+	jmp DeinitBattleAnimation
 
 .move_up
 	call BattleAnim_IncAnonJumptableIndex
@@ -3571,8 +3570,7 @@ BattleAnimFunc_NastyPlot:
 	add hl, bc
 	ld a, [hl]
 	inc [hl]
-	call BattleAnim_StepCircle
-	ret
+	jmp BattleAnim_StepCircle
 
 BattleAnimFunc_Cotton:
 ; Object moves in a circle slowly

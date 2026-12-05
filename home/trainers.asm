@@ -90,6 +90,11 @@ _CheckTrainerBattle::
 	ret
 
 .startbattle
+if DEF(_DEBUG)
+	ldh a, [hJoyDown]
+	and PAD_A
+	jr nz, .next
+endc
 	pop de
 	pop af
 	ldh [hLastTalked], a
@@ -226,5 +231,4 @@ PrintWinLossText::
 	call GetMapScriptsBank
 	call FarPrintText
 	call WaitBGMap
-	call WaitPressAorB_BlinkCursor
-	ret
+	jmp WaitPressAorB_BlinkCursor

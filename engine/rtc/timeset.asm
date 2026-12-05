@@ -42,8 +42,10 @@ InitClock:
 	call .ClearScreen
 	call WaitBGMap
 	call SetDefaultBGPAndOBP
+if !DEF(_DEBUG)
 	ld hl, OakTimeWokeUpText
 	call PrintText
+endc
 	ld hl, wTimeSetBuffer
 	ld bc, wTimeSetBufferEnd - wTimeSetBuffer
 	xor a
@@ -277,8 +279,7 @@ DisplayMinutesWithMinString:
 	call PrintTwoDigitNumberLeftAlign
 	inc hl
 	ld de, String_min
-	call PlaceString
-	ret
+	jmp PlaceString
 
 PrintTwoDigitNumberLeftAlign:
 	push hl
@@ -287,8 +288,7 @@ PrintTwoDigitNumberLeftAlign:
 	ld [hl], a
 	pop hl
 	lb bc, PRINTNUM_LEFTALIGN | 1, 2
-	call PrintNum
-	ret
+	jmp PrintNum
 
 OakTimeWokeUpText:
 	text_far _OakTimeWokeUpText
@@ -512,8 +512,7 @@ SetDayOfWeek:
 	ld d, [hl]
 	ld e, a
 	pop hl
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .WeekdayStrings:
 ; entries correspond to wCurDay constants (see constants/ram_constants.asm)
@@ -557,8 +556,7 @@ InitialSetDSTFlag:
 	lb bc, 3, 18
 	call ClearBox
 	ld hl, .Text
-	call PrintTextboxTextAt
-	ret
+	jmp PrintTextboxTextAt
 
 .Text:
 	text_asm
@@ -584,8 +582,7 @@ InitialClearDSTFlag:
 	lb bc, 3, 18
 	call ClearBox
 	ld hl, .Text
-	call PrintTextboxTextAt
-	ret
+	jmp PrintTextboxTextAt
 
 .Text:
 	text_asm
@@ -608,8 +605,7 @@ MrChrono: ; unreferenced
 	lb bc, 3, SCREEN_WIDTH - 2
 	call ClearBox
 	ld hl, .Text
-	call PrintTextboxTextAt
-	ret
+	jmp PrintTextboxTextAt
 
 .Text:
 	text_asm
@@ -679,8 +675,7 @@ MrChrono: ; unreferenced
 	inc hl
 	inc de
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
-	call PrintNum
-	ret
+	jmp PrintNum
 
 PrintHour:
 	ld l, e
@@ -695,8 +690,7 @@ PrintHour:
 	call AdjustHourForAMorPM
 	ld [wTextDecimalByte], a
 	ld de, wTextDecimalByte
-	call PrintTwoDigitNumberLeftAlign
-	ret
+	jmp PrintTwoDigitNumberLeftAlign
 
 GetTimeOfDayString:
 	ld a, c

@@ -90,8 +90,7 @@ endc
 
 if DEF(_DEBUG)
 MainMenu_DebugRoom:
-	farcall _DebugRoom
-	ret
+	farjp _DebugRoom
 endc
 
 MainMenu_GetWhichMenu:
@@ -153,12 +152,10 @@ MainMenu_PrintCurrentTimeAndDay:
 	jr nz, .TimeFail
 	hlcoord 0, 14
 	lb bc, 2, 18
-	call Textbox
-	ret
+	jmp Textbox
 
 .TimeFail:
-	call SpeechTextbox
-	ret
+	jmp SpeechTextbox
 
 .PlaceTime:
 	ld a, [wSaveFileExists]
@@ -180,8 +177,7 @@ MainMenu_PrintCurrentTimeAndDay:
 	inc hl
 	ld de, hMinutes
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
-	call PrintNum
-	ret
+	jmp PrintNum
 
 .minString: ; unreferenced
 	db "min.@"
@@ -189,8 +185,7 @@ MainMenu_PrintCurrentTimeAndDay:
 .PrintTimeNotSet:
 	hlcoord 3, 15
 	ld de, .TimeNotSetString
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .TimeNotSetString:
 	db "Time Not Set@"
@@ -211,8 +206,7 @@ MainMenu_PrintCurrentTimeAndDay:
 	ld h, b
 	ld l, c
 	ld de, .Day
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .Days:
 	db "Sun@"
@@ -231,17 +225,13 @@ ClearTilemapEtc:
 	call ClearTilemap
 	call LoadFontsExtra
 	call LoadStandardFont
-	call ClearWindowData
-	ret
+	jmp ClearWindowData
 
 MainMenu_NewGame:
-	farcall NewGame
-	ret
+	farjp NewGame
 
 MainMenu_Option:
-	farcall Option
-	ret
+	farjp Option
 
 MainMenu_Continue:
-	farcall Continue
-	ret
+	farjp Continue

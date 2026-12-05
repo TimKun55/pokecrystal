@@ -4,8 +4,7 @@ PlaceMenuItemName:
 	ld [wNamedObjectIndex], a
 	call GetItemName
 	pop hl
-	call PlaceString
-	ret
+	jmp PlaceString
 	
 PlaceMartMenuItemName:
 	push de
@@ -23,8 +22,7 @@ PlaceMartMenuItemName:
 	ld de, wStringBuffer4
 .place_string:
 	pop hl
-	call PlaceString
-	ret
+	jmp PlaceString
 
 PlaceMenuItemQuantity:
 	push de
@@ -66,8 +64,7 @@ PlaceItemInBagQuantity:
 	inc hl
 	ld de, wMenuSelectionQuantity
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
-	call PrintNum
-	ret
+	jmp PrintNum
 
 InBagString:
 	db "Bag@"
@@ -94,8 +91,7 @@ PlaceMoneyTextbox:
 	add hl, de
 	ld de, wMoney
 	lb bc, PRINTNUM_MONEY | 3, 6
-	call PrintNum
-	ret
+	jmp PrintNum
 
 MoneyTopRightMenuHeader:
 	db MENU_BACKUP_TILES ; flags
@@ -123,8 +119,7 @@ PlaceBPTopRight:
 	hlcoord 17, 1
 	ld de, wBattlePoints
 	lb bc, 1, 2
-	call PrintNum
-	ret
+	jmp PrintNum
 
 .BP:
 	db   "BP<COLON>@"
@@ -150,8 +145,7 @@ DisplayCoinCaseBalance:
 	ld de, wCoins
 	lb bc, 2, 4
 	hlcoord 13, 1
-	call PrintNum
-	ret
+	jmp PrintNum
 
 DisplayMoneyAndCoinBalance:
 	hlcoord 5, 0
@@ -171,8 +165,7 @@ DisplayMoneyAndCoinBalance:
 	hlcoord 15, 3
 	ld de, wCoins
 	lb bc, 2, 4
-	call PrintNum
-	ret
+	jmp PrintNum
 
 MoneyString:
 	db "Money@"
@@ -217,8 +210,7 @@ StartMenu_DrawBugContestStatusBox:
 	hlcoord 0, 0
 	ld b, 5
 	ld c, 17
-	call Textbox
-	ret
+	jmp Textbox
 
 StartMenu_PrintBugContestStatus:
 	ld hl, wOptions

@@ -411,8 +411,7 @@ SurfingMinigame_RunGame:
 	call SurfingMinigame_ScrollAndGenerateBGMap
 	call SurfingMinigame_UpdatePikachuDistance
 	call SurfingMinigame_Deduct1HP
-	call SurfingMinigame_DrawHP
-	ret
+	jmp SurfingMinigame_DrawHP
 .finished
 	ld hl, wSurfingMinigameRoutineNumber
 	inc [hl]
@@ -510,8 +509,7 @@ SurfingMinigame_ScrollToResultsScreen:
 	ldh [hSCX], a
 	ld a, TILEMAP_WIDTH_PX - 32
 	ld [wSurfingMinigameXOffset], a
-	call SurfingMinigame_GenerateBGMap
-	ret
+	jmp SurfingMinigame_GenerateBGMap
 .shoreFinished
 	xor a
 	ld [wSurfingMinigamePikachuSpeed], a
@@ -1790,8 +1788,7 @@ SurfingMinigameAnimatedObjectFn_IntroAnimationPikachu:
 .done
 	ld a, $1
 	ld [wSurfingMinigameIntroAnimationFinished], a
-	call SurfingMinigame_DeinitializeSprite
-	ret
+	jmp SurfingMinigame_DeinitializeSprite
 
 SurfingMinigame_MoveClouds:
 	ld a, [wSurfingMinigameCloudScrollFraction]
@@ -1851,8 +1848,7 @@ SurfingMinigame_UpdateRidingPikachu:
 	call SurfingMinigame_TryStartJump
 	jr c, .startedJump
 	call SurfingMinigame_UpdateSurfingFrame
-	call SurfingMinigame_SpeedUpPikachu
-	ret
+	jmp SurfingMinigame_SpeedUpPikachu
 
 .startedJump
 	call SurfingMinigame_UpdateSurfingFrame
@@ -1871,8 +1867,7 @@ SurfingMinigame_UpdateRidingPikachu:
 	ld [wSurfingMinigameRadnessMeter], a
 	ld [wSurfingMinigameTrickFlags], a
 	ld de, SFX_SURFING_JUMP
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 .gameOver
 	xor a
@@ -1880,8 +1875,7 @@ SurfingMinigame_UpdateRidingPikachu:
 	ld [wSurfingMinigamePikachuSpeed + 1], a
 	ld a, SURFING_MINIGAME_PIKACHU_STATE_GAME_END
 	ld [wSurfingMinigamePikachuState], a
-	call SurfingMinigame_UpdateSurfingFrame
-	ret
+	jmp SurfingMinigame_UpdateSurfingFrame
 
 SurfingMinigame_UpdateJumpingPikachu:
 	call SurfingMinigame_DPadAction
@@ -1910,8 +1904,7 @@ SurfingMinigame_UpdateJumpingPikachu:
 	ld a, SFX_SURFING_CRASH
 	ld [wCurSFX], a
 	ld de, SFX_SURFING_CRASH
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 SurfingMinigame_UpdateLandingPikachu:
 	ld hl, ANIM_OBJ_FIELD_C
@@ -1959,16 +1952,14 @@ SurfingMinigame_UpdateCrashedPikachu:
 	ld a, SURFING_MINIGAME_PIKACHU_STATE_RIDING
 	ld [wSurfingMinigamePikachuState], a
 	ld a, SPRITE_ANIM_FRAMESET_SURF_ANGLE_03
-	call SurfingMinigame_ReinitSpriteAnimFrame
-	ret
+	jmp SurfingMinigame_ReinitSpriteAnimFrame
 
 SurfingMinigame_UpdateGameEndPikachu:
 	ld a, [wSurfingMinigamePikachuObjectHeight]
 	ld hl, ANIM_OBJ_Y_COORD
 	add hl, bc
 	ld [hl], a
-	call SurfingMinigame_UpdateSurfingFrame
-	ret
+	jmp SurfingMinigame_UpdateSurfingFrame
 
 SurfingMinigame_InitResultsPikachu:
 	ld a, SPRITE_ANIM_FRAMESET_SURF_RESULTS_PIKACHU
@@ -2167,8 +2158,7 @@ SurfingMinigame_DrawResultsScreen:
 	hlcoord 1, 9
 	lb de, $3c, $3d
 	ld a, $3f
-	call .placeRow
-	ret
+	jr .placeRow
 
 .placeRow:
 	ld [hl], d
@@ -2248,8 +2238,7 @@ SurfingMinigame_BCDPrintHPLeft:
 	inc hl
 	inc hl
 	ld de, SurfingMinigame_PtsText
-	call SurfingMinigame_PrintText
-	ret
+	jmp SurfingMinigame_PrintText
 
 SurfingMinigame_WriteRadness:
 	ld de, .Radness
@@ -2277,8 +2266,7 @@ SurfingMinigame_BCDPrintRadness:
 	inc hl
 	inc hl
 	ld de, SurfingMinigame_PtsText
-	call SurfingMinigame_PrintText
-	ret
+	jmp SurfingMinigame_PrintText
 
 SurfingMinigame_AddPointsToTotal:
 	ld a, [wSurfingMinigameTotalScore]
@@ -2305,8 +2293,7 @@ SurfingMinigame_BCDPrintTotalScore:
 	inc hl
 	inc hl
 	ld de, SurfingMinigame_PtsText
-	call SurfingMinigame_PrintText
-	ret
+	jmp SurfingMinigame_PrintText
 
 SurfingMinigame_WriteTotal:
 	ld de, .Total
@@ -2869,8 +2856,7 @@ DrawSurfingPikachuMinigameIntroBackground:
 	hlcoord 4, 0
 	lb bc, 6, 12 ; title graphic dimensions: rows, columns
 	call .CopyBox
-	call SurfingMinigame_DrawTitlePopup
-	ret
+	jmp SurfingMinigame_DrawTitlePopup
 
 .CopyBox:
 .copyRow
@@ -2934,8 +2920,7 @@ SurfingMinigame_DrawTitlePopup:
 	call SurfingMinigame_PrintText
 	ld de, .PopupExit
 	hlcoord 5, 13
-	call SurfingMinigame_PrintText
-	ret
+	jmp SurfingMinigame_PrintText
 
 .PopupTop:
 	db $3a, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3b
@@ -2966,8 +2951,7 @@ SurfingMinigame_PrintTitleHiScore:
 	ld a, [wSurfingMinigameHiScore + 1]
 	call SurfingMinigame_PrintBCDByte
 	ld a, [wSurfingMinigameHiScore]
-	call SurfingMinigame_PrintBCDByte
-	ret
+	jr SurfingMinigame_PrintBCDByte
 
 ; a = BCD byte, hl = destination; writes two digit tiles and advances hl by 2
 SurfingMinigame_PrintBCDByte:
@@ -3057,8 +3041,7 @@ SurfingPikachuMinigame_LoadGraphics:
 	ld hl, SurfingPikachu1Graphics2
 	ld de, vTiles0
 	ld bc, SurfingPikachu1Graphics2End - SurfingPikachu1Graphics2
-	call FarCopyBytes
-	ret
+	jmp FarCopyBytes
 
 SurfingPikachuMinigame_RestoreIntroOverlap:
 ; Graphics3 was copied starting at tile $50, overwriting part of Graphics2.
@@ -3067,8 +3050,7 @@ SurfingPikachuMinigame_RestoreIntroOverlap:
 	ld hl, SurfingPikachu1Graphics2 + $500
 	ld de, vTiles0 tile $50
 	ld bc, SurfingPikachu1Graphics3End - SurfingPikachu1Graphics3
-	call FarCopyBytes
-	ret
+	jmp FarCopyBytes
 
 ASSERT SurfingPikachu1Graphics3End - SurfingPikachu1Graphics3 <= 2048, \
 	"intro graphics must fit in the upper half of Graphics2"
@@ -3402,8 +3384,7 @@ SurfingPikachu_ClearTileMap:
 	hlcoord 0, 0
 	ld bc, wTilemapEnd - wTilemap
 	ld a, $e9
-	call ByteFill
-	ret
+	jmp ByteFill
 
 
 ; Palette slot assignments (CGB). BG 0-7 / OBJ 0-7 available.

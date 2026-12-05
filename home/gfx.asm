@@ -102,32 +102,25 @@ SafeHDMATransfer::
 	ret
 
 UpdatePlayerSprite::
-	farcall _UpdatePlayerSprite
-	ret
+	farjp _UpdatePlayerSprite
 
 LoadStandardFont::
-	farcall _LoadStandardFont
-	ret
+	farjp _LoadStandardFont
 
 GetFontPointer::
-	farcall _GetFontPointer
-	ret
+	farjp _GetFontPointer
 
 GetInversedFontPointer::
-	farcall _GetInversedFontPointer
-	ret
+	farjp _GetInversedFontPointer
 
 LoadFontsBattleExtra::
-	farcall _LoadFontsBattleExtra
-	ret
+	farjp _LoadFontsBattleExtra
 
 LoadExpBarGFX::
-	farcall _LoadExpBarGFX
-	ret
+	farjp _LoadExpBarGFX
 
 LoadFontsExtra::
-	farcall _LoadFontsExtra1
-	ret
+	farjp _LoadFontsExtra1
 
 DecompressRequest2bpp::
 ; Load compressed 2bpp at b:hl to occupy c tiles of de.
@@ -204,6 +197,22 @@ FarCopyBytes::
 
 	call CopyBytes
 
+	pop af
+	rst Bankswitch
+	ret
+
+FarCopyTable::
+; Copy a length-prefixed tileset table from a:hl to de.
+	ldh [hTempBank], a
+	ldh a, [hROMBank]
+	push af
+	ldh a, [hTempBank]
+	rst Bankswitch
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	call CopyBytesInBlocksOfEight
 	pop af
 	rst Bankswitch
 	ret

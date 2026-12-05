@@ -12,8 +12,7 @@ UpdateTime::
 	call GetClock
 	call FixDays
 	call FixTime
-	farcall GetTimeOfDay
-	ret
+	farjp GetTimeOfDay
 
 GetClock::
 ; store clock data in hRTCDayHi-hRTCSeconds
@@ -57,8 +56,7 @@ GetClock::
 	ldh [hRTCDayHi], a
 
 ; unlatch clock / disable clock r/w
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 FixDays::
 ; fix day count
@@ -186,13 +184,11 @@ InitDayOfWeek::
 	jr InitTime ; useless
 
 InitTime::
-	farcall _InitTime
-	ret
+	farjp _InitTime
 
 ClearClock::
 	call .ClearhRTC
-	call SetClock
-	ret
+	jr SetClock
 
 .ClearhRTC:
 	xor a
@@ -245,8 +241,7 @@ SetClock::
 	ld [de], a
 
 ; cleanup
-	call CloseSRAM ; unlatch clock, disable clock r/w
-	ret
+	jmp CloseSRAM ; unlatch clock, disable clock r/w
 
 ClearRTCStatus:: ; unreferenced
 ; clear sRTCStatusFlags
@@ -256,8 +251,7 @@ ClearRTCStatus:: ; unreferenced
 	call OpenSRAM
 	pop af
 	ld [sRTCStatusFlags], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 RecordRTCStatus::
 ; append flags to sRTCStatusFlags
@@ -268,13 +262,11 @@ RecordRTCStatus::
 	pop af
 	or [hl]
 	ld [hl], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 CheckRTCStatus::
 ; check sRTCStatusFlags
 	ld a, BANK(sRTCStatusFlags)
 	call OpenSRAM
 	ld a, [sRTCStatusFlags]
-	call CloseSRAM
-	ret
+	jmp CloseSRAM

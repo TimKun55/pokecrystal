@@ -180,8 +180,7 @@ CheckCostAgainstPlayerMoney:
 	call CopyBytes
 	ld bc, hMoneyTemp
 	ld de, wMoney
-	farcall CompareMoney
-	ret
+	farjp CompareMoney
 
 ; The cost for learning a move.
 MoveCost:
@@ -443,8 +442,7 @@ ChooseMoveToLearn:
 	ld [wPutativeTMHMMove], a
 	and a
 	ld b, CGB_MOVE_LIST
-	call GetCGBLayout
-	ret
+	jmp GetCGBLayout
 
 ; Sets the carry flag and returns from
 ; this subroutine. Setting the carry

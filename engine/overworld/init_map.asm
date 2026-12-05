@@ -50,8 +50,7 @@ ReanchorBGMap_NoOAMUpdate::
 	xor a
 	ldh [hSCX], a
 	ldh [hSCY], a
-	call ApplyBGMapAnchorToObjects
-	ret
+	jmp ApplyBGMapAnchorToObjects
 
 .LoadBGMapAddrIntoHRAM:
 	ldh [hBGMapAddress + 1], a
@@ -76,8 +75,7 @@ LoadFonts_NoOAMUpdate::
 	ld a, $90
 	ldh [hWY], a
 	call SafeUpdateSprites
-	call LoadStandardFont
-	ret
+	jmp LoadStandardFont
 
 HDMATransfer_FillBGMap0WithBlack:
 	ldh a, [rWBK]

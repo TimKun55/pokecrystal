@@ -30,8 +30,7 @@ GameCornerPrizeMonCheckDex:
 	ld a, [wScriptVar]
 	ld [wNamedObjectIndex], a
 	farcall NewPokedexEntry
-	call ExitAllMenus
-	ret
+	jmp ExitAllMenus
 
 ShowPokedexEntry:
     ld a, [wScriptVar]
@@ -41,14 +40,12 @@ ShowPokedexEntry:
     ld a, [wScriptVar]
     ld [wNamedObjectIndex], a
     farcall NewPokedexEntry
-    call ExitAllMenus
-    ret
+    jmp ExitAllMenus
 
 UnusedSetSeenMon:
 	ld a, [wScriptVar]
 	dec a
-	call SetSeenMon
-	ret
+	jmp SetSeenMon
 
 FindPartyMonAboveLevel:
 	ld a, [wScriptVar]
@@ -94,27 +91,23 @@ NameRival:
 	farcall _NamingScreen
 	ld hl, wRivalName
 	ld de, .DefaultName
-	call InitName
-	ret
+	jmp InitName
 
 .DefaultName:
 	db "Silver@"
 
 NameRater:
-	farcall _NameRater
-	ret
+	farjp _NameRater
 
 OverworldTownMap:
 	call FadeToMenu
 	farcall _TownMap
-	call ExitAllMenus
-	ret
+	jmp ExitAllMenus
 
 DisplayLinkRecord:
 	call FadeToMenu
 	farcall _DisplayLinkRecord
-	call ExitAllMenus
-	ret
+	jmp ExitAllMenus
 
 PlayersHousePC:
 	xor a
@@ -133,32 +126,28 @@ BugContestJudging:
 MapRadio:
 	ld a, [wScriptVar]
 	ld e, a
-	farcall PlayRadio
-	ret
+	farjp PlayRadio
 
 UnownPuzzle:
 	call FadeToMenu
 	farcall _UnownPuzzle
 	ld a, [wSolvedUnownPuzzle]
 	ld [wScriptVar], a
-	call ExitAllMenus
-	ret
+	jmp ExitAllMenus
 
 SlotMachine:
 	call CheckCoinsAndCoinCase
 	ret c
 	ld a, BANK(_SlotMachine)
 	ld hl, _SlotMachine
-	call StartGameCornerGame
-	ret
+	jr StartGameCornerGame
 
 CardFlip:
 	call CheckCoinsAndCoinCase
 	ret c
 	ld a, BANK(_CardFlip)
 	ld hl, _CardFlip
-	call StartGameCornerGame
-	ret
+	jr StartGameCornerGame
 
 _VoltorbFlip:
 	call CheckCoinsAndCoinCase
@@ -177,8 +166,7 @@ MemoryGame:
 	ret c
 	ld a, BANK(_MemoryGame)
 	ld hl, _MemoryGame
-	call StartGameCornerGame
-	ret
+	jr StartGameCornerGame
 
 StartGameCornerGame:
 ; Save the map's music so it can be restored on the way out. The minigames
@@ -203,8 +191,7 @@ StartGameCornerGame:
 	pop af
 	rst FarCall
 	call ExitAllMenus
-	farcall RestoreMusic
-	ret
+	farjp RestoreMusic
 
 CheckCoinsAndCoinCase:
 	ld hl, wCoins
@@ -241,8 +228,7 @@ CheckCoinsAndCoinCase:
 
 ClearBGPalettesBufferScreen:
 	call ClearBGPalettes
-	call BufferScreen
-	ret
+	jmp BufferScreen
 
 ScriptReturnCarry:
 	jr c, .carry
@@ -299,8 +285,7 @@ CheckPokerus:
 	jp ScriptReturnCarry
 
 ResetLuckyNumberShowFlag:
-	farcall LoadOrRegenerateLuckyIDNumber
-	ret
+	farjp LoadOrRegenerateLuckyIDNumber
 
 CheckLuckyNumberShowFlag:
 	ld hl, wLuckyNumberShowFlag
@@ -393,8 +378,7 @@ FadeOutMusic:
 Diploma:
 	call FadeToMenu
 	farcall _Diploma
-	call ExitAllMenus
-	ret
+	jmp ExitAllMenus
 
 RespawnOneOffs:
 	; Set CHECK_FLAG once to be used multiple times
@@ -510,3 +494,24 @@ RespawnRoamingSuicune:
 	xor a ; generate new stats
 	ld [wRoamMon3HP], a
 	ret
+
+if DEF(_DEBUG)
+FillPokedex:
+	ld hl, wStatusFlags
+	set STATUSFLAGS_POKEDEX_F, [hl]
+	ld a, UNOWN_A
+	ld [wFirstUnownSeen], a
+	ld a, 1
+	ld [wScriptVar], a
+.loop
+	ld a, [wScriptVar]
+	dec a
+	call SetSeenAndCaughtMon
+	ld a, [wScriptVar]
+	inc a
+	cp NUM_POKEMON + 1
+	ret z
+	ld [wScriptVar], a
+	jr .loop
+
+endc
