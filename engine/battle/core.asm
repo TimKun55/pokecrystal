@@ -9072,13 +9072,13 @@ InitBattleDisplay:
 	ldh [rWBK], a
 
 	ld hl, wDecompressScratch
-	ld bc, TILEMAP_AREA
+	ld bc, vTilemap1 - vTilemap0
 	ld a, ' '
 	call ByteFill
 
 	ld de, wDecompressScratch
 	hlbgcoord 0, 0
-	lb bc, BANK(@), TILEMAP_AREA / TILE_SIZE
+	lb bc, BANK(@), (vTilemap1 - vTilemap0) / TILE_SIZE
 	call Request2bpp
 
 	pop af
