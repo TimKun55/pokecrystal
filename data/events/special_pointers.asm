@@ -154,3 +154,8 @@ SpecialsPointers::
 	add_special DeleteSavedMusic
 	add_special PlaceBPTopRight
 	add_special FadeInPalettes_EnableDynNoApply
+
+if DEF(_DEBUG)
+	add_special FillPokedex
+	add_special SetDebugAnimationBattle
+endc

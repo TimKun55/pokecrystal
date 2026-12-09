@@ -243,6 +243,12 @@ PokeBallEffect:
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	jp z, .catch_without_fail
+if DEF(_DEBUG)
+	call GetJoypad
+	ldh a, [hJoyDown]
+	and PAD_B
+	jmp nz, .catch_without_fail
+endc
 	ld a, [wCurItem]
 	cp MASTER_BALL
 	jp z, .catch_without_fail

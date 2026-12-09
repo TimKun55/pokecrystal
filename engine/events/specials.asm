@@ -510,3 +510,24 @@ RespawnRoamingSuicune:
 	xor a ; generate new stats
 	ld [wRoamMon3HP], a
 	ret
+
+if DEF(_DEBUG)
+FillPokedex:
+	ld hl, wStatusFlags
+	set STATUSFLAGS_POKEDEX_F, [hl]
+	ld a, UNOWN_A
+	ld [wFirstUnownSeen], a
+	ld a, 1
+	ld [wScriptVar], a
+.loop
+	ld a, [wScriptVar]
+	dec a
+	call SetSeenAndCaughtMon
+	ld a, [wScriptVar]
+	inc a
+	cp NUM_POKEMON + 1
+	ret z
+	ld [wScriptVar], a
+	jr .loop
+
+endc

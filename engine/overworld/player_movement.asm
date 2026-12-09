@@ -34,6 +34,22 @@ DoPlayerMovement::
 	ret
 
 .TranslateIntoMovement:
+if DEF(_DEBUG)
+	ld a, [wCurInput]
+	and PAD_A
+	jr z, .regular_move
+	call .GetAction
+	ld a, [wWalkingTileCollision]
+	cp -1
+	ld a, STEP_BACK_LEDGE
+	jr z, .debug_step
+	ld a, STEP_BIKE
+.debug_step
+	call .DoStep
+	scf
+	ret
+.regular_move
+endc
 	ld a, [wPlayerState]
 	cp PLAYER_NORMAL
 	jr z, .Normal

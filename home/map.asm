@@ -1156,6 +1156,7 @@ UnmaskObject::
 	ret
 
 if DEF(_DEBUG)
+SECTION "Debug Checksum", ROM0
 ComputeROMXChecksum::
 	ldh a, [hROMBank]
 	push af
@@ -1175,6 +1176,7 @@ ComputeROMXChecksum::
 	pop af
 	rst Bankswitch
 	ret
+SECTION FRAGMENT "Home", ROM0
 endc
 
 ScrollMapUp::

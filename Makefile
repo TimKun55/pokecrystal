@@ -56,7 +56,7 @@ RGBGFXFLAGS  ?= -Weverything
 ### Build targets
 
 .SUFFIXES:
-.PHONY: all crystal crystal11 crystal_au crystal_debug crystal11_debug clean tidy compare tools
+.PHONY: all crystal crystal11 crystal_au crystal_debug crystal11_debug d clean tidy compare tools
 .SECONDEXPANSION:
 .PRECIOUS:
 .SECONDARY:
@@ -67,6 +67,7 @@ crystal11:       pokecrystal11.gbc
 crystal_au:      pokecrystal_au.gbc
 crystal_debug:   pokecrystal_debug.gbc
 crystal11_debug: pokecrystal11_debug.gbc
+d:               pokecrystal_debug.gbc
 crystal11_vc:    pokecrystal11.patch
 
 clean: tidy
@@ -111,6 +112,9 @@ tools:
 
 all:
 	tools/free_space.awk BANK=all pokecrystal.map
+
+d:
+	tools/free_space.awk BANK=all pokecrystal_debug.map
 
 RGBASMFLAGS += -Q8 -P includes.asm
 # Create a sym/map for debug purposes if `make` run with `DEBUG=1`

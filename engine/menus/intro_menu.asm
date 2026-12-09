@@ -680,11 +680,16 @@ Continue_DisplayGameTime:
 	jp PrintNum
 
 OakSpeech:
+if DEF(_DEBUG)
+	ld hl, wOptions2
+	set RUNNING, [hl]
+endc
 	farcall InitClock
 	ld c, 31
 	call FadeToBlack
 	call ClearTilemap
 
+if !DEF(_DEBUG)
 	ld de, MUSIC_ROUTE_30
 	call PlayMusic
 
@@ -746,14 +751,17 @@ OakSpeech:
 
 	ld hl, OakText5
 	call PrintText
+endc
 
 	call InitGender
 
+if !DEF(_DEBUG)
 	ld c, 10
 	call DelayFrames
 
 	ld hl, OakText6
 	call PrintText
+endc
 
 	call ClearTilemap
 	call WaitBGMap2
@@ -761,8 +769,10 @@ OakSpeech:
 
 	call NamePlayer
 
+if !DEF(_DEBUG)
 	ld hl, OakText7
 	call PrintText
+endc
 	ret
 
 OakText1:
