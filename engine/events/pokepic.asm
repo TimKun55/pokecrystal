@@ -1,9 +1,12 @@
 Pokepic::
+; Show wCurPartySpecies. bc = DV-block pointer to check for shininess.
+	push bc
 	ld hl, PokepicMenuHeader
 	call CopyMenuHeader
 	call MenuBox
 	call UpdateSprites
 	call ApplyTilemap
+	pop bc
 	ld de, wBGPals1 palette PAL_BG_TEXT color 1
 	farcall LoadPokemonPalette
 	call UpdateTimePals

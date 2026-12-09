@@ -304,7 +304,7 @@ endr
 	ld hl, wDVAndPersonalityBuffer + 2
 	farcall ApplyLegendaryDVs
 	pop hl
-	xor a ; flags
+	ld a, [wGiftShininess] ; flags
 
 .generate_personality
 ; DE is the live party-mon destination and HL is the live party-mon base.

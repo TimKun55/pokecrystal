@@ -1894,6 +1894,10 @@ wRainLightningHold:: db ; frames left in the white lightning flash
 wSunShimmerTimer:: db
 wSunShimmerLevel:: db
 
+; Set by SetGiftShininess for the next pokepic or givepoke, which clears it.
+; GeneratePersonality flags, plus SHINY_MASK if shiny. 0 = not decided.
+wGiftShininess:: db
+
 
 SECTION "WRAM 1", WRAMX
 

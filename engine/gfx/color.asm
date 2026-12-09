@@ -1280,9 +1280,10 @@ SlotMachinePals:
 INCLUDE "gfx/slots/slots.pal"
 
 LoadPokemonPalette:
+; bc = DV-block pointer to check for shininess
 	ld a, [wCurPartySpecies]
 	; hl = palette
-	call GetMonPalettePointer
+	call GetMonNormalOrShinyPalettePointer
 	; load palette into de (set by caller)
 	ld bc, COLOR_SIZE * 2
 	ld a, BANK(wBGPals1)

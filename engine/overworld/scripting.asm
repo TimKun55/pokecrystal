@@ -426,13 +426,21 @@ Script_closewindow:
 	ret
 
 Script_pokepic:
+; pokepic 0 shows the species in wScriptVar, which must be that of wCurPartyMon.
 	call GetScriptByte
+	ld bc, wGiftShininess - (MON_SHINY - MON_DVS)
 	and a
 	jr nz, .ok
+	ld a, MON_DVS
+	call GetPartyParamLocation
+	ld b, h
+	ld c, l
 	ld a, [wScriptVar]
 .ok
 	ld [wCurPartySpecies], a
 	farcall Pokepic
+	xor a
+	ld [wGiftShininess], a
 	ret
 
 Script_closepokepic:
@@ -2012,6 +2020,8 @@ Script_givepoke:
 	farcall GivePoke
 	ld a, b
 	ld [wScriptVar], a
+	xor a
+	ld [wGiftShininess], a
 	ret
 
 Script_giveegg:

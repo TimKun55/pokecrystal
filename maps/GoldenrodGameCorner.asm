@@ -52,6 +52,15 @@ GoldenrodGameCornerPorygonFanScript:
 	yesorno
 	iffalse .Refused
 	refreshscreen
+	checkevent EVENT_ROLLED_GAME_CORNER_PORYGON_SHININESS
+	iftrue .RolledShininess
+	setevent EVENT_ROLLED_GAME_CORNER_PORYGON_SHININESS
+	callasm RollGiftShininess
+	iffalse .RolledShininess
+	setevent EVENT_GAME_CORNER_PORYGON_IS_SHINY
+.RolledShininess:
+	checkevent EVENT_GAME_CORNER_PORYGON_IS_SHINY
+	callasm SetGiftShininess
 	pokepic PORYGON
 	cry PORYGON
 	waitbutton
@@ -72,6 +81,8 @@ GoldenrodGameCornerPorygonFanScript:
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	promptbutton
+	checkevent EVENT_GAME_CORNER_PORYGON_IS_SHINY
+	callasm SetGiftShininess
 	givepoke PORYGON, 15
 	setevent EVENT_GOLDENROD_GAME_CORNER_GOT_PORYGON
 	writetext GoldenrodGameCornerPorygonFanEvolutionRumourText

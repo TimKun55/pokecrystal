@@ -23,7 +23,7 @@ GeneratePersonality::
 	and NATURE_MASK
 	ld d, a
 
-; Shiny: 1/256 * 8/256 = 1/8192, unless overridden.
+; Shiny: see RollShininess, unless overridden.
 ; NEVER_SHINY takes precedence if contradictory flags are ever passed.
 	ld a, e
 	and PERSONALITY_NEVER_SHINY
@@ -31,11 +31,7 @@ GeneratePersonality::
 	ld a, e
 	and PERSONALITY_FORCE_SHINY
 	jr nz, .shiny
-	call Random
-	and a
-	jr nz, .not_shiny
-	call Random
-	cp SHINY_NUMERATOR
+	call RollShininess
 	jr nc, .not_shiny
 .shiny
 	ld a, SHINY_MASK
@@ -97,6 +93,35 @@ GeneratePersonality::
 
 	pop de
 	pop hl
+	ret
+
+RollShininess:
+; Return carry if shiny: 1/256 * 8/256 = 1/8192.
+	call Random
+	and a
+	ret nz
+	call Random
+	cp SHINY_NUMERATOR
+	ret
+
+RollGiftShininess::
+; Return TRUE in wScriptVar if shiny.
+	call RollShininess
+	ld a, FALSE
+	rla
+	ld [wScriptVar], a
+	ret
+
+SetGiftShininess::
+; Make the next pokepic or givepoke shiny if wScriptVar is TRUE, or not shiny
+; if FALSE.
+	ld a, [wScriptVar]
+	and a
+	ld a, PERSONALITY_NEVER_SHINY
+	jr z, .got_shininess
+	ld a, SHINY_MASK | PERSONALITY_FORCE_SHINY
+.got_shininess
+	ld [wGiftShininess], a
 	ret
 
 PrintNatureCentered:

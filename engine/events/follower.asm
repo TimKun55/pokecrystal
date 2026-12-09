@@ -132,7 +132,9 @@ FollowerGreeting:
 	dec a
 	ld hl, wPartyMon1DVs
 	call GetPartyLocation
-	predef GetUnownLetter
+	ld b, h
+	ld c, l
+	predef GetUnownLetter ; preserves bc
 	ld a, [wFollowerSpecies]
 	ld [wCurPartySpecies], a
 	farcall Pokepic

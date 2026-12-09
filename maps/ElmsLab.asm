@@ -153,6 +153,9 @@ CyndaquilPokeBallScript:
 	iftrue LookAtElmPokeBallScript
 	turnobject ELMSLAB_ELM, DOWN
 	refreshscreen
+	scall RollStarterShininessScript
+	checkevent EVENT_STARTER_CYNDAQUIL_IS_SHINY
+	callasm SetGiftShininess
 	pokepic CYNDAQUIL
 	cry CYNDAQUIL
 	waitbutton
@@ -171,6 +174,8 @@ CyndaquilPokeBallScript:
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	promptbutton
+	checkevent EVENT_STARTER_CYNDAQUIL_IS_SHINY
+	callasm SetGiftShininess
 	givepoke CYNDAQUIL, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
@@ -198,6 +203,9 @@ TotodilePokeBallScript:
 	iftrue LookAtElmPokeBallScript
 	turnobject ELMSLAB_ELM, DOWN
 	refreshscreen
+	scall RollStarterShininessScript
+	checkevent EVENT_STARTER_TOTODILE_IS_SHINY
+	callasm SetGiftShininess
 	pokepic TOTODILE
 	cry TOTODILE
 	waitbutton
@@ -216,6 +224,8 @@ TotodilePokeBallScript:
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	promptbutton
+	checkevent EVENT_STARTER_TOTODILE_IS_SHINY
+	callasm SetGiftShininess
 	givepoke TOTODILE, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
@@ -241,6 +251,9 @@ ChikoritaPokeBallScript:
 	iftrue LookAtElmPokeBallScript
 	turnobject ELMSLAB_ELM, DOWN
 	refreshscreen
+	scall RollStarterShininessScript
+	checkevent EVENT_STARTER_CHIKORITA_IS_SHINY
+	callasm SetGiftShininess
 	pokepic CHIKORITA
 	cry CHIKORITA
 	waitbutton
@@ -259,6 +272,8 @@ ChikoritaPokeBallScript:
 	playsound SFX_CAUGHT_MON
 	waitsfx
 	promptbutton
+	checkevent EVENT_STARTER_CHIKORITA_IS_SHINY
+	callasm SetGiftShininess
 	givepoke CHIKORITA, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
@@ -278,6 +293,25 @@ ChikoritaPokeBallScript:
 	applymovement ELMSLAB_LYRA, LyraAfterTotodileMovement
 	applymovement PLAYER, AfterChikoritaMovement
 	sjump ElmDirectionsScript
+
+RollStarterShininessScript:
+; Roll once, so that looking again can't change the result.
+	checkevent EVENT_ROLLED_STARTER_SHININESS
+	iftrue .done
+	setevent EVENT_ROLLED_STARTER_SHININESS
+	callasm RollGiftShininess
+	iffalse .totodile
+	setevent EVENT_STARTER_CYNDAQUIL_IS_SHINY
+.totodile
+	callasm RollGiftShininess
+	iffalse .chikorita
+	setevent EVENT_STARTER_TOTODILE_IS_SHINY
+.chikorita
+	callasm RollGiftShininess
+	iffalse .done
+	setevent EVENT_STARTER_CHIKORITA_IS_SHINY
+.done
+	end
 
 DidntChooseStarterScript:
 	writetextend DidntChooseStarterText

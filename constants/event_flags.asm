@@ -1166,7 +1166,14 @@
 	const EVENT_BEAT_GIOVANNI
 ; need to move after
 	const EVENT_BEAT_SUPER_NERD_GRANT
-; Unused: next 60 events
+; Shininess of gift Pokémon that are shown before they are received
+	const EVENT_ROLLED_STARTER_SHININESS
+	const EVENT_STARTER_CYNDAQUIL_IS_SHINY
+	const EVENT_STARTER_TOTODILE_IS_SHINY
+	const EVENT_STARTER_CHIKORITA_IS_SHINY
+	const EVENT_ROLLED_GAME_CORNER_PORYGON_SHININESS
+	const EVENT_GAME_CORNER_PORYGON_IS_SHINY
+; Unused: next 54 events
 
 	const_next 1400
 ; Sprite visibility flags
