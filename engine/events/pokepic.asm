@@ -77,14 +77,25 @@ ClosePokepic::
 	call CopyMenuHeader
 	call ClearMenuBoxInterior
 	call WaitBGMap
-	call GetMemCGBLayout
+	; Only the text palette was changed. Reloading the map's palettes would
+	; move objects to other slots and flash the wrong colors.
+	newfarcall LoadOW_BGPal7
 	xor a
 	ldh [hBGMapMode], a
 	call LoadOverworldTilemapAndAttrmapPals
-	call CopyTilemapAtOnce
+	; Show the map and the sprites that the picture covered in the same frame.
+	ld a, TRUE
+	ldh [hOAMUpdate], a
 	call UpdateSprites
-	farcall EnableDynPalUpdates
+	ld b, 1 << 2 | 3 ; clear hOAMUpdate, keep any pending palette update
+	newfarcall _SafeCopyTilemapAtOnce
+	; Loading the font can delay VBlank until the screen is being drawn, when
+	; updating OAM would glitch the sprites at the top.
+	ld a, TRUE
+	ldh [hOAMUpdate], a
 	call LoadStandardFont
+	xor a
+	ldh [hOAMUpdate], a
 	ret
 
 ClosePaintingpic::

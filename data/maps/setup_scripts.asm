@@ -97,7 +97,8 @@ MapSetupScript_Connection:
 	mapsetup LoadMapObjects
 	mapsetup FadeToMapMusic
 	mapsetup LoadMapPalettes
-	mapsetup EnableDynPalUpdates
+	; ApplyMapPalettes shows the rebuilt object palettes all at once.
+	mapsetup EnableDynPalUpdatesNoApply
 	; ApplyMapPalettes must run before InitMapNameSign: it rewrites BG
 	; palettes, including the sign palette slot, and InitMapNameSign
 	; restores the outgoing sign palette after that. MapConnWeatherFade

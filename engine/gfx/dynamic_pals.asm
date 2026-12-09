@@ -62,6 +62,8 @@ CheckForUsedObjPals::
 	ld [hl], -1
 .no_weather_pal
 
+	call HoldRoute34Pals
+
 	; Scan for active objects first and mark those pals still in use.
 	ld hl, wPalFlags
 	set SCAN_OBJECTS_FIRST_F, [hl]
@@ -71,11 +73,82 @@ CheckForUsedObjPals::
 	ld hl, wPalFlags
 	res SCAN_OBJECTS_FIRST_F, [hl]
 	call ScanObjectStructPals
+	call AllocateFollowerPalette
 
 	; If this flag was set, it's time to reset it
 	ld hl, wPalFlags
 	res NO_DYN_PAL_APPLY_F, [hl]
 	jp PopAFBCDEHL
+
+; Give map objects and weather first choice, and never evict an NPC to
+; draw the follower. It stays hidden while every slot is taken.
+; Use the same slot whenever it's free: OAM refers to the old one until the
+; next sprite update, so moving would flash the wrong colors.
+AllocateFollowerPalette:
+	xor a
+	ld [wHeldObjectPals], a
+	ld a, [wFollowerSpecies]
+	and a
+	ret z
+	ld a, [wPlayerState]
+	and a
+	ret nz
+	ld a, [wUsedObjectPals]
+	inc a
+	jr z, .no_slot_free
+	; Hold every other slot, so MarkUsedPal tries the preferred one first.
+	ld a, ~(1 << FOLLOWER_PAL_SLOT) & $ff
+	ld [wHeldObjectPals], a
+	ld a, PAL_OW_FOLLOWER
+	ld [wNeededPalIndex], a
+	call MarkUsedPal
+	ld [wFollowerPalette], a
+	; Now hold only the follower's slot, so map objects avoid it.
+	ld c, a
+	inc c
+	ld a, 1
+.shift
+	dec c
+	jr z, .got_bit
+	add a
+	jr .shift
+.got_bit
+	ld [wHeldObjectPals], a
+	; Is the follower showing an emote? It keeps the player's palette if
+	; every slot is used. It can borrow an off-screen Day Care mon's slot.
+	ld a, [wFollowerEmote]
+	and a
+	ret z
+	call HoldRoute34Pals
+	ld a, [wUsedObjectPals]
+	inc a
+	ret z
+	ld a, PAL_OW_EMOTE_BLACK
+	ld [wNeededPalIndex], a
+	call MarkUsedPal
+	inc a
+	ld [wFollowerEmote], a
+	ret
+.no_slot_free
+	dec a
+	ld [wFollowerPalette], a
+	ret
+
+; On Route 34, use the Day Care mons' slots only when the others are taken, and
+; the weather's last of all, in case it starts to rain. The mons reload their
+; colors if something borrowed their slots.
+HoldRoute34Pals:
+	ld hl, wHeldObjectPals
+	ld a, [wMapGroup]
+	cp GROUP_ROUTE_34
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_ROUTE_34
+	ret nz
+	ld a, [hl]
+	or DAY_CARE_PAL_SLOTS | 1 << PREFERRED_WEATHER_PAL_SLOT
+	ld [hl], a
+	ret
 
 ScanObjectStructPals:
 	ld de, wObjectStructs
@@ -127,20 +200,31 @@ ScanObjectStructPals:
 	add hl, de
 	ld a, [hl]
 	cp SPRITE_DAY_CARE_MON_1
-	ld a, 3
+	ld a, DAY_CARE_MON_1_PAL_SLOT
 	jr z, .slot1
-	ld a, 4
+	ld a, DAY_CARE_MON_2_PAL_SLOT
 .slot1
+	ld c, a ; b is the object counter
 	ld hl, OBJECT_PALETTE
 	add hl, de
-	and PALETTE_MASK
-	ld b, a
 	ld a, [hl]
 	and ~PALETTE_MASK
-	or b
+	or c
 	ld [hl], a
+	; Did something borrow the slot while the mon was off screen? Take it back.
+	; The second scan finds the borrower another slot.
+	push bc
+	push de
+	ld b, 0
+	ld hl, wLoadedObjPal0
+	add hl, bc
+	ld a, [hl]
+	inc a
+	ld [hl], -1
+	call nz, ReloadDayCareMonPal
+	pop de
+	pop bc
 	; mark as used
-	ld c, b
 	inc c
 	ld hl, wUsedObjectPals
 	ld a, 1
@@ -189,13 +273,20 @@ MarkUsedPal:
 	push bc
 
 	; Pal is not already loaded, find a empty pal slot
+	; Only take a held slot when there are no others
+	ld a, [wUsedObjectPals]
+	ld e, a
+	ld hl, wHeldObjectPals
+	or [hl]
+	cp $ff
+	jr z, .search
+	ld e, a
+.search
 	lb bc, 0, 8
-	ld hl, wUsedObjectPals
-	ld a, 1
-	ld d, a
+	ld d, 1
 .search_again
 	ld a, d
-	and [hl]
+	and e
 	jr z, .found_empty
 	ld a, d
 	rla

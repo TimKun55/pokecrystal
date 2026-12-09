@@ -283,8 +283,53 @@ DmgToCgbTimePals:
 	ld a, [hli]
 	ld d, a
 	call DmgToCgbObjPals
+	; Is color 1 at the dark end of a fade?
+	ld a, e
+	and %11 << 2
+	cp %11 << 2
+	call z, BlackenFollowerPal
 	pop de
 	pop hl
+	ret
+
+BlackenFollowerPal:
+; Fades to black turn every color into color 3, but a follower's palette
+; may not have black there.
+	push bc
+	ld hl, wLoadedObjPal0
+	ld de, wOBPals2
+	ld c, NUM_OVERWORLD_OBJ_PALETTES
+.find
+	ld a, [hli]
+	cp PAL_OW_FOLLOWER
+	jr z, .found
+	ld a, e
+	add PAL_SIZE
+	ld e, a
+	dec c
+	jr nz, .find
+	pop bc
+	ret
+
+.found
+	assert HIGH(wOBPals2) == HIGH(wOBPals2 + 8 palettes - 1)
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wOBPals2)
+	ldh [rWBK], a
+	ld h, d
+	ld l, e
+	xor a
+	ld c, PAL_SIZE
+.fill
+	ld [hli], a
+	dec c
+	jr nz, .fill
+	pop af
+	ldh [rWBK], a
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	pop bc
 	ret
 
 ConvertTimePalsIncHL:

@@ -787,3 +787,16 @@ INCLUDE "engine/gfx/fade.asm"
 SECTION "Options Menu", ROMX
 
 INCLUDE "engine/menus/options_menu.asm"
+
+
+SECTION "Party Follower", ROMX
+
+INCLUDE "engine/overworld/party_follower.asm"
+INCLUDE "data/pokemon/followers.asm"
+
+
+SECTION "Follower Interactions", ROMX
+
+INCLUDE "engine/events/follower.asm"
+
+INCLUDE "gfx/followers.asm"

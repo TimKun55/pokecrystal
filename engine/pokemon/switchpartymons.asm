@@ -8,6 +8,21 @@ _SwitchPartyMons:
 	ld [wSwitchMonTo], a
 	cp b
 	jr z, .skip
+	; Keep the selected follower on the same Pokémon.
+	inc a
+	ld e, a
+	inc b
+	ld hl, wSelectedFollower
+	ld a, [hl]
+	cp b
+	jr nz, .not_from
+	ld [hl], e
+	jr .follower_done
+.not_from
+	cp e
+	jr nz, .follower_done
+	ld [hl], b
+.follower_done
 	call .SwapMonAndMail
 	ld a, [wSwitchMonFrom]
 	call .ClearSprite

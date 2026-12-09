@@ -409,6 +409,19 @@ DEF NUM_UNLOCKED_UNOWN_SETS EQU const_value
 	const VBLANK_UNUSED       ; 7
 DEF NUM_VBLANK_HANDLERS EQU const_value
 
+; wFollowerDistance::
+	const_def
+	const FOLLOWER_WAITING     ; 0: stays on its tile during the player's step
+	const FOLLOWER_BEHIND      ; 1: one tile behind the player
+	const FOLLOWER_JUMPING     ; 2: two tiles behind, jumping a ledge
+	const FOLLOWER_CATCHING_UP ; 3: walking through wFollowerTrail
+
+; wFollowerBallTimer::
+DEF FOLLOWER_BALL_FRAMES EQU 12
+
+; wFollowerTrail::
+DEF FOLLOWER_TRAIL_SIZE EQU 8 ; must be a power of 2
+
 ; rRAMB::
 DEF NUM_SRAM_BANKS EQU 4
 

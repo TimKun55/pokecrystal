@@ -266,6 +266,19 @@ SwapPartyMons:
 	push hl
 	push de
 	push bc
+	; Keep the selected follower on the same Pokémon.
+	ld a, [wSelectedFollower]
+	cp c
+	jr z, .follower_from
+	cp e
+	jr nz, .follower_done
+	ld a, c
+	jr .save_follower
+.follower_from
+	ld a, e
+.save_follower
+	ld [wSelectedFollower], a
+.follower_done
 	dec c
 	dec e
 	ld d, c
@@ -607,6 +620,14 @@ SetStorageBoxPointer:
 	ld hl, wPartyCount
 	dec [hl]
 	ld c, [hl]
+	; A follower shifted past the end has left the party.
+	ld a, [wSelectedFollower]
+	dec a
+	cp c
+	jr c, .follower_ok
+	xor a
+	ld [wSelectedFollower], a
+.follower_ok
 	ld b, 0
 	ld hl, wPartySpecies
 	add hl, bc

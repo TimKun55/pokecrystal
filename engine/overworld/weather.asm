@@ -715,11 +715,20 @@ SelectWeatherObjPalette::
 	cp NUM_OVERWORLD_OBJ_PALETTES
 	jr c, .select
 
-	; Otherwise take the first slot no object is using.
+	; Otherwise take the preferred slot, or the first one no object is using.
 	ld a, [wUsedObjectPals]
 	cpl ; free slots now have set bits
 	and a
 	jr z, .no_free_slot
+	ld c, a
+	ld a, PREFERRED_WEATHER_PAL_SLOT
+	bit PREFERRED_WEATHER_PAL_SLOT, c
+	jr nz, .select
+	ld a, c
+	and ~DAY_CARE_PAL_SLOTS & $ff ; leave the Day Care mons' slots until last
+	jr nz, .got_free_slots
+	ld a, c
+.got_free_slots
 	ld b, -1
 .find_free_slot
 	inc b

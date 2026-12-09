@@ -1184,81 +1184,52 @@ LoadMapPals:
 	cp MAP_ROUTE_34
 	jr nz, .finish
 
-	ld a, BANK(wBreedMon1Species)
-	ld hl, wBreedMon1Species
-	call GetFarWRAMByte
-	and a
-	jr z, .day_care_mon_2
-	ld [wCurPartySpecies], a
-
-	ld hl, wBreedMon1DVs ; HL now points to the params of the wBreedMon1, which is needed by GetMenuMonIconPalette to determine if it's shiny.
-	ld de, GetMenuMonIconPalette
-	ld a, BANK(GetMenuMonIconPalette)
-	call FarCall_de
-	ld a, e
-	add a
-	add a
-	add a
-	ld e, a
-	ld d, 0
-	ld hl, PartyMenuOBPals
-	add hl, de
-
-	inc hl
-	inc hl
-
-	; ensure color 0 is white (transparent)
-	push hl
-	ld hl, wOBPals1 palette 3
-	ld a, $ff
-	ld [hli], a
-	ld [hl], a
-	pop hl
-
-	ld de, wOBPals1 palette 3 + 2
-	ld bc, 1 palettes - 2
-	ld a, BANK(wOBPals1)
-	call FarCopyWRAM
-
-.day_care_mon_2
-	ld a, BANK(wBreedMon2Species)
-	ld hl, wBreedMon2Species
-	call GetFarWRAMByte
-	and a
-	jr z, .finish
-	ld [wCurPartySpecies], a
-
-	ld hl, wBreedMon2DVs ; HL now points to the params of the wBreedMon2, which is needed by GetMenuMonIconPalette to determine if it's shiny.
-	ld de, GetMenuMonIconPalette
-	ld a, BANK(GetMenuMonIconPalette)
-	call FarCall_de
-	ld a, e
-	add a
-	add a
-	add a
-	ld e, a
-	ld d, 0
-	ld hl, PartyMenuOBPals
-	add hl, de
-
-	inc hl
-	inc hl
-
-	; ensure color 0 is white (transparent)
-	push hl
-	ld hl, wOBPals1 palette 4
-	ld a, $ff
-	ld [hli], a
-	ld [hl], a
-	pop hl
-
-	ld de, wOBPals1 palette 4 + 2
-	ld bc, 1 palettes - 2
-	ld a, BANK(wOBPals1)
-	call FarCopyWRAM
+	ld a, DAY_CARE_MON_1_PAL_SLOT
+	call LoadDayCareMonPal
+	ld a, DAY_CARE_MON_2_PAL_SLOT
+	call LoadDayCareMonPal
 
 .finish
 	newfarjp ApplyMapWeatherPalettes
+
+; Load the icon colors of the Day Care mon that uses OBJ palette slot a.
+; Color 0 is transparent, so it isn't needed.
+LoadDayCareMonPal:
+	ld hl, wBreedMon1Species
+	ld de, wOBPals1 palette DAY_CARE_MON_1_PAL_SLOT + COLOR_SIZE
+	cp DAY_CARE_MON_1_PAL_SLOT
+	jr z, .got_mon
+	ld hl, wBreedMon2Species
+	ld de, wOBPals1 palette DAY_CARE_MON_2_PAL_SLOT + COLOR_SIZE
+.got_mon
+	ld a, [hl]
+	and a
+	ret z
+	ld b, a
+	ld a, [wCurPartySpecies]
+	push af
+	ld a, b
+	ld [wCurPartySpecies], a
+	push de
+	assert wBreedMon1DVs - wBreedMon1Species == wBreedMon2DVs - wBreedMon2Species
+	ld de, wBreedMon1DVs - wBreedMon1Species
+	add hl, de ; for the shiny check
+	ld de, GetMenuMonIconPalette
+	ld a, BANK(GetMenuMonIconPalette)
+	call FarCall_de
+	ld l, e
+	ld h, 0
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	ld de, PartyMenuOBPals + COLOR_SIZE
+	add hl, de
+	pop de
+	ld bc, 1 palettes - COLOR_SIZE
+	call FarCopyColorWRAM
+	pop af
+	ld [wCurPartySpecies], a
+	ret
 
 INCLUDE "gfx/type_pals.asm"
 

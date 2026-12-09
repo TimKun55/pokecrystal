@@ -218,6 +218,8 @@ DoPlayerMovement::
 .down
 	ld a, DOWN
 	ld [wWalkingDirection], a
+	ld a, TRUE
+	ld [wFollowerSkipStep], a
 	jr .continue_walk
 
 .no_walk

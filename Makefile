@@ -243,6 +243,15 @@ gfx/pokemon/unown/normal.gbcpal: $(subst .png,.gbcpal,$(unown_pngs))
 	tools/gbcpal $(tools/gbcpal) $@ $^
 
 
+### Follower sprite rules
+
+# Compress each follower's sprite and mask together. They aren't in the original
+# game, so they don't need --matching.
+gfx/followers/%.lz: LZFLAGS =
+gfx/followers/%_masked.2bpp: gfx/followers/%.2bpp gfx/followers/%_mask.2bpp
+	cat $^ > $@
+
+
 ### Misc file-specific graphics rules
 
 gfx/pokemon/egg/unused_front.2bpp: RGBGFXFLAGS += --columns

@@ -3294,7 +3294,42 @@ wEventFlags:: flag_array NUM_EVENTS
 
 wCurBox:: db
 
-	ds 126
+; Selected follower, 1-based party slot; 0 means none.
+wSelectedFollower:: db
+
+; Party follower state. Transient: cleared on warps and Continue, but kept
+; in saved padding because WRAM0 and WRAMX bank 1 have no free space.
+wPartyFollower::
+wFollowerSpecies:: db
+wFollowerShiny:: db ; offset to the shiny colours in PokemonPalettes
+wFollowerPalette:: db ; OBJ palette slot, or -1 if none is free
+wHeldObjectPals:: db ; OBJ palette slots that map objects only use as a last resort
+wFollowerSkipStep:: db ; set by the automatic step off a warp
+wFollowerStowed:: db
+wFollowerInBall:: db
+wFollowerBallTimer:: db
+wFollowerVisible:: db
+wFollowerDirection:: db
+wFollowerOffsetX:: db
+wFollowerOffsetY:: db
+wFollowerDistance:: db
+wFollowerProgress:: db
+wFollowerGrass:: db
+wFollowerJump:: db
+wFollowerHopHeight:: db
+wFollowerEmote:: db ; OBJ palette slot + 1 while an emote is shown
+wFollowerCheckNPC:: db
+wFollowerTrailActive:: db
+wFollowerTrailLength:: db
+wFollowerPendingDistance:: db
+wFollowerPendingDirection:: db
+wFollowerTrailRead:: db
+wFollowerTrailCount:: db
+wFollowerTrail:: ds FOLLOWER_TRAIL_SIZE ; direction, with bit 2 set for a ledge jump
+wFollowerJumpSpeed:: db
+wPartyFollowerEnd::
+
+	ds 126 - 1 - (wPartyFollowerEnd - wPartyFollower)
 
 wPlayerCaught:: db
 wPlayerCaught2:: db

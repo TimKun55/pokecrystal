@@ -335,6 +335,10 @@ GetNextTile:
 	ld hl, OBJECT_TILE_COLLISION
 	add hl, bc
 	ld [hl], a
+	push af
+	ld a, 1
+	ld [wFollowerCheckNPC], a
+	pop af
 	ret
 
 AddStepVector:
@@ -2561,7 +2565,7 @@ HandleNPCStep::
 	inc a
 	cp NUM_OBJECT_STRUCTS
 	jr nz, .loop
-	ret
+	newfarjp StepPartyFollower
 
 .ResetStepVector
 	xor a
@@ -2867,6 +2871,12 @@ DEF PRIORITY_HIGH EQU $30
 
 InitSprites:
 	call .DeterminePriorities
+	; The first sprites drawn appear on top.
+	ld a, [wFollowerEmote]
+	and a
+	jr z, .no_follower_emote
+	newfarcall DrawFollowerEmote
+.no_follower_emote
 	ld c, PRIORITY_HIGH
 	call .InitSpritesByPriority
 	ld c, PRIORITY_NORM
@@ -2941,8 +2951,13 @@ InitSprites:
 	push hl
 	ld a, d
 	and $f
+	push af
 	call .GetObjectStructPointer
 	call .InitSprite
+	pop af
+	jr nz, .not_player
+	newfarcall DrawPartyFollower
+.not_player
 	pop hl
 	pop bc
 	jr .next_sprite
@@ -3024,8 +3039,12 @@ InitSprites:
 	ld b, HIGH(wShadowOAM)
 	ld a, [hli]
 	ldh [hUsedSpriteTile], a
+	; Compare bytes, including any follower and emote already drawn.
+	assert SPRITEOAMSTRUCT_LENGTH == 4
+	add a
+	add a
 	add c
-	cp LOW(wShadowOAMEnd)
+	cp LOW(wShadowOAMEnd) + 1
 	jr nc, .full
 .addsprite
 	ldh a, [hCurSpriteYPixel]

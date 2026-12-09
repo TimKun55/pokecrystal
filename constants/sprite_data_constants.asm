@@ -40,26 +40,37 @@ ENDM
 	ow_npc_pal_const POKE_BALL         ; 0d (red)
 	ow_npc_pal_const TM_BALL           ; 0e (blue)
 	ow_npc_pal_const KEY_ITEM          ; 0f (green)
+	ow_npc_pal_const FOLLOWER_WHITE    ; 10 (base of PAL_OW_FOLLOWER)
 DEF NUM_OW_TIME_OF_DAY_PALS EQU const_value
-	ow_npc_pal_const EMOTE_GRAY        ; 10
-	ow_npc_pal_const EMOTE_BLACK       ; 11
-	ow_npc_pal_const EMOTE_GREEN       ; 12
-	ow_npc_pal_const EMOTE_PURPLE      ; 13
-	ow_npc_pal_const EMOTE_RED         ; 14
-	ow_npc_pal_const EMOTE_ORANGE      ; 15
-	ow_npc_pal_const EMOTE_BLUE        ; 16
+	ow_npc_pal_const EMOTE_GRAY        ; 11
+	ow_npc_pal_const EMOTE_BLACK       ; 12
+	ow_npc_pal_const EMOTE_GREEN       ; 13
+	ow_npc_pal_const EMOTE_PURPLE      ; 14
+	ow_npc_pal_const EMOTE_RED         ; 15
+	ow_npc_pal_const EMOTE_ORANGE      ; 16
+	ow_npc_pal_const EMOTE_BLUE        ; 17
 DEF NUM_OW_INDIVIDUAL_PALS EQU const_value - NUM_OW_TIME_OF_DAY_PALS
 DEF FIRST_COPY_BG_PAL EQU const_value
-	ow_npc_pal_const COPY_BG_GRAY      ; 17
-	ow_npc_pal_const COPY_BG_RED       ; 18
-	ow_npc_pal_const COPY_BG_GREEN     ; 19
-	ow_npc_pal_const COPY_BG_WATER     ; 1a
-	ow_npc_pal_const COPY_BG_YELLOW    ; 1b
-	ow_npc_pal_const COPY_BG_BROWN     ; 1c
-	ow_npc_pal_const COPY_BG_ROOF      ; 1d
-	ow_npc_pal_const COPY_BG_TEXT      ; 1e
+	ow_npc_pal_const COPY_BG_GRAY      ; 18
+	ow_npc_pal_const COPY_BG_RED       ; 19
+	ow_npc_pal_const COPY_BG_GREEN     ; 1a
+	ow_npc_pal_const COPY_BG_WATER     ; 1b
+	ow_npc_pal_const COPY_BG_YELLOW    ; 1c
+	ow_npc_pal_const COPY_BG_BROWN     ; 1d
+	ow_npc_pal_const COPY_BG_ROOF      ; 1e
+	ow_npc_pal_const COPY_BG_TEXT      ; 1f
 DEF NUM_OW_BG_COPY_PALS EQU const_value - NUM_OW_INDIVIDUAL_PALS
 DEF NUM_OW_PALS EQU const_value
+; Built by CopySpritePal from the party follower's species colours.
+DEF PAL_OW_FOLLOWER EQU NUM_OW_PALS
+
+; OBJ palette slots with a regular use. Map objects fill up from slot 0, and
+; field move effects use slot 7.
+DEF DAY_CARE_MON_1_PAL_SLOT    EQU 3 ; fixed
+DEF DAY_CARE_MON_2_PAL_SLOT    EQU 4 ; fixed
+DEF PREFERRED_WEATHER_PAL_SLOT EQU 5
+DEF FOLLOWER_PAL_SLOT          EQU 6 ; preferred
+DEF DAY_CARE_PAL_SLOTS EQU 1 << DAY_CARE_MON_1_PAL_SLOT | 1 << DAY_CARE_MON_2_PAL_SLOT
 
 DEF PAL_OW_TREE EQU PAL_OW_GREEN
 DEF PAL_OW_ROCK EQU PAL_OW_BROWN

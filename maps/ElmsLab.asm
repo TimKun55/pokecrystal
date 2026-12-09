@@ -175,6 +175,7 @@ CyndaquilPokeBallScript:
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
+	callasm ShowStarterFollower
 	applymovement ELMSLAB_LYRA, LyraPicksChikoritaMovement
 	pause 15
 	disappear ELMSLAB_POKE_BALL3
@@ -219,6 +220,7 @@ TotodilePokeBallScript:
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
+	callasm ShowStarterFollower
 	applymovement ELMSLAB_LYRA, LyraPicksCyndaquilMovement
 	pause 15
 	disappear ELMSLAB_POKE_BALL1
@@ -261,6 +263,7 @@ ChikoritaPokeBallScript:
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
+	callasm ShowStarterFollower
 	applymovement ELMSLAB_LYRA, LyraPicksTotodileMovement
 	pause 15
 	disappear ELMSLAB_POKE_BALL2
@@ -329,6 +332,7 @@ ElmsLabHealingMachine:
 	end
 
 ElmsLabHealingMachine_HealParty:
+	callasm RecallPartyFollower
 	special HealParty
 	special SaveMusic
 	playmusic MUSIC_NONE
@@ -336,6 +340,7 @@ ElmsLabHealingMachine_HealParty:
 	special HealMachineAnim
 	pause 30
 	special RestoreMusic
+	callasm ReleasePartyFollower
 	closetext
 	end
 

@@ -659,7 +659,22 @@ PartyMenu2DMenuData:
 
 PartyMenuSelect:
 ; sets carry if exitted menu.
+	call PartyMenuCanChooseFollower
+	jr nz, .joypad
+	ld hl, wMenuJoypadFilter
+	set B_PAD_START, [hl]
+.joypad
 	call StaticMenuJoypad
+	call PartyMenuCanChooseFollower
+	jr nz, .selection
+	ldh a, [hJoyLast]
+	bit B_PAD_START, a
+	jr z, .selection
+	call TogglePartyMenuFollower
+	call PlacePartyMenuText
+	call WaitBGMap
+	jr PartyMenuSelect
+.selection
 	call PlaceHollowCursor
 	ld a, [wPartyCount]
 	inc a
@@ -705,6 +720,8 @@ PlacePartyMenuText:
 	ld de, YouHaveNoPKMNString
 	jr .gotstring
 .haspokemon
+	call PartyMenuCanChooseFollower
+	jr z, PlacePartyMenuFollowerText
 	ld a, [wPartyMenuActionText]
 	and $f ; drop high nibble
 	ld hl, PartyMenuStrings
@@ -725,6 +742,87 @@ PlacePartyMenuText:
 	pop af
 	ld [wOptions], a
 	ret
+
+; Follower controls are available on the ordinary overworld party screen.
+; Returns z if they are.
+PartyMenuCanChooseFollower:
+	ld a, [wBattleMode]
+	and a
+	ret nz
+	ld a, [wLinkMode]
+	and a
+	ret nz
+	ld a, [wPartyMenuActionText]
+	and a
+	ret
+
+PlacePartyMenuFollowerText:
+	hlcoord 1, 15
+	ld de, .StartString
+	call PlaceString
+	hlcoord 1, 16
+	ld de, .FollowerString
+	call PlaceString
+	ld a, [wSelectedFollower]
+	and a
+	jr z, .none
+	dec a
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	jr z, .none
+	jr c, .none
+	ld a, b
+	ld hl, wPartyMonNicknames
+	call GetNickname
+	; Keep long nicknames inside the textbox's right border.
+	ld a, [wStringBuffer1 + 9]
+	cp '@'
+	jr z, .name_fits
+	ld a, '…'
+	ld [wStringBuffer1 + 8], a
+	ld a, '@'
+	ld [wStringBuffer1 + 9], a
+.name_fits
+	ld de, wStringBuffer1
+	jr .place
+.none
+	ld de, .NoneString
+.place
+	hlcoord 10, 16
+	jp PlaceString
+
+.StartString: db "Start: Follower@"
+.FollowerString: db "Follower:@"
+.NoneString: db "None@"
+
+TogglePartyMenuFollower:
+	ld a, [wMenuCursorY]
+	ld b, a
+	ld a, [wPartyCount]
+	cp b
+	ret c
+	ld a, [wSelectedFollower]
+	cp b
+	jr z, .remove
+	ld a, b
+	dec a
+	ld hl, wPartySpecies
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld a, [hl]
+	cp EGG
+	ret z
+	ld a, b
+	jr .save
+.remove
+	xor a
+.save
+	ld [wSelectedFollower], a
+	farcall HidePartyFollower
+	ld de, SFX_READ_TEXT_2
+	jp PlaySFX
 
 PartyMenuStrings:
 	dw ChooseAMonString

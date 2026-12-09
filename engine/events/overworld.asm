@@ -556,6 +556,7 @@ UsedSurfScript:
 	clearflag ENGINE_WATERFALL_ACTIVE
 	clearflag ENGINE_ROCK_SMASH_ACTIVE
 .finishsurf
+	callasm RecallPartyFollowerForRide
 	readmem wSurfingPlayerState
 	writevar VAR_MOVEMENT
 
@@ -770,6 +771,7 @@ FlyFunction:
 	ret
 
 .FlyScript:
+	callasm HidePartyFollower
 	refreshmap
 	callasm HideSprites
 	callasm ClearSavedObjPals
@@ -2038,6 +2040,7 @@ BikeFunction:
 Script_GetOnBike:
 	refreshmap
 	special UpdateTimePals
+	callasm RecallPartyFollowerForRide
 	loadvar VAR_MOVEMENT, PLAYER_BIKE
 	writetext GotOnBikeText
 	waitbutton
@@ -2046,6 +2049,7 @@ Script_GetOnBike:
 	end
 
 Script_GetOnBike_Register:
+	callasm RecallPartyFollowerForRide
 	loadvar VAR_MOVEMENT, PLAYER_BIKE
 	closetext
 	special UpdatePlayerSprite

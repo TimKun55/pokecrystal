@@ -1,4 +1,5 @@
 RunMapSetupScript::
+	newfarcall InitPartyFollower
 	ldh a, [hMapEntryMethod]
 	and $f
 	dec a

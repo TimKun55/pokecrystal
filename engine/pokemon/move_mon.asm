@@ -1003,6 +1003,18 @@ String_Egg:
 	db "Egg@"
 
 RemoveMonFromParty:
+	; Clear the follower if it leaves, or shift it down with the party.
+	ld a, [wCurPartyMon]
+	inc a
+	ld hl, wSelectedFollower
+	cp [hl]
+	jr c, .shift_follower
+	jr nz, .follower_done
+	ld [hl], 0
+	jr .follower_done
+.shift_follower
+	dec [hl]
+.follower_done
 	ld hl, wPartyCount
 
 	ld a, [hl]

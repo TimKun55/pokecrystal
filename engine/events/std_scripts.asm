@@ -151,6 +151,7 @@ PokecenterNurseScript:
 	iffalse .done
 
 	farwritetext NurseTakePokemonText
+	callasm RecallPartyFollower
 	pause 20
 	turnobject LAST_TALKED, LEFT
 	pause 10
@@ -161,6 +162,7 @@ PokecenterNurseScript:
 	special HealMachineAnim
 	pause 30
 	special RestoreMusic
+	callasm ReleasePartyFollower
 	turnobject LAST_TALKED, DOWN
 	pause 10
 
