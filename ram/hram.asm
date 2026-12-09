@@ -25,6 +25,7 @@ hSeconds:: db
 hVBlankCounter:: db
 
 hWeatherFadeProgress:: db
+hMapBorderBlock:: db
 
 hROMBank:: db
 hVBlank:: db
@@ -44,7 +45,7 @@ hJoyLast::        db
 
 hInMenu:: db
 
-	ds 1
+hMapWidthPlus6:: db
 
 hGraphicStartTile:: db
 hMoveMon:: db
@@ -129,7 +130,7 @@ hSPBuffer::  dw
 hBGMapUpdate::    db
 hBGMapTileCount:: db
 
-	ds 1
+hDecompressedTileset:: db
 
 hMapAnims::      db
 hTileAnimFrame:: db

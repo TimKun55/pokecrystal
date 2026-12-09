@@ -54,33 +54,27 @@ GetMapSceneID::
 	rst Bankswitch
 
 	ld hl, MapScenes
+	ld de, 4
+	jr .handleLoop
 .loop
+	pop hl
+	add hl, de
+.handleLoop
 	push hl
 	ld a, [hli] ; map group, or terminator
 	cp -1
 	jr z, .end ; the current map is not in the scene_var table
 	cp b
-	jr nz, .next ; map group did not match
+	jr nz, .loop ; map group did not match
 	ld a, [hli] ; map number
 	cp c
-	jr nz, .next ; map number did not match
-	jr .found ; we found our map
-
-.next
-	pop hl
-	ld de, 4 ; scene_var size
-	add hl, de
-	jr .loop
-
+	jr nz, .loop ; map number did not match
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	jr .done
 .end
 	scf
-	jr .done
-
-.found
-	ld e, [hl]
-	inc hl
-	ld d, [hl]
-
 .done
 	pop hl
 	pop bc
@@ -94,137 +88,7 @@ LoadOverworldTilemapAndAttrmapPals::
 	; fallthrough
 
 LoadOverworldTilemap::
-	ldh a, [hROMBank]
-	push af
-
-	ld a, [wTilesetBlocksBank]
-	rst Bankswitch
-	call LoadMetatiles
-
-	ld a, '■'
-	hlcoord 0, 0
-	ld bc, SCREEN_AREA
-	call ByteFill
-	
-	ld a, [wTilesetAttributesBank]
-	rst Bankswitch
-	call LoadMetatileAttributes
-
-	ld a, BANK(_LoadOverworldTilemap)
-	rst Bankswitch
-	call _LoadOverworldTilemap
-
-	pop af
-	rst Bankswitch
-	ret
-
-LoadMetatiles::
-	ld hl, wSurroundingTiles
-	ld de, wTilesetBlocksAddress
-	jr _LoadMetatilesOrAttributes
-
-LoadMetatileAttributes::
-	ld hl, wSurroundingAttributes
-	ld de, wTilesetAttributesAddress
-	; fallthrough
-
-_LoadMetatilesOrAttributes:
-	ld a, [de]
-	ld [wTilesetDataAddress], a
-	inc de
-	ld a, [de]
-	ld [wTilesetDataAddress + 1], a
-
-	; de <- wOverworldMapAnchor
-	ld a, [wOverworldMapAnchor]
-	ld e, a
-	ld a, [wOverworldMapAnchor + 1]
-	ld d, a
-	ld b, SCREEN_META_HEIGHT
-
-.row
-	push de
-	push hl
-	ld c, SCREEN_META_WIDTH
-
-.col
-	push de
-	push hl
-	; Load the current map block.
-	; If the current map block is a border block, load the border block.
-	ld a, [de]
-	and a
-	jr nz, .ok
-	ld a, [wMapBorderBlock]
-
-.ok
-	; Load the current wSurroundingTiles address into de.
-	ld e, l
-	ld d, h
-	; Set hl to the address of the current metatile data ([wTilesetBlocksAddress] + (a) tiles).
-	ld l, a
-	ld h, 0
-	add hl, hl
-	add hl, hl
-	add hl, hl
-	add hl, hl
-	ld a, [wTilesetDataAddress]
-	add l
-	ld l, a
-	ld a, [wTilesetDataAddress + 1]
-	adc h
-	ld h, a
-
-	ldh a, [rWBK]
-	push af
-	ld a, BANK("Surrounding Data")
-	ldh [rWBK], a
-
-	; copy the 4x4 metatile
-rept METATILE_WIDTH - 1
-rept METATILE_WIDTH
-	ld a, [hli]
-	ld [de], a
-	inc de
-endr
-	ld a, e
-	add SURROUNDING_WIDTH - METATILE_WIDTH
-	ld e, a
-	jr nc, .next\@
-	inc d
-.next\@
-endr
-rept METATILE_WIDTH
-	ld a, [hli]
-	ld [de], a
-	inc de
-endr
-
-	pop af
-	ldh [rWBK], a
-
-	; Next metatile
-	pop hl
-	ld de, METATILE_WIDTH
-	add hl, de
-	pop de
-	inc de
-	dec c
-	jp nz, .col
-	; Next metarow
-	pop hl
-	ld de, SURROUNDING_WIDTH * METATILE_WIDTH
-	add hl, de
-	pop de
-	ld a, [wMapWidth]
-	add MAP_CONNECTION_PADDING_WIDTH * 2
-	add e
-	ld e, a
-	jr nc, .ok2
-	inc d
-.ok2
-	dec b
-	jp nz, .row
+	homecall _LoadOverworldTilemap
 	ret
 
 ReturnToMapFromSubmenu::
@@ -310,19 +174,13 @@ GetDestinationWarpNumber::
 
 .found_warp
 	pop hl
-	call .IncreaseHLTwice
-	ret nc ; never encountered
+	inc hl
+	inc hl
 
 	ld a, [wCurMapWarpEventCount]
 	inc a
 	sub c
 	ld c, a
-	scf
-	ret
-
-.IncreaseHLTwice:
-	inc hl
-	inc hl
 	scf
 	ret
 
@@ -694,11 +552,96 @@ GetWarpDestCoords::
 	ret
 
 LoadBlockData::
+; Fill wOverworldMapBlocks for this map: its blocks inside a 3-block border of
+; zeros (drawn as the border block), then the connection strips. The map is
+; copied row by row, writing the zeros between rows in the same pass, so only
+; the border above and below needs clearing first. This runs on every map
+; connection, where every instruction counts towards the frame the step
+; loses. (ChangeMap, for changemapblocks, still only copies the map.)
+	ld a, [wMapWidth]
+	ldh [hConnectedMapWidth], a
+	add 6
+	ldh [hConnectionStripLength], a
+
+	; the border above the map and its first row's left border:
+	; 3 * (width + 6) + 3 zeros
+	ld c, a
+	ld b, 0
+	ld hl, 3
+	add hl, bc
+	add hl, bc
+	add hl, bc
+	ld b, h
+	ld c, l
 	ld hl, wOverworldMapBlocks
-	ld bc, wOverworldMapBlocksEnd - wOverworldMapBlocks
-	ld a, 0
+	xor a
 	call ByteFill
-	call ChangeMap
+
+	ldh a, [hROMBank]
+	push af
+	ld a, [wMapBlocksBank]
+	rst Bankswitch
+	ld a, [wMapBlocksPointer]
+	ld e, a
+	ld a, [wMapBlocksPointer + 1]
+	ld d, a
+	ld a, [wMapHeight]
+	ld b, a
+.row
+	ldh a, [hConnectedMapWidth]
+	ld c, a
+	and 3
+	jr z, .fours
+.one
+	; the first width % 4 blocks one at a time
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec c
+	ld a, c
+	and 3
+	jr nz, .one
+.fours
+	ld a, c
+	and a
+	jr z, .row_done
+	srl c
+	srl c
+.four
+rept 4
+	ld a, [de]
+	inc de
+	ld [hli], a
+endr
+	dec c
+	jr nz, .four
+.row_done
+	; this row's right border and the next row's left border
+	xor a
+rept 6
+	ld [hli], a
+endr
+	dec b
+	jr nz, .row
+
+	pop af
+	rst Bankswitch
+
+	; the rest of the border below the map: 3 * (width + 6) - 3 zeros
+	push hl
+	ldh a, [hConnectionStripLength]
+	ld c, a
+	ld b, 0
+	ld hl, -3
+	add hl, bc
+	add hl, bc
+	add hl, bc
+	ld b, h
+	ld c, l
+	pop hl
+	xor a
+	call ByteFill
+
 	call FillMapConnections
 	ld a, MAPCALLBACK_TILES
 	jmp RunMapCallback
@@ -884,10 +827,10 @@ FillSouthConnectionStrip::
 
 FillWestConnectionStrip::
 FillEastConnectionStrip::
-.loop
 	ld a, [wMapWidth]
 	add 6
 	ldh [hConnectedMapWidth], a
+.loop
 
 	push de
 
@@ -1332,6 +1275,10 @@ UpdateBGMapColumn::
 	ret
 
 LoadTilesetGFX::
+	ld a, [wMapTileset]
+	cp TILESET_JOHTO_MODERN + 1
+	jr c, .raw
+
 	ld hl, wTilesetAddress
 	ld a, [hli]
 	ld h, [hl]
@@ -1368,6 +1315,37 @@ LoadTilesetGFX::
 
 	pop af
 	ldh [rWBK], a
+	jr .loaded
+
+.raw
+	ldh a, [hROMBank]
+	push af
+	ld a, [wTilesetBank]
+	rst Bankswitch
+
+	ld hl, wTilesetAddress
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld de, vTiles2
+	ld bc, $7f tiles
+	call CopyBytes
+	ld bc, 1 tiles
+	add hl, bc
+
+	ldh a, [rVBK]
+	push af
+	ld a, BANK(vTiles5)
+	ldh [rVBK], a
+	ld de, vTiles5
+	ld bc, $80 tiles
+	call CopyBytes
+	pop af
+	ldh [rVBK], a
+
+	pop af
+	rst Bankswitch
+.loaded
 
 ; These tilesets support dynamic per-mapgroup roof tiles.
 	ld a, [wMapTileset]
@@ -1401,17 +1379,15 @@ BufferScreen::
 	ld h, [hl]
 	ld l, a
 	ld de, wScreenSave
-	ld c, SCREEN_META_HEIGHT
-	ld b, SCREEN_META_WIDTH
+	lb bc, SCREEN_META_WIDTH, SCREEN_META_HEIGHT
 .row
 	push bc
 	push hl
-.col
+rept SCREEN_META_WIDTH
 	ld a, [hli]
 	ld [de], a
 	inc de
-	dec b
-	jr nz, .col
+endr
 	pop hl
 	ld a, [wMapWidth]
 	add 6
@@ -1431,7 +1407,7 @@ SaveScreen::
 	ld de, wScreenSave
 	ld a, [wMapWidth]
 	add 6
-	ldh [hMapObjectIndex], a
+	ldh [hConnectionStripLength], a
 	ld a, [wPlayerStepDirection]
 	and a
 	jr z, .down
@@ -1445,7 +1421,7 @@ SaveScreen::
 
 .up
 	ld de, wScreenSave + SCREEN_META_WIDTH
-	ldh a, [hMapObjectIndex]
+	ldh a, [hConnectionStripLength]
 	ld c, a
 	ld b, 0
 	add hl, bc
@@ -1454,8 +1430,7 @@ SaveScreen::
 .down
 	ld de, wScreenSave
 .vertical
-	ld b, SCREEN_META_WIDTH
-	ld c, SCREEN_META_HEIGHT - 1
+	lb bc, SCREEN_META_WIDTH, SCREEN_META_HEIGHT - 1
 	jr SaveScreen_LoadConnection
 
 .left
@@ -1466,8 +1441,7 @@ SaveScreen::
 .right
 	ld de, wScreenSave
 .horizontal
-	ld b, SCREEN_META_WIDTH - 1
-	ld c, SCREEN_META_HEIGHT
+	lb bc, SCREEN_META_WIDTH - 1, SCREEN_META_HEIGHT
 	jr SaveScreen_LoadConnection
 
 LoadConnectionBlockData::
@@ -1479,8 +1453,7 @@ LoadConnectionBlockData::
 	add 6
 	ldh [hConnectionStripLength], a
 	ld de, wScreenSave
-	ld b, SCREEN_META_WIDTH
-	ld c, SCREEN_META_HEIGHT
+	lb bc, SCREEN_META_WIDTH, SCREEN_META_HEIGHT
 
 SaveScreen_LoadConnection::
 .row
@@ -1751,7 +1724,6 @@ GetBlockLocation::
 	ld a, e
 	srl a
 	jr z, .nope
-	and a
 .loop
 	srl a
 	jr nc, .ok

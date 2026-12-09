@@ -389,3 +389,37 @@ ForceMapMusic:
 	ld [wMusicFade], a
 .notbiking
 	jmp TryRestartMapMusic
+
+DecompressMetatiles:
+; Copy this tileset's tables into WRAM once, so the screen can be drawn from them.
+	ldh a, [hDecompressedTileset]
+	ld hl, wMapTileset
+	cp [hl]
+	ret z
+	ld a, [hl]
+	ldh [hDecompressedTileset], a
+
+	ld hl, wTilesetBlocksBank
+	ld c, BANK(wDecompressedMetatiles)
+	ld de, wDecompressedMetatiles
+	call .Load
+
+	ld hl, wTilesetAttributesBank
+	ld c, BANK(wDecompressedAttributes)
+	ld de, wDecompressedAttributes
+
+.Load:
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ldh a, [rSVBK]
+	push af
+	ld a, c
+	ldh [rSVBK], a
+	ld a, b
+	call FarCopyTable
+	pop af
+	ldh [rSVBK], a
+	ret

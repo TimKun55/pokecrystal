@@ -844,7 +844,7 @@ LoadWeatherGraphics::
 	ld a, [hli]
 	ld d, a
 	ld c, [hl]
-	ld b, BANK(@)
+	ld b, BANK(RainGFX)
 	ld hl, vTiles0 tile OVERWORLD_WEATHER_TILE
 	ldh a, [rVBK]
 	push af
@@ -870,21 +870,6 @@ WeatherGraphics:
 	weather_gfx SandGFX, 1
 	weather_gfx CherryBlossomGFX, 1
 	assert_table_length NUM_OVERWORLD_WEATHER_TYPES - 1
-
-RainGFX: INCBIN "gfx/overworld/rain_splash.2bpp"
-RainGFXEnd:
-	assert RainGFXEnd - RainGFX == 2 tiles
-SnowGFX: INCBIN "gfx/overworld/snow.2bpp"
-SnowGFXEnd:
-	assert SnowGFXEnd - SnowGFX == 1 tiles
-; The source PNG contains a second unused tile; the renderer uses the first.
-SandGFX: INCBIN "gfx/overworld/sand.2bpp", 0, 1 tiles
-SandGFXEnd:
-	assert SandGFXEnd - SandGFX == 1 tiles
-CherryBlossomGFX: INCBIN "gfx/overworld/cherry_blossom.2bpp"
-CherryBlossomGFXEnd:
-	assert CherryBlossomGFXEnd - CherryBlossomGFX == 1 tiles
-	assert BANK(RainGFX) == BANK(SnowGFX) && BANK(RainGFX) == BANK(SandGFX) && BANK(RainGFX) == BANK(CherryBlossomGFX)
 
 GetWeatherObjectPalettePointer:
 ; a: OVERWORLD_WEATHER_*; returns hl
@@ -2665,3 +2650,20 @@ ApplyWeatherTint::
 	pop bc
 	pop af
 	ret
+
+SECTION "Overworld Weather GFX", ROMX, ALIGN[4]
+
+RainGFX: INCBIN "gfx/overworld/rain_splash.2bpp"
+RainGFXEnd:
+	assert RainGFXEnd - RainGFX == 2 tiles
+SnowGFX: INCBIN "gfx/overworld/snow.2bpp"
+SnowGFXEnd:
+	assert SnowGFXEnd - SnowGFX == 1 tiles
+; The source PNG contains a second unused tile; the renderer uses the first.
+SandGFX: INCBIN "gfx/overworld/sand.2bpp", 0, 1 tiles
+SandGFXEnd:
+	assert SandGFXEnd - SandGFX == 1 tiles
+CherryBlossomGFX: INCBIN "gfx/overworld/cherry_blossom.2bpp"
+CherryBlossomGFXEnd:
+	assert CherryBlossomGFXEnd - CherryBlossomGFX == 1 tiles
+	assert BANK(RainGFX) == BANK(SnowGFX) && BANK(RainGFX) == BANK(SandGFX) && BANK(RainGFX) == BANK(CherryBlossomGFX)
