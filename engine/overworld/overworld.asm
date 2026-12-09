@@ -152,7 +152,7 @@ LoadMiscTiles:
 	farcall LoadEmote
 	ld c, EMOTE_PUDDLE_SPLASH
 	call LoadEmote
-	newfarjp LoadWeatherGraphics
+	farjp LoadWeatherGraphics
 
 .load_emote
  	farcall LoadEmote

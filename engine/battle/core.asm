@@ -297,7 +297,7 @@ HandleBetweenTurnEffects:
 	call HandleHealingItems
 	call UpdateBattleMonInParty
 	call LoadTilemapToTempTilemap
-	newfarjp HandleEncore
+	farjp HandleEncore
 	
 HasAnyoneFainted:
 	call HasPlayerFainted

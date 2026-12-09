@@ -801,7 +801,7 @@ GetStorageIcon:
 	push hl
 	call LoadStorageMini
 	pop hl
-	newfarjp BillsPC_SafeGet2bpp
+	farjp BillsPC_SafeGet2bpp
 
 LoadStorageMini:
 ; Output: b = bank, de = frame 1 of the mini for wCurIcon (wCurIconForm for Unown), c = 4 tiles

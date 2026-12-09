@@ -306,7 +306,7 @@ InitPokegearTilemap:
 	and a
 	jp z, WaitBGMap
 	ld b, 3 ; keep any pending palette update
-	newfarjp _SafeCopyTilemapAtOnce
+	farjp _SafeCopyTilemapAtOnce
 
 .Jumptable:
 ; entries correspond to POKEGEARCARD_* constants

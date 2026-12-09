@@ -1190,7 +1190,7 @@ LoadMapPals:
 	call LoadDayCareMonPal
 
 .finish
-	newfarjp ApplyMapWeatherPalettes
+	farjp ApplyMapWeatherPalettes
 
 ; Load the icon colors of the Day Care mon that uses OBJ palette slot a.
 ; Color 0 is transparent, so it isn't needed.

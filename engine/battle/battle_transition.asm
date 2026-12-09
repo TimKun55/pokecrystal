@@ -219,7 +219,7 @@ StartTrainerBattle_LoadTrainerPortrait:
 	jr StartTrainerBattle_NextScene
 
 StartTrainerBattle_FadeToBlack:
-	newfarjp BattleVSIntro.FadeToBlack
+	farjp BattleVSIntro.FadeToBlack
 
 ; transition animations
 	const_def

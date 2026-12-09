@@ -4,6 +4,9 @@ No sycophantic openers or closing fluff.
 No emojis or em-dashes.
 Read existing files before writing. Don't re-read unless changed.
 Thorough in reasoning, concise in output.
+Use `jmp` instead of `jp`. Prefer `jr` whenever safely within range.
+Preserve native `jp` instructions required by macros or indirect jumps.
+Optimise `farcall` followed by `ret` to `farjp` whenever safe (target bank must be below $80).
 Prioritise correctness, execution speed and ROM efficiency.
 Keep changes focused. Avoid unnecessary scans and unrelated refactoring.
 Build and verify changes before committing.

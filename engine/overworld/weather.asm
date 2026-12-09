@@ -28,7 +28,7 @@ CheckWeatherReroll:
 	cp TOWN
 	ret nz
 .outdoor
-	newfarjp RerollMapWeather
+	farjp RerollMapWeather
 
 GetTableMapWeather:
 ; Pick a weather from the current map's weighted pool. Repeated entries set

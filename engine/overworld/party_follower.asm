@@ -156,7 +156,7 @@ LoadPartyFollower::
 	call Get2bpp
 	pop af
 	ldh [rVBK], a
-	newfarjp CheckForUsedObjPals
+	farjp CheckForUsedObjPals
 
 	align 4
 .Ball:
@@ -428,7 +428,7 @@ StepPartyFollower::
 	ld [wFollowerDirection], a
 	ld a, 1
 	ld [wFollowerVisible], a
-	newfarjp CheckForUsedObjPals
+	farjp CheckForUsedObjPals
 .water
 	ld a, 1
 	ld [wFollowerInBall], a

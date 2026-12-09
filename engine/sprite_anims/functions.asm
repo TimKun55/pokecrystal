@@ -821,7 +821,7 @@ SpriteAnimFunc_Cover:
 ; Surfing Pikachu minigame callbacks
 ; The minigame engine lives in its own ROMX section (bank $94), so these
 ; wrappers must cross banks rather than plain `jp`.
-; Note: `newfarjp` masks the target bank with `and $7f` (an MBC3 limitation
+; Note: `farjp` masks the target bank with `and $7f` (an MBC3 limitation
 ; inherited from vanilla pokecrystal), which would redirect bank $94 to
 ; bank $14 and run garbage. `farcall` switches banks without masking, so
 ; use it here instead.

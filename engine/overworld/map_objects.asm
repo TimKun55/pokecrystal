@@ -2565,7 +2565,7 @@ HandleNPCStep::
 	inc a
 	cp NUM_OBJECT_STRUCTS
 	jr nz, .loop
-	newfarjp StepPartyFollower
+	farjp StepPartyFollower
 
 .ResetStepVector
 	xor a
