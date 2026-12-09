@@ -172,14 +172,14 @@ HandleLeppaberry:
 	ld [wNamedObjectIndex], a
 	xor a
 	ld [hl], a
-	call GetPartymonItem
+	farcall GetPartymonItem
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .consume_item
 	ld a, [wBattleMode]
 	dec a
 	jr z, .skip_consumption
-	call GetOTPartymonItem
+	farcall GetOTPartymonItem
 
 .consume_item
 	xor a
@@ -187,9 +187,9 @@ HandleLeppaberry:
 
 .skip_consumption
 	call GetItemName
-	call SwitchTurnCore
-	call ItemRecoveryAnim
-	call SwitchTurnCore
+	farcall SwitchTurnCore
+	farcall ItemRecoveryAnim
+	farcall SwitchTurnCore
 	ld hl, BattleText_UserRecoveredPPUsing
 	jp StdBattleTextbox
 
