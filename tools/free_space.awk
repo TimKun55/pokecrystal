@@ -46,7 +46,7 @@ function register_bank_str(str) {
     }
 }
 
-rom_bank && toupper($0) ~ /^[ \t]*EMPTY$/ {
+rom_bank && toupper($0) ~ /^[ \t]*EMPTY[[:space:]]*$/ {
 	# Empty bank
 	register_bank(16384)
 }
