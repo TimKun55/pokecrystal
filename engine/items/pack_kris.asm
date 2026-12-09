@@ -7,8 +7,7 @@ DrawKrisPackGFX:
 	ld d, [hl]
 	ld hl, vTiles2 tile $27
 	lb bc, BANK(PackFGFX), 25
-	call Request2bpp
-	ret
+	jmp Request2bpp
 
 PackFGFXPointers:
 	dw PackFGFX + (25 tiles) * 1 ; ITEM_POCKET

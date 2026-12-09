@@ -17,8 +17,7 @@ SetWhitePals::
 DoSetPals:
 	ld hl, wBGPals1
 	ld bc, 16 palettes
-	call ByteFill
-	ret
+	jmp ByteFill
 
 ;FadeBGPalettes::
 ;	ld a, PALFADE_BG
@@ -47,5 +46,4 @@ FadePalettes::
 	xor a
 	ld [wPalFadeMode], a
 DoFadePalettes::
-	farcall _DoFadePalettes
-	ret
+	farjp _DoFadePalettes

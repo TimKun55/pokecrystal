@@ -90,8 +90,7 @@ AnimateDexSearchSlowpoke:
 	ld [wDexSearchSlowpokeFrame], a
 	call DoDexSearchSlowpokeFrame
 	ld c, 32
-	call DelayFrames
-	ret
+	jmp DelayFrames
 
 .FrameIDs:
 	; frame ID, duration
@@ -239,8 +238,7 @@ DisplayDexEntry:
 	push af
 	call PlaceFarString
 	pop bc
-	call DexEntry_IncPageNum
-	ret
+	jmp DexEntry_IncPageNum
 ; Page 2
 .page2
 	pop de
@@ -499,8 +497,7 @@ INCLUDE "engine/pokedex/pokedex_area_page.asm"
 Pokedex_Clearbox:
 	lb bc, 7, SCREEN_WIDTH - 1
 	hlcoord 1, 9
-	call ClearBox
-	ret
+	jmp ClearBox
 
 DexEntry_adjusthlcoord:
 	; given: current printed lines in c
@@ -589,5 +586,4 @@ UncaughtMon_Info_Erase_PageNum:
 	hlcoord 18, 7
 	ld bc, 2
 	ld a, ' ' ; category box border
-	call ByteFill	
-	ret
+	jmp ByteFill	

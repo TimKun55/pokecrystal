@@ -49,8 +49,7 @@ CatchTutorial::
 	ld hl, wMumsName
 	ld de, wPlayerName
 	ld bc, NAME_LENGTH
-	call CopyBytes
-	ret
+	jmp CopyBytes
 
 .LoadLyraData:
 	ld hl, wLyraNumItems

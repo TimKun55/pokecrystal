@@ -115,16 +115,14 @@ GameFreakPresentsInit:
 	ld a, 144
 	ldh [hWY], a
 	lb de, %11100100, %11100100
-	call DmgToCgbObjPals
-	ret
+	jmp DmgToCgbObjPals
 
 GameFreakPresentsEnd:
 	farcall ClearSpriteAnims
 	call ClearTilemap
 	call ClearSprites
 	ld c, 16
-	call DelayFrames
-	ret
+	jmp DelayFrames
 
 GameFreakPresentsScene:
 	jumptable .scenes, wJumptableIndex
@@ -159,8 +157,7 @@ GameFreakPresents_PlaceGameFreak:
 	call CopyBytes
 	call GameFreakPresents_NextScene
 	ld de, SFX_GAME_FREAK_PRESENTS
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 .game_freak
 	db $00, $01, $02, $03, $0d, $04, $05, $03, $01, $06
@@ -181,8 +178,7 @@ GameFreakPresents_PlacePresents:
 	decoord 7, 11
 	ld bc, .end - .presents
 	call CopyBytes
-	call GameFreakPresents_NextScene
-	ret
+	jr GameFreakPresents_NextScene
 
 .presents
 	db $07, $08, $09, $0a, $0b, $0c
@@ -272,8 +268,7 @@ GameFreakLogo_Bounce:
 	sub 48
 	ld [hl], a
 	ld de, SFX_DITTO_BOUNCE
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 .done
 	ld hl, SPRITEANIMSTRUCT_JUMPTABLE_INDEX
@@ -283,8 +278,7 @@ GameFreakLogo_Bounce:
 	add hl, bc
 	ld [hl], 0
 	ld de, SFX_DITTO_POP_UP
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 GameFreakLogo_Ditto:
 ; Wait a little, then start transforming
@@ -304,8 +298,7 @@ GameFreakLogo_Ditto:
 	add hl, bc
 	ld [hl], 0
 	ld de, SFX_DITTO_TRANSFORM
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 GameFreakLogo_Transform:
 	ld hl, SPRITEANIMSTRUCT_VAR2 ; frame count

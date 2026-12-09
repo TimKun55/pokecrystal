@@ -1,7 +1,6 @@
 _Diploma:
 	call PlaceDiplomaOnScreen
-	call WaitPressAorB_BlinkCursor
-	ret
+	jmp WaitPressAorB_BlinkCursor
 
 PlaceDiplomaOnScreen:
 	call ClearBGPalettes
@@ -56,8 +55,7 @@ PlaceDiplomaOnScreen:
 	ld b, CGB_DIPLOMA
 	call GetCGBLayout
 	call SetDefaultBGPAndOBP
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 .Player:
 	db "Player:@"

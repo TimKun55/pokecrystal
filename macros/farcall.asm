@@ -13,6 +13,7 @@ MACRO newfarcall ; bank, address
 ENDM
 
 MACRO farjp
+	assert BANK(\1) < $80, "farjp target \1 must be in a bank below $80"
 	rst BetterFarCall
 	dbw BANK(\1) | $80, \1
 ENDM

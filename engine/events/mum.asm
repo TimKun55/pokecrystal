@@ -171,13 +171,11 @@ BankOfMum:
 
 .InsufficientFundsInWallet:
 	ld hl, MumInsufficientFundsInWalletText
-	call PrintText
-	ret
+	jmp PrintText
 
 .NotEnoughRoomInBank:
 	ld hl, MumNotEnoughRoomInBankText
-	call PrintText
-	ret
+	jmp PrintText
 
 .CancelDeposit:
 	ld a, $7
@@ -237,13 +235,11 @@ BankOfMum:
 
 .InsufficientFundsInBank:
 	ld hl, MumHaventSavedThatMuchText
-	call PrintText
-	ret
+	jmp PrintText
 
 .NotEnoughRoomInWallet:
 	ld hl, MumNotEnoughRoomInWalletText
-	call PrintText
-	ret
+	jmp PrintText
 
 .CancelWithdraw:
 	ld a, $7
@@ -306,8 +302,7 @@ DSTChecks:
 	call .ClearBox
 	bccoord 1, 14
 	ld hl, .MumLostGearBookletText
-	call PrintTextboxTextAt
-	ret
+	jmp PrintTextboxTextAt
 
 .loop
 	call .ClearBox
@@ -326,8 +321,7 @@ DSTChecks:
 	call .ClearBox
 	bccoord 1, 14
 	ld hl, .TimesetNotDSTText
-	call PrintTextboxTextAt
-	ret
+	jmp PrintTextboxTextAt
 
 .SetDST:
 	ld hl, .TimesetAskDSTText
@@ -341,8 +335,7 @@ DSTChecks:
 	call .ClearBox
 	bccoord 1, 14
 	ld hl, .TimesetDSTText
-	call PrintTextboxTextAt
-	ret
+	jmp PrintTextboxTextAt
 
 .SetClockForward:
 	ld a, [wStartHour]
@@ -376,8 +369,7 @@ DSTChecks:
 .ClearBox:
 	hlcoord 1, 14
 	lb bc, 3, 18
-	call ClearBox
-	ret
+	jmp ClearBox
 
 .TimesetAskAdjustDSTText:
 	text_far _TimesetAskAdjustDSTText
@@ -438,13 +430,11 @@ Mum_ContinueMenuSetup:
 	lb bc, PRINTNUM_MONEY | PRINTNUM_LEADINGZEROS | 3, 6
 	call PrintNum
 	call UpdateSprites
-	call CGBOnly_CopyTilemapAtOnce
-	ret
+	jmp CGBOnly_CopyTilemapAtOnce
 
 Mum_Wait10Frames:
 	ld c, 10
-	call DelayFrames
-	ret
+	jmp DelayFrames
 
 Mum_WithdrawDepositMenuJoypad:
 .loop
@@ -528,8 +518,7 @@ Mum_WithdrawDepositMenuJoypad:
 	ld c, l
 	ld b, h
 	ld de, wStringBuffer2
-	farcall GiveMoney
-	ret
+	farjp GiveMoney
 
 .decrementdigit
 	ld hl, .DigitQuantities
@@ -537,8 +526,7 @@ Mum_WithdrawDepositMenuJoypad:
 	ld c, l
 	ld b, h
 	ld de, wStringBuffer2
-	farcall TakeMoney
-	ret
+	farjp TakeMoney
 
 .getdigitquantity
 	ld a, [wMumBankDigitCursorPosition]

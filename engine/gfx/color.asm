@@ -398,8 +398,7 @@ InitPartyMenuPalettes:
 	
 	call InitPartyMenuOBPals
 	call InitPartyMenuMonPals
-	call WipeAttrmap
-	ret
+	jmp WipeAttrmap
 
 LoadTrainerClassPaletteAsNthBGPal:
 	ld a, [wTrainerClass]
@@ -434,8 +433,7 @@ LoadNthMiddleBGPal:
 	ld e, l
 	ld d, h
 	pop hl
-	call LoadPalette_White_Col1_Col2_Black
-	ret
+	jmp LoadPalette_White_Col1_Col2_Black
 
 ;ApplyMonOrTrainerPals:
 ;	call CheckCGB
@@ -506,8 +504,7 @@ ApplyHPBarPals:
 .done
 	lb bc, 2, 8
 	ld a, e
-	call FillBoxCGB
-	ret
+	jmp FillBoxCGB
 
 LoadSummaryScreenPals:
 	call CheckCGB
@@ -553,8 +550,7 @@ LoadMailPalettes:
 	call FarCopyWRAM
 	call ApplyPals
 	call WipeAttrmap
-	call ApplyAttrmap
-	ret
+	jmp ApplyAttrmap
 
 .MailPals:
 INCLUDE "gfx/mail/mail.pal"
@@ -709,16 +705,14 @@ WipeAttrmap:
 	hlcoord 0, 0, wAttrmap
 	ld bc, SCREEN_AREA
 	xor a
-	call ByteFill
-	ret
+	jmp ByteFill
 
 ApplyPals:
 	ld hl, wBGPals1
 	ld de, wBGPals2
 	ld bc, 16 palettes
 	ld a, BANK(wGBCPalettes)
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 ApplyAttrmap:
 	ldh a, [rLCDC]
@@ -782,16 +776,14 @@ CGB_ApplyPartyMenuHPPals:
 .done
 	lb bc, 2, 8
 	ld a, e
-	call FillBoxCGB
-	ret
+	jmp FillBoxCGB
 
 InitPartyMenuOBPals:
 	ld hl, PartyMenuOBPals
 	ld de, wOBPals1
 	ld bc, 8 palettes
 	ld a, BANK(wOBPals1)
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 InitPartyMenuMonPals:
 	ld a, [wPartyCount]
@@ -955,8 +947,7 @@ GetPaintingPalettePointer:
 	ret
 
 GetMonPalettePointer:
-	call _GetMonPalettePointer
-	ret
+	jr _GetMonPalettePointer
 
 BattleObjectPals:
 INCLUDE "gfx/battle_anims/battle_anims.pal"

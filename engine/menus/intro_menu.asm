@@ -49,8 +49,7 @@ PrintDayOfWeek:
 	ld h, b
 	ld l, c
 	ld de, .Day
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .Days:
 	db "Sun@"
@@ -70,8 +69,7 @@ NewGame_ClearTilemapEtc:
 	call ClearTilemap
 	call LoadFontsExtra
 	call LoadStandardFont
-	call ClearWindowData
-	ret
+	jmp ClearWindowData
 
 InitCrystalData:
 	ld a, $1
@@ -91,8 +89,7 @@ InitCrystalData:
 	ret
 
 Option:
-	farcall _Option
-	ret
+	farjp _Option
 
 NewGame:
 	xor a
@@ -116,15 +113,13 @@ NewGame:
 
 if DEF(_DEBUG)
 DebugRoom: ; unreferenced
-	farcall _DebugRoom
-	ret
+	farjp _DebugRoom
 endc
 
 ResetWRAM:
 	xor a
 	ldh [hBGMapMode], a
-	call _ResetWRAM
-	ret
+	jr _ResetWRAM
 
 _ResetWRAM:
 	ld hl, wShadowOAM
@@ -238,8 +233,7 @@ endc
 
 	farcall DeletePartyMonMail
 
-	call ResetGameTime
-	ret
+	jmp ResetGameTime
 
 .InitList:
 ; Loads 0 in the count and -1 in the first item or mon slot.
@@ -257,8 +251,7 @@ InitializeMagikarpHouse:
 	ld a, LOW(MAGIKARP_LENGTH_INITIAL)
 	ld [hli], a
 	ld de, .Ralph
-	call CopyName2
-	ret
+	jmp CopyName2
 
 .Ralph:
 	db "Ralph@"
@@ -281,8 +274,7 @@ InitializeNPCNames:
 
 .Copy:
 	ld bc, NAME_LENGTH
-	call CopyBytes
-	ret
+	jmp CopyBytes
 
 .Rival:  db "???@"
 .Red:    db "Red@"
@@ -292,8 +284,7 @@ InitializeNPCNames:
 InitializeWorld:
 	call ShrinkPlayer
 	farcall SpawnPlayer
-	farcall _InitializeStartDay
-	ret
+	farjp _InitializeStartDay
 
 LoadOrRegenerateLuckyIDNumber:
 	ld a, BANK(sLuckyIDNumber)
@@ -438,13 +429,11 @@ DisplaySaveInfoOnContinue:
 	and %10000000
 	jr z, .clock_ok
 	lb de, 2, 2
-	call DisplayContinueDataWithRTCError
-	ret
+	jr DisplayContinueDataWithRTCError
 
 .clock_ok
 	lb de, 2, 2
-	call DisplayNormalContinueData
-	ret
+	jr DisplayNormalContinueData
 
 DisplaySaveInfoOnSave:
 	lb de, 4, 0
@@ -453,24 +442,21 @@ DisplaySaveInfoOnSave:
 	call Continue_DisplayBadgesDexPlayerNameSave
 	call Continue_PrintGameTime
 	call LoadFontsExtra
-	call UpdateSprites
-	ret
+	jmp UpdateSprites
 
 DisplayNormalContinueData:
 	call Continue_LoadMenuHeader
 	call Continue_DisplayBadgesDexPlayerName
 	call Continue_PrintGameTime
 	call LoadFontsExtra
-	call UpdateSprites
-	ret
+	jmp UpdateSprites
 
 DisplayContinueDataWithRTCError:
 	call Continue_LoadMenuHeader
 	call Continue_DisplayBadgesDexPlayerName
 	call Continue_UnknownGameTime
 	call LoadFontsExtra
-	call UpdateSprites
-	ret
+	jmp UpdateSprites
 
 Continue_LoadMenuHeader:
 	xor a
@@ -484,8 +470,7 @@ Continue_LoadMenuHeader:
 .show_menu
 	call _OffsetMenuHeader
 	call MenuBox
-	call PlaceVerticalMenuItems
-	ret
+	jmp PlaceVerticalMenuItems
 
 .MenuHeader_Dex:
 	db MENU_BACKUP_TILES ; flags
@@ -528,8 +513,7 @@ Continue_LoadSaveMenuHeader:
 .show_menu_save
 	call _OffsetMenuHeader
 	call MenuBox
-	call PlaceVerticalMenuItems
-	ret
+	jmp PlaceVerticalMenuItems
 
 .MenuHeader_Save_Dex:
 	db MENU_BACKUP_TILES ; flags
@@ -616,15 +600,13 @@ Continue_DisplayBadgesDexPlayerNameSave:
 Continue_PrintGameTime:
 	decoord 9, 4, 0
 	add hl, de
-	call Continue_DisplayGameTime
-	ret
+	jr Continue_DisplayGameTime
 
 Continue_UnknownGameTime:
 	decoord 9, 4, 0
 	add hl, de
 	ld de, .three_question_marks
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .three_question_marks
 	db " ???@"
@@ -1005,8 +987,7 @@ NamePlayer:
 	jr z, .Male
 	ld de, .Kris
 .Male:
-	call InitName
-	ret
+	jmp InitName
 
 .Ethan:
 	dname "Ethan", NAME_LENGTH
@@ -1019,8 +1000,7 @@ GSShowPlayerNamingChoices: ; unreferenced
 	ld a, [wMenuCursorY]
 	dec a
 	call CopyNameFromMenu
-	call CloseWindow
-	ret
+	jmp CloseWindow
 
 StorePlayerName:
 	ld a, '@'
@@ -1029,8 +1009,7 @@ StorePlayerName:
 	call ByteFill
 	ld hl, wPlayerName
 	ld de, wStringBuffer2
-	call CopyName2
-	ret
+	jmp CopyName2
 
 ShrinkPlayer:
 	ldh a, [hROMBank]
@@ -1081,8 +1060,7 @@ ShrinkPlayer:
 
 	ld c, 15
 	call FadeToWhite
-	call ClearTilemap
-	ret
+	jmp ClearTilemap
 
 Intro_RotatePalettesLeftFrontpic:
 	ld hl, IntroFadePalettes
@@ -1257,8 +1235,7 @@ StartTitleScreen:
 	dw ResetClock
 
 .TitleScreen:
-	farcall _TitleScreen
-	ret
+	farjp _TitleScreen
 
 RunTitleScreen:
 	ld a, [wJumptableIndex]
@@ -1283,8 +1260,7 @@ UnusedTitlePerspectiveScroll: ; unreferenced
 	ld a, [hl]
 	dec a
 	ld bc, 2 * SCREEN_WIDTH
-	call ByteFill
-	ret
+	jmp ByteFill
 
 TitleScreenScene:
 	ld e, a
@@ -1337,8 +1313,7 @@ TitleScreenEntrance:
 	dec b
 	jr nz, .loop
 
-	farcall AnimateTitleCrystal
-	ret
+	farjp AnimateTitleCrystal
 
 .done
 ; Next scene

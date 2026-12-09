@@ -22,8 +22,7 @@ HiddenItemScript::
 	
 .append_tmhm_move_name
 	ld de, wStringBuffer3 + STRLEN("TM##")
-	farcall AppendTMHMMoveName
-	ret
+	farjp AppendTMHMMoveName
 
 .PlayerFoundItemText:
 	text_far _PlayerFoundItemText
@@ -39,5 +38,4 @@ SetMemEvent:
 	ld d, [hl]
 	ld e, a
 	ld b, SET_FLAG
-	call EventFlagAction
-	ret
+	jmp EventFlagAction

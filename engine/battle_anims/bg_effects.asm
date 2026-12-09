@@ -494,8 +494,7 @@ BattleBGEffect_BattlerObj_2Row:
 	jp EndBattleBGEffect
 
 _QueueBattleAnimation:
-	callfar QueueBattleAnimation
-	ret
+	farjp QueueBattleAnimation
 
 BattleBGEffect_RemoveMon:
 ; Slides mon out of screen
@@ -1110,8 +1109,7 @@ BattleBGEffect_DoubleTeam:
 	cp $10
 	jr nc, .next
 	inc [hl]
-	call .UpdateLYOverrides
-	ret
+	jr .UpdateLYOverrides
 
 .three
 	ld hl, BG_EFFECT_STRUCT_PARAM
@@ -1120,8 +1118,7 @@ BattleBGEffect_DoubleTeam:
 	cp $ff
 	jr z, .next
 	dec [hl]
-	call .UpdateLYOverrides
-	ret
+	jr .UpdateLYOverrides
 
 .next
 	jp BattleBGEffects_IncAnonJumptableIndex

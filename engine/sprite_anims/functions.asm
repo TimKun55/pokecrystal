@@ -135,20 +135,16 @@ SpriteAnimFunc_PartyMonSelected:
 	ret
 
 SpriteAnimFunc_NamingScreenCursor:
-	callfar NamingScreen_AnimateCursor
-	ret
+	farjp NamingScreen_AnimateCursor
 
 SpriteAnimFunc_MailCursor:
-	callfar ComposeMail_AnimateCursor
-	ret
+	farjp ComposeMail_AnimateCursor
 
 SpriteAnimFunc_GameFreakLogo:
-	callfar GameFreakLogoSpriteAnim
-	ret
+	farjp GameFreakLogoSpriteAnim
 
 SpriteAnimFunc_SlotsGolem:
-	callfar Slots_AnimateGolem
-	ret
+	farjp Slots_AnimateGolem
 
 SpriteAnimFunc_SlotsChansey:
 	callfar Slots_AnimateChansey
@@ -158,8 +154,7 @@ SpriteAnimFunc_SlotsChansey:
 	ret nz
 	ld [hl], $3
 	ld a, SPRITE_ANIM_FRAMESET_SLOTS_CHANSEY_2
-	call _ReinitSpriteAnimFrame
-	ret
+	jmp _ReinitSpriteAnimFrame
 
 SpriteAnimFunc_SlotsChanseyEgg:
 	ld hl, SPRITEANIMSTRUCT_JUMPTABLE_INDEX
@@ -179,8 +174,7 @@ SpriteAnimFunc_SlotsChanseyEgg:
 	ld a, $4
 	ld [wSlotsDelay], a
 	ld de, SFX_PLACE_PUZZLE_PIECE_DOWN
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 .move_right
 	inc [hl]
@@ -195,12 +189,10 @@ SpriteAnimFunc_SlotsChanseyEgg:
 	ret
 
 SpriteAnimFunc_PokegearArrow:
-	callfar AnimatePokegearModeIndicatorArrow
-	ret
+	farjp AnimatePokegearModeIndicatorArrow
 
 SpriteAnimFunc_MemoryGameCursor:
-	callfar MemoryGame_InterpretJoypad_AnimateCursor
-	ret
+	farjp MemoryGame_InterpretJoypad_AnimateCursor
 
 SpriteAnimFunc_TradePokeBall:
 	call AnimSeqs_AnonJumptable
@@ -310,8 +302,7 @@ SpriteAnimFunc_TradePokeBall:
 	sub $c
 	ld [hl], a
 	ld de, SFX_SWITCH_POKEMON
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 .done2
 	xor a
@@ -319,12 +310,10 @@ SpriteAnimFunc_TradePokeBall:
 	ld hl, SPRITEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld [hl], a
-	call AnimSeqs_IncAnonJumptableIndex
-	ret
+	jmp AnimSeqs_IncAnonJumptableIndex
 
 .delete
-	call DeinitializeSprite
-	ret
+	jmp DeinitializeSprite
 
 SpriteAnimFunc_TradeTubeBulge:
 	ld hl, SPRITEANIMSTRUCT_XCOORD
@@ -337,16 +326,13 @@ SpriteAnimFunc_TradeTubeBulge:
 	and $3
 	ret nz
 	ld de, SFX_POKEBALLS_PLACED_ON_TABLE
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 .delete
-	call DeinitializeSprite
-	ret
+	jmp DeinitializeSprite
 
 SpriteAnimFunc_TrademonInTube:
-	callfar TradeAnim_AnimateTrademonInTube
-	ret
+	farjp TradeAnim_AnimateTrademonInTube
 
 SpriteAnimFunc_RevealNewMon:
 	ld hl, SPRITEANIMSTRUCT_VAR1
@@ -382,12 +368,10 @@ SpriteAnimFunc_RevealNewMon:
 	ret
 
 .finish_EggShell
-	call DeinitializeSprite
-	ret
+	jmp DeinitializeSprite
 
 SpriteAnimFunc_RadioTuningKnob:
-	callfar AnimateTuningKnob
-	ret
+	farjp AnimateTuningKnob
 
 SpriteAnimFunc_CutLeaves:
 	ld hl, SPRITEANIMSTRUCT_VAR2
@@ -493,8 +477,7 @@ SpriteAnimFunc_FlyLeaf:
 	ret
 
 .delete_leaf
-	call DeinitializeSprite
-	ret
+	jmp DeinitializeSprite
 
 SpriteAnimFunc_FlyTo:
 	ld hl, SPRITEANIMSTRUCT_YCOORD
@@ -553,8 +536,7 @@ SpriteAnimFunc_IntroSuicune:
 	add hl, bc
 	ld [hl], a
 	ld a, SPRITE_ANIM_FRAMESET_INTRO_SUICUNE_2
-	call _ReinitSpriteAnimFrame
-	ret
+	jmp _ReinitSpriteAnimFrame
 
 SpriteAnimFunc_IntroPichuWooper:
 	ld hl, SPRITEANIMSTRUCT_VAR1
@@ -606,8 +588,7 @@ SpriteAnimFunc_IntroUnownF:
 	cp $40
 	ret nz
 	ld a, SPRITE_ANIM_FRAMESET_INTRO_UNOWN_F_2
-	call _ReinitSpriteAnimFrame
-	ret
+	jmp _ReinitSpriteAnimFrame
 
 SpriteAnimFunc_IntroSuicuneAway:
 	ld hl, SPRITEANIMSTRUCT_YCOORD
@@ -618,8 +599,7 @@ SpriteAnimFunc_IntroSuicuneAway:
 	ret
 
 SpriteAnimFunc_Celebi:
-	farcall UpdateCelebiPosition
-	ret
+	farjp UpdateCelebiPosition
 
 AnimSeqs_AnonJumptable:
 	ld hl, sp+0
@@ -646,12 +626,10 @@ AnimSeqs_IncAnonJumptableIndex:
 	ret
 
 AnimSeqs_Sine:
-	call Sprites_Sine
-	ret
+	jmp Sprites_Sine
 
 AnimSeqs_Cosine:
-	call Sprites_Cosine
-	ret
+	jmp Sprites_Cosine
 
 SpriteAnimFunc_PcCursor:
 	; Switch frameset ID depending on item mode setting.

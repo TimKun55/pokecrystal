@@ -45,8 +45,7 @@ CloseText::
 	call UpdatePlayerSprite
 	farcall InitMapNameSign
 	farcall LoadOverworldFont
-	farcall LoadMapNameSignGFX
-	ret
+	farjp LoadMapNameSignGFX
 
 OpenText::
 	newfarcall PauseWeather

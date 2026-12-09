@@ -12,8 +12,7 @@ _LyraAutoInput_DownA:
 
 _LyraAutoInput:
 	ld a, BANK(LyraAutoInputs)
-	call StartAutoInput
-	ret
+	jmp StartAutoInput
 
 LyraAutoInputs: ; used only for BANK(LyraAutoInputs)
 

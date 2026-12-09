@@ -121,8 +121,7 @@ SetDefaultBattlePalette:
 	call AddNTimes
 	; FarCopyColorWRAM selects the correct WRAM bank and balances the
 	; bank pushed by SetDefaultBattlePalette's wrapper.
-	call FarCopyColorWRAM
-	ret
+	jmp FarCopyColorWRAM
 
 SetBattlePal_Player:
 	call GetBattlemonBackpicPalettePointer
@@ -269,16 +268,14 @@ InitPartyMenuBGPal7:
 	ld de, wBGPals1 palette 7
 	ld bc, 1 palettes
 	ld a, BANK(wBGPals1)
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 InitPartyMenuBGPal0:
 	ld hl, PartyMenuGenderPalette
 	ld de, wBGPals1 palette 0
 	ld bc, 1 palettes
 	ld a, BANK(wBGPals1)
-	call FarCopyWRAM
-	ret
+	jmp FarCopyWRAM
 
 _CGB_PokegearPals:
 	ld a, [wPlayerGender]
@@ -1079,8 +1076,7 @@ _CGB_Diploma:
 	lb bc, 1, 10
 	ld a, $6 
 	call FillBoxCGB
-	call ApplyAttrmap
-	ret
+	jmp ApplyAttrmap
 
 _CGB_MapPals:
 	call LoadMapPals
@@ -1169,8 +1165,7 @@ _CGB_PartyMenu:
 	dec c ; number of party mons left to check, stop when 0
 	jr nz, .loop
 	; done with all party pokemon
-	call ApplyAttrmap
-	ret
+	jmp ApplyAttrmap
 
 _CGB_Evolution:
 	ld de, wBGPals1
@@ -1217,8 +1212,7 @@ _CGB_Generic:
 	ld hl, PalPacket_Generic
 	call CopyFourPalettes
 	call WipeAttrmap
-	call ApplyAttrmap
-	ret
+	jmp ApplyAttrmap
 
 _CGB_UnownPuzzle:
 	ld hl, PalPacket_UnownPuzzle
@@ -1239,8 +1233,7 @@ _CGB_UnownPuzzle:
 	pop af
 	ldh [rWBK], a
 	call WipeAttrmap
-	call ApplyAttrmap
-	ret
+	jmp ApplyAttrmap
 
 _CGB_TrainerCard:
 	ld de, wBGPals1
@@ -1689,8 +1682,7 @@ _CGB_GamefreakLogo:
 	call LoadHLPaletteIntoDE
 	ld hl, .GamefreakDittoPalette
 	ld de, wOBPals1 palette 1
-	call LoadHLPaletteIntoDE
-	ret
+	jmp LoadHLPaletteIntoDE
 
 .GamefreakDittoPalette:
 INCLUDE "gfx/splash/ditto.pal"
@@ -1703,8 +1695,7 @@ _CGB_PlayerOrMonFrontpicPals:
 	call LoadPalette_White_Col1_Col2_Black
 	call WipeAttrmap
 	call ApplyAttrmap
-	call ApplyPals
-	ret
+	jmp ApplyPals
 
 
 _CGB_IntroPals:
@@ -1727,8 +1718,7 @@ _CGB_IntroPals:
 	ld a, $1
 	call FillBoxWithByte
 	call ApplyAttrmap
-	call ApplyPals
-	ret
+	jmp ApplyPals
 
 _CGB_IntroGenderPals:
 	ld de, wBGPals1 palette 0
@@ -1758,8 +1748,7 @@ _CGB_IntroGenderPals:
 	call FillBoxWithByte
 
 	call ApplyAttrmap
-	call ApplyPals
-	ret
+	jmp ApplyPals
 
 IntroGradientPalette:
 INCLUDE "gfx/new_game/intro_gradient.pal"
@@ -1791,8 +1780,7 @@ _CGB_NamingScreen:
 
 	call InitPartyMenuOBPals
 	call ApplyAttrmap
-	call ApplyPals
-	ret
+	jmp ApplyPals
 
 NamingScreenPalettes:
 INCLUDE "gfx/naming_screen/naming_screen.pal"
@@ -1819,8 +1807,7 @@ _CGB_BuyMenu:
 
 	call InitPartyMenuOBPals
 	call ApplyAttrmap
-	call ApplyPals
-	ret
+	jmp ApplyPals
 
 MartMenuPals:
 INCLUDE "gfx/mart/mart.pal"
@@ -1859,8 +1846,7 @@ _CGB_PCItemStorage:
 	call FillBoxWithByte
 
 	call ApplyAttrmap
-	call ApplyPals
-	ret
+	jmp ApplyPals
 
 PCItemUIPals:
 INCLUDE "gfx/pc/pc_item_ui.pal"
@@ -1873,8 +1859,7 @@ _CGB_TrainerOrMonFrontpicPals:
 	call LoadPalette_White_Col1_Col2_Black
 	call WipeAttrmap
 	call ApplyAttrmap
-	call ApplyPals
-	ret
+	jmp ApplyPals
 
 LoadItemIconPalette:
 	ld a, [wCurItem]
@@ -1896,8 +1881,7 @@ LoadIconPaletteFromHL:
 	call FarCopyColorWRAM
 	ld hl, BlackColor
 	ld bc, 2
-	call FarCopyColorWRAM
-	ret
+	jmp FarCopyColorWRAM
 
 WhiteColor:
 	RGB 31, 31, 31
@@ -1940,8 +1924,7 @@ endr
 	call FarCopyColorWRAM
 	ld hl, BlackColor
 	ld bc, 2
-	call FarCopyColorWRAM
-	ret
+	jmp FarCopyColorWRAM
 
 _CGB_Plain:
 	ld b, 8
@@ -2039,8 +2022,7 @@ _CGB_MusicPlayer:
 	lb bc, 3, 2
 	ld a, $1
 	call FillBoxCGB
-	call ApplyAttrmap
-	ret
+	jmp ApplyAttrmap
 
 .MusicPlayerPalettes:
 INCLUDE "gfx/music_player/music_player.pal"

@@ -117,8 +117,7 @@ CheckBalance_MumItem2:
 .AddMoney:
 	ld de, wMumItemTriggerBalance
 	ld bc, hMoneyTemp
-	farcall AddMoney
-	ret
+	farjp AddMoney
 
 MumBuysItem_DeductFunds:
 	call GetItemFromMum
@@ -132,8 +131,7 @@ MumBuysItem_DeductFunds:
 	ldh [hMoneyTemp + 2], a
 	ld de, wMumsMoney
 	ld bc, hMoneyTemp
-	farcall TakeMoney
-	ret
+	farjp TakeMoney
 
 Mum_GiveItemOrDoll:
 	call GetItemFromMum
@@ -156,8 +154,7 @@ Mum_GiveItemOrDoll:
 	ld a, 1
 	ld [wItemQuantityChange], a
 	ld hl, wNumPCItems
-	call ReceiveItem
-	ret
+	jmp ReceiveItem
 
 Mum_GetScriptPointer:
 	call GetItemFromMum

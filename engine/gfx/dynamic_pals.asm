@@ -17,8 +17,7 @@ EnableDynPalUpdatesNoApply::
 	set NO_DYN_PAL_APPLY_F, [hl]
 	res DISABLE_DYN_PAL_F, [hl]
 	pop hl
-	call CheckForUsedObjPals
-	ret
+	jr CheckForUsedObjPals
 
 EnableDynPalUpdates::
 	ld hl, wPalFlags

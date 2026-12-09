@@ -110,15 +110,13 @@ _TimeOfDayPals::
 _UpdateTimePals::
 	ld c, $9 ; normal
 	call GetTimePalFade
-	call DmgToCgbTimePals
-	ret
+	jmp DmgToCgbTimePals
 
 FadeInFromWhite::
 	ld c, $12
 	call GetTimePalFade
 	ld b, $4
-	call ConvertTimePalsDecHL
-	ret
+	jmp ConvertTimePalsDecHL
 
 FadeInPalettes_EnableDynNoApply::
 	farcall EnableDynPalUpdatesNoApply
@@ -127,21 +125,18 @@ FadeInPalettes::
 	ld hl, wPalFlags
 	res DEFER_DYN_PAL_APPLY_F, [hl]
 	ld c, 10
-	call FadePalettes
-	ret
+	jmp FadePalettes
 
 FadeOutToWhite::
 	call FillWhiteBGColor
 	ld c, $9
 	call GetTimePalFade
 	ld b, $4
-	call ConvertTimePalsIncHL
-	ret
+	jmp ConvertTimePalsIncHL
 
 FadeOutPalettes::
 	ld c, 10
-	call FadeToWhite
-	ret
+	jmp FadeToWhite
 
 BattleTowerFade:
 	call FillWhiteBGColor
@@ -165,8 +160,7 @@ FadeInFromBlack:
 	ld c, $0
 	call GetTimePalFade
 	ld b, $4
-	call ConvertTimePalsIncHL
-	ret
+	jmp ConvertTimePalsIncHL
 
 FadeOutToBlack:
 	ld hl, wPalFlags
@@ -174,8 +168,7 @@ FadeOutToBlack:
 	ld c, $9
 	call GetTimePalFade
 	ld b, $4
-	call ConvertTimePalsDecHL
-	ret
+	jmp ConvertTimePalsDecHL
 
 FillWhiteBGColor:
 ; Copy white palette of wBGPals1 Pal0 into white palette of wBGPals1 Pal1-Pal6

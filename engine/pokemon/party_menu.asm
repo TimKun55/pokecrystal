@@ -8,8 +8,7 @@ SelectMonFromParty:
 	call SetDefaultBGPAndOBP
 	call DelayFrame
 	call PartyMenuSelect
-	call ReturnToMapWithSpeechTextbox
-	ret
+	jmp ReturnToMapWithSpeechTextbox
 
 SelectTradeOrDayCareMon:
 	ld a, b
@@ -23,16 +22,14 @@ SelectTradeOrDayCareMon:
 	call SetDefaultBGPAndOBP
 	call DelayFrame
 	call PartyMenuSelect
-	call ReturnToMapWithSpeechTextbox
-	ret
+	jmp ReturnToMapWithSpeechTextbox
 
 InitPartyMenuLayout:
 	call LoadPartyMenuGFX
 	call InitPartyMenuWithCancel
 	call InitPartyMenuGFX
 	call WritePartyMenuTilemap
-	call PlacePartyMenuText
-	ret
+	jmp PlacePartyMenuText
 
 LoadPartyMenuGFX:
 	call LoadStatusIconSet
@@ -41,8 +38,7 @@ LoadPartyMenuGFX:
 	call LoadPartyMenuFollowerIconGFX
 	callfar InitPartyMenuPalettes
 	callfar ClearSpriteAnims2
-	callfar DeinitializeAllSprites
-	ret
+	farjp DeinitializeAllSprites
 
 WritePartyMenuTilemap:
 	ld hl, wOptions
@@ -162,8 +158,7 @@ PlacePartyNicknames:
 	dec hl
 	dec hl
 	ld de, .CancelString
-	call PlaceString
-	ret
+	jmp PlaceString
 
 .CancelString:
 	db "Cancel@"
@@ -207,8 +202,7 @@ PlacePartyHPBar:
 	dec c
 	jr nz, .loop
 	ld b, CGB_PARTY_MENU
-	call GetCGBLayout
-	ret
+	jmp GetCGBLayout
 
 PlacePartymonHPBar:
 	ld a, b
@@ -653,8 +647,7 @@ InitPartyMenuGFX:
 	pop bc
 	dec c
 	jr nz, .loop
-	callfar PlaySpriteAnimations
-	ret
+	farjp PlaySpriteAnimations
 
 InitPartyMenuWithCancel:
 ; with cancel
@@ -909,8 +902,7 @@ PrintPartyMenuActionText:
 	ld a, [wPartyMenuActionText]
 	and $f
 	ld hl, .MenuActionTexts
-	call .PrintText
-	ret
+	jr .PrintText
 
 .MenuActionTexts:
 ; entries correspond to PARTYMENUTEXT_* constants

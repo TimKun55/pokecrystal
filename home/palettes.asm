@@ -318,5 +318,4 @@ ReloadSpritesNoPalettes::
 	ldh [rWBK], a
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
-	call DelayFrame
-	ret
+	jmp DelayFrame

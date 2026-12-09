@@ -29,8 +29,7 @@ _Displaypic:
 	ldh [hGraphicStartTile], a
 	lb bc, 7, 7
 	predef PlaceGraphic
-	call WaitBGMap
-	ret
+	jmp WaitBGMap
 
 Trainerpic::
 	ld hl, PokepicMenuHeader
@@ -112,8 +111,7 @@ ClosePaintingpic::
 	call LoadOverworldTilemapAndAttrmapPals
 	call CopyTilemapAtOnce
 	call UpdateSprites
-	call LoadStandardFont
-	ret
+	jmp LoadStandardFont
 
 PokepicMenuHeader:
 	db MENU_BACKUP_TILES ; flags

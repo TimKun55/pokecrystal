@@ -1,14 +1,12 @@
 BattleTowerRoomMenu:
 ; special
 	call InitBattleTowerChallengeRAM
-	farcall _BattleTowerRoomMenu
-	ret
+	farjp _BattleTowerRoomMenu
 
 BattleTowerBattle:
 	xor a ; FALSE
 	ld [wBattleTowerBattleEnded], a
-	call _BattleTowerBattle
-	ret
+	jr _BattleTowerBattle
 
 InitBattleTowerChallengeRAM:
 	xor a
@@ -195,8 +193,7 @@ ReadBTTrainerParty:
 	jr nz, .otpartymon_loop
 	ld a, -1
 	ld [bc], a
-	call RecalcBattleTowerOTPartyStats
-	ret
+	jr RecalcBattleTowerOTPartyStats
 
 RecalcBattleTowerOTPartyStats:
 ; Compact Battle Tower rows store no HP, battle stats or PP. Rebuild those
@@ -363,9 +360,8 @@ ResetBattleTowerTrainersSRAM:
 	xor a
 	ld [sNrOfBeatenBattleTowerTrainers], a
 
-	call CloseSRAM
+	jmp CloseSRAM
 
-	ret
 
 BattleTower_GiveReward:
 	ld a, BANK(sBattleTowerReward)
@@ -401,20 +397,17 @@ BattleTowerAction_1C:
 	call OpenSRAM
 	ld a, BATTLETOWER_WON_CHALLENGE
 	ld [sBattleTowerChallengeState], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTowerAction_1D:
 	ld a, BANK(sBattleTowerChallengeState)
 	call OpenSRAM
 	ld a, BATTLETOWER_RECEIVED_REWARD
 	ld [sBattleTowerChallengeState], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTower_SaveOptions:
-	farcall SaveOptions
-	ret
+	farjp SaveOptions
 
 BattleTower_RandomlyChooseReward:
 ; Generate a random stat boosting item.
@@ -436,8 +429,7 @@ BattleTower_RandomlyChooseReward:
 	call OpenSRAM
 	pop af
 	ld [sBattleTowerReward], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTowerAction_CheckExplanationRead:
 	call BattleTower_CheckSaveFileExistsAndIsYours
@@ -450,8 +442,7 @@ BattleTowerAction_CheckExplanationRead:
 	ld a, [sBattleTowerSaveFileFlags]
 	and 2
 	ld [wScriptVar], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTowerAction_GetChallengeState:
 	ld hl, sBattleTowerChallengeState
@@ -459,8 +450,7 @@ BattleTowerAction_GetChallengeState:
 	call OpenSRAM
 	ld a, [hl]
 	ld [wScriptVar], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTowerAction_SetExplanationRead:
 	ld a, BANK(sBattleTowerSaveFileFlags)
@@ -468,8 +458,7 @@ BattleTowerAction_SetExplanationRead:
 	ld a, [sBattleTowerSaveFileFlags]
 	or 2
 	ld [sBattleTowerSaveFileFlags], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTowerAction_SetByteToQuickSaveChallenge:
 	ld c, BATTLETOWER_SAVED_AND_LEFT
@@ -482,8 +471,7 @@ SetBattleTowerChallengeState:
 	call OpenSRAM
 	ld a, c
 	ld [sBattleTowerChallengeState], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTowerAction_06:
 	ld a, BANK(s5_be46) ; aka BANK(s5_aa8b) and BANK(s5_aa8c)
@@ -492,8 +480,7 @@ BattleTowerAction_06:
 	ld [s5_be46], a
 	ld [s5_aa8b], a
 	ld [s5_aa8c], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 SaveBattleTowerLevelGroup:
 	ld a, BANK(sBTChoiceOfLevelGroup)
@@ -506,8 +493,7 @@ SaveBattleTowerLevelGroup:
 	ld [sBTChoiceOfLevelGroup], a
 	pop af
 	ldh [rWBK], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 LoadBattleTowerLevelGroup: ; Load level group choice
 	ld a, BANK(sBTChoiceOfLevelGroup)
@@ -520,8 +506,7 @@ LoadBattleTowerLevelGroup: ; Load level group choice
 	ld [wBTChoiceOfLvlGroup], a
 	pop af
 	ldh [rWBK], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTower_CheckSaveFileExistsAndIsYours:
 	ld a, [wSaveFileExists]
@@ -542,8 +527,7 @@ BattleTower_CheckSaveFileExistsAndIsYours:
 BattleTowerAction_0A:
 	xor a
 	ld [wMusicFade], a
-	call MaxVolume
-	ret
+	jmp MaxVolume
 
 Function170923:
 	ld a, BANK(s5_aa48) ; aka BANK(s5_aa47) and BANK(s5_aa5d)
@@ -554,8 +538,7 @@ Function170923:
 	ld hl, s5_aa5d
 	ld bc, 17 ; cleared daily (was the mobile login password)
 	call ByteFill
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTowerAction_11:
 	ld c, FALSE
@@ -566,8 +549,7 @@ Set_s5_aa8d:
 	call OpenSRAM
 	ld a, c
 	ld [s5_aa8d], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTowerAction_14:
 	call BattleTower_CheckSaveFileExistsAndIsYours
@@ -580,8 +562,7 @@ BattleTowerAction_14:
 	ld a, [sBattleTowerSaveFileFlags]
 	and 1
 	ld [wScriptVar], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTowerAction_15:
 	ld a, BANK(sBattleTowerSaveFileFlags)
@@ -589,8 +570,7 @@ BattleTowerAction_15:
 	ld a, [sBattleTowerSaveFileFlags]
 	or 1
 	ld [sBattleTowerSaveFileFlags], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 BattleTowerAction_LevelCheck:
 	ld a, BANK(s5_b2fb)
@@ -662,8 +642,7 @@ LoadOpponentTrainerAndPokemonWithOTSprite:
 	add hl, de
 	ld a, [wBTTempOTSprite]
 	ld [hl], a
-	farcall ReloadSpriteIndex
-	ret
+	farjp ReloadSpriteIndex
 
 INCLUDE "data/trainers/sprites.asm"
 
@@ -692,8 +671,7 @@ Clears5_a89a:
 	xor a
 	ld [hli], a
 	ld [hl], a
-	call CloseSRAM
-	ret
+	jmp CloseSRAM
 
 CheckBTMonMovesForErrors:
 	ld c, BATTLETOWER_PARTY_LENGTH
@@ -757,8 +735,7 @@ Menu_ChallengeExplanationCancel:
 .Load_Interpret:
 	call LoadMenuHeader
 	call Function17d246
-	call CloseWindow
-	ret
+	jmp CloseWindow
 
 Function17d246:
 	call VerticalMenu
@@ -875,8 +852,7 @@ Function118125:
 	pop af
 	ldh [rWBK], a
 	call BattleTowerRoomMenu_Cleanup
-	call ReturnToMapFromSubmenu
-	ret
+	jmp ReturnToMapFromSubmenu
 
 BattleTowerRoomMenu_InitRAM:
 	di
@@ -1251,8 +1227,7 @@ BattleTowerRoomMenu_UpdateYesNoMenu:
 	ld [hl], a
 
 .apply
-	call ApplyTilemap
-	ret
+	jmp ApplyTilemap
 
 .a_button
 	call PlayClickSFX

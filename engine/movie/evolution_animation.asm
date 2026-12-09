@@ -154,8 +154,7 @@ EvolutionAnimation:
 	ret c
 
 	ld a, [wPlayerHPPal]
-	call PlayMonCry
-	ret
+	jmp PlayMonCry
 
 .GetCGBLayout:
 	ld b, CGB_EVOLUTION
@@ -261,8 +260,7 @@ EvolutionAnimation:
 	call GetPartyLocation
 	ld b, h
 	ld c, l
-	farcall CheckFaintedSlp
-	ret
+	farjp CheckFaintedSlp
 
 .PlayEvolvedSFX:
 	ld a, [wEvolutionCanceled]
@@ -352,8 +350,7 @@ endr
 	dec c
 	jr nz, .loop6
 	pop bc
-	call DelayFrame
-	ret
+	jmp DelayFrame
 
 .GFX:
 INCBIN "gfx/evo/bubble_large.2bpp"

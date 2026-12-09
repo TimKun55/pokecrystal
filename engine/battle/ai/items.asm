@@ -41,8 +41,7 @@ AI_SwitchOrTryItem:
 	; fallthrough
 
 DontSwitch:
-	call AI_TryItem
-	ret
+	jmp AI_TryItem
 
 SwitchOften:
 	callfar CheckAbleToSwitch
@@ -741,8 +740,7 @@ AI_HealStatus:
 	res SUBSTATUS_NIGHTMARE, [hl]
 	ld hl, wEnemySubStatus5
 	res SUBSTATUS_TOXIC, [hl]
-	farcall CalcEnemyStats
-	ret
+	farjp CalcEnemyStats
 
 EnemyUsedXAccuracy:
 	call AIUsedItemSound

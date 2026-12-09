@@ -15,8 +15,7 @@ MonSubmenu:
 	call MonMenuLoop
 	ld [wMenuSelection], a
 
-	call ExitMenu
-	ret
+	jmp ExitMenu
 
 .MenuHeader:
 	db MENU_BACKUP_TILES ; flags
@@ -34,8 +33,7 @@ MonSubmenu:
 	sub b
 	inc a
 	ld [wMenuBorderTopCoord], a
-	call MenuBox
-	ret
+	jmp MenuBox
 
 MonMenuLoop:
 .loop
@@ -101,8 +99,7 @@ GetMonMenuString:
 	inc hl
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
-	call GetMoveName
-	ret
+	jmp GetMoveName
 
 .NotMove:
 	inc hl
@@ -161,8 +158,7 @@ GetMonSubmenuItems:
 	call AddMonMenuItem
 
 .ok2
-	call TerminateMonSubmenu
-	ret
+	jr TerminateMonSubmenu
 
 .egg
 	ld a, MONMENUITEM_SUMMARY
@@ -171,8 +167,7 @@ GetMonSubmenuItems:
 	call AddMonMenuItem
 	ld a, MONMENUITEM_CANCEL
 	call AddMonMenuItem
-	call TerminateMonSubmenu
-	ret
+	jr TerminateMonSubmenu
 
 IsFieldMove:
 	ld b, a
@@ -199,8 +194,7 @@ ResetMonSubmenu:
 	ld [wMonSubmenuCount], a
 	ld hl, wMonSubmenuItems
 	ld bc, NUM_MONMENU_ITEMS + 1
-	call ByteFill
-	ret
+	jmp ByteFill
 
 TerminateMonSubmenu:
 	ld a, [wMonSubmenuCount]
@@ -409,8 +403,7 @@ CanUseFlash:
 
 .yes
 	ld a, MONMENUITEM_FLASH
-	call AddMonMenuItem
-	ret
+	jmp AddMonMenuItem
 	
 CanUseFly:
 ; Step 1: Badge Check
@@ -450,8 +443,7 @@ CanUseFly:
 	ret c ; fail
 .yes
 	ld a, MONMENUITEM_FLY
-	call AddMonMenuItem
-	ret
+	jmp AddMonMenuItem
 	
 Can_Use_Sweet_Scent:
 ; Step 1: Location check
@@ -487,8 +479,7 @@ Can_Use_Sweet_Scent:
 	ret c ; fail
 .yes
 	ld a, MONMENUITEM_SWEETSCENT
-	call AddMonMenuItem
-	ret
+	jmp AddMonMenuItem
 
 CanUseDig:
 ; Step 1: Location Check
@@ -523,8 +514,7 @@ CanUseDig:
 	ret c ; fail
 .yes
 	ld a, MONMENUITEM_DIG
-	call AddMonMenuItem
-	ret
+	jmp AddMonMenuItem
 
 CanUseTeleport:
 ; Step 1: Location Check
@@ -544,8 +534,7 @@ CanUseTeleport:
 	ret c ; fail
 .yes
 	ld a, MONMENUITEM_TELEPORT
-	call AddMonMenuItem	
-	ret
+	jmp AddMonMenuItem	
 
 CanUseFreshSnack:
 	ld a, FRESH_SNACK
@@ -553,5 +542,4 @@ CanUseFreshSnack:
 	and a
 	ret nz
 	ld a, MONMENUITEM_FRESH_SNACK
-	call AddMonMenuItem
-	ret
+	jmp AddMonMenuItem

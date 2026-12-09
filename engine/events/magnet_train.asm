@@ -162,8 +162,7 @@ MagnetTrain_LoadGFX_PlayMusic:
 	ld [hli], a ; wMagnetTrainWaitCounter
 
 	ld de, MUSIC_MAGNET_TRAIN
-	call PlayMusic2
-	ret
+	jmp PlayMusic2
 
 DrawMagnetTrain:
 	hlbgcoord 0, 0
@@ -191,8 +190,7 @@ DrawMagnetTrain:
 	hlbgcoord 0, 9
 	ld de, MagnetTrainTilemap + (SCREEN_WIDTH * 3)
 	ld c, SCREEN_WIDTH
-	call .FillLine
-	ret
+	jr .FillLine
 
 .FillLine:
 	ld a, [de]
@@ -340,8 +338,7 @@ MagnetTrain_Jumptable:
 	ret
 
 .DoneWaiting:
-	call .Next
-	ret
+	jr .Next
 
 .MoveTrain2:
 	ld hl, wMagnetTrainFinalPosition
@@ -369,8 +366,7 @@ MagnetTrain_Jumptable:
 	ret
 
 .PrepareToFinishAnim:
-	call .Next
-	ret
+	jr .Next
 
 .TrainArrived:
 	ld hl, wPalFlags
@@ -378,8 +374,7 @@ MagnetTrain_Jumptable:
 	ld a, $80
 	ld [wJumptableIndex], a
 	ld de, SFX_TRAIN_ARRIVED
-	call PlaySFX
-	ret
+	jmp PlaySFX
 
 MagnetTrain_Jumptable_FirstRunThrough:
 	farcall PlaySpriteAnimations
