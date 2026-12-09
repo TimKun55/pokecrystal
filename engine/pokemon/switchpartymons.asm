@@ -23,11 +23,13 @@ _SwitchPartyMons:
 	jr nz, .follower_done
 	ld [hl], b
 .follower_done
-	call .SwapMonAndMail
+	; Hide the icons before swapping: .ClearSprite reads held items to
+	; find each icon's OAM, which must match the icons still on screen.
 	ld a, [wSwitchMonFrom]
 	call .ClearSprite
 	ld a, [wSwitchMonTo]
 	call .ClearSprite
+	call .SwapMonAndMail
 .skip
 	ret
 
@@ -40,11 +42,34 @@ _SwitchPartyMons:
 	ld a, ' '
 	call ByteFill
 	pop af
-	ld hl, wShadowOAMSprite00
-	ld bc, 4 * OBJ_SIZE
-	call AddNTimes
+	; Icons use 4 objects, or 5 with a held item/mail marker, in party order.
+	; Sum the earlier icons' objects to find this one's first entry.
+	ld c, a
+	inc c
+	ld b, 0
+	ld hl, wPartyMon1Item
+	ld de, PARTYMON_STRUCT_LENGTH
+.count_loop
+	ld a, [hl]
+	cp 1 ; carry if no item
+	ld a, 5
+	sbc 0
+	dec c
+	jr z, .got_start
+	add b
+	ld b, a
+	add hl, de
+	jr .count_loop
+.got_start
+	ld c, a ; this icon's object count
+	ld a, b
+	add a
+	add a ; * OBJ_SIZE
+	ld l, a
+	ld h, 0
+	ld de, wShadowOAMSprite00
+	add hl, de
 	ld de, OBJ_SIZE
-	ld c, 4
 .gfx_loop
 	ld [hl], SCREEN_WIDTH_PX ; y (off-screen)
 	add hl, de

@@ -512,6 +512,10 @@ StartMenu_Pokemon:
 	farcall InitPartyMenuGFX
 
 .menunoreload
+	; Select: Switch. This also marks the screen for follower controls and
+	; their hints (PartyMenuCanChooseFollower), so set it before drawing.
+	ld hl, wMenuJoypadFilter
+	set B_PAD_SELECT, [hl]
 	farcall WritePartyMenuTilemap
 	farcall PlacePartyMenuText
 	call WaitBGMap
@@ -519,7 +523,13 @@ StartMenu_Pokemon:
 	call DelayFrame
 	farcall PartyMenuSelect
 	jr c, .return ; if cancelled or pressed B
+	ld a, d
+	and a
+	jr z, .submenu
+	call SwitchPartyMons
+	jr .menunoreload
 
+.submenu
 	call PokemonActionSubmenu
 	cp 3
 	jr z, .menu

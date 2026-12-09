@@ -38,6 +38,7 @@ LoadPartyMenuGFX:
 	call LoadStatusIconSet
 	call LoadFontsBattleExtra
 	call LoadExpBarGFX
+	call LoadPartyMenuFollowerIconGFX
 	callfar InitPartyMenuPalettes
 	callfar ClearSpriteAnims2
 	callfar DeinitializeAllSprites
@@ -54,6 +55,8 @@ WritePartyMenuTilemap:
 	ld bc, SCREEN_AREA
 	ld a, ' '
 	call ByteFill ; blank the tilemap
+	; Before the qualities, so the HP bars' CGB layout applies its attribute.
+	call PlacePartyMenuFollowerIcon
 	call GetPartyMenuQualityIndexes
 .loop
 	ld a, [hli]
@@ -79,6 +82,57 @@ WritePartyMenuTilemap:
 	dw PlacePartyMonTMHMCompatibility
 	dw PlacePartyMonEvoStoneCompatibility
 	dw PlacePartyMonGender
+
+DEF PARTY_MENU_FOLLOWER_TILE EQU $5c ; after the status icons ($50-$5b)
+
+PlacePartyMenuFollowerIcon:
+; Mark the follower in column 2, left of its nickname. BG priority keeps it
+; above the mon icon sprite. Only party rows are cleared so Cancel keeps its "a".
+	ld a, [wPartyCount]
+	and a
+	ret z
+	ld b, a
+	ld c, a
+	ld de, 2 * SCREEN_WIDTH
+	hlcoord 2, 1
+.clear_tiles
+	ld [hl], ' '
+	add hl, de
+	dec c
+	jr nz, .clear_tiles
+	ld c, b
+	hlcoord 2, 1, wAttrmap
+.clear_attrs
+	ld [hl], 0
+	add hl, de
+	dec c
+	jr nz, .clear_attrs
+
+	ld a, [wSelectedFollower]
+	and a
+	ret z
+	dec a
+	cp b
+	ret nc
+	ld bc, 2 * SCREEN_WIDTH
+	push af
+	hlcoord 2, 1
+	call AddNTimes
+	ld [hl], PARTY_MENU_FOLLOWER_TILE
+	pop af
+	hlcoord 2, 1, wAttrmap
+	call AddNTimes
+	ld [hl], OAM_PRIO ; palette 0: its blue matches the icon's
+	ret
+
+LoadPartyMenuFollowerIconGFX:
+	ld de, PartyMenuFollowerIconGFX
+	ld hl, vTiles2 tile PARTY_MENU_FOLLOWER_TILE
+	lb bc, BANK(PartyMenuFollowerIconGFX), 1
+	jp Request2bpp
+
+PartyMenuFollowerIconGFX:
+INCBIN "gfx/stats/follower.2bpp"
 
 PlacePartyNicknames:
 	hlcoord 3, 1
@@ -671,17 +725,27 @@ PartyMenuSelect:
 	bit B_PAD_START, a
 	jr z, .selection
 	call TogglePartyMenuFollower
-	call PlacePartyMenuText
-	call WaitBGMap
+	call PlacePartyMenuFollowerIcon
+	; Tiles and attributes in the same frame, so the marker never shows
+	; behind the mon icon.
+	call CGBOnly_CopyTilemapAtOnce
 	jr PartyMenuSelect
 .selection
-	call PlaceHollowCursor
 	ld a, [wPartyCount]
 	inc a
 	ld b, a
 	ld a, [wMenuCursorY] ; menu selection?
 	cp b
-	jr z, .exitmenu ; CANCEL
+	jr nz, .not_cancel
+	; Select does nothing on Cancel.
+	ldh a, [hJoyLast]
+	bit B_PAD_SELECT, a
+	jr nz, PartyMenuSelect
+	call PlaceHollowCursor
+	jr .exitmenu ; CANCEL
+.not_cancel
+	call PlaceHollowCursor
+	ld a, [wMenuCursorY]
 	ld [wPartyMenuCursor], a
 	ldh a, [hJoyLast]
 	ld b, a
@@ -697,9 +761,14 @@ PartyMenuSelect:
 	ld a, [hl]
 	ld [wCurPartySpecies], a
 
+	; d = nonzero if Select chose the mon (StartMenu_Pokemon: Switch).
+	ldh a, [hJoyLast]
+	and PAD_SELECT
+	push af
 	ld de, SFX_READ_TEXT_2
 	call PlaySFX
 	call WaitSFX
+	pop de
 	and a
 	ret
 
@@ -743,9 +812,14 @@ PlacePartyMenuText:
 	ld [wOptions], a
 	ret
 
-; Follower controls are available on the ordinary overworld party screen.
-; Returns z if they are.
+; Follower controls are available only on the Start menu's party screen,
+; marked by StartMenu_Pokemon enabling Select (every other party screen
+; resets the joypad filter to A/B). Returns z if they are.
 PartyMenuCanChooseFollower:
+	ld a, [wMenuJoypadFilter]
+	cpl
+	and PAD_SELECT
+	ret nz
 	ld a, [wBattleMode]
 	and a
 	ret nz
@@ -757,44 +831,16 @@ PartyMenuCanChooseFollower:
 	ret
 
 PlacePartyMenuFollowerText:
+; The current follower is marked in the list (PlacePartyMenuFollowerIcon).
 	hlcoord 1, 15
 	ld de, .StartString
 	call PlaceString
 	hlcoord 1, 16
-	ld de, .FollowerString
-	call PlaceString
-	ld a, [wSelectedFollower]
-	and a
-	jr z, .none
-	dec a
-	ld b, a
-	ld a, [wPartyCount]
-	cp b
-	jr z, .none
-	jr c, .none
-	ld a, b
-	ld hl, wPartyMonNicknames
-	call GetNickname
-	; Keep long nicknames inside the textbox's right border.
-	ld a, [wStringBuffer1 + 9]
-	cp '@'
-	jr z, .name_fits
-	ld a, '…'
-	ld [wStringBuffer1 + 8], a
-	ld a, '@'
-	ld [wStringBuffer1 + 9], a
-.name_fits
-	ld de, wStringBuffer1
-	jr .place
-.none
-	ld de, .NoneString
-.place
-	hlcoord 10, 16
+	ld de, .SelectString
 	jp PlaceString
 
 .StartString: db "Start: Follower@"
-.FollowerString: db "Follower:@"
-.NoneString: db "None@"
+.SelectString: db "Select: Swap@"
 
 TogglePartyMenuFollower:
 	ld a, [wMenuCursorY]
