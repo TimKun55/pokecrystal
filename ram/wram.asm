@@ -3685,10 +3685,6 @@ SECTION "Surrounding Data", WRAMX
 wSurroundingTiles:: ds SURROUNDING_WIDTH * SURROUNDING_HEIGHT
 wSurroundingAttributes:: ds SURROUNDING_WIDTH * SURROUNDING_HEIGHT
 
-SECTION "WRAM 4 RM", WRAMX[$d200], BANK [4]
-
-wSoundEngineBackup::
-
 SECTION "GBC Video", WRAMX, ALIGN[8]
 
 ; eight 4-color palettes each
@@ -3840,6 +3836,7 @@ wWaterPalColor:: db ; water palette color AnimateWaterPalette last showed (0-2),
 	ds $400 - WEATHER_FADE_BUFFER_SIZE - (2 + 3 * PAL_COLOR_SIZE) ; unused
 w5_dc00:: ds $d
 	ds $3d ; unused (was the mobile opponent battle messages)
+wSoundEngineBackup:: ds wMapMusic - wMusicPlaying
 
 
 SECTION "Scratch RAM", WRAMX
