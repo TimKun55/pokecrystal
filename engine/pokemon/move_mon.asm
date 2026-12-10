@@ -848,9 +848,11 @@ SendMonIntoBox:
 	ld [de], a
 	inc de
 
-	; Set all 5 Experience Values to 0
+	; Zero the EVs, caught ball and caught level (SetBoxMonCaughtData sets the
+	; last two), so the DVs below land at MON_DVS.
 	xor a
-	ld b, 2 * NUM_EXP_STATS
+	ld b, MON_DVS - MON_EVS
+	assert MON_EVS == MON_EXP + 3
 .loop2
 	ld [de], a
 	inc de
