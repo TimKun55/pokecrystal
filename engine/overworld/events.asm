@@ -768,7 +768,6 @@ PlayerMovementPointers:
 CheckMenuOW:
 	xor a
 	ldh [hMenuReturn], a
-	ldh [hUnusedByte], a
 	ldh a, [hJoyPressed]
 
 	bit B_PAD_SELECT, a

@@ -13,14 +13,17 @@ hRTCSeconds:: db
 
 hWeatherRandom:: dw
 
+; Addresses up to hSerialConnectionStatus ($ffcb) must not move:
+; Voltorb Flip reads $ffa3 and $ffa4 directly, and the VC patch asserts $ffcb.
+; Spare bytes before it hold single-byte variables only accessed with ldh.
 hHours:: db
-	ds 1
+hDecompressedTileset:: db
 hMinutes:: db
-	ds 1
+hMapAnims:: db
 hSeconds:: db
-	ds 1
+hTileAnimFrame:: db
 
-	ds 1
+hLastTalked:: db
 
 hVBlankCounter:: db
 
@@ -32,7 +35,7 @@ hVBlank:: db
 hMapEntryMethod:: db
 
 hMenuReturn:: db
-hUnusedByte:: db
+hSGB:: db
 
 hJoypadReleased:: db
 hJoypadPressed::  db
@@ -106,7 +109,7 @@ hLCDCPointer::     db
 hLYOverrideStart:: db
 hLYOverrideEnd::   db
 
-	ds 1 ; Collapsed from: UnusedMobileBuffer (unused mobile buffer)
+hDMATransfer:: db
 hSerialReceivedNewData::     db
 hSerialConnectionStatus::    db
 hSerialIgnoringInitialData:: db
@@ -130,17 +133,8 @@ hSPBuffer::  dw
 hBGMapUpdate::    db
 hBGMapTileCount:: db
 
-hDecompressedTileset:: db
-
-hMapAnims::      db
-hTileAnimFrame:: db
-
-hLastTalked:: db
-
 hRandomAdd:: db
 hRandomSub:: db
-
-hUnusedBackup:: db
 
 hBattleTurn::
 ; Which trainer's turn is it? 0: player, 1: opponent trainer
@@ -148,10 +142,7 @@ hBattleTurn::
 
 hCGBPalUpdate:: db
 hCGB::          db
-hSGB::          db
 
-hDMATransfer:: db
-	ds 1 ; Collapsed from: UnusedMobileFlag
 hSystemBooted:: db
 
 if DEF(_DEBUG)

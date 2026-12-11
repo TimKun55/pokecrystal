@@ -380,14 +380,6 @@ SRAM $02
 	"PokeDB Bank 1"
 SRAM $03
 	"PokeDB Bank 2"
-SRAM $04
-	"SRAM Bank 4"
-SRAM $05
-	"SRAM Bank 5"
-SRAM $06
-	"SRAM Bank 6"
-SRAM $07
-	"SRAM Bank 7"
 HRAM
 	"OAM DMA"
 	"HRAM"

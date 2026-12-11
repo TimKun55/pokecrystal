@@ -149,9 +149,6 @@ VBlank_Normal::
 	ldh a, [hROMBankBackup]
 	rst Bankswitch
 
-	ldh a, [hSeconds]
-	ldh [hUnusedBackup], a
-
 	ret
 
 VBlank_SoundOnly::

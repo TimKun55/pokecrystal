@@ -77,7 +77,6 @@ wCryPitch:: dw
 wCryLength:: dw
 
 wLastVolume:: db
-wUnusedMusicF9Flag:: db
 
 wSFXPriority::
 ; if nonzero, turn off music when playing sfx
@@ -261,14 +260,37 @@ wGlobalAnimXOffset:: db
 wSpriteAnimDataEnd::
 
 wCurIconForm:: db
-	ds 10
 
-; mobile data (unused)
-; Collapsed from: UnusedMobileEmail, wc3ec, wc3ed, wc3ee, wc3ef, wc3f0,
-; wc3f1, wc3f2, wc3f3, wc3f4, wc3f5, wc3f6, wc3f7, wc3f8, wc3f9, wc3fa,
-; wc3fb, wc3fc, and 3 spare bytes:
-; 32 (email buffer) + 17 (wc3ec-wc3fc) + 3 (spare) = 52 bytes
-UnusedMobileEmail:: ds 52 ; was wc3cc + wEmailAddress + 1 spare
+; Party follower state. Transient: cleared on warps and Continue.
+wPartyFollower::
+wFollowerSpecies:: db
+wFollowerColors:: ds 2 * COLOR_SIZE ; light and dark, shiny and DV variation applied
+wFollowerPalette:: db ; OBJ palette slot, or -1 if none is free
+wHeldObjectPals:: db ; OBJ palette slots that map objects only use as a last resort
+wFollowerSkipStep:: db ; set by the automatic step off a warp
+wFollowerStowed:: db
+wFollowerInBall:: db
+wFollowerBallTimer:: db
+wFollowerVisible:: db
+wFollowerDirection:: db
+wFollowerOffsetX:: db
+wFollowerOffsetY:: db
+wFollowerDistance:: db
+wFollowerProgress:: db
+wFollowerGrass:: db
+wFollowerJump:: db
+wFollowerHopHeight:: db
+wFollowerEmote:: db ; OBJ palette slot + 1 while an emote is shown
+wFollowerCheckNPC:: db
+wFollowerTrailActive:: db
+wFollowerTrailLength:: db
+wFollowerPendingDistance:: db
+wFollowerPendingDirection:: db
+wFollowerTrailRead:: db
+wFollowerTrailCount:: db
+wFollowerTrail:: ds FOLLOWER_TRAIL_SIZE ; direction, with bit 2 set for a ledge jump
+wFollowerJumpSpeed:: db
+wPartyFollowerEnd::
 
 
 SECTION "Sprites", WRAM0
@@ -1470,13 +1492,8 @@ wEnemyHPPal:: db
 wHPPals:: ds PARTY_LENGTH
 wCurHPPal:: db
 
-	ds 7
-
-wPalScratch::
-; Scratch buffer. Used as a party-member index by PlacePartyHPBar and
-; CGB_ApplyPartyMenuHPPals; also (unreachably, on CGB hardware) as an
-; SGB packet buffer by the debug color picker.
-	ds 48
+; Party-member index used by PlacePartyHPBar and CGB_ApplyPartyMenuHPPals.
+wPalScratch:: db
 
 wAttrmap::
 ; 20x18 grid of bg tile attributes for 8x8 tiles
@@ -1757,8 +1774,6 @@ wPredefID:: db
 wPredefHL:: dw
 wPredefAddress:: dw
 wFarCallBC:: dw
-
-wUnusedLinkCommunicationByte:: db
 
 wGameTimerPaused::
 ; bit 0: game timer paused
@@ -2324,8 +2339,6 @@ wPoisonStepPartyFlags:: ds PARTY_LENGTH
 wPoisonStepDataEnd::
 ENDU
 
-	ds 23
-
 
 SECTION "More WRAM 1", WRAMX
 
@@ -2422,7 +2435,6 @@ wMailboxItems:: ds MAILBOX_CAPACITY + 1
 ENDU
 
 wListPointer:: dw
-wUnusedNamesPointer:: dw
 
 wItemAttributesPointer:: dw
 
@@ -2996,8 +3008,6 @@ wd477:: ds 1
 wd478:: ds 1
 wCrystalDataEnd::
 
-wd479:: ds 2
-
 wGameData::
 wPlayerData::
 wPlayerID:: dw
@@ -3303,39 +3313,7 @@ wCurBox:: db
 ; Selected follower, 1-based party slot; 0 means none.
 wSelectedFollower:: db
 
-; Party follower state. Transient: cleared on warps and Continue, but kept
-; in saved padding because WRAM0 and WRAMX bank 1 have no free space.
-wPartyFollower::
-wFollowerSpecies:: db
-wFollowerColors:: ds 2 * COLOR_SIZE ; light and dark, shiny and DV variation applied
-wFollowerPalette:: db ; OBJ palette slot, or -1 if none is free
-wHeldObjectPals:: db ; OBJ palette slots that map objects only use as a last resort
-wFollowerSkipStep:: db ; set by the automatic step off a warp
-wFollowerStowed:: db
-wFollowerInBall:: db
-wFollowerBallTimer:: db
-wFollowerVisible:: db
-wFollowerDirection:: db
-wFollowerOffsetX:: db
-wFollowerOffsetY:: db
-wFollowerDistance:: db
-wFollowerProgress:: db
-wFollowerGrass:: db
-wFollowerJump:: db
-wFollowerHopHeight:: db
-wFollowerEmote:: db ; OBJ palette slot + 1 while an emote is shown
-wFollowerCheckNPC:: db
-wFollowerTrailActive:: db
-wFollowerTrailLength:: db
-wFollowerPendingDistance:: db
-wFollowerPendingDirection:: db
-wFollowerTrailRead:: db
-wFollowerTrailCount:: db
-wFollowerTrail:: ds FOLLOWER_TRAIL_SIZE ; direction, with bit 2 set for a ledge jump
-wFollowerJumpSpeed:: db
-wPartyFollowerEnd::
-
-	ds 126 - 1 - (wPartyFollowerEnd - wPartyFollower)
+	ds 126 - 1 ; unused (party follower state moved to WRAM0)
 
 wPlayerCaught:: db
 wPlayerCaught2:: db

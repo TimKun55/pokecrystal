@@ -264,11 +264,6 @@ endc
 	ld bc, wOTPartyDataEnd - wOTPartyMons
 	call CopyBytes
 
-	ld a, LOW(wOTPartyMonOTs)
-	ld [wUnusedNamesPointer], a
-	ld a, HIGH(wOTPartyMonOTs)
-	ld [wUnusedNamesPointer + 1], a
-
 	ld de, MUSIC_NONE
 	call PlayMusic
 	ldh a, [hSerialConnectionStatus]
@@ -1070,8 +1065,6 @@ ExitLinkCommunications:
 	ld b, CGB_GENERIC
 	call GetCGBLayout
 	call WaitBGMap2
-	xor a
-	ld [wUnusedLinkCommunicationByte], a
 	xor a
 	ldh [rSB], a
 	ldh [hSerialSend], a

@@ -47,7 +47,6 @@ RunBattleTowerTrainer:
 	ld [wLinkMode], a
 	farcall HealParty
 	call ReadBTTrainerParty
-	call Clears5_a89a
 
 	predef StartBattle
 
@@ -330,16 +329,12 @@ BattleTowerAction:
 	dw BattleTowerAction_GetChallengeState
 	dw BattleTowerAction_SetByteToQuickSaveChallenge
 	dw BattleTowerAction_SetByteToCancelChallenge
-	dw BattleTowerAction_06
 	dw SaveBattleTowerLevelGroup
 	dw LoadBattleTowerLevelGroup
 	dw BattleTower_CheckSaveFileExistsAndIsYours
 	dw BattleTowerAction_0A
-	dw BattleTowerAction_11
 	dw BattleTowerAction_14
 	dw BattleTowerAction_15
-	dw BattleTowerAction_LevelCheck
-	dw BattleTowerAction_UbersCheck
 	dw ResetBattleTowerTrainersSRAM
 	dw BattleTower_GiveReward
 	dw BattleTowerAction_1C
@@ -473,15 +468,6 @@ SetBattleTowerChallengeState:
 	ld [sBattleTowerChallengeState], a
 	jmp CloseSRAM
 
-BattleTowerAction_06:
-	ld a, BANK(s5_be46) ; aka BANK(s5_aa8b) and BANK(s5_aa8c)
-	call OpenSRAM
-	xor a
-	ld [s5_be46], a
-	ld [s5_aa8b], a
-	ld [s5_aa8c], a
-	jmp CloseSRAM
-
 SaveBattleTowerLevelGroup:
 	ld a, BANK(sBTChoiceOfLevelGroup)
 	call OpenSRAM
@@ -529,28 +515,6 @@ BattleTowerAction_0A:
 	ld [wMusicFade], a
 	jmp MaxVolume
 
-Function170923:
-	ld a, BANK(s5_aa48) ; aka BANK(s5_aa47) and BANK(s5_aa5d)
-	call OpenSRAM
-	xor a
-	ld [s5_aa48], a
-	ld [s5_aa47], a
-	ld hl, s5_aa5d
-	ld bc, 17 ; cleared daily (was the mobile login password)
-	call ByteFill
-	jmp CloseSRAM
-
-BattleTowerAction_11:
-	ld c, FALSE
-	jr Set_s5_aa8d
-
-Set_s5_aa8d:
-	ld a, BANK(s5_aa8d)
-	call OpenSRAM
-	ld a, c
-	ld [s5_aa8d], a
-	jmp CloseSRAM
-
 BattleTowerAction_14:
 	call BattleTower_CheckSaveFileExistsAndIsYours
 	ld a, [wScriptVar]
@@ -571,46 +535,6 @@ BattleTowerAction_15:
 	or 1
 	ld [sBattleTowerSaveFileFlags], a
 	jmp CloseSRAM
-
-BattleTowerAction_LevelCheck:
-	ld a, BANK(s5_b2fb)
-	call OpenSRAM
-	ld a, [s5_b2fb]
-	call CloseSRAM
-	ld c, 10
-	call SimpleDivide
-	ld a, b
-	ld [wcd4f], a
-	xor a
-	ld [wScriptVar], a
-	farcall BattleTower_LevelCheck
-	ret nc
-	ld a, BANK(s5_b2fb)
-	call OpenSRAM
-	ld a, [s5_b2fb]
-	call CloseSRAM
-	ld [wScriptVar], a
-	ret
-
-BattleTowerAction_UbersCheck:
-	ld a, BANK(s5_b2fb)
-	call OpenSRAM
-	ld a, [s5_b2fb]
-	call CloseSRAM
-	ld c, 10
-	call SimpleDivide
-	ld a, b
-	ld [wcd4f], a
-	xor a
-	ld [wScriptVar], a
-	farcall BattleTower_UbersCheck
-	ret nc
-	ld a, BANK(s5_b2fb)
-	call OpenSRAM
-	ld a, [s5_b2fb]
-	call CloseSRAM
-	ld [wScriptVar], a
-	ret
 
 LoadOpponentTrainerAndPokemonWithOTSprite:
 	farcall LoadOpponentTrainerAndPokemon
@@ -661,17 +585,6 @@ CheckForBattleTowerRules:
 .end
 	ld [wScriptVar], a
 	ret
-
-; Moved here from mobile/mobile_5c.asm.
-
-Clears5_a89a:
-	ld a, BANK(s5_a89a)
-	call OpenSRAM
-	ld hl, s5_a89a
-	xor a
-	ld [hli], a
-	ld [hl], a
-	jmp CloseSRAM
 
 CheckBTMonMovesForErrors:
 	ld c, BATTLETOWER_PARTY_LENGTH

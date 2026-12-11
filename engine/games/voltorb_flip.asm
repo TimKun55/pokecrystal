@@ -66,7 +66,7 @@ VoltorbFlip:: ; this is where the magic happens
 	xor a
 	ld [hBGMapMode], a
 	ld a, 1
-	ld [$ffd8], a ; disable sprite update
+	ldh [hOAMUpdate], a ; disable sprite update
 	ld [$c41a], a
 	call VFInitLevel
 	jp VFMainLoop
@@ -1176,7 +1176,7 @@ VFRefreshScreen: ; bc is the coordinates to refresh (3x3 tiles)
 	jr nz, .loopa
 	pop de
 	pop hl
-	ld bc, $cdd9
+	ld bc, wAttrmap
 	add hl, bc
 	ld a, 1
 	ld [$ff4f], a
@@ -1273,7 +1273,7 @@ VFRefreshScreen1: ; bc is the coordinates to refresh (3x3 tiles)
 	jr nz, .loopa
 	pop de
 	pop hl
-	ld bc, $cdd9
+	ld bc, wAttrmap
 	add hl, bc
 	ld a, 1
 	ld [$ff4f], a
@@ -1578,6 +1578,6 @@ VFExit:
 	ld a, $f
 	ld [$ffff], a
 	xor a
-	ld [$ffd8], a ; enable sprite update
+	ldh [hOAMUpdate], a ; enable sprite update
 	pop af
 	ret
