@@ -398,7 +398,7 @@ Script_yesorno:
 	jr c, .no
 	ld a, TRUE
 .no
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	vc_hook Unknown_yesorno_ret
 	ret
 
@@ -417,7 +417,7 @@ Script_closewindow:
 	jmp UpdateSprites
 
 Script_pokepic:
-; pokepic 0 shows the species in wScriptVar, which must be that of wCurPartyMon.
+; pokepic 0 shows the species in hScriptVar, which must be that of hCurPartyMon.
 	call GetScriptByte
 	ld bc, wGiftShininess - (MON_SHINY - MON_DVS)
 	and a
@@ -426,9 +426,9 @@ Script_pokepic:
 	call GetPartyParamLocation
 	ld b, h
 	ld c, l
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 .ok
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	farcall Pokepic
 	xor a
 	ld [wGiftShininess], a
@@ -445,7 +445,7 @@ Script_verticalmenu:
 	jr nc, .ok
 	xor a
 .ok
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script__2dmenu:
@@ -456,7 +456,7 @@ Script__2dmenu:
 	jr nc, .ok
 	xor a
 .ok
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_battletowertext:
@@ -467,7 +467,7 @@ Script_battletowertext:
 
 Script_verbosegiveitem:
 	call Script_giveitem
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp MULCH
 	jr nz, .normal
 	call CurItemName
@@ -551,9 +551,9 @@ Script_verbosegiveitemvar:
 	call GetScriptByte
 	cp ITEM_FROM_MEM
 	jr nz, .ok
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 .ok
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call GetScriptByte
 	call GetVarAction
 	ld a, [de]
@@ -564,7 +564,7 @@ Script_verbosegiveitemvar:
 	jr c, .ok2
 	xor a
 .ok2
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call CurItemName
 	ld de, wStringBuffer1
 	ld a, STRING_BUFFER_4
@@ -619,7 +619,7 @@ GetPocketName:
 INCLUDE "data/items/pocket_names.asm"
 
 CurItemName:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [wNamedObjectIndex], a
 	jmp GetItemName
 
@@ -644,7 +644,7 @@ Script_pokemart:
 
 Script_elevator:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call GetScriptByte
 	ld e, a
 	call GetScriptByte
@@ -654,7 +654,7 @@ Script_elevator:
 	farcall Elevator
 	ret c
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_trade:
@@ -690,7 +690,7 @@ Script_askforphonenumber:
 	call GetScriptByte
 	ld a, PHONE_CONTACT_REFUSED
 .done
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_describedecoration:
@@ -740,7 +740,7 @@ Script_scripttalkafter:
 
 Script_trainerflagaction:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ld hl, wTempTrainerEventFlag
 	ld e, [hl]
 	inc hl
@@ -752,7 +752,7 @@ Script_trainerflagaction:
 	and a
 	ret z
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_winlosstext:
@@ -776,12 +776,12 @@ Script_endifjustbattled:
 
 Script_checkjustbattled:
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ld a, [wRunningTrainerBattleScript]
 	and a
 	ret nz
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_encountermusic:
@@ -835,7 +835,7 @@ Script_cry:
 	pop af
 	and a
 	jr nz, .ok
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 .ok
 	jmp PlayMonCry
 
@@ -1089,14 +1089,14 @@ Script_loademote:
 	call GetScriptByte
 	cp EMOTE_FROM_MEM
 	jr nz, .not_var_emote
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 .not_var_emote
 	ld c, a
 	farjp LoadEmote
 
 Script_showemote:
 	call GetScriptByte
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call GetScriptByte
 	call GetScriptObject
 	cp LAST_TALKED
@@ -1153,7 +1153,7 @@ Script_loadpikachudata:
 	ld a, PIKACHU
 	ld [wTempWildMonSpecies], a
 	ld a, 5
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ret
 
 Script_randomwildmon:
@@ -1176,7 +1176,7 @@ Script_loadwildmon:
 	call GetScriptByte
 	ld [wTempWildMonSpecies], a
 	call GetScriptByte
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ret
 
 Script_loadtrainer:
@@ -1193,7 +1193,7 @@ Script_startbattle:
 	predef StartBattle
 	ld a, [wBattleResult]
 	and ~BATTLERESULT_BITMASK
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_catchtutorial:
@@ -1335,33 +1335,33 @@ Script_memjump:
 	jp ScriptJump
 
 Script_iffalse:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	and a
 	jp nz, SkipTwoScriptBytes
 	jp Script_sjump
 
 Script_iftrue:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	and a
 	jp nz, Script_sjump
 	jp SkipTwoScriptBytes
 
 Script_ifequal:
 	call GetScriptByte
-	ld hl, wScriptVar
+	ld hl, hScriptVar
 	cp [hl]
 	jr z, Script_sjump
 	jr SkipTwoScriptBytes
 
 Script_ifnotequal:
 	call GetScriptByte
-	ld hl, wScriptVar
+	ld hl, hScriptVar
 	cp [hl]
 	jr nz, Script_sjump
 	jr SkipTwoScriptBytes
 
 Script_ifgreater:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld b, a
 	call GetScriptByte
 	cp b
@@ -1371,7 +1371,7 @@ Script_ifgreater:
 Script_ifless:
 	call GetScriptByte
 	ld b, a
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	cp b
 	jr c, Script_sjump
 	jr SkipTwoScriptBytes
@@ -1429,12 +1429,12 @@ Script_sdefer:
 Script_checkscene:
 	call CheckScenes
 	jr z, .no_scene
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .no_scene
 	ld a, $ff
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_checkmapscene:
@@ -1447,12 +1447,12 @@ Script_checkmapscene:
 	or e
 	jr z, .no_scene
 	ld a, [de]
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .no_scene
 	ld a, $ff
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_setscene:
@@ -1483,7 +1483,7 @@ Script_readmem:
 	call GetScriptByte
 	ld h, a
 	ld a, [hl]
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_writemem:
@@ -1491,7 +1491,7 @@ Script_writemem:
 	ld l, a
 	call GetScriptByte
 	ld h, a
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld [hl], a
 	ret
 
@@ -1506,19 +1506,19 @@ Script_loadmem:
 
 Script_setval:
 	call GetScriptByte
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_addval:
 	call GetScriptByte
-	ld hl, wScriptVar
+	ld hl, hScriptVar
 	add [hl]
 	ld [hl], a
 	ret
 
 Script_random:
 	call GetScriptByte
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	and a
 	ret z
 
@@ -1547,11 +1547,11 @@ Script_random:
 
 .finish
 	push af
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld c, a
 	pop af
 	call SimpleDivide
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .Divide256byC:
@@ -1570,13 +1570,13 @@ Script_readvar:
 	call GetScriptByte
 	call GetVarAction
 	ld a, [de]
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_writevar:
 	call GetScriptByte
 	call GetVarAction
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld [de], a
 	ret
 
@@ -1593,7 +1593,7 @@ GetVarAction:
 
 Script_checkver:
 	ld a, [.gs_version]
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .gs_version:
@@ -1603,7 +1603,7 @@ Script_getmonname:
 	call GetScriptByte
 	and a
 	jr nz, .gotit
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 .gotit
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
@@ -1626,7 +1626,7 @@ Script_getitemname:
 	call GetScriptByte
 	and a ; USE_SCRIPT_VAR
 	jr nz, .ok
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 .ok
 	ld [wNamedObjectIndex], a
 	call GetItemName
@@ -1664,7 +1664,7 @@ Script_getname:
 
 ContinueToGetName:
 	call GetScriptByte
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetName
 	ld de, wStringBuffer1
 	jp GetStringBuffer
@@ -1694,7 +1694,7 @@ Script_getcoins:
 
 Script_getnum:
 	call ResetStringBuffer1
-	ld de, wScriptVar
+	ld de, hScriptVar
 	ld hl, wStringBuffer1
 	lb bc, PRINTNUM_LEFTALIGN | 1, 3
 	call PrintNum
@@ -1748,27 +1748,27 @@ Script_giveitem:
 	call GetScriptByte
 	cp ITEM_FROM_MEM
 	jr nz, .ok
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 .ok
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call GetScriptByte
 	ld [wItemQuantityChange], a
 	ld hl, wNumItems
 	call ReceiveItem
 	jr nc, .full
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 .full
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_takeitem:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call GetScriptByte
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call GetScriptByte
 	ld [wItemQuantityChange], a
 	ld a, -1
@@ -1777,19 +1777,19 @@ Script_takeitem:
 	call TossItem
 	ret nc
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_checkitem:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call GetScriptByte
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	ret nc
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_givemoney:
@@ -1818,7 +1818,7 @@ CompareMoneyAction:
 .less
 	ld a, HAVE_LESS
 .done
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 GetMoneyAccount:
@@ -1866,60 +1866,60 @@ LoadCoinAmountToMem:
 
 Script_checktime:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	farcall CheckTime
 	call GetScriptByte
 	and c
 	ret z
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_checkpoke:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call GetScriptByte
 	ld hl, wPartySpecies
 	ld de, 1
 	call IsInArray
 	ret nc
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_addcellnum:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call GetScriptByte
 	ld c, a
 	farcall AddPhoneNumber
 	ret nc
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_delcellnum:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call GetScriptByte
 	ld c, a
 	farcall DelCellNum
 	ret nc
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_checkcellnum:
 ; returns false if the cell number is not in your phone
 
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call GetScriptByte
 	ld c, a
 	farcall CheckCellNum
 	ret nc
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_specialphonecall:
@@ -1937,16 +1937,16 @@ Script_checkphonecall:
 	jr z, .ok
 	ld a, TRUE
 .ok
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_givepoke:
 	call GetScriptByte
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	call GetScriptByte
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	call GetScriptByte
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call GetScriptByte
 	and a
 	ld b, a
@@ -1962,25 +1962,25 @@ Script_givepoke:
 .ok
 	farcall GivePoke
 	ld a, b
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	xor a
 	ld [wGiftShininess], a
 	ret
 
 Script_giveegg:
-; if no room in the party, return 0 in wScriptVar; else, return 2
+; if no room in the party, return 0 in hScriptVar; else, return 2
 
 	xor a ; PARTYMON
-	ld [wScriptVar], a
-	ld [wMonType], a
+	ldh [hScriptVar], a
+	ldh [hMonType], a
 	call GetScriptByte
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	call GetScriptByte
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	farcall GiveEgg
 	ret nc
 	ld a, 2
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_setevent:
@@ -2011,7 +2011,7 @@ Script_checkevent:
 	jr z, .false
 	ld a, TRUE
 .false
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_setflag:
@@ -2042,7 +2042,7 @@ Script_checkflag:
 	jr z, .false
 	ld a, TRUE
 .false
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 _EngineFlagAction:
@@ -2339,12 +2339,12 @@ Script_wait:
 Script_checksave:
 	farcall CheckSave
 	ld a, c
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_checkver_duplicate: ; unreferenced
 	ld a, [.gs_version]
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .gs_version:
@@ -2354,7 +2354,7 @@ Script_trainerpic:
 	call GetScriptByte
 	and a
 	jr nz, .ok
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 .ok
 	ld [wTrainerClass], a
 	farjp Trainerpic
@@ -2389,7 +2389,7 @@ Script_paintingpic:
 	call GetScriptByte
 	and a
 	jr nz, .ok
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 .ok
 	ld [wTrainerClass], a
 	farjp Paintingpic

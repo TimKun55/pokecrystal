@@ -2,7 +2,7 @@ TreeMonEncounter:
 
 	xor a
 	ld [wTempWildMonSpecies], a
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 	ld hl, TreeMonMaps
 	call GetTreeMonSet
@@ -17,18 +17,18 @@ TreeMonEncounter:
 	ld a, BATTLETYPE_TREE
 	ld [wBattleType], a
 	ld a, 1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .no_battle
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 RockMonEncounter:
 	xor a
 	ld [wTempWildMonSpecies], a
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 	ld hl, RockMonMaps
 	call GetTreeMonSet
@@ -207,14 +207,14 @@ SelectTreeMon:
 	ld a, [hli]
 	ld [wTempWildMonSpecies], a
 	ld a, [hl]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	scf
 	ret
 
 NoTreeMon:
 	xor a
 	ld [wTempWildMonSpecies], a
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ret
 
 GetTreeScore:

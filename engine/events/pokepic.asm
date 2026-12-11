@@ -1,5 +1,5 @@
 Pokepic::
-; Show wCurPartySpecies. bc = DV-block pointer to check for shininess.
+; Show hCurPartySpecies. bc = DV-block pointer to check for shininess.
 	push bc
 	ld hl, PokepicMenuHeader
 	call CopyMenuHeader
@@ -12,8 +12,8 @@ Pokepic::
 	call UpdateTimePals
 	xor a
 	ldh [hBGMapMode], a
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld de, vTiles1
 	predef GetMonFrontpic

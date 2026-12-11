@@ -26,7 +26,7 @@ CianwoodPhotoStudioFishingGuruScript:
 	special FadeOutToBlack
 	special LoadMapPalettes
 	pause 10
-	readmem wCurPartySpecies
+	readmem hCurPartySpecies
 	refreshscreen
 	pokepic 0
 	cry 0

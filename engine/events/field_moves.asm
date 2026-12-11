@@ -390,7 +390,7 @@ FlyFunction_InitGFX:
 	ld hl, vTiles0 tile FIELDMOVE_GRASS
 	lb bc, BANK(CutGrassGFX), 4
 	call Request2bpp
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartySpecies
 	ld e, a
 	ld d, 0

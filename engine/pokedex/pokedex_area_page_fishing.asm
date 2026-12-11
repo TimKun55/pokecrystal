@@ -388,7 +388,7 @@ Check_this_rod:
 	and a
 	call z, Dex_FishTimeGroupsGet ; if zero, not the species, 
 	; looks at Daytime table to determine the species
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	; we cannot assume we didnt call the ToD table, which can hold two species,
 	;  so check both d and e
 	cp d

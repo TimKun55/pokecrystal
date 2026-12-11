@@ -44,7 +44,7 @@ _ReceiveItem::
 .TMHM:
 	ld h, d
 	ld l, e
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	call GetTMHMNumber
 	jp ReceiveTMHM
@@ -85,7 +85,7 @@ _TossItem::
 .TMHM:
 	ld h, d
 	ld l, e
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	call GetTMHMNumber
 	jp TossTMHM
@@ -138,7 +138,7 @@ _CheckItem::
 .TMHM:
 	ld h, d
 	ld l, e
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	call GetTMHMNumber
 	jp CheckTMHM
@@ -207,7 +207,7 @@ PutItemInPocket:
 	ld d, h
 	ld e, l
 	inc hl
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	ld b, 0
 .loop
@@ -240,7 +240,7 @@ PutItemInPocket:
 .ok
 	ld h, d
 	ld l, e
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	ld a, [wItemQuantityChange]
 	ld [wItemQuantity], a
@@ -266,7 +266,7 @@ PutItemInPocket:
 
 .terminator2
 	dec hl
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [hli], a
 	ld a, [wItemQuantity]
 	ld [hli], a
@@ -291,7 +291,7 @@ RemoveItemFromPocket:
 	ld b, 0
 	add hl, bc
 	add hl, bc
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp [hl]
 	inc hl
 	jr z, .skip
@@ -300,7 +300,7 @@ RemoveItemFromPocket:
 	inc hl
 
 .ok
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld b, a
 .loop
 	ld a, [hli]
@@ -345,7 +345,7 @@ RemoveItemFromPocket:
 	ret
 
 CheckTheItem:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 .loop
 	inc hl
@@ -369,7 +369,7 @@ ReceiveKeyItem:
 	ld c, a
 	ld b, 0
 	add hl, bc
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [hli], a
 	ld [hl], -1
 	ld hl, wNumKeyItems
@@ -413,7 +413,7 @@ TossKeyItem:
 
 .Toss:
 	ld hl, wNumKeyItems
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 .loop3
 	inc hl
@@ -433,7 +433,7 @@ TossKeyItem:
 	ret
 
 CheckKeyItems:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	ld hl, wKeyItems
 .loop
@@ -521,7 +521,7 @@ GetNumberedTMHM:
 	ret
 
 _CheckTossableItem::
-; Return 1 in wItemAttributeValue and carry if wCurItem can't be removed from the bag.
+; Return 1 in wItemAttributeValue and carry if hCurItem can't be removed from the bag.
 	ld a, ITEMATTR_PERMISSIONS
 	call GetItemAttr
 	bit CANT_TOSS_F, a
@@ -530,7 +530,7 @@ _CheckTossableItem::
 	ret
 
 CheckSelectableItem:
-; Return 1 in wItemAttributeValue and carry if wCurItem can't be selected.
+; Return 1 in wItemAttributeValue and carry if hCurItem can't be selected.
 	ld a, ITEMATTR_PERMISSIONS
 	call GetItemAttr
 	bit CANT_SELECT_F, a
@@ -539,7 +539,7 @@ CheckSelectableItem:
 	ret
 
 CheckItemPocket::
-; Return the pocket for wCurItem in wItemAttributeValue.
+; Return the pocket for hCurItem in wItemAttributeValue.
 	ld a, ITEMATTR_POCKET
 	call GetItemAttr
 	and $f
@@ -547,7 +547,7 @@ CheckItemPocket::
 	ret
 
 CheckItemContext:
-; Return the context for wCurItem in wItemAttributeValue.
+; Return the context for hCurItem in wItemAttributeValue.
 	ld a, ITEMATTR_HELP
 	call GetItemAttr
 	and $f
@@ -555,7 +555,7 @@ CheckItemContext:
 	ret
 
 CheckItemMenu:
-; Return the menu for wCurItem in wItemAttributeValue.
+; Return the menu for hCurItem in wItemAttributeValue.
 	ld a, ITEMATTR_HELP
 	call GetItemAttr
 	swap a
@@ -564,7 +564,7 @@ CheckItemMenu:
 	ret
 
 GetItemAttr:
-; Get attribute a of wCurItem.
+; Get attribute a of hCurItem.
 
 	push hl
 	push bc
@@ -577,7 +577,7 @@ GetItemAttr:
 	xor a
 	ld [wItemAttributeValue], a
 
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	dec a
 	ld c, a
 	ld a, ITEMATTR_STRUCT_LENGTH
@@ -596,7 +596,7 @@ ItemAttr_ReturnCarry:
 	ret
 
 GetItemPrice:
-; Return the price of wCurItem in de.
+; Return the price of hCurItem in de.
 	push hl
 	push bc
 	ld a, ITEMATTR_PRICE_LO

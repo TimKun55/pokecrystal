@@ -252,7 +252,7 @@ FarReadMart:
 GetMartItemPrice:
 ; Return the price of item a in BCD at hl and in tiles at wStringBuffer1.
 	push hl
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	farcall GetItemPrice
 	pop hl
 
@@ -425,7 +425,7 @@ LoadBuyMenuText:
 	jmp PrintText
 
 MartAskPurchaseQuantity:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp TM01
 	jr nc, .PurchaseQuantityOfTM
 	call GetMartDialogGroup ; gets a pointer from GetMartDialogGroup.MartTextFunctionPointers
@@ -576,7 +576,7 @@ BuyMenuLoop:
 	cp 10
 	jr c, .cancel
 	ld a, PREMIER_BALL
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld a, [wItemQuantityChange]
 	ld c, 10
 	call SimpleDivide

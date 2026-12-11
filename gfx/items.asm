@@ -5,7 +5,7 @@ UpdateItemIconAndDescription::
 UpdateItemIconAndDescriptionAndBagQuantity::
 	farcall UpdateItemDescriptionAndBagQuantity
 _UpdateItemIcon:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	ld de, vTiles2 tile $1d
 	call DecompressItemIcon
@@ -15,7 +15,7 @@ _UpdateItemIcon:
 
 UpdatePCItemIconAndDescription::
 	farcall UpdateItemDescription
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	ld de, vTiles2 tile $4b
 	call DecompressItemIcon

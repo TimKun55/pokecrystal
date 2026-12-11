@@ -258,7 +258,7 @@ Pokedex_InitMainScreen:
 
 	call Pokedex_ResetBGMapMode
 	ld a, -1
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
 	call Pokedex_UpdateCursorOAM
@@ -343,7 +343,7 @@ Pokedex_InitDexEntryScreen:
 ; everything into the WRAM shadow, swap the palette, then let WaitBGMap push the
 ; whole tilemap.
 	call Pokedex_GetSelectedMon
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	call Pokedex_LoadCurrentFootprint
 	call Pokedex_DrawDexEntryScreenBG
 	call Pokedex_InitArrowCursor
@@ -352,13 +352,13 @@ Pokedex_InitDexEntryScreen:
 	call Pokedex_DrawFootprint
 	farcall DisplayDexEntry
 	call Pokedex_GetSelectedMon
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
 	call WaitBGMap
 	ld a, $a7
 	ldh [hWX], a
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	call PlayMonCry
 	jmp Pokedex_IncrementDexPointer
 
@@ -569,11 +569,11 @@ Pokedex_ReinitDexEntryScreen:
 .shiny_done
 	call WaitBGMap
 	call Pokedex_GetSelectedMon
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
 	call Pokedex_RestoreAreaTodIcons
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	call PlayMonCry
 	ld hl, wJumptableIndex
 	dec [hl]
@@ -622,8 +622,8 @@ BaseStat_Page:
 Moves_Page:
 	call Pokedex_GetSelectedMon
 	farcall DisplayDexMonMoves
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	ld [wTempSpecies], a
 	ld [wTempMonSpecies], a
 	ret
@@ -673,7 +673,7 @@ Area_Page_map:
 	call Pokedex_RedisplayDexEntry
 	call WaitBGMap
 	call Pokedex_GetSelectedMon
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
 	call Pokedex_RestoreAreaTodIcons
@@ -740,7 +740,7 @@ Evos_Page:
 	ldh [hBGMapMode], a
 	call ClearSprites
 	call Pokedex_GetSelectedMon
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	push af
 	farcall DisplayDexMonEvos
 ; The order of these matters.
@@ -749,9 +749,9 @@ Evos_Page:
 	call DelayFrame
 	farcall _CGB_Pokedex_EvoPage_PalsOnly
 	pop af
-	ld [wCurPartySpecies], a 
+	ldh [hCurPartySpecies], a 
 	ld [wTempSpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld [wTempMonSpecies], a
 	ld a, DEXENTRY_EVO
 	ld [wPokedexEntryType], a
@@ -830,7 +830,7 @@ Evos_Page:
 ; finished screen - loading the palette earlier lit the Evo page back up for
 ; the frames the map push was still running
 	call Pokedex_GetSelectedMon
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
 	jmp Pokedex_RestoreAreaTodIcons
@@ -906,8 +906,8 @@ Pics_Page:
 	lb bc, BANK(Pokedex_PicsPageBorderTiles), 8
 	call Request2bpp
 
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	ld [wTempSpecies], a
 	ld [wTempMonSpecies], a
 	call GetBaseData
@@ -995,7 +995,7 @@ Pics_Page:
 	ld [wLastDexMode], a
 	call Pokedex_NextOrPreviousDexEntry
 	call Pokedex_GetSelectedMon
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	pop de
 	pop bc
 	ld a, b
@@ -1058,7 +1058,7 @@ Pics_Page:
 	ld b, 3 ; tiles and attributes at once, keep any pending palette update
 	farcall _SafeCopyTilemapAtOnce
 	call Pokedex_GetSelectedMon
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
 	jmp Pokedex_RestoreAreaTodIcons
@@ -1324,7 +1324,7 @@ Pokedex_InitSearchResultsScreen:
 	call Pokedex_PlaceSearchResultsTypeStrings
 	call Pokedex_UpdateSearchResultsCursorOAM
 	ld a, -1
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
 	jmp Pokedex_IncrementDexPointer
@@ -1751,7 +1751,7 @@ Pokedex_DrawDexEntryScreenBG:
 	call ByteFill
 ; place species name
 	ld a, [wTempSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	farcall DisplayDexMonType_CustomGFX
 	call GetPokemonName
 	hlcoord 9, 3
@@ -1839,7 +1839,7 @@ Pokedex_DrawNewDexEntryScreenBG:
 	call ByteFill
 ; place species name
 	ld a, [wTempSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	farcall DisplayDexMonType_CustomGFX
 	call GetPokemonName
 	hlcoord 9, 3
@@ -2835,7 +2835,7 @@ Pokedex_SearchForMons:
 	and a
 	jr z, .next_mon
 	ld [wTempSpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	; call Pokedex_CheckCaught
 	call Pokedex_CheckSeen
 	jr z, .next_mon
@@ -3282,8 +3282,8 @@ Pokedex_LoadSelectedMonTiles:
 	ld a, [wFirstUnownSeen]
 	ld [wUnownLetter], a
 	ld a, [wTempSpecies]
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a ; GetBaseData and LoadDexTypeIconTiles both read this
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a ; GetBaseData and LoadDexTypeIconTiles both read this
 	call GetBaseData
 	ld de, vTiles2
 	predef GetMonFrontpic
@@ -3574,7 +3574,7 @@ Pokedex_LoadUnownFrontpicTiles:
 	ld a, [hl]
 	ld [wUnownLetter], a
 	ld a, UNOWN
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	call GetBaseData
 	ld de, vTiles2 tile $00
 	predef GetMonFrontpic
@@ -3593,7 +3593,7 @@ _NewPokedexEntry:
 	call Pokedex_LoadAllGFX
 	call Pokedex_LoadAnyFootprint
 	ld a, [wTempSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	call Pokedex_DrawNewDexEntryScreenBG
 	call Pokedex_DrawFootprint
 	hlcoord 0, 17
@@ -3611,11 +3611,11 @@ _NewPokedexEntry:
 ; no listing preload on this path, so fetch the type icons now that the LCD is
 ; back on (Request2bpp needs it) - the screen isn't visible until further down
 	ld a, [wTempSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	farcall LoadDexTypeIconTiles
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	jmp PlayMonCry
 
 Pokedex_SetBGMapMode3:

@@ -7,10 +7,10 @@ MoveDeletion:
 	call PrintText
 	farcall SelectMonFromParty
 	jr c, .declined
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .egg
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Moves + 1
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -27,7 +27,7 @@ MoveDeletion:
 	jr c, .declined
 	ld a, [wMenuCursorY]
 	push af
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld [wNamedObjectIndex], a
 	call GetMoveName
 	ld hl, .AskDeleteMoveText
@@ -95,7 +95,7 @@ MoveDeletion:
 	ld b, 0
 	ld hl, wPartyMon1Moves
 	add hl, bc
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
 	pop bc
@@ -124,7 +124,7 @@ MoveDeletion:
 	ld b, 0
 	ld hl, wPartyMon1PP
 	add hl, bc
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
 	pop bc

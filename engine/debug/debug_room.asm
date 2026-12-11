@@ -1183,8 +1183,8 @@ DebugRoom_SavePokemon:
 	call ByteFill
 
 	ld a, [wDebugRoomMonSpecies]
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurSpecies], a
+	ldh [hCurPartySpecies], a
 	call GetBaseData
 	farcall CalcBufferMonStats
 
@@ -1202,9 +1202,9 @@ DebugRoom_SavePokemon:
 	call CopyBytes
 
 	ld a, BUFFERMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld a, [wDebugRoomMonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	farjp _OpenPartySummary
 
 ; Used to reference old box data, now dummied out.

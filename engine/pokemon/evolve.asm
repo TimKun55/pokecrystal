@@ -2,7 +2,7 @@ EvolvePokemon:
 	ld hl, wEvolvableFlags
 	xor a
 	ld [hl], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld c, a
 	ld b, SET_FLAG
 	call EvoFlagAction
@@ -10,7 +10,7 @@ EvolveAfterBattle:
 	xor a
 	ld [wMonTriedToEvolve], a
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	push hl
 	push bc
 	push de
@@ -19,7 +19,7 @@ EvolveAfterBattle:
 	push hl
 
 EvolveAfterBattle_MasterLoop:
-	ld hl, wCurPartyMon
+	ld hl, hCurPartyMon
 	inc [hl]
 
 	pop hl
@@ -32,7 +32,7 @@ EvolveAfterBattle_MasterLoop:
 	ld [wEvolutionOldSpecies], a
 
 	push hl
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld c, a
 	ld hl, wEvolvableFlags
 	ld b, CHECK_FLAG
@@ -54,7 +54,7 @@ EvolveAfterBattle_MasterLoop:
 
 	push hl
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef CopyMonToTempMon
 	pop hl
 
@@ -68,7 +68,7 @@ EvolveAfterBattle_MasterLoop:
 	cp EVOLVE_TRADE
 	jp z, .trade
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jp nz, .dont_evolve_2
 
@@ -148,7 +148,7 @@ EvolveAfterBattle_MasterLoop:
 	jp .proceed
 
 .trade
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jp z, .dont_evolve_2
 
@@ -160,7 +160,7 @@ EvolveAfterBattle_MasterLoop:
 	inc a
 	jr z, .proceed
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 ; always check evolution
 
 	ld a, [wTempMonItem]
@@ -174,14 +174,14 @@ EvolveAfterBattle_MasterLoop:
 .item
 	ld a, [hli]
 	ld b, a
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp b
 	jp nz, .dont_evolve_3
 
 	ld a, [wForceEvolution]
 	and a
 	jp z, .dont_evolve_3
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jp nz, .dont_evolve_3
 	jr .proceed
@@ -208,7 +208,7 @@ endr
 
 .held
 	push hl
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Item
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -230,7 +230,7 @@ endr
 
 .proceed
 	ld a, [wTempMonLevel]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ld a, $1
 	ld [wMonTriedToEvolve], a
 
@@ -238,7 +238,7 @@ endr
 
 	ld a, [hl]
 	ld [wEvolutionNewSpecies], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
 	call CopyName1
@@ -271,7 +271,7 @@ endr
 	pop hl
 
 	ld a, [hl]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld [wTempMonSpecies], a
 	ld [wEvolutionNewSpecies], a
 	ld [wNamedObjectIndex], a
@@ -299,7 +299,7 @@ endr
 	ld b, TRUE
 	predef CalcMonStats
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMons
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -329,10 +329,10 @@ endr
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call CopyBytes
 
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld [wTempSpecies], a
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 	call LearnEvolutionMove
 	call LearnLevelMoves
 	ld a, [wTempSpecies]
@@ -371,7 +371,7 @@ endr
 	pop de
 	pop bc
 	pop hl
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret nz
 	ld a, [wBattleMode]
@@ -384,7 +384,7 @@ endr
 	
 LearnEvolutionMove:
 	ld a, [wTempSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	dec a
 	ld c, a
 	ld b, 0
@@ -397,7 +397,7 @@ LearnEvolutionMove:
 	push hl
 	ld d, a
 	ld hl, wPartyMon1Moves
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
 
@@ -415,7 +415,7 @@ LearnEvolutionMove:
 	call GetMoveName
 	call CopyName1
 	predef LearnMove
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wTempSpecies], a
 
 .has_move
@@ -423,13 +423,13 @@ LearnEvolutionMove:
 	ret
 
 UpdateSpeciesNameIfNotNicknamed:
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	push af
 	ld a, [wBaseDexNo]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	pop af
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld hl, wStringBuffer1
 	ld de, wStringBuffer2
 .loop
@@ -441,12 +441,12 @@ UpdateSpeciesNameIfNotNicknamed:
 	cp '@'
 	jr nz, .loop
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, MON_NAME_LENGTH
 	ld hl, wPartyMonNicknames
 	call AddNTimes
 	push hl
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, wStringBuffer1
@@ -463,7 +463,7 @@ CancelEvolution:
 
 IsMonHoldingEverstone:
 	push hl
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Item
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -490,7 +490,7 @@ EvolvingText:
 
 LearnLevelMoves:
 	ld a, [wTempSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	dec a
 	ld b, 0
 	ld c, a
@@ -512,7 +512,7 @@ LearnLevelMoves:
 	jr z, .done
 
 	ld b, a
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	cp b
 	ld a, [hli]
 	jr nz, .find_move
@@ -520,7 +520,7 @@ LearnLevelMoves:
 	push hl
 	ld d, a
 	ld hl, wPartyMon1Moves
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
 
@@ -548,19 +548,19 @@ LearnLevelMoves:
 	jr .find_move
 
 .done
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wTempSpecies], a
 	ret
 
 FillMoves:
-; Fill in moves at de for wCurPartySpecies at wCurPartyLevel
+; Fill in moves at de for hCurPartySpecies at hCurPartyLevel
 
 	push hl
 	push de
 	push bc
 	ld hl, EvosAttacksPointers
 	ld b, 0
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 	add a
 	rl b
@@ -584,7 +584,7 @@ FillMoves:
 	and a
 	jp z, .done
 	ld b, a
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	cp b
 	jp c, .done
 	ld a, [wSkipMovesBeforeLevelUp]
@@ -680,9 +680,9 @@ EvoFlagAction:
 	ret
 
 GetPreEvolution:
-; Find the first mon to evolve into wCurPartySpecies.
+; Find the first mon to evolve into hCurPartySpecies.
 
-; Return carry and the new species in wCurPartySpecies
+; Return carry and the new species in hCurPartySpecies
 ; if a pre-evolution is found.
 
 	ld c, 0
@@ -697,7 +697,7 @@ GetPreEvolution:
 .loop2 ; For each evolution...
 	ld a, [hli]
 	and a
-	jr z, .no_evolve ; If we jump, this Pokemon does not evolve into wCurPartySpecies.
+	jr z, .no_evolve ; If we jump, this Pokemon does not evolve into hCurPartySpecies.
 	cp EVOLVE_HELD_LEVEL
 	jr z, .held_param
 	cp EVOLVE_STAT ; This evolution type has the extra parameter of stat comparison.
@@ -708,7 +708,7 @@ GetPreEvolution:
 	inc hl
 .not_tyrogue
 	inc hl
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp [hl]
 	jr z, .found_preevo
 	inc hl
@@ -727,6 +727,6 @@ GetPreEvolution:
 .found_preevo
 	inc c
 	ld a, c
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	scf
 	ret

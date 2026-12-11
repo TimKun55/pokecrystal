@@ -1,7 +1,7 @@
 PrintMoveDescription:
 	push hl
 	ld hl, MoveDescriptions
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	dec a
 	ld c, a
 	ld b, 0

@@ -263,7 +263,7 @@ Dex_Check_commontree_rocksmash_set:
 	ld a, BANK(TreeMons)
 	call GetFarByte ;; will be -1 at the end, otherwise it's the % chance to encounter
 	ld c, a ; pokemon species of entry in ContestMons
-	ld a, [wCurSpecies] ; current pokedex entry species
+	ldh a, [hCurSpecies] ; current pokedex entry species
 	cp c
 	call z, .found
 	; species didnt match, inc hl by 3, need to check for -1
@@ -317,7 +317,7 @@ Dex_Check_raretree_set:
 	ld a, BANK(TreeMons)
 	call GetFarByte ;; will be -1 at the end, otherwise it's the % chance to encounter
 	ld c, a ; pokemon species of entry in ContestMons
-	ld a, [wCurSpecies] ; current pokedex entry species
+	ldh a, [hCurSpecies] ; current pokedex entry species
 	cp c
 	call z, .found
 	; species didnt match, inc hl by 3, need to check for -1

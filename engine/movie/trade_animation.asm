@@ -806,7 +806,7 @@ TradeAnim_ScrollOutRight2:
 TradeAnim_ShowGivemonData:
 	call ShowPlayerTrademonStats
 	ld a, [wPlayerTrademonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld hl, wPlayerTrademonDVs
 	ld de, wTempMonDVs
 	ld bc, MON_PP - MON_DVS ; 3 DVs + 2 personality bytes
@@ -830,7 +830,7 @@ TradeAnim_ShowGivemonData:
 TradeAnim_ShowGetmonData:
 	call ShowOTTrademonStats
 	ld a, [wOTTrademonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld hl, wOTTrademonDVs
 	ld de, wTempMonDVs
 	ld bc, MON_PP - MON_DVS ; 3 DVs + 2 personality bytes
@@ -851,8 +851,8 @@ TradeAnim_GetFrontpic:
 	push af
 	predef GetUnownLetter
 	pop af
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	pop de
 	predef GetMonFrontpic
@@ -1246,7 +1246,7 @@ TradeAnim_AnimateTrademonInTube:
 	ret
 
 TradeAnim_SentToOTText:
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 ; always use normal trade text
 	ld hl, .MonNameSentToText
 	call PrintText

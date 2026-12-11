@@ -2908,7 +2908,7 @@ TownMapMon:
 ; Draw the FlyMon icon at town map location
 
 ; Get FlyMon species
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartySpecies
 	ld e, a
 	ld d, 0

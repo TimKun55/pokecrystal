@@ -7,7 +7,7 @@ TMHMPocket:
 	ret nc
 	call PlaceHollowCursor
 	call WaitBGMap
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	dec a
 	ld [wCurItemQuantity], a
 	ld hl, wTMsHMs
@@ -21,15 +21,15 @@ TMHMPocket:
 	ret
 
 .ConvertItemToTMHMNumber:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	callfar GetNumberedTMHM
 	ld a, c
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ret
 
 ConvertCurItemIntoCurTMHM:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	callfar GetTMHMNumber
 	ld a, c
@@ -48,7 +48,7 @@ AskTeachTMHM:
 	ld a, [hl]
 	push af
 	res NO_TEXT_SCROLL, [hl]
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp TM01
 	jr c, .NotTMHM
 	call GetTMHMItemMove
@@ -57,7 +57,7 @@ AskTeachTMHM:
 	call GetMoveName
 	call CopyName1
 	ld hl, BootedTMText ; Booted up a TM
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp HM01
 	jr c, .TM
 	ld hl, BootedHMText ; Booted up an HM
@@ -92,7 +92,7 @@ ChooseMonToLearnTMHM_NoRefresh:
 	call DelayFrame
 	farcall PartyMenuSelect
 	push af
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	pop bc ; now contains the former contents of af
 	jr z, .egg
@@ -122,7 +122,7 @@ TeachTMHM:
 	predef CanLearnTMHMMove
 
 	push bc
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
 	pop bc
@@ -147,7 +147,7 @@ TeachTMHM:
 	and a
 	jr z, .nope
 
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	call IsHM
 	ret c
 
@@ -243,7 +243,7 @@ TMHM_ShowTMMoveDescription:
 	hlcoord 0, 12
 	lb bc, 4, SCREEN_WIDTH - 2
 	call Textbox
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp NUM_TMS + NUM_HMS + 1
 	jp nc, .Cancel
 	ld [wTempTMHM], a
@@ -251,7 +251,7 @@ TMHM_ShowTMMoveDescription:
 	farcall LoadTMHMIconPalette
 	call SetDefaultBGPAndOBP
 	ld a, [wTempTMHM]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 
 ; Place Move "Atk"/Pow String
 	hlcoord 2, 13
@@ -259,7 +259,7 @@ TMHM_ShowTMMoveDescription:
 	call PlaceString
 
 ; Place Move Category
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld c, a ; farcall-safe input (farcall clobbers a)
 	farcall GetMoveTypeCategory ; b = category, c = type
 	push bc
@@ -306,7 +306,7 @@ TMHM_ShowTMMoveDescription:
 	ld [hl], '<%>'
 
 	; getting the actual Move's accuracy
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	dec a
 	ld hl, Moves + MOVE_ACC
 	ld bc, MOVE_LENGTH
@@ -321,7 +321,7 @@ TMHM_ShowTMMoveDescription:
 	call PrintNum
 ; Place Move Effect Chance
 ; repeat steps but for Move's effect chance
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	dec a
 	ld hl, Moves + MOVE_CHANCE
 	ld bc, MOVE_LENGTH
@@ -346,7 +346,7 @@ TMHM_ShowTMMoveDescription:
 .no_efct_chance
 
 ; Print Pow Num
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	dec a
 	ld hl, Moves + MOVE_POWER
 	ld bc, MOVE_LENGTH
@@ -375,7 +375,7 @@ TMHM_ShowTMMoveDescription:
 .Cancel:
 	farcall ClearTMHMIcon
 	xor a
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	farcall LoadItemIconPalette
 	call SetDefaultBGPAndOBP
 	jp TMHM_JoypadLoop
@@ -417,7 +417,7 @@ TMHM_GetCurrentTMHM:
 	jr nz, .loop
 	ld a, c
 .okay
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	cp -1
 	ret
 

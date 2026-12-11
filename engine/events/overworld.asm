@@ -19,11 +19,11 @@ FieldMoveJumptable:
 	ret
 
 GetPartyNickname:
-; write wCurPartyMon nickname to wStringBuffer1-3
+; write hCurPartyMon nickname to wStringBuffer1-3
 	ld hl, wPartyMonNicknames
 	ld a, BOXMON
-	ld [wMonType], a
-	ld a, [wCurPartyMon]
+	ldh [hMonType], a
+	ldh a, [hCurPartyMon]
 	call GetNickname
 	call CopyName1
 ; copy text from wStringBuffer2 to wStringBuffer3
@@ -64,7 +64,7 @@ CheckPartyMove:
 
 	ld e, 0
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 .loop
 	ld c, e
 	ld b, 0
@@ -96,7 +96,7 @@ CheckPartyMove:
 
 .yes
 	ld a, e
-	ld [wCurPartyMon], a ; which mon has the move
+	ldh [hCurPartyMon], a ; which mon has the move
 	xor a
 	ret
 .no
@@ -107,7 +107,7 @@ CheckPartyCanLearnMove:
 ; CHECK IF MONSTER IN PARTY CAN LEARN MOVE D
 	ld e, 0
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 .loop
 	ld c, e
 	ld b, 0
@@ -121,7 +121,7 @@ CheckPartyCanLearnMove:
 	cp EGG
 	jr z, .next
 
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, d
 ; Check the TM/HM/Move Tutor list
 	ld [wPutativeTMHMMove], a
@@ -148,7 +148,7 @@ CheckPartyCanLearnMove:
 .yes
 	ld a, e
 	; which mon can learn the move
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	xor a
 	ret
 .no
@@ -158,7 +158,7 @@ CheckPartyCanLearnMove:
 OW_CheckLvlUpMoves:
 ; move looking for in a
 	ld d, a
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 	ld b, 0
 	ld c, a
@@ -579,7 +579,7 @@ GetSurfType:
 ; Surfing on Pikachu uses an alternate sprite.
 ; This is done by using a separate movement type.
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld e, a
 	ld d, 0
 	ld hl, wPartySpecies
@@ -651,7 +651,7 @@ TrySurfOW::
 
 ; Step 2
 	ld a, HM_SURF
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	jr z, .quit
@@ -858,12 +858,12 @@ Script_UsedWaterfall:
 
 .CheckContinueWaterfall:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ld a, [wPlayerTileCollision]
 	call CheckWaterfallTile
 	ret z
 	ld a, $1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .WaterfallStep:
@@ -884,7 +884,7 @@ TryWaterfallOW::
 
 ; Step 2
 	ld a, HM_WATERFALL
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	jr z, .failed
@@ -1181,7 +1181,7 @@ SetStrengthFlag:
 	ld hl, wBikeFlags
 	set BIKEFLAGS_STRENGTH_ACTIVE_F, [hl]
 PrepareOverworldMove:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld e, a
 	ld d, 0
 	ld hl, wPartySpecies
@@ -1251,7 +1251,7 @@ TryStrengthOW:
 	
 ; Step 2
 	ld a, HM_STRENGTH
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	jr z, .nope
@@ -1284,7 +1284,7 @@ TryStrengthOW:
 	jr .done
 
 .done
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 WhirlpoolFunction:
@@ -1434,7 +1434,7 @@ TryWhirlpoolOW::
 
 ; Step 2
 	ld a, HM_WHIRLPOOL
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	jr z, .failed
@@ -1550,7 +1550,7 @@ AutoHeadbuttScript:
 TryHeadbuttOW::
 ; Step 1
 	ld a, TM_HEADBUTT
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	jr z, .no
@@ -1711,7 +1711,7 @@ AskRockSmashText:
 HasRockSmash:
 ; Step 1
 	ld a, TM_ROCK_SMASH
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	jr z, .no
@@ -1733,7 +1733,7 @@ HasRockSmash:
 	xor a
 	jr .done
 .done
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 FishFunction:
@@ -1788,7 +1788,7 @@ FishFunction:
 	jr z, .nonibble
 	ld [wTempWildMonSpecies], a
 	ld a, e
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ld a, BATTLETYPE_FISH
 	ld [wBattleType], a
 	ld a, $2
@@ -1893,7 +1893,7 @@ Fishing_CheckFacingUp:
 	xor a
 
 .up
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 Script_FishCastRod:
@@ -2095,7 +2095,7 @@ TryCutOW::
 
 ; Step 2
 	ld a, HM_CUT
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	jr z, .cant_cut
@@ -2137,11 +2137,11 @@ AskCutScript:
 
 .CheckMap:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call CheckMapForSomethingToCut
 	ret c
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 CantCutScript:

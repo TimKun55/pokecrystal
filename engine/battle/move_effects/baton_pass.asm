@@ -118,7 +118,7 @@ BattleCommand_BatonPass:
 	jp EndMoveEffect
 
 BatonPass_LinkPlayerSwitch:
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret z
 
@@ -135,7 +135,7 @@ BatonPass_LinkPlayerSwitch:
 	ret
 
 BatonPass_LinkEnemySwitch:
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret z
 

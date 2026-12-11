@@ -36,10 +36,10 @@ _Squirtbottle:
 	jr nz, .nope
 
 	ld a, 1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .nope
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret

@@ -887,10 +887,10 @@ BattleAnimCmd_ClearOpponentHud:
 BattleAnimCmd_Transform:
 	ldh a, [rWBK]
 	push af
-	ld a, BANK(wCurPartySpecies)
+	ld a, BANK(wTempBattleMonSpecies)
 	ldh [rWBK], a
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 
 	ldh a, [hBattleTurn]
@@ -898,7 +898,7 @@ BattleAnimCmd_Transform:
 	jr z, .player
 
 	ld a, [wTempBattleMonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld hl, wBattleMonDVs
 	predef GetUnownLetter
 	ld de, vTiles0 tile $00
@@ -907,7 +907,7 @@ BattleAnimCmd_Transform:
 
 .player
 	ld a, [wTempEnemyMonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld hl, wEnemyMonDVs
 	predef GetUnownLetter
 	ld de, vTiles0 tile $00
@@ -915,7 +915,7 @@ BattleAnimCmd_Transform:
 
 .done
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 
 	pop af
 	ldh [rWBK], a
@@ -1184,10 +1184,10 @@ INCLUDE "gfx/battle_anims/custom.pal"
 BattleAnimCmd_DropSub:
 	ldh a, [rWBK]
 	push af
-	ld a, BANK(wCurPartySpecies)
+	ld a, BANK(wTempBattleMonSpecies)
 	ldh [rWBK], a
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 	ldh a, [hBattleTurn]
 	and a
@@ -1201,7 +1201,7 @@ BattleAnimCmd_DropSub:
 
 .done
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 
 	pop af
 	ldh [rWBK], a
@@ -1210,14 +1210,14 @@ BattleAnimCmd_DropSub:
 BattleAnimCmd_BeatUp:
 	ldh a, [rWBK]
 	push af
-	ld a, BANK(wCurPartySpecies)
+	ld a, BANK(wTempBattleMonSpecies)
 	ldh [rWBK], a
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 
 	ld a, [wBattleAnimParam]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 
 	ldh a, [hBattleTurn]
 	and a
@@ -1237,7 +1237,7 @@ BattleAnimCmd_BeatUp:
 
 .done
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld b, CGB_BATTLE_COLORS
 	call GetCGBLayout
 

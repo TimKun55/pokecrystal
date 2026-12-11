@@ -56,7 +56,7 @@ CheckRegisteredItem:
 	call IsInArray
 	jr nc, .NoRegisteredItem
 	ld a, [wRegisteredItem]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	and a
 	ret
 
@@ -110,7 +110,7 @@ CheckRegisteredItem:
 	ld a, [wRegisteredItem]
 	cp [hl]
 	jr nz, .NotSameItem
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	and a
 	ret
 

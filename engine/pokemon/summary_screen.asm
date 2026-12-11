@@ -191,7 +191,7 @@ MonSummaryInit:
 	call ClearTilemap
 	farcall HDMATransferTilemapToWRAMBank3
 	call SummaryScreen_CopyToTempMon
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .egg
 	call SummaryScreen_InitUpperHalf
@@ -228,13 +228,13 @@ endc
 
 if DEF(_DEBUG)
 .hatch
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	or a
 	jr nz, .skip
 	push bc
 	push de
 	push hl
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, PARTYMON_STRUCT_LENGTH
 	ld hl, wPartyMon1Happiness
 	call AddNTimes
@@ -287,11 +287,11 @@ SummaryScreenWaitCry:
 	ret
 
 SummaryScreen_CopyToTempMon:
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BUFFERMON
 	jr nz, .not_tempmon
 	ld a, [wBufferMonSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld hl, wBufferMon
 	ld de, wTempMon
@@ -301,10 +301,10 @@ SummaryScreen_CopyToTempMon:
 
 .not_tempmon
 	farcall CopyMonToTempMon
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .done
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BOXMON
 	jr c, .done
 	farcall CalcTempmonStats
@@ -339,7 +339,7 @@ SummaryScreen_JoypadAction:
 	jr .done
 
 .d_down
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BUFFERMON
 	jr z, .next_storage
 	cp BOXMON
@@ -350,13 +350,13 @@ SummaryScreen_JoypadAction:
 	ld a, [wOTPartyCount]
 .next_mon
 	ld b, a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
 	cp b
 	jr z, .done
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld b, a
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and a
 	jr nz, .load_mon
 	ld a, b
@@ -365,16 +365,16 @@ SummaryScreen_JoypadAction:
 	jr .load_mon
 
 .d_up
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BUFFERMON
 	jr z, .prev_storage
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	and a
 	jr z, .done
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld b, a
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and a
 	jr nz, .load_mon
 	ld a, b
@@ -422,8 +422,8 @@ SummaryScreen_JoypadAction:
 	jr z, .done
 .load_storage_mon
 	ld a, [wBufferMonAltSpecies]
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 .load_mon
 	ld hl, wSummaryScreenFlags
 	res BLUE_EVS_BIT, [hl]
@@ -455,7 +455,7 @@ SummaryScreen_JoypadAction:
 	jmp SummaryScreen_SetJumptableIndex
 
 .move_screen:
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and a
 	jr nz, .done
 	ld a, c
@@ -470,9 +470,9 @@ SummaryScreen_InitUpperHalf:
 	ldh [hBGMapMode], a
 	ld a, [wBaseDexNo]
 	ld [wTextDecimalByte], a
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BOXMON
 	jr z, .done_status
 
@@ -522,13 +522,13 @@ SummaryScreen_InitUpperHalf:
 	lb bc, 3, 3 ; the item icon
 	call ClearBox
 
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp PARTYMON
 	jr z, .print
 	cp BUFFERMON
 	jr nz, .done
 .print
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .done
 	hlcoord 1, 9
@@ -646,7 +646,7 @@ SummaryScreen_PlacePokerusIcon:
 SummaryScreen_LoadGFX:
 	ld a, [wBaseDexNo]
 	ld [wTempSpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	xor a
 	ldh [hBGMapMode], a
 	call .ClearBox
@@ -672,7 +672,7 @@ SummaryScreen_LoadGFX:
 .push_map
 	call CopyTilemapAtOnce
 	ld a, [wBaseDexNo]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld a, [wSummaryScreenFlags]
 	maskbits NUM_STAT_PAGES
 	ld c, a
@@ -1073,7 +1073,7 @@ OTString:
 LoadGreenPage:
 	ld a, ITEM_LABEL
 	call PlaceSummaryBoxes
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and a ; PARTYMON
 	call z, .PlaceInfoPrompt
 	call .PlaceItemIcon
@@ -1157,7 +1157,7 @@ LoadGreenPage:
 	ld a, [wTempMonItem]
 	and a
 	ret z
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	decoord 1, 15
 	farjp PrintItemDescription
 
@@ -1336,7 +1336,7 @@ SummaryScreenDrawPlayerHP:
 	push hl
 	push bc
 ; box mons have full HP
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BOXMON
 	jr z, .at_least_1_hp
 
@@ -1361,7 +1361,7 @@ SummaryScreenDrawPlayerHP:
 	ld d, a
 	ld a, [wTempMonMaxHP + 1]
 	ld e, a
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BOXMON
 	jr nz, .not_boxmon
 
@@ -1389,7 +1389,7 @@ SummaryScreenDrawPlayerHP:
 	bccoord 2, -1, 0
 	add hl, bc
 	ld de, wTempMonHP
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BOXMON
 	jr nz, .not_boxmon_2
 	ld de, wTempMonMaxHP
@@ -1937,13 +1937,13 @@ SummaryScreen_PlaceFrontpic:
 .cry
 	call SetDefaultBGPAndOBP
 	call .AnimateMon
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	jmp PlayMonCry2
 
 .AnimateMon:
 	ld hl, wSummaryScreenFlags
 	set 5, [hl]
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp UNOWN
 	jr z, .unown
 	hlcoord 0, 1
@@ -1956,7 +1956,7 @@ SummaryScreen_PlaceFrontpic:
 	jmp _PrepMonFrontpic
 
 .AnimateEgg:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp UNOWN
 	jr z, .unownegg
 	ld a, TRUE
@@ -1969,7 +1969,7 @@ SummaryScreen_PlaceFrontpic:
 	jr .get_animation
 
 .get_animation
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	call IsAPokemon
 	ret c
 	call SummaryScreen_LoadTextboxSpaceGFX
@@ -1984,7 +1984,7 @@ SummaryScreen_PlaceFrontpic:
 	ret
 
 SummaryScreen_GetAnimationParam:
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	ld hl, .Jumptable
 	rst JumpTable
 	ret
@@ -1998,7 +1998,7 @@ SummaryScreen_GetAnimationParam:
 	dw .Buffermon
 
 .PartyMon:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -2017,7 +2017,7 @@ SummaryScreen_GetAnimationParam:
 	jr .CheckEggFaintedSlp ; utterly pointless
 
 .CheckEggFaintedSlp:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .egg
 	call CheckFaintedSlp
@@ -2238,7 +2238,7 @@ CopyNickname:
 	ret
 
 GetNicknamePointer:
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	add a
 	ld c, a
 	ld b, 0
@@ -2246,10 +2246,10 @@ GetNicknamePointer:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BUFFERMON
 	ret z
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	jp SkipNames
 
 CheckFaintedSlp:

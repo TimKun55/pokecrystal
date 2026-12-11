@@ -24,7 +24,7 @@ BuenasPassword:
 
 .wrong
 	ld a, b
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .MenuHeader:
@@ -102,7 +102,7 @@ BuenaPrize:
 
 	ld a, [hli]
 	push hl
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld a, $1
 	ld [wItemQuantityChange], a
 	ld hl, wNumItems

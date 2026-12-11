@@ -67,7 +67,7 @@ GetFruitTreeCount:
 	ld a, 3
 	call RandomRange
 	inc a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 GetCurTreeFruit:
@@ -87,7 +87,7 @@ CheckFruitTree:
 	ld b, 2
 	call GetFruitTreeFlag
 	ld a, c
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 PickedFruitTree:

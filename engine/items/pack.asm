@@ -561,7 +561,7 @@ RegisterItem:
 	and REGISTERED_NUMBER
 	or b
 	ld [wWhichRegisteredItem], a
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [wRegisteredItem], a
 	call Pack_GetItemName
 	ld de, SFX_FULL_HEAL
@@ -595,7 +595,7 @@ GiveItem:
 	call DelayFrame
 	farcall PartyMenuSelect
 	jr c, .finish
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr nz, .give
 	ld hl, .AnEggCantHoldAnItemText
@@ -1059,8 +1059,8 @@ DepositSellPack:
 	call InitPocket
 	call WaitBGMap_DrawPackGFX
 	farcall TMHMPocket
-	ld a, [wCurItem]
-	ld [wCurItem], a
+	ldh a, [hCurItem]
+	ldh [hCurItem], a
 	ret
 
 .BallsPocket:
@@ -1240,8 +1240,8 @@ TutorialPack:
 	call InitPocket
 	call WaitBGMap_DrawPackGFX
 	farcall TMHMPocket
-	ld a, [wCurItem]
-	ld [wCurItem], a
+	ldh a, [hCurItem]
+	ldh [hCurItem], a
 	ret
 
 .Balls:
@@ -1612,7 +1612,7 @@ PlacePackGFX:
 ;INCBIN "gfx/pack/pack_menu.tilemap"
 
 Pack_GetItemName:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [wNamedObjectIndex], a
 	call GetItemName
 	jmp CopyName1

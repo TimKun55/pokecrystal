@@ -22,7 +22,7 @@ NPCTrade::
 
 	ld e, NPCTRADE_GIVEMON
 	call GetTradeAttr
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp [hl]
 	ld a, TRADE_DIALOG_WRONG
 	jr nz, .done
@@ -67,7 +67,7 @@ NPCTrade::
 
 CheckTradeGender:
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 
 	ld e, NPCTRADE_GENDER
 	call GetTradeAttr
@@ -176,11 +176,11 @@ DoNPCTrade:
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call Trade_GetAttributeOfCurrentPartymon
 	ld a, [hl]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ld a, [wOTTrademonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	xor a
-	ld [wMonType], a ; PARTYMON
+	ldh [hMonType], a ; PARTYMON
 	ld [wPokemonWithdrawDepositParameter], a ; REMOVE_PARTY
 	callfar RemoveMonFromParty
 	predef TryAddMonToParty
@@ -260,14 +260,14 @@ DoNPCTrade:
 	push bc
 	push de
 	push hl
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	push af
 	ld a, [wPartyCount]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	farcall ComputeNPCTrademonStats
 	pop af
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	pop hl
 	pop de
 	pop bc
@@ -295,7 +295,7 @@ GetTradeAttr:
 	ret
 
 Trade_GetAttributeOfCurrentPartymon:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	jmp AddNTimes
 
 Trade_GetAttributeOfLastPartymon:

@@ -1,23 +1,23 @@
 PrintItemDescription:
-; Print the description for item [wCurSpecies] at de.
+; Print the description for item [hCurSpecies] at de.
 
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	cp TM01
 	jr c, .not_a_tm
 
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	push de
 	farcall GetTMHMItemMove
 	pop hl
 	ld a, [wTempTMHM]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	predef PrintMoveDescription
 	ret
 
 .not_a_tm
 	push de
 	ld hl, ItemDescriptions
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	dec a
 	ld c, a
 	ld b, 0

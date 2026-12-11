@@ -28,7 +28,7 @@ MACRO vs_wait_hblank
 ENDM
 
 ShouldShowTrainerVSIntro::
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret nz
 	ld a, [wOtherTrainerClass]

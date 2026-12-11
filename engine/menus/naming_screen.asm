@@ -83,11 +83,11 @@ NamingScreen:
 	dw .Pokemon
 
 .Pokemon:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wTempIconSpecies], a
 
 	; Is it a PartyMon or a BoxMon?
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and a
 	ld hl, wBufferMonDVs
 	jr nz, .start
@@ -102,7 +102,7 @@ NamingScreen:
 	ld a, BANK(LoadMenuMonIcon)
 	ld e, MONICON_NAMINGSCREEN
 	rst FarCall
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	hlcoord 5, 2

@@ -62,7 +62,7 @@ CheckWildEncountersEnabled:
 
 StartMap:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	xor a
 	ld [wScriptRunning], a
 	ld hl, wMapStatus
@@ -399,7 +399,7 @@ endr
 	ret
 
 CheckTimeEvents:
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .nothing
 
@@ -818,7 +818,7 @@ SelectMenuCallback:
 
 CountStep:
 	; Don't count steps in link communication rooms.
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .done
 
@@ -891,7 +891,7 @@ DoRepelStep:
 	ret nz
 
 	ld a, [wRepelType]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	ld a, BANK(RepelWoreOffScript)
@@ -1256,7 +1256,7 @@ ChooseWildEncounter_BugContest::
 	add d
 
 .GotLevel:
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 	xor a
 	ret

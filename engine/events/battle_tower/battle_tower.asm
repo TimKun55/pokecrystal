@@ -44,7 +44,7 @@ RunBattleTowerTrainer:
 	ld [wInBattleTowerBattle], a
 
 	xor a
-	ld [wLinkMode], a
+	ldh [hLinkMode], a
 	farcall HealParty
 	call ReadBTTrainerParty
 
@@ -53,7 +53,7 @@ RunBattleTowerTrainer:
 	farcall LoadPokemonData
 	farcall HealParty
 	ld a, [wBattleResult]
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	and a ; WIN?
 	jr nz, .lost
 	ld a, BANK(sNrOfBeatenBattleTowerTrainers)
@@ -200,29 +200,29 @@ RecalcBattleTowerOTPartyStats:
 	ldh a, [rWBK]
 	push af
 
-	; wCurPartyMon and wCurPartyLevel live in the same switchable WRAM bank as
+	; hCurPartyMon and hCurPartyLevel live in the same switchable WRAM bank as
 	; the OT party mons, so select it before reading or restoring them.
 	ld a, BANK(wOTPartyMon1Species)
 	ldh [rWBK], a
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	push af
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	push af
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	push af
 
 	ld c, 0
 	ld b, BATTLETOWER_PARTY_LENGTH
 .loop
 	ld a, c
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	push bc ; save the mon index and remaining count around pointer math
 	ld hl, wOTPartyMon1Species
 	call GetPartyLocation
 
 	ld a, [hl]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 
 	push hl
@@ -230,7 +230,7 @@ RecalcBattleTowerOTPartyStats:
 	add hl, bc
 	ld a, [hl]
 	pop hl
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 	push hl ; keep the mon base across the stat calculation
 	push hl
@@ -263,12 +263,12 @@ RecalcBattleTowerOTPartyStats:
 	ld [de], a
 
 	; Rebuild PP from the moves stored in the OT party mon.
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wOTPartyMon1Moves
 	call GetPartyLocation
 	ld d, h
 	ld e, l
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wOTPartyMon1PP
 	call GetPartyLocation
 	push de ; save moves
@@ -283,11 +283,11 @@ RecalcBattleTowerOTPartyStats:
 	jp nz, .loop
 
 	pop af
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	pop af
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	pop af
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	pop af
 	ldh [rWBK], a
 	ret
@@ -321,7 +321,7 @@ SkipBattleTowerTrainer:
 	ret
 
 BattleTowerAction:
-	jumptable .dw, wScriptVar
+	jumptable .dw, hScriptVar
 
 .dw
 	dw BattleTowerAction_CheckExplanationRead
@@ -364,13 +364,13 @@ BattleTower_GiveReward:
 
 	ld a, [sBattleTowerReward]
 	call CloseSRAM
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ld hl, wNumItems
 	ld a, [hli]
 	cp MAX_ITEMS
 	ret c
 	ld b, MAX_ITEMS
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld c, a
 .loop
 	ld a, [hli]
@@ -384,7 +384,7 @@ BattleTower_GiveReward:
 	dec b
 	jr nz, .loop
 	ld a, POTION
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 BattleTowerAction_1C:
@@ -428,7 +428,7 @@ BattleTower_RandomlyChooseReward:
 
 BattleTowerAction_CheckExplanationRead:
 	call BattleTower_CheckSaveFileExistsAndIsYours
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	and a
 	ret z
 
@@ -436,7 +436,7 @@ BattleTowerAction_CheckExplanationRead:
 	call OpenSRAM
 	ld a, [sBattleTowerSaveFileFlags]
 	and 2
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	jmp CloseSRAM
 
 BattleTowerAction_GetChallengeState:
@@ -444,7 +444,7 @@ BattleTowerAction_GetChallengeState:
 	ld a, BANK(sBattleTowerChallengeState)
 	call OpenSRAM
 	ld a, [hl]
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	jmp CloseSRAM
 
 BattleTowerAction_SetExplanationRead:
@@ -507,7 +507,7 @@ BattleTower_CheckSaveFileExistsAndIsYours:
 	ld a, TRUE
 
 .nope
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 BattleTowerAction_0A:
@@ -517,7 +517,7 @@ BattleTowerAction_0A:
 
 BattleTowerAction_14:
 	call BattleTower_CheckSaveFileExistsAndIsYours
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	and a
 	ret z
 
@@ -525,7 +525,7 @@ BattleTowerAction_14:
 	call OpenSRAM
 	ld a, [sBattleTowerSaveFileFlags]
 	and 1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	jmp CloseSRAM
 
 BattleTowerAction_15:
@@ -556,7 +556,7 @@ LoadOpponentTrainerAndPokemonWithOTSprite:
 
 ; Load sprite of the opponent trainer
 ; because s/he is chosen randomly and appears out of nowhere
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld e, a
 	ld d, 0
 	ld [hUsedSpriteIndex], a
@@ -583,7 +583,7 @@ CheckForBattleTowerRules:
 	ld a, TRUE
 
 .end
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 CheckBTMonMovesForErrors:
@@ -632,17 +632,17 @@ CheckBTMonMovesForErrors:
 ; Settings variant) and the Normal/Inverse/Neutral battle mode picker.
 
 Menu_ChallengeExplanationCancel:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	and a
 	jr nz, .English
 	ld a, $4
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ld hl, MenuHeader_ChallengeExplanationSettingsCancel ; Show expanded menu with 4 options
 	jr .Load_Interpret
 
 .English:
 	ld a, $4
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ld hl, MenuHeader_ChallengeExplanationCancel ; English Menu
 
 .Load_Interpret:
@@ -653,7 +653,7 @@ Menu_ChallengeExplanationCancel:
 Function17d246:
 	call VerticalMenu
 	jr c, .Exit
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	cp $5
 	jr nz, .UsewMenuCursorY
 	ld a, [wMenuCursorY]
@@ -667,12 +667,12 @@ Function17d246:
 	ld a, [wMenuCursorY]
 
 .LoadToScriptVar:
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .Exit:
 	ld a, $4
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 MenuHeader_ChallengeExplanationCancel:
@@ -704,7 +704,7 @@ MenuData_ChallengeExplanationSettingsCancel:
 
 Menu_BattleTowerSettings:
 	ld a, $4
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ld hl, MenuHeader_NormalInverseNeutral
 	call LoadMenuHeader
 	call Function17d246
@@ -774,7 +774,7 @@ BattleTowerRoomMenu_InitRAM:
 	call DoubleSpeed
 	xor a
 	ldh [rIF], a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ld [wcd80], a
 	ld [wcd65], a
 	ld [wcd66], a
@@ -1147,9 +1147,9 @@ BattleTowerRoomMenu_UpdateYesNoMenu:
 	ld a, [wcd8a]
 	and a
 	jr nz, .back_to_level_list ; "No" - carry on picking a level
-	; "Yes" - cancel the challenge. BattleTower1F tests wScriptVar for $a.
+	; "Yes" - cancel the challenge. BattleTower1F tests hScriptVar for $a.
 	ld a, $a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ld a, [wcd33] ; exit the state machine
 	ld [wBattleTowerRoomMenuJumptableIndex], a
 	jr .close_yes_no

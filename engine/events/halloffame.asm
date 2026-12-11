@@ -217,7 +217,7 @@ AnimateHOFMonEntrance:
 	pop hl
 	ld a, [hli]
 	ld [wTempMonSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	inc hl
 	inc hl
 	ld de, wTempMonDVs
@@ -450,7 +450,7 @@ DisplayHOFMon:
 	lb bc, 4, SCREEN_WIDTH - 2
 	call Textbox
 	ld a, [wTempMonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld [wTextDecimalByte], a
 	ld hl, wTempMonDVs
 	predef GetUnownLetter
@@ -458,7 +458,7 @@ DisplayHOFMon:
 	ld [wBoxAlignment], a
 	hlcoord 6, 5
 	call _PrepMonFrontpic
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .print_id_no
 	hlcoord 1, 13
@@ -472,7 +472,7 @@ DisplayHOFMon:
 	hlcoord 7, 13
 	call PlaceString
 	ld a, TEMPMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	farcall GetGender
 	ld a, ' '
 	jr c, .got_gender
@@ -522,7 +522,7 @@ HOF_AnimatePlayerPic:
 	call WaitBGMap
 	xor a
 	ldh [hBGMapMode], a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld b, CGB_PLAYER_OR_MON_FRONTPIC_PALS
 	call GetCGBLayout
 	call SetDefaultBGPAndOBP

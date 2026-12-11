@@ -1029,8 +1029,8 @@ _GetCursorMon:
 	ld a, [wUnownLetter]
 	ld [wCurForm], a
 	ld a, [wBufferMonAltSpecies]
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld de, vTiles2
 	newfarcall PrepareFrontpic
@@ -1194,7 +1194,7 @@ _GetCursorMon:
 
 	; Gender
 	ld a, BUFFERMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	newfarcall GetGender
 	hlcoord 4, 8
 	jr c, .genderless
@@ -1592,7 +1592,7 @@ BillsPC_MenuJumptable:
 BillsPC_Summary:
 	call BillsPC_PrepareTransistion
 	ld a, BUFFERMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	newfarcall _OpenPartySummary
 	jp BillsPC_ReturnFromTransistion
 
@@ -2297,7 +2297,7 @@ BillsPC_TakeMail:
 ; Returns carry if mail is taken.
 	ld a, [wBufferMonSlot]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	call BillsPC_HideCursorAndMode
 	newfarcall TakeMail
 
@@ -2312,7 +2312,7 @@ BillsPC_TakeMail:
 BillsPC_ReadMail:
 	ld a, [wBufferMonSlot]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	call BillsPC_PrepareTransistion
 	newfarcall ReadPartyMonMail
 	jr BillsPC_ReturnFromTransistion
@@ -2334,7 +2334,7 @@ BillsPC_MoveItem:
 	ret z
 
 	; Reload the item VWF string.
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [wNamedObjectIndex], a
 	ld [wBillsPC_CursorItem], a
 	call GetItemName
@@ -2472,7 +2472,7 @@ _BillsPC_BagItem:
 
 .do_it
 	ld a, [wBufferMonItem]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 
 	; Check if this is a Mail (can be invoked when placing using Item Mode).
 	ld d, a
@@ -2683,7 +2683,7 @@ BillsPC_CanReleaseMon:
 	jr nz, .not_last_healthy
 	ld a, c
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	push hl
 	push de
 	push bc
@@ -3100,7 +3100,7 @@ BillsPC_SwapStorage:
 	; we want to prevent users from accidentally erasing.
 	ld a, [wBufferMonItem]
 	and a
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	jr z, .dest_is_itemless
 
 	ld d, a
@@ -3119,7 +3119,7 @@ BillsPC_SwapStorage:
 .dest_is_itemless
 	; Check if we want to compose a message.
 	ld a, [wBillsPC_CursorItem]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld d, a
 	call ItemIsMail_a
 	ld a, d
@@ -3128,9 +3128,9 @@ BillsPC_SwapStorage:
 	push af
 	ld a, [wBufferMonSlot]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld a, [wBufferMonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	call BillsPC_PrepareTransistion
 	newfarcall ComposeMailMessage
 	call BillsPC_ReturnFromTransistion
@@ -3145,7 +3145,7 @@ BillsPC_SwapStorage:
 
 .compose_check_done
 	ld [wBufferMonItem], a
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call BillsPC_UpdateStorage
 	ld a, 1
 	ld [wItemQuantityChange], a

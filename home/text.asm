@@ -414,7 +414,7 @@ PlaceBattlersName:
 PlaceEnemysName::
 	push de
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .linkbattle
 
@@ -546,7 +546,7 @@ LineChar::
 Paragraph::
 	push de
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	cp LINK_COLOSSEUM
 	jr z, .linkbattle
 	call LoadBlinkingCursor
@@ -565,7 +565,7 @@ Paragraph::
 	jp NextChar
 
 _ContText::
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	or a
 	jr nz, .communication
 	call LoadBlinkingCursor
@@ -577,7 +577,7 @@ _ContText::
 	call PromptButton
 	pop de
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	or a
 	call z, UnloadBlinkingCursor
 	jr _ContTextNoPause.not_instant
@@ -618,7 +618,7 @@ PlaceDexEnd::
 	ret
 
 PromptText::
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	cp LINK_COLOSSEUM
 	jr z, .ok
 	call LoadBlinkingCursor
@@ -626,7 +626,7 @@ PromptText::
 .ok
 	call Text_WaitBGMap
 	call PromptButton
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	cp LINK_COLOSSEUM
 	jr z, DoneText
 	call UnloadBlinkingCursor
@@ -947,7 +947,7 @@ TextCommand_LOW::
 
 TextCommand_PROMPT_BUTTON::
 ; wait for button press; show arrow
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	cp LINK_COLOSSEUM
 	jp z, TextCommand_WAIT_BUTTON
 

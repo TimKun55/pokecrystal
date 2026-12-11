@@ -28,7 +28,7 @@ BattleCommand_Thief:
 	and a
 	ret nz
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .stealenemyitem
 

@@ -35,8 +35,8 @@ Print_Category_MOVES_text:
 
 DisplayDexMonMoves::
 	ld a, [wTempSpecies]
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurSpecies], a
+	ldh [hCurPartySpecies], a
 	call Pokedex_Clearbox
 
 	; the byte flag that tells us which type of table we're currently on
@@ -373,7 +373,7 @@ Pokedex_anymoreFieldMoves:
 	ld a, [hl]
 	and a
 	jr z, .not_tm_or_hm
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	farcall GetTMHMItemMove
 	ld a, [wTempTMHM]	
 	ld [wPutativeTMHMMove], a
@@ -400,7 +400,7 @@ Pokedex_anymoreFieldMoves:
 
 Pokedex_CheckLvlUpMoves: ; used by pokedex field moves
 ; move looking for in 'd'
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 	ld b, 0
 	ld c, a
@@ -463,17 +463,17 @@ Pokedex_Calc_EggMovesPtr:
 	ld c, a
 	push bc
 ; Step 4: Get First byte of learnset
-	callfar GetPreEvolution ; changes wCurPartyMon
-	callfar GetPreEvolution ; changes wCurPartyMon
-	ld a, [wCurPartySpecies]
+	callfar GetPreEvolution ; changes hCurPartyMon
+	callfar GetPreEvolution ; changes hCurPartyMon
+	ldh a, [hCurPartySpecies]
 	dec a ; Bulbasaur is No 1 but entry ZERO
 	ld b, 0
 	ld c, a
 	ld hl, EggMovePointers
 	add hl, bc ; trying to add the species number in only 'a' will overflow a
 	add hl, bc ; add twice to double the index, words/PTRs are TWO bytes ea
-	ld a, [wCurSpecies]
-	ld [wCurPartySpecies], a
+	ldh a, [hCurSpecies]
+	ldh [hCurPartySpecies], a
 	ld [wTempSpecies], a
 	ld [wTempMonSpecies], a
 
@@ -528,16 +528,16 @@ Pokedex_Print_Egg_moves:
 	cp -1
 	jr z, .FoundEnd
 	call DexEntry_IncPageNum
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	ld [wTempSpecies], a
 	ld [wTempMonSpecies], a
 	ret
 .FoundEnd
 	ld a, DEXENTRY_TMS
 	call DexEntry_NextCategory
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	ld [wTempSpecies], a
 	ld [wTempMonSpecies], a
 	ret
@@ -551,7 +551,7 @@ Pokedex_PrintTMs:
 	push bc
 	ld a, TM01
 	add b ; machine moves index
-	ld [wCurItem], a ; machine moves index
+	ldh [hCurItem], a ; machine moves index
 	farcall GetTMHMItemMove
 	ld a, [wTempTMHM]
 	ld [wPutativeTMHMMove], a
@@ -615,7 +615,7 @@ Pokedex_anymoreTMs:
 	push bc
 	ld a, TM01
 	add b
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	farcall GetTMHMItemMove
 	ld a, [wTempTMHM]	
 	ld [wPutativeTMHMMove], a
@@ -649,7 +649,7 @@ Pokedex_PrintMTs:
 	push bc
 	ld a, MT01
 	add b
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	farcall GetTMHMItemMove
 	ld a, [wTempTMHM]
 	ld [wPutativeTMHMMove], a
@@ -702,7 +702,7 @@ Pokedex_anymoreMTs:
 	push bc
 	ld a, MT01
 	add b
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	farcall GetTMHMItemMove
 	ld a, [wTempTMHM]	
 	ld [wPutativeTMHMMove], a

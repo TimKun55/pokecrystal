@@ -384,7 +384,7 @@ BattleText_StringBuffer1GrewToLevel:
 	text_ram wStringBuffer1
 	text " grew to"
 	line "level @"
-	text_decimal wCurPartyLevel, 1, 3
+	text_decimal hCurPartyLevel, 1, 3
 	text "!@"
 	sound_dex_fanfare_50_79
 	text_end

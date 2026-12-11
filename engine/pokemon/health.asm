@@ -1,6 +1,6 @@
 HealParty:
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld hl, wPartySpecies
 .loop
 	ld a, [hli]
@@ -14,9 +14,9 @@ HealParty:
 	pop hl
 
 .next
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	jr .loop
 
 .done

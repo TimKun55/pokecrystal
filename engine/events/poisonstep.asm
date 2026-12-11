@@ -12,13 +12,13 @@ DoPoisonStep::
 	jr nz, .loop_clearPoisonStepData
 
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 .loop_check_poison
 	call .DamageMonIfPoisoned
 	jr nc, .not_poisoned
-; the output flag is stored in c, copy it to [wPoisonStepPartyFlags + [wCurPartyMon]]
+; the output flag is stored in c, copy it to [wPoisonStepPartyFlags + [hCurPartyMon]]
 ; and set the corresponding flag in wPoisonStepFlagSum
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld e, a
 	ld d, 0
 	ld hl, wPoisonStepPartyFlags
@@ -30,7 +30,7 @@ DoPoisonStep::
 
 .not_poisoned
 	ld a, [wPartyCount]
-	ld hl, wCurPartyMon
+	ld hl, hCurPartyMon
 	inc [hl]
 	cp [hl]
 	jr nz, .loop_check_poison
@@ -116,7 +116,7 @@ DoPoisonStep::
 
 .CheckRecovered:
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld de, wPoisonStepPartyFlags
 .party_loop
 	push de
@@ -132,7 +132,7 @@ DoPoisonStep::
 .mon_not_fainted
 	pop de
 	inc de
-	ld hl, wCurPartyMon
+	ld hl, hCurPartyMon
 	inc [hl]
 	ld a, [wPartyCount]
 	cp [hl]

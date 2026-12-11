@@ -96,7 +96,7 @@ ItemsOakWarningText:
 	text_end
 
 PartyMonItemName:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [wNamedObjectIndex], a
 	call GetItemName
 	jmp CopyName1
@@ -156,7 +156,7 @@ SwitchPartyMons:
 	cp 2
 	jr c, .DontSwitch
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
 	ld [wSwitchMon], a
 
@@ -202,7 +202,7 @@ SwitchPartyMons:
 
 GiveTakePartyMonItem:
 ; Eggs can't hold items!
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .cancel
 
@@ -305,7 +305,7 @@ PCGiveItem:
 	ret z
 
 	; Ensure that we aren't trying to give Mail to a Pokémon in storage.
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld d, a
 	newfarcall ItemIsMail
 	jr nc, .item_ok
@@ -332,8 +332,8 @@ PCGiveItem:
 
 	; Now, actually give the item.
 	ld a, [wBufferMonSpecies]
-	ld [wCurPartySpecies], a
-	ld de, wCurItem
+	ldh [hCurPartySpecies], a
+	ld de, hCurItem
 	ld a, [de]
 	ld [wBufferMonItem], a
 	newfarcall UpdateStorageBoxMonFromTemp
@@ -342,8 +342,8 @@ PCGiveItem:
 	; Thus, there's no harm in using party-specific code.
 	ld a, [wBufferMonSlot]
 	dec a
-	ld [wCurPartyMon], a
-	ld a, [wCurItem]
+	ldh [hCurPartyMon], a
+	ldh a, [hCurItem]
 	ld d, a
 	newfarcall ItemIsMail
 	ret nc
@@ -353,7 +353,7 @@ SwapPartyItem:
 	ld a, [wPartyCount]
 	cp 2
 	jr c, .DontSwap
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
 	ld [wSwitchMon], a
 	farcall HoldSwitchmonIcon
@@ -375,7 +375,7 @@ SwapPartyItem:
 	bit 1, b
 	jr c, .DontSwap
 	; wSwitchMon contains first selected pkmn
-	; wCurPartyMon contains second selected pkmn
+	; hCurPartyMon contains second selected pkmn
 	; getting pkmn2 item and putting into stack item addr + item id
 	call GetPartyItemLocation
 	ld a, [hl] ; a pkmn2 contains item
@@ -384,7 +384,7 @@ SwapPartyItem:
 	; getting pkmn 1 item and putting item id into b
 	ld a, [wSwitchMon]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	call GetPartyItemLocation
 	ld a, [hl] ; a pkmn1 contains item
 	ld b, a
@@ -439,22 +439,22 @@ TryGiveItemToPartymon:
 	call GiveItemToPokemon
 	ld a, [wNamedObjectIndex]
 	push af
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [wNamedObjectIndex], a
 	pop af
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call ReceiveItemFromPokemon
 	jr nc, .bag_full
 
 	ld hl, PokemonSwapItemText
 	call MenuTextboxBackup
 	ld a, [wNamedObjectIndex]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	jr GivePartyItem
 
 .bag_full
 	ld a, [wNamedObjectIndex]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call ReceiveItemFromPokemon
 	ld hl, ItemStorageFullText
 	call MenuTextboxBackup
@@ -464,7 +464,7 @@ TryGiveItemToPartymon:
 
 GivePartyItem:
 	call GetPartyItemLocation
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [hl], a
 	ld d, a
 	farcall ItemIsMail
@@ -481,7 +481,7 @@ TakePartyItem:
 	and a
 	jr z, .not_holding_item
 
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call ReceiveItemFromPokemon
 	jr nc, .item_storage_full
 
@@ -590,12 +590,12 @@ ComposeMailMessage:
 	ld hl, wPlayerID
 	ld bc, 2
 	call CopyBytes
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [de], a
 	inc de
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [de], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, sPartyMail
 	ld bc, MAIL_STRUCT_LENGTH
 	call AddNTimes
@@ -612,7 +612,7 @@ MonMailAction:
 ; If in the trade center,
 ; selecting the mail only allows you to
 ; read the mail.
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	cp LINK_TRADECENTER
 	jr z, .read
 
@@ -655,7 +655,7 @@ TakeMail:
 	ld hl, .MailAskSendToPCText
 	call StartMenuYesNo
 	jr c, .RemoveMailToBag
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld b, a
 	farcall SendMailToPC
 	jr c, .MailboxFull
@@ -674,7 +674,7 @@ TakeMail:
 	jr c, .KeptMail
 	call GetPartyItemLocation
 	ld a, [hl]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call ReceiveItemFromPokemon
 	jr nc, .BagIsFull
 	call GetPartyItemLocation
@@ -724,7 +724,7 @@ TakeMail:
 OpenPartySummary:
 ; PartyMon
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 	; fallthrough
 _OpenPartySummary:
 	call LoadStandardMenuHeader
@@ -995,7 +995,7 @@ DeleteMoveScreen2DMenuData:
 	db PAD_UP | PAD_DOWN | PAD_A | PAD_B ; accepted buttons
 
 ManagePokemonMoves:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .egg
 	ld hl, wOptions
@@ -1012,7 +1012,7 @@ ManagePokemonMoves:
 	ret
 
 MoveScreenLoop:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
 	ld [wPartyMenuCursor], a
 	call SetUpMoveScreenBG
@@ -1080,12 +1080,12 @@ MoveScreenLoop:
 	and a
 	jp nz, .joy_loop
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld b, a
 	push bc
 	call .cycle_right
 	pop bc
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	cp b
 	jp z, .joy_loop
 	ld de, SFX_SWITCH_POCKETS
@@ -1096,12 +1096,12 @@ MoveScreenLoop:
 	ld a, [wSwappingMove]
 	and a
 	jp nz, .joy_loop
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld b, a
 	push bc
 	call .cycle_left
 	pop bc
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	cp b
 	jp z, .joy_loop
 	ld de, SFX_SWITCH_POCKETS
@@ -1109,9 +1109,9 @@ MoveScreenLoop:
 	jp MoveScreenLoop
 
 .cycle_right
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld c, a
 	ld b, 0
 	ld hl, wPartySpecies
@@ -1124,13 +1124,13 @@ MoveScreenLoop:
 	jr .cycle_right
 
 .cycle_left
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	and a
 	ret z
 .cycle_left_loop
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld c, a
 	ld b, 0
 	ld hl, wPartySpecies
@@ -1138,7 +1138,7 @@ MoveScreenLoop:
 	ld a, [hl]
 	cp EGG
 	ret nz
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	and a
 	jr z, .cycle_right
 	jr .cycle_left_loop
@@ -1157,7 +1157,7 @@ MoveScreenLoop:
 .place_move
 	ld hl, wPartyMon1Moves
 	ld bc, PARTYMON_STRUCT_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	push hl
 	call .copy_move
@@ -1169,7 +1169,7 @@ MoveScreenLoop:
 	jr z, .swap_moves
 	ld hl, wBattleMonMoves
 	ld bc, wBattleMonStructEnd - wBattleMon
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	push hl
 	call .copy_move
@@ -1241,7 +1241,7 @@ SetUpMoveScreenBG:
 	ldh [hBGMapMode], a
 	farcall LoadSummaryScreenPageTilesGFX
 	farcall ClearSpriteAnims2
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld e, a
 	ld d, 0
 	ld hl, wPartySpecies
@@ -1265,9 +1265,9 @@ SetUpMoveScreenBG:
 	lb bc, 1, 5
 	call ClearBox
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld hl, wPartyMonNicknames
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call GetNickname
 	hlcoord 5, 1
 	call PlaceString
@@ -1278,7 +1278,7 @@ SetUpMoveScreenBG:
 	call PrintLevel
 	
 	ld a, TEMPMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	callfar GetGender
 	ld a, ' '
 	jr c, .got_gender
@@ -1305,7 +1305,7 @@ SetUpMoveList:
 	xor a
 	ldh [hBGMapMode], a
 	ld [wSwappingMove], a
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef CopyMonToTempMon
 	ld hl, wTempMonMoves
 	ld de, wListMoves_MoveIndicesBuffer
@@ -1330,7 +1330,7 @@ SetUpMoveList:
 PrepareToPlaceMoveData:
 	ld hl, wPartyMon1Moves
 	ld bc, PARTYMON_STRUCT_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	ld a, [wMenuCursorY]
 	dec a
@@ -1338,7 +1338,7 @@ PrepareToPlaceMoveData:
 	ld b, 0
 	add hl, bc
 	ld a, [hl]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	hlcoord 1, 12
 	lb bc, 5, 18
 	jp ClearBox
@@ -1358,7 +1358,7 @@ PlaceMoveData:
 	call PlaceString
 
 ; Place Move Category
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld c, a ; farcall-safe input (farcall clobbers a)
 	farcall GetMoveTypeCategory ; b = category, c = type
 	push bc
@@ -1405,7 +1405,7 @@ PlaceMoveData:
 	ld [hl], '<%>'
 
 	; getting the actual Move's accuracy
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	dec a
 	ld hl, Moves + MOVE_ACC
 	ld bc, MOVE_LENGTH
@@ -1420,7 +1420,7 @@ PlaceMoveData:
 	call PrintNum
 ; Place Move Effect Chance
 ; repeat steps but for Move's effect chance
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	dec a
 	ld hl, Moves + MOVE_CHANCE
 	ld bc, MOVE_LENGTH
@@ -1445,7 +1445,7 @@ PlaceMoveData:
 .no_efct_chance
 
 ; Print Pow Num
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	dec a
 	ld hl, Moves + MOVE_POWER
 	ld bc, MOVE_LENGTH
@@ -1493,7 +1493,7 @@ PlaceMoveScreenArrows:
 	jr PlaceMoveScreenRightArrow
 
 PlaceMoveScreenLeftArrow:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	and a
 	ret z
 	ld c, a
@@ -1522,7 +1522,7 @@ PlaceMoveScreenLeftArrow:
 	ret
 
 PlaceMoveScreenRightArrow:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
 	ld c, a
 	ld a, [wPartyCount]

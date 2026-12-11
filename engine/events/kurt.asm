@@ -28,10 +28,10 @@ SelectApricornForKurt:
 	ld [wMenuSelection], a
 	call Kurt_SelectApricorn
 	ld a, c
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	and a
 	jr z, .done
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld a, [wMenuCursorY]
 	ld c, a
 	push bc
@@ -97,7 +97,7 @@ Kurt_SelectApricorn:
 
 .Quantity:
 	ld a, [wMenuSelection]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call Kurt_GetQuantityOfApricorn
 	ret z
 	ld a, [wItemQuantityChange]
@@ -105,7 +105,7 @@ Kurt_SelectApricorn:
 	farjp PlaceMenuItemQuantity
 
 Kurt_SelectQuantity:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [wMenuSelection], a
 	call Kurt_GetQuantityOfApricorn
 	jr z, .done
@@ -167,7 +167,7 @@ PlaceApricornQuantity:
 Kurt_GetQuantityOfApricorn:
 	push bc
 	ld hl, wNumBerries
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	ld b, 0
 .loop
@@ -197,14 +197,14 @@ Kurt_GetQuantityOfApricorn:
 	ret
 
 Kurt_GiveUpSelectedQuantityOfSelectedApricorn:
-; Get the quantity of Apricorns of type [wCurItem]
+; Get the quantity of Apricorns of type [hCurItem]
 ; in the bag. Compatible with multiple stacks.
 
 ; Initialize the search.
 	push de
 	push bc
 	ld hl, wNumBerries
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	ld e, $0
 	xor a
@@ -212,7 +212,7 @@ Kurt_GiveUpSelectedQuantityOfSelectedApricorn:
 	ld a, -1
 	ld [wApricorns], a
 
-; Search for [wCurItem] in the bag.
+; Search for [hCurItem] in the bag.
 .loop1
 ; Increase the total count.
 	ld a, [wCurItemQuantity]
@@ -355,7 +355,7 @@ Kurt_GetRidOfItem:
 	inc hl
 	add hl, bc
 	add hl, bc
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	ld a, [hli]
 	cp -1

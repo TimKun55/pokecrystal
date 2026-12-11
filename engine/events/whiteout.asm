@@ -130,10 +130,10 @@ LoseWhiteOutMoney:
 	pop de
 	pop bc
 	farcall TakeMoney
-; Return TRUE in [wScriptVar] if you had any money to lose
+; Return TRUE in [hScriptVar] if you had any money to lose
 	ld a, TRUE
 .done
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .PayoutBadgeFactors:
@@ -151,7 +151,7 @@ CheckWildBattlePanic:
 	ld hl, wWildBattlePanic
 	ld a, [hl]
 	and 1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	xor a
 	ld [hl], a
 	ret

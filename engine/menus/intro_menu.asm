@@ -191,7 +191,7 @@ _ResetWRAM:
 	call InitializeMagikarpHouse
 
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 
 	ld [wJohtoBadges], a
 	ld [wKantoBadges], a
@@ -402,7 +402,7 @@ FinishContinueFunction:
 .loop
 	xor a
 	ld [wDontPlayMapMusicOnReload], a
-	ld [wLinkMode], a
+	ldh [hLinkMode], a
 	ld hl, wGameTimerPaused
 	set GAME_TIMER_COUNTING_F, [hl]
 	ld hl, wEnteredMapFromContinue
@@ -671,7 +671,7 @@ if !DEF(_DEBUG)
 	ld c, 31
 	call FadeToWhite
 	xor a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, POKEMON_PROF
 	ld [wTrainerClass], a
 	call Intro_PrepTrainerPic
@@ -688,8 +688,8 @@ if !DEF(_DEBUG)
 	call ClearTilemap
 
 	ld a, WOOPER
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurSpecies], a
+	ldh [hCurPartySpecies], a
 	call GetBaseData
 
 	hlcoord 6, 4
@@ -714,7 +714,7 @@ if !DEF(_DEBUG)
 	call ClearTilemap
 
 	xor a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, POKEMON_PROF
 	ld [wTrainerClass], a
 	call Intro_PrepTrainerPic
@@ -808,7 +808,7 @@ InitGender:
 	call WaitBGMap2
 	call SetDefaultBGPAndOBP
 	xor a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	farcall DrawIntroPlayerPic
 
 	ld b, CGB_INTRO_PALS
@@ -965,7 +965,7 @@ NamePlayer:
 	call WaitBGMap
 
 	xor a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	farcall DrawIntroPlayerPic
 
 	ld b, CGB_INTRO_PALS

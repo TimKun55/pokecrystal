@@ -10,7 +10,7 @@ DoPlayerTurn:
 DoEnemyTurn:
 	call SetEnemyTurn
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, DoTurn
 
@@ -613,7 +613,7 @@ BattleCommand_CheckObedience:
 	ld [wAlreadyDisobeyed], a
 
 	; No obedience in link battles (since no handling exists for enemy)
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret nz
 
@@ -3694,7 +3694,7 @@ UpdateMoveData:
 
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld [wNamedObjectIndex], a
 
 	dec a
@@ -5197,7 +5197,7 @@ BattleCommand_ForceSwitch:
 	ld a, [wBattleMode]
 	dec a
 	jr nz, .trainer
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld b, a
 	ld a, [wBattleMonLevel]
 	cp b
@@ -5289,7 +5289,7 @@ BattleCommand_ForceSwitch:
 
 	ld a, [wBattleMonLevel]
 	ld b, a
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	cp b
 	jr nc, .wild_succeed_playeristarget
 
@@ -5362,7 +5362,7 @@ BattleCommand_ForceSwitch:
 	jr z, .random_loop_trainer_playeristarget
 
 	ld a, d
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld hl, SwitchPlayerMon
 	call CallBattleCore
 
@@ -6533,7 +6533,7 @@ BattleCommand_HealWeather:
 	jr z, .Full
 
 ; Don't factor in time of day in link battles.
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .Weather
 

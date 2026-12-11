@@ -10,7 +10,7 @@ _NameRater:
 	farcall SelectMonFromParty
 	jr c, .cancel
 ; He can't rename an egg...
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .egg
 ; ... or a Pokemon you got from a trade.
@@ -27,10 +27,10 @@ _NameRater:
 	call PrintText
 ; Load the new nickname into wStringBuffer2
 	xor a ; PARTYMON
-	ld [wMonType], a
-	ld a, [wCurPartySpecies]
+	ldh [hMonType], a
+	ldh a, [hCurPartySpecies]
 	ld [wNamedObjectIndex], a
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld b, NAME_MON
 	ld de, wStringBuffer2
@@ -46,7 +46,7 @@ _NameRater:
 ; Copy the new name from wStringBuffer2
 	ld hl, wPartyMonNicknames
 	ld bc, MON_NAME_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	ld e, l
 	ld d, h
@@ -78,10 +78,10 @@ _NameRater:
 	jmp PrintText
 
 CheckIfMonIsYourOT:
-; Checks to see if the partymon loaded in [wCurPartyMon] has the different OT as you.  Returns carry if not.
+; Checks to see if the partymon loaded in [hCurPartyMon] has the different OT as you.  Returns carry if not.
 	ld hl, wPartyMonOTs
 	ld bc, NAME_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	ld de, wPlayerName
 	ld c, NAME_LENGTH
@@ -90,7 +90,7 @@ CheckIfMonIsYourOT:
 
 	ld hl, wPartyMon1ID
 	ld bc, PARTYMON_STRUCT_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	ld de, wPlayerID
 	ld c, 2 ; number of bytes in which your ID is stored
@@ -134,7 +134,7 @@ CompareNewToOld:
 ; Compares the nickname in wStringBuffer2 to the previous nickname.  If they are the same, return carry.
 	ld hl, wPartyMonNicknames
 	ld bc, MON_NAME_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	push hl
 	call GetNicknamenameLength

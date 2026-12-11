@@ -18,8 +18,8 @@ endr
 	ret
 
 GetMonFrontpic:
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	call IsAPokemon
 	ret c
 	ldh a, [rWBK]
@@ -30,8 +30,8 @@ GetMonFrontpic:
 	jp CloseSRAM
 
 GetAnimatedFrontpic:
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	call IsAPokemon
 	ret c
 	ldh a, [rWBK]
@@ -98,11 +98,11 @@ _GetFrontpic:
 	ret
 
 GetFrontpicPointer:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp UNOWN
 	jr z, .unown
 	ld hl, PokemonPicPointers
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld d, BANK(PokemonPicPointers)
 	jr .ok
 .unown
@@ -209,11 +209,11 @@ LoadFrontpicTiles:
 	ret
 
 GetMonBackpic:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	call IsAPokemon
 	ret c
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld b, a
 	ld a, [wUnownLetter]
 	ld c, a

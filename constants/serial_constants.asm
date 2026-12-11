@@ -1,4 +1,4 @@
-; wLinkMode
+; hLinkMode
 	const_def
 	const LINK_NULL        ; 0
 	const LINK_TRADECENTER ; 1

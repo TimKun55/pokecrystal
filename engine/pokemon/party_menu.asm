@@ -361,7 +361,7 @@ PlacePartyMonTMHMCompatibility:
 	ld c, a
 	ld b, 0
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	hlcoord 12, 2
 .loop
 	push bc
@@ -378,13 +378,13 @@ PlacePartyMonTMHMCompatibility:
 	push hl
 	ld a, MON_MOVES
 
-; Get the location and value of parameter a from wCurPartyMon in wPartyMons
+; Get the location and value of parameter a from hCurPartyMon in wPartyMons
 	push bc
 	ld hl, wPartyMons
 	ld c, a
 	ld b, 0
 	add hl, bc
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	pop bc
 	call GetPartyLocation
 	ld a, [hl]
@@ -402,16 +402,16 @@ PlacePartyMonTMHMCompatibility:
 
 ; check if move is learnable if not already known
 	ld a, [hl]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	predef CanLearnTMHMMove
 	pop hl
 	call .PlaceAbleNotAble
 	call PlaceString
 
 .next
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 
 	pop hl
 	ld de, SCREEN_WIDTH * 2
@@ -518,7 +518,7 @@ PlacePartyMonEvoStoneCompatibility:
 	jr nz, .loop2
 	dec hl
 	dec hl
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp [hl]
 	inc hl
 	inc hl
@@ -548,10 +548,10 @@ PlacePartyMonGender:
 	call PartyMenuCheckEgg
 	jr z, .next
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	push af
 	ld a, b
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	push hl
 	ld a, MON_SPECIES
 ; GetPartyParamLocationAndValue
@@ -560,15 +560,15 @@ PlacePartyMonGender:
 	ld c, a
 	ld b, 0
 	add hl, bc
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	pop bc
 	call GetPartyLocation
 	ld a, [hl]
 
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 	call GetGender
 	ld a, ' '
 	jr c, .got_gender
@@ -580,7 +580,7 @@ PlacePartyMonGender:
 	pop hl
 	ld [hli], a
 	pop af
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 
 .next
 	pop hl
@@ -746,13 +746,13 @@ PartyMenuSelect:
 	jr nz, .exitmenu ; B button
 	ld a, [wMenuCursorY]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld c, a
 	ld b, 0
 	ld hl, wPartySpecies
 	add hl, bc
 	ld a, [hl]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 
 	; d = nonzero if Select chose the mon (StartMenu_Pokemon: Switch).
 	ldh a, [hJoyLast]
@@ -816,7 +816,7 @@ PartyMenuCanChooseFollower:
 	ld a, [wBattleMode]
 	and a
 	ret nz
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret nz
 	ld a, [wPartyMenuActionText]
@@ -896,7 +896,7 @@ YouHaveNoPKMNString:
 	db "You have no <PK><MN>!@"
 
 PrintPartyMenuActionText:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
 	ld a, [wPartyMenuActionText]

@@ -6,8 +6,8 @@ GetTrademonFrontpic:
 	push af
 	predef GetUnownLetter
 	pop af
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	pop de
 	predef GetAnimatedFrontpic
@@ -19,7 +19,7 @@ AnimateTrademonFrontpic:
 	ret c
 	farcall ShowOTTrademonStats
 	ld a, [wOTTrademonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld hl, wOTTrademonDVs
 	ld de, wTempMonDVs
 	ld bc, MON_PP - MON_DVS ; 3 DVs + 2 personality bytes
@@ -30,7 +30,7 @@ AnimateTrademonFrontpic:
 	call DmgToCgbBGPals
 	farcall TradeAnim_ShowGetmonFrontpic
 	ld a, [wOTTrademonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	hlcoord 7, 2
 	ld d, $0
 	ld e, ANIM_MON_TRADE

@@ -1,6 +1,6 @@
 CalcLevel:
 	ld a, [wTempMonSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld d, 1
 .next_level

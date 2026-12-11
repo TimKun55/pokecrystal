@@ -4,7 +4,7 @@ GetTrainerClassName:
 	cp RIVAL1
 	jr z, .rival
 
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld a, TRAINER_NAME
 	ld [wNamedObjectType], a
 	call GetName
@@ -21,7 +21,7 @@ GetTrainerClassName:
 
 GetOTName:
 	ld hl, wOTPlayerName
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .ok
 
@@ -30,7 +30,7 @@ GetOTName:
 	cp RIVAL1
 	jr z, .ok
 
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld a, TRAINER_NAME
 	ld [wNamedObjectType], a
 	call GetName

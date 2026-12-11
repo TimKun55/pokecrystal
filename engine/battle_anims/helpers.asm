@@ -130,10 +130,8 @@ LoadBattleAnimGFX:
 	ld a, [rSVBK]
 	push af
 
-	; switch banks an seek for the BallColors entry matching the current itemd
-	ld a, BANK(wCurItem)
-	ld [rSVBK], a
-	ld a, [wCurItem]
+	; seek for the BallColors entry matching the current item
+	ldh a, [hCurItem]
 	ld b, a
 	push bc
 	ld hl, BallColors

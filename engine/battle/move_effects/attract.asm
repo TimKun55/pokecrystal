@@ -37,12 +37,12 @@ CheckOppositeGender:
 	ld a, MON_SPECIES
 	call BattlePartyAttr
 	ld a, [hl]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 
 	ld a, [wCurBattleMon]
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 
 	farcall GetGender
 	jr c, .genderless_samegender
@@ -54,7 +54,7 @@ CheckOppositeGender:
 .got_gender
 	push bc
 	ld a, [wTempEnemyMonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld hl, wEnemyMonPersonality
 	ld a, [wEnemySubStatus5]
 	bit SUBSTATUS_TRANSFORMED, a
@@ -66,7 +66,7 @@ CheckOppositeGender:
 	ld a, [hl]
 	ld [wTempMonPersonality + 1], a
 	ld a, TEMPMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	farcall GetGender
 	pop bc
 	jr c, .genderless_samegender

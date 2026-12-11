@@ -22,7 +22,7 @@ DoBattle:
 .alive
 	ld a, d
 	ld [wBattleAction], a
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .not_linked
 
@@ -56,18 +56,18 @@ DoBattle:
 	cp BATTLETYPE_TUTORIAL
 	jp z, .tutorial
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 .loop2
 	call CheckIfCurPartyMonIsFitToFight
 	jr nz, .alive2
-	ld hl, wCurPartyMon
+	ld hl, hCurPartyMon
 	inc [hl]
 	jr .loop2
 
 .alive2
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld [wCurBattleMon], a
 	inc a
 	ld hl, wPartySpecies - 1
@@ -75,7 +75,7 @@ DoBattle:
 	ld b, 0
 	add hl, bc
 	ld a, [hl]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld [wTempBattleMonSpecies], a
 	hlcoord 1, 5
 	ld a, 9
@@ -92,7 +92,7 @@ DoBattle:
 	call LoadTilemapToTempTilemap
 	call SetPlayerTurn
 	call SpikesDamage
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .not_linked_2
 	ldh a, [hSerialConnectionStatus]
@@ -177,7 +177,7 @@ WildFled_EnemyFled_LinkBattleCanceled:
 	and BATTLERESULT_BITMASK
 	add DRAW
 	ld [wBattleResult], a
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ld hl, BattleText_WildFled
 	jr z, .print_text
@@ -456,7 +456,7 @@ HandleBerserkGene:
 	jp StdBattleTextbox
 
 EnemyTriesToFlee:
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .not_linked
 	ld a, [wBattleAction]
@@ -473,7 +473,7 @@ EnemyTriesToFlee:
 	ret
 
 DetermineMoveOrder:
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .use_move
 	ld a, [wBattleAction]
@@ -1670,14 +1670,14 @@ DoubleSwitch:
 	jr .done
 
 .player_1
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	push af
 	ld a, $1
 	call EnemyPartyMonEntrance
 	call ClearSprites
 	call LoadTilemapToTempTilemap
 	pop af
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	call PlayerPartyMonEntrance
 
 .done
@@ -1905,7 +1905,7 @@ HandleEnemySwitch:
 	call UpdateHPPal
 	call WaitBGMap
 	farcall EnemySwitch_TrainerHud
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .not_linked
 
@@ -1956,7 +1956,7 @@ WinTrainerBattle:
 	ld a, $1
 	ld [wBattleLowHealthAlarm], a
 	ld [wBattleEnded], a
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ld a, b
 	call z, PlayVictoryMusic
@@ -1968,7 +1968,7 @@ WinTrainerBattle:
 .got_defeat_phrase:
 	call StdBattleTextbox
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret nz
 
@@ -2284,7 +2284,7 @@ UpdateFaintedPlayerMon:
 
 .got_param
 	ld a, [wCurBattleMon]
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	callfar ChangeHappiness
 	ld a, [wBattleResult]
 	and BATTLERESULT_BITMASK
@@ -2329,7 +2329,7 @@ ForcePlayerMonChoice:
 	call LoadStandardMenuHeader
 	call SetUpBattlePartyMenu
 	call ForcePickPartyMonInBattle
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .skip_link
 	ld a, BATTLEPLAYERACTION_USEITEM
@@ -2348,7 +2348,7 @@ ForcePlayerMonChoice:
 	call ClearSprites
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld [wCurBattleMon], a
 	call AddBattleParticipant
 	call InitBattleMon
@@ -2375,7 +2375,7 @@ ForcePlayerMonChoice:
 PlayerPartyMonEntrance:
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld [wCurBattleMon], a
 	call AddBattleParticipant
 	call InitBattleMon
@@ -2451,7 +2451,7 @@ PickPartyMonInBattle:
 
 SwitchMonAlreadyOut:
 	ld hl, wCurBattleMon
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	cp [hl]
 	jr nz, .notout
 
@@ -2548,7 +2548,7 @@ LostBattle:
 	jmp ClearBGPalettes
 
 .no_loss_text
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .LostLinkBattle
 
@@ -2745,7 +2745,7 @@ EnemySwitch_SetMode:
 CheckWhetherSwitchmonIsPredetermined:
 ; returns the enemy switchmon index in b, or
 ; returns carry if the index is not yet determined.
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .not_linked
 
@@ -2996,12 +2996,12 @@ ScoreMonTypeMatchups:
 LoadEnemyMonToSwitchTo:
 	; 'b' contains the PartyNr of the mon the AI will switch to
 	ld a, b
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld hl, wOTPartyMon1Level
 	call GetPartyLocation
 	ld a, [hl]
-	ld [wCurPartyLevel], a
-	ld a, [wCurPartyMon]
+	ldh [hCurPartyLevel], a
+	ldh a, [hCurPartyMon]
 	inc a
 	ld hl, wOTPartyCount
 	ld c, a
@@ -3009,11 +3009,11 @@ LoadEnemyMonToSwitchTo:
 	add hl, bc
 	ld a, [hl]
 	ld [wTempEnemyMonSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	call LoadEnemyMon
 	call MaybePlayFinalPokemonMusic
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp UNOWN
 	jr nz, .skip_unown
 	ld a, [wFirstUnownSeen]
@@ -3041,7 +3041,7 @@ MaybePlayFinalPokemonMusic:
 	ld a, [wBattleMode]
 	cp TRAINER_BATTLE
 	jr nz, .done
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .done
 	ld a, [wInBattleTowerBattle]
@@ -3092,20 +3092,20 @@ CheckWhetherToAskSwitch:
 	ld a, [wPartyCount]
 	dec a
 	jp z, .return_nc
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jp nz, .return_nc
 	ld a, [wOptions]
 	bit BATTLE_SHIFT, a
 	jr nz, .return_nc
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	push af
 	ld a, [wCurBattleMon]
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	farcall CheckCurPartyMonFainted
 	pop bc
 	ld a, b
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	jr c, .return_nc
 	scf
 	ret
@@ -3115,7 +3115,7 @@ CheckWhetherToAskSwitch:
 	ret
 
 OfferSwitch:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	push af
 	callfar Battle_GetTrainerName
 	ld hl, BattleText_PluralEnemyAreAboutToUseWillPlayerChangeMon
@@ -3134,7 +3134,7 @@ OfferSwitch:
 	jr c, .canceled_switch
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld [wCurBattleMon], a
 	call ClearPalettes
 	call DelayFrame
@@ -3142,7 +3142,7 @@ OfferSwitch:
 	call GetBattleMonBackpic
 	call WaitBGMap
 	pop af
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	xor a
 	ld [wCurEnemyMove], a
 	ld [wCurPlayerMove], a
@@ -3158,7 +3158,7 @@ OfferSwitch:
 
 .said_no
 	pop af
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	scf
 	ret
 
@@ -3181,11 +3181,11 @@ ShowBattleTextEnemySentOut:
 
 ShowSetEnemyMonAndSendOutAnimation:
 	ld a, [wTempEnemyMonSpecies]
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, OTPARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef CopyMonToTempMon
 	call GetEnemyMonFrontpic
 
@@ -3232,7 +3232,7 @@ ShowSetEnemyMonAndSendOutAnimation:
 FinalPkmnQuote:
 ; A trainer with a quote for their last Pokemon: the Pokemon steps aside,
 ; the trainer comes on screen to say it, then leaves and the Pokemon returns
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret nz
 	ld a, [wBattleMode]
@@ -3371,7 +3371,7 @@ CheckPlayerPartyForFitMon:
 	ret
 
 CheckIfCurPartyMonIsFitToFight:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1HP
 	call GetPartyLocation
 	ld a, [hli]
@@ -3382,7 +3382,7 @@ CheckIfCurPartyMonIsFitToFight:
 	and a
 	jr nz, .finish_fail
 	ld hl, wPartySpecies
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld c, a
 	ld b, 0
 	add hl, bc
@@ -3420,7 +3420,7 @@ TryToRunAwayFromBattle:
 	cp BATTLETYPE_KANTO_LEGEND
 	jp z, .cant_escape
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jp nz, .can_escape
 
@@ -3537,7 +3537,7 @@ TryToRunAwayFromBattle:
 	ret
 
 .can_escape
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ld a, DRAW
 	jr z, .fled
@@ -3595,8 +3595,8 @@ InitBattleMon:
 	call CopyBytes
 	ld a, [wBattleMonSpecies]
 	ld [wTempBattleMonSpecies], a
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseType1]
 	ld [wBattleMonType1], a
@@ -3654,7 +3654,7 @@ GetTempMonPersonality:
 
 GetCurPartyMonPersonality:
 	ld hl, wPartyMon1Personality
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	jp GetPartyLocation
 
 ResetPlayerStatLevels:
@@ -3668,7 +3668,7 @@ ResetPlayerStatLevels:
 	ret
 
 InitEnemyMon:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wOTPartyMon1Species
 	call GetPartyLocation
 	ld de, wEnemyMonSpecies
@@ -3686,10 +3686,10 @@ InitEnemyMon:
 	ld bc, PARTYMON_STRUCT_LENGTH - MON_LEVEL
 	call CopyBytes
 	ld a, [wEnemyMonSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld hl, wOTPartyMonNicknames
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call SkipNames
 	ld de, wEnemyMonNickname
 	ld bc, MON_NAME_LENGTH
@@ -3717,17 +3717,17 @@ InitEnemyMon:
 	inc de
 	dec b
 	jr nz, .loop
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld [wCurOTMon], a
 	ret
 
 RecalcBattleTowerMonStats:
 ; Battle Tower rows no longer store HP, stats or PP. Rebuild them from the
 ; compact row that LoadRandomBattleTowerMon expanded into wOTPartyMon1.
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	push af
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wOTPartyMon1Species
 	call GetPartyLocation
 
@@ -3735,11 +3735,11 @@ RecalcBattleTowerMonStats:
 	ld bc, MON_LEVEL
 	add hl, bc
 	ld a, [hl]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	pop hl
 
 	ld a, [wEnemyMonSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 
 	ld bc, MON_EVS - 1
@@ -3765,14 +3765,14 @@ RecalcBattleTowerMonStats:
 	call ApplyStatusEffectOnEnemyStats
 
 	pop af
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ret
 
 SwitchPlayerMon:
 	call ClearSprites
 	ld a, [wCurBattleMon]
 	ld [wLastPlayerMon], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld [wCurBattleMon], a
 	call AddBattleParticipant
 	call InitBattleMon
@@ -3833,7 +3833,7 @@ SendOutPlayerMon:
 	jr c, .statused
 	ld a, $f0
 	ld [wCryTracks], a
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	call PlayStereoCry
 
 .statused
@@ -4140,13 +4140,13 @@ ItemRecoveryAnim:
 	ld a, [wNamedObjectIndex]
 .got_item
 	ld b, a
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	push af
 	ld a, b
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	callfar CheckItemPocket
 	pop af
-	ld [wCurItem], a
+	ldh [hCurItem], a
 ; wBattleAnimParam = 1 for berries (eating animation)
 	ld a, [wItemAttributeValue]
 	cp BERRIES
@@ -4398,7 +4398,7 @@ DrawPlayerHUD:
 	hlcoord 11, 9
 	ld b, 1
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef DrawPlayerHP
 
 	; Exp bar
@@ -4471,15 +4471,15 @@ PrintPlayerHUD:
 	ld hl, wPartyMon1Species
 	call GetPartyLocation
 	ld a, [hl]
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 
 	pop hl
 	dec hl
 
 	ld a, TEMPMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	callfar GetGender
 	ld a, ' '
 	jr c, .got_gender_char
@@ -4528,8 +4528,8 @@ DrawEnemyHUD:
 	farcall DrawEnemyHUDBorder
 
 	ld a, [wTempEnemyMonSpecies]
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurSpecies], a
+	ldh [hCurPartySpecies], a
 	call GetBaseData
 	ld de, wEnemyMonNickname
 	hlcoord 1, 0
@@ -4549,7 +4549,7 @@ DrawEnemyHUD:
 	call CopyBytes
 
 	ld a, TEMPMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	callfar GetGender
 	ld a, ' '
 	jr c, .got_gender
@@ -4719,7 +4719,7 @@ LoadBattleMenu2:
 	ret
 
 BattleMenu_Pack:
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jp nz, .ItemsCantBeUsed
 
@@ -4746,13 +4746,13 @@ BattleMenu_Pack:
 .tutorial
 	farcall TutorialPack
 	ld a, POKE_BALL
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call DoItemEffect
 	jr .got_item
 
 .contest
 	ld a, PARK_BALL
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	call DoItemEffect
 
 .got_item
@@ -4860,7 +4860,7 @@ BattleMenuPKMN_Loop:
 	jp BattleMenuPKMN_ReturnFromStats
 
 .Moves:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .Cancel
 	farcall ManagePokemonMoves
@@ -4902,7 +4902,7 @@ Battle_SummaryScreen:
 	call ClearSprites
 	call LowVolume
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	farcall BattleSummaryScreenInit
 	call MaxVolume
 
@@ -4923,7 +4923,7 @@ Battle_SummaryScreen:
 TryPlayerSwitch:
 	ld a, [wCurBattleMon]
 	ld d, a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	cp d
 	jr nz, .check_trapped
 	ld hl, BattleText_MonIsAlreadyOut
@@ -4959,12 +4959,12 @@ TryPlayerSwitch:
 	call CloseWindow
 	call GetMemCGBLayout
 	call SetDefaultBGPAndOBP
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld [wCurBattleMon], a
 PlayerSwitch:
 	ld a, 1
 	ld [wPlayerIsSwitching], a
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .not_linked
 	call LoadStandardMenuHeader
@@ -4973,7 +4973,7 @@ PlayerSwitch:
 
 .not_linked
 	call ParseEnemyAction
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .linked
 
@@ -5034,7 +5034,7 @@ BattleMonEntrance:
 	call ClearBox
 
 	ld a, [wCurBattleMon]
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	call AddBattleParticipant
 	call InitBattleMon
 	call ResetPlayerStatLevels
@@ -5058,7 +5058,7 @@ PassedBattleMonEntrance:
 	lb bc, 5, 11
 	call ClearBox
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld [wCurBattleMon], a
 	call AddBattleParticipant
 	call InitBattleMon
@@ -5182,7 +5182,7 @@ MoveSelectionScreen:
 	dec a
 	ld b, PAD_DOWN | PAD_UP | PAD_A | PAD_B
 	jr z, .okay
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .okay
 	ld b, PAD_DOWN | PAD_UP | PAD_A | PAD_B | PAD_SELECT
@@ -5471,9 +5471,9 @@ MoveInfoBox:
 	ld [wCurPlayerMove], a
 
 	ld a, [wCurBattleMon]
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld a, WILDMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	callfar GetMaxPPOfMove
 
 	ld hl, wMenuCursorY
@@ -5820,7 +5820,7 @@ ParseEnemyAction:
 	ld a, [wEnemyIsSwitching]
 	and a
 	ret nz
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .not_linked
 	call EmptyBattleTextbox
@@ -6005,7 +6005,7 @@ LoadEnemyMon:
 	call ByteFill
 
 ; We don't need to be here if we're in a link battle
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jp nz, InitEnemyMon
 
@@ -6021,8 +6021,8 @@ LoadEnemyMon:
 ; Make sure everything knows what species we're working with
 	ld a, [wTempEnemyMonSpecies]
 	ld [wEnemyMonSpecies], a
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurSpecies], a
+	ldh [hCurPartySpecies], a
 
 ; Grab the BaseData for this species
 	call GetBaseData
@@ -6035,9 +6035,9 @@ LoadEnemyMon:
 	jr z, .WildItem
 
 ; If we're in a trainer battle, the item is in the party struct
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wOTPartyMon1Item
-	call GetPartyLocation ; bc = PartyMon[wCurPartyMon] - wPartyMons
+	call GetPartyLocation ; bc = PartyMon[hCurPartyMon] - wPartyMons
 	ld a, [hl]
 	jr .UpdateItem
 
@@ -6104,7 +6104,7 @@ LoadEnemyMon:
 	jr z, .WildDVs
 
 ; Trainer DV/personality block
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wOTPartyMon1DVs
 	call GetPartyLocation
 	ld de, wDVAndPersonalityBuffer
@@ -6312,7 +6312,7 @@ LoadEnemyMon:
 .load_happiness
 	ld [wEnemyMonHappiness], a
 ; Set level
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld [wEnemyMonLevel], a
 ; Fill stats
 	ld de, wEnemyMonMaxHP
@@ -6382,7 +6382,7 @@ LoadEnemyMon:
 .OpponentParty:
 ; Get HP from the party struct
 	ld hl, (wOTPartyMon1HP + 1)
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call GetPartyLocation
 	ld a, [hld]
 	ld [wEnemyMonHP + 1], a
@@ -6390,7 +6390,7 @@ LoadEnemyMon:
 	ld [wEnemyMonHP], a
 
 ; Make sure everything knows which monster the opponent is using
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld [wCurOTMon], a
 
 ; Get status from the party struct
@@ -6415,7 +6415,7 @@ LoadEnemyMon:
 	jr nz, .WildMoves
 ; Then copy moves from the party struct
 	ld hl, wOTPartyMon1Moves
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call GetPartyLocation
 	ld bc, NUM_MOVES
 	call CopyBytes
@@ -6449,7 +6449,7 @@ LoadEnemyMon:
 .TrainerPP:
 ; Copy PP from the party struct
 	ld hl, wOTPartyMon1PP
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call GetPartyLocation
 	ld de, wEnemyMonPP
 	ld bc, NUM_MOVES
@@ -6490,7 +6490,7 @@ LoadEnemyMon:
 	ld a, [wOtherTrainerType]
 	bit TRAINERTYPE_NICKNAME_F, a
 	jr z, .no_nickname
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wOTPartyMonNicknames
 	ld bc, MON_NAME_LENGTH
 	call AddNTimes
@@ -6540,14 +6540,14 @@ ApplyLegendaryDVs::
 	cp BATTLETYPE_NEVER_SHINY
 	jr z, .okay
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld hl, LegendaryMons
 .search
 	ld c, [hl]
 	ld a, c
 	and a
 	jr z, .done ; terminator
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp c
 	jr z, .okay
 	inc hl
@@ -6989,7 +6989,7 @@ _BattleRandom::
 ; To circumvent this a shared PRNG is used instead.
 
 ; But if we're in a non-link battle we're safe to use it
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jp z, Random
 
@@ -7084,7 +7084,7 @@ FinishBattleAnim:
 GiveExperiencePoints:
 ; Give experience.
 ; Don't give experience if linked or in the Battle Tower.
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret nz
 
@@ -7094,7 +7094,7 @@ GiveExperiencePoints:
 
 	call .EvenlyDivideExpAmongParticipants
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld bc, wPartyMon1Species
 
 .loop
@@ -7106,7 +7106,7 @@ GiveExperiencePoints:
 
 	push bc
 	ld hl, wBattleParticipantsNotFainted
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld c, a
 	ld b, CHECK_FLAG
 	ld d, 0
@@ -7142,7 +7142,7 @@ GiveExperiencePoints:
 	add hl, bc
 	push bc
 	ld a, [wEnemyMonSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 ; EV yield format: %hhaaddss %ttff0000
 ; h = hp, a = atk, d = def, s = spd
@@ -7279,7 +7279,7 @@ GiveExperiencePoints:
 	ld [wStringBuffer2 + 1], a
 	ldh a, [hQuotient + 2]
 	ld [wStringBuffer2], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
 	ld hl, Text_MonGainedExpPoint
@@ -7313,13 +7313,13 @@ GiveExperiencePoints:
 	ld [hl], a
 
 .no_exp_overflow
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld e, a
 	ld d, 0
 	ld hl, wPartySpecies
 	add hl, de
 	ld a, [hl]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	push bc
 	ld d, MAX_LEVEL
@@ -7351,7 +7351,7 @@ GiveExperiencePoints:
 .not_max_exp
 ; Check if the mon leveled up
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef CopyMonToTempMon
 	callfar CalcLevel
 	pop bc
@@ -7364,15 +7364,15 @@ GiveExperiencePoints:
 	jp z, .next_mon
 ; <NICKNAME> grew to level ##!
 	ld [wTempLevel], a
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	push af
 	ld a, d
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ld [hl], a
 	ld hl, MON_SPECIES
 	add hl, bc
 	ld a, [hl]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld [wTempSpecies], a ; unused?
 	call GetBaseData
 	ld hl, MON_MAXHP + 1
@@ -7418,7 +7418,7 @@ GiveExperiencePoints:
 	ld [hl], a
 	ld a, [wCurBattleMon]
 	ld d, a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	cp d
 	jr nz, .skip_active_mon_update
 	ld de, wBattleMonHP
@@ -7460,7 +7460,7 @@ GiveExperiencePoints:
 	farcall LevelUpHappinessMod
 	ld a, [wCurBattleMon]
 	ld b, a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	cp b
 	jr z, .skip_exp_bar_animation
 	ld de, SFX_HIT_END_OF_EXP_BAR
@@ -7472,16 +7472,16 @@ GiveExperiencePoints:
 
 .skip_exp_bar_animation
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef CopyMonToTempMon
 
 	predef PrintTempMonLevelUpStats
 	call SafeLoadTempTilemapToTilemap
 	xor a ; PARTYMON
-	ld [wMonType], a
-	ld a, [wCurSpecies]
+	ldh [hMonType], a
+	ldh a, [hCurSpecies]
 	ld [wTempSpecies], a ; unused?
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	push af
 	ld c, a
 	ld a, [wTempLevel]
@@ -7490,7 +7490,7 @@ GiveExperiencePoints:
 .level_loop
 	inc b
 	ld a, b
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	push bc
 	predef LearnLevelMoves
 	pop bc
@@ -7498,23 +7498,23 @@ GiveExperiencePoints:
 	cp c
 	jr nz, .level_loop
 	pop af
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ld hl, wEvolvableFlags
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld c, a
 	ld b, SET_FLAG
 	predef SmallFarFlagAction
 	pop af
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 .next_mon
 	ld a, [wPartyCount]
 	ld b, a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
 	cp b
 	jr z, .done
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld a, MON_SPECIES
 	call GetPartyParamLocation
 	ld b, h
@@ -7621,7 +7621,7 @@ ExpPointsText:
 AnimateExpBar:
 	push bc
 
-	ld hl, wCurPartyMon
+	ld hl, hCurPartyMon
 	ld a, [wCurBattleMon]
 	cp [hl]
 	jp nz, .finish
@@ -7639,7 +7639,7 @@ AnimateExpBar:
 	xor a
 	ld [wExperienceGained], a
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef CopyMonToTempMon
 	ld a, [wTempMonLevel]
 	ld b, a
@@ -7706,7 +7706,7 @@ AnimateExpBar:
 	jr z, .FinishExpBar
 	inc a
 	ld [wTempMonLevel], a
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ld [wBattleMonLevel], a
 	push de
 	call .PlayExpBarSound
@@ -7805,7 +7805,7 @@ AnimateExpBar:
 	ret
 
 SendOutMonText:
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .not_linked
 
@@ -8138,16 +8138,16 @@ DropPlayerSub:
 	and a
 	ld hl, BattleAnimCmd_MinimizeOpp
 	jr nz, GetBattleMonBackpic_DoAnim
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 	ld a, [wBattleMonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld hl, wBattleMonDVs
 	predef GetUnownLetter
 	ld de, vTiles2 tile $31
 	predef GetMonBackpic
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ret
 
 GetBattleMonBackpic_DoAnim:
@@ -8173,18 +8173,18 @@ DropEnemySub:
 	ld hl, BattleAnimCmd_MinimizeOpp
 	jr nz, GetEnemyMonFrontpic_DoAnim
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 	ld a, [wEnemyMonSpecies]
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurSpecies], a
+	ldh [hCurPartySpecies], a
 	call GetBaseData
 	ld hl, wEnemyMonDVs
 	predef GetUnownLetter
 	ld de, vTiles2
 	predef GetAnimatedFrontpic
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ret
 
 GetEnemyMonFrontpic_DoAnim:
@@ -8262,7 +8262,7 @@ LoadTrainerOrWildMonPic:
 	and a
 	jr nz, .Trainer
 	ld a, [wTempWildMonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 
 .Trainer:
 	ld [wTempEnemyMonSpecies], a
@@ -8321,7 +8321,7 @@ InitEnemyTrainer:
 	call IsBossTrainer
 	jr nc, .done
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld a, [wPartyCount]
 	ld b, a
 .partyloop
@@ -8337,7 +8337,7 @@ InitEnemyTrainer:
 	pop bc
 	dec b
 	jr z, .done
-	ld hl, wCurPartyMon
+	ld hl, hCurPartyMon
 	inc [hl]
 	jr .partyloop
 .done
@@ -8357,7 +8357,7 @@ InitEnemyWildmon:
 	call CopyBytes
 	ld hl, wEnemyMonDVs
 	predef GetUnownLetter
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp UNOWN
 	jr nz, .skip_unown
 	ld a, [wFirstUnownSeen]
@@ -8433,7 +8433,7 @@ ExitBattle:
 	jr CleanUpBattleRAM
 
 .HandleEndOfBattle:
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .not_linked
 	call ShowLinkBattleParticipantsAfterEnd

@@ -27,7 +27,7 @@ BattleTowerHallwayChooseBattleRoomScript:
 	ld a, BANK(wBTChoiceOfLvlGroup)
 	ldh [rWBK], a
 	ld a, [wBTChoiceOfLvlGroup]
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 
 	pop af
 	ldh [rWBK], a

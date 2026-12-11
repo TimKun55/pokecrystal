@@ -93,8 +93,8 @@ _GiveOddEgg:
 
 ; EXP is not regenerated at hatch, so it must match EGG_LEVEL.
 	ld a, [wOddEggSpecies]
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurSpecies], a
+	ldh [hCurPartySpecies], a
 	call GetBaseData
 	ld d, EGG_LEVEL
 	callfar CalcExpAtLevel
@@ -132,7 +132,7 @@ _GiveOddEgg:
 	call CopyBytes
 
 	ld a, EGG_TICKET
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld a, 1
 	ld [wItemQuantityChange], a
 	ld a, -1
@@ -164,11 +164,11 @@ AddOddEggToParty:
 	ld hl, wPartyCount
 	ld a, [hl]
 	inc [hl]
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 
 	; species, then the terminator
 	ld hl, wPartySpecies
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, 1
 	call AddNTimes
 	ld d, h
@@ -181,7 +181,7 @@ AddOddEggToParty:
 
 	; the mon itself
 	ld hl, wPartyMon1Species
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
 	ld d, h
@@ -192,7 +192,7 @@ AddOddEggToParty:
 
 	; OT name, then the terminator
 	ld hl, wPartyMonOTs
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, NAME_LENGTH
 	call AddNTimes
 	ld d, h
@@ -205,7 +205,7 @@ AddOddEggToParty:
 
 	; nickname, then the terminator
 	ld hl, wPartyMonNicknames
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, MON_NAME_LENGTH
 	call AddNTimes
 	ld d, h

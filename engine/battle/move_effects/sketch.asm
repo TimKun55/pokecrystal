@@ -1,7 +1,7 @@
 BattleCommand_Sketch:
 	call ClearLastMove
 ; Don't sketch during a link battle
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr z, .not_linked
 	call AnimateFailedMove

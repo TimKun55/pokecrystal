@@ -180,4 +180,15 @@ hSurfingJoypadBuffer:: db
 ; frame clock, and overwriting it stalls DelayFrame.
 hSurfingJoypadTimer:: db
 
+; The most frequently accessed single-byte variables, moved from WRAM so
+; every access can use ldh. Their whole WRAM bank is irrelevant here.
+hCurPartySpecies:: db
+hCurPartyMon:: db ; index of mon's party location (0-5)
+hScriptVar:: db
+hCurSpecies:: db
+hCurItem:: db
+hMonType:: db
+hLinkMode:: db ; a LINK_* value for the link type
+hCurPartyLevel:: db
+
 ENDSECTION

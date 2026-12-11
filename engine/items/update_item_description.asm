@@ -2,7 +2,7 @@ UpdateItemDescriptionAndBagQuantity:
 	call _MartPlaceInBagQuantity
 UpdateItemDescription:
 	ld a, [wMenuSelection]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	hlcoord 0, 12
 	lb bc, 4, SCREEN_WIDTH - 2
 	call Textbox
@@ -42,7 +42,7 @@ _MartPlaceInBagQuantity:
 .get_berry_pocket
 	ld hl, wNumBerries
 .check_bag
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	ld b, $0
 .loop

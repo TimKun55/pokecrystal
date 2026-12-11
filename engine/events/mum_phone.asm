@@ -150,7 +150,7 @@ Mum_GiveItemOrDoll:
 
 .not_doll
 	ld a, [hl]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld a, 1
 	ld [wItemQuantityChange], a
 	ld hl, wNumPCItems

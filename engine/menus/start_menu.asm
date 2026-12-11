@@ -300,7 +300,7 @@ endr
 	call .AppendMenuList
 .no_pokemon
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .no_pack
 	ld hl, wStatusFlags2
@@ -320,7 +320,7 @@ endr
 	ld a, STARTMENUITEM_STATUS
 	call .AppendMenuList
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .no_save
 	ld hl, wStatusFlags2

@@ -1,10 +1,10 @@
 LinkMonSummaryScreen:
 	ld a, [wMenuCursorY]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	call LowVolume
 	predef SummaryScreenInit
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
 	ld [wMenuCursorY], a
 	call ClearScreen

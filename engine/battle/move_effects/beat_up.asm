@@ -51,7 +51,7 @@ BattleCommand_BeatUp:
 	call StdBattleTextbox
 
 	ld a, [wEnemyMonSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseDefense]
 	ld c, a
@@ -60,7 +60,7 @@ BattleCommand_BeatUp:
 	ld a, MON_SPECIES
 	call GetBeatupMonLocation
 	ld a, [hl]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseAttack]
 	pop bc
@@ -100,7 +100,7 @@ BattleCommand_BeatUp:
 	dec a
 	jr z, .wild
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .link_or_tower
 
@@ -163,7 +163,7 @@ BattleCommand_BeatUp:
 	call StdBattleTextbox
 
 	ld a, [wBattleMonSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseDefense]
 	ld c, a
@@ -172,7 +172,7 @@ BattleCommand_BeatUp:
 	ld a, MON_SPECIES
 	call GetBeatupMonLocation
 	ld a, [hl]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseAttack]
 	pop bc

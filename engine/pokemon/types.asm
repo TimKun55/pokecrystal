@@ -1,5 +1,5 @@
 PrintMonTypes:
-; Print one or both types of [wCurSpecies]
+; Print one or both types of [hCurSpecies]
 ; on the summary screen at hl.
 
 	push hl

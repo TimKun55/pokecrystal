@@ -24,7 +24,7 @@ PokeSeer:
 	farcall SelectMonFromParty
 	jr c, .cancel
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .egg
 
@@ -128,7 +128,7 @@ ReadCaughtData:
 	ret
 
 GetCaughtName:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
 	ld bc, MON_NAME_LENGTH
 	call AddNTimes
@@ -236,7 +236,7 @@ GetCaughtLocation:
 	ret
 
 GetCaughtOT:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonOTs
 	ld bc, NAME_LENGTH
 	call AddNTimes

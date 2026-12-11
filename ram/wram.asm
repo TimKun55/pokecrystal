@@ -137,11 +137,6 @@ wPrevLandmark:: db
 wCurLandmark:: db
 wLandmarkSignTimer:: dw
 
-wLinkMode::
-; a LINK_* value for the link type
-	db
-
-wScriptVar:: db
 wScriptVarBackup:: db
 
 wPlayerNextMovement:: db
@@ -865,7 +860,6 @@ wSurfingMinigameWaveHeight::          ds SCREEN_WIDTH
 wSurfingMinigameBGMapReadBuffer::     ds 2
 wRedrawRowOrColumnSrcTiles::          ds 2 * SCREEN_HEIGHT
 wSurfingMinigameDataEnd::
-wSurfingMinigameHiScore::              dw ; little-endian BCD, kept across games
 
 ; The LCD/VBlank callbacks are copied from ROM into WRAM and then executed
 ; there, so the buffer must hold the whole trampoline (see the
@@ -1534,9 +1528,6 @@ ENDU
 wLinkTimeoutFrames:: dw
 wLinkByteTimeout:: dw
 
-wMonType:: db
-
-wCurSpecies:: db
 wCurForm:: db
 
 wNamedObjectType:: db
@@ -1913,6 +1904,10 @@ wSunShimmerLevel:: db
 ; Set by SetGiftShininess for the next pokepic or givepoke, which clears it.
 ; GeneratePersonality flags, plus SHINY_MASK if shiny. 0 = not decided.
 wGiftShininess:: db
+
+; Loaded from and saved to SRAM with the options, so it must not share
+; space with anything else.
+wSurfingMinigameHiScore:: dw ; little-endian BCD
 
 
 SECTION "WRAM 1", WRAMX
@@ -2438,15 +2433,8 @@ wListPointer:: dw
 
 wItemAttributesPointer:: dw
 
-wCurItem:: db
 wCurItemQuantity::
 wMartItemID::
-	db
-
-wCurPartySpecies:: db
-
-wCurPartyMon::
-; index of mon's party location (0-5)
 	db
 
 wWhichHPBar::
@@ -2476,8 +2464,6 @@ wCurIconMonHasItemOrMail:: db
 wPartyMenuActionText:: db
 
 wItemAttributeValue:: db
-
-wCurPartyLevel:: db
 
 wScrollingMenuListSize:: db
 

@@ -5,8 +5,8 @@ DisplayDexMonEvos:
 	callfar ClearSpriteAnims2
 	farcall Pokedex_GetSelectedMon
 	ld a, [wTempSpecies]
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	ld [wTempMonSpecies], a
 	ld hl, wCurDamage + 2 ; set by Evos_Page: nonzero means "slots only"
 	ld a, [hl]
@@ -42,9 +42,9 @@ DisplayDexMonEvos:
 	ld [wCurDamage + 2], a
 	callfar GetPreEvolution
 	callfar GetPreEvolution
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wTempSpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld [wTempMonSpecies], a
 	
 	
@@ -54,7 +54,7 @@ DisplayDexMonEvos:
 
 	ld a, [wCurDamage + 2]
 	ld b, a
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp b
 	jr nz, .dont_arrow_stage1
 	hlcoord 5, 2
@@ -94,7 +94,7 @@ ENDC
 	xor a
 	ld [wSummaryScreenFlags], a
 	
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 	ld b, 0
 	ld c, a
@@ -284,7 +284,7 @@ ENDC
 	cp 3
 	jp z, .exit_early_print_cont2
 	push bc ; count and stage
-	ld a, [wCurPartySpecies] ; stage 1 evo
+	ldh a, [hCurPartySpecies] ; stage 1 evo
 	dec a
 	ld b, 0
 	ld c, a
@@ -635,11 +635,11 @@ EVO_place_Mon_Types:
 	push af
 	push bc
 	push hl
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	push af
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld a, [wTempSpecies]
-	ld [wCurSpecies], a	
+	ldh [hCurSpecies], a	
 	call GetBaseData
 
 IF EVO_HIDE_UNSEEN == TRUE
@@ -823,7 +823,7 @@ ENDC
 
 .done
 	pop af
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	pop hl
 	pop bc
 	pop af
@@ -1031,7 +1031,7 @@ EVO_set_multi_page_ptr:
 	ld c, a
 .start
 	push bc
-	ld a, [wCurPartySpecies] ; stage 1 evo
+	ldh a, [hCurPartySpecies] ; stage 1 evo
 	dec a
 	ld b, 0
 	ld c, a

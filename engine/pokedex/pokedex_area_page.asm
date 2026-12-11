@@ -608,7 +608,7 @@ Pokedex_Parse_grass:
 	inc hl                 ; slot's max level
 	inc hl                 ; next slot's rate
 	inc hl                 ; next slot's species
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	cp d                   ; mon species
 	jr z, .match
 	pop af                 ; drop this slot's rate
@@ -819,7 +819,7 @@ Pokedex_Parse_surf:
 	inc hl                 ; slot's max level
 	inc hl                 ; next slot's rate
 	inc hl                 ; next slot's species
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	cp d                   ; mon species
 	jr z, .match
 	pop af                 ; drop this slot's rate
@@ -951,7 +951,7 @@ Pokedex_LookCheck_grass:
 	inc hl ; next slot's rate
 	inc hl ; next slot's species
 	ld d, a ; a is mon species
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	pop bc
 	cp d
 	jr z, .found
@@ -1025,7 +1025,7 @@ Pokedex_LookCheck_surf:
 	inc hl ; next slot's rate
 	inc hl ; next slot's species
 	ld d, a ; a is mon species
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	pop bc
 	cp d
 	jr z, .found
@@ -1067,7 +1067,7 @@ Dex_Check_bugcontest:
 	ld a, BANK(ContestMons)
 	call GetFarByte ;; will be -1 at the end, otherwise it's the % chance to encounter
 	ld c, a ; pokemon species of entry in ContestMons
-	ld a, [wCurSpecies] ; current pokedex entry species
+	ldh a, [hCurSpecies] ; current pokedex entry species
 	cp c
 	jr z, .found
 	; species didnt match, inc hl by 3, need to check for -1
@@ -1122,7 +1122,7 @@ Pokedex_DetailedArea_bugcontest:
 	ld a, BANK(ContestMons)
 	call GetFarByte ;; will be -1 at the end, otherwise it's the % chance to encounter
 	ld c, a ; pokemon species of entry in ContestMons
-	ld a, [wCurSpecies] ; current pokedex entry species
+	ldh a, [hCurSpecies] ; current pokedex entry species
 	cp c
 	jr z, .found
 	; species didnt match, inc hl by 3, need to check for -1
@@ -1202,7 +1202,7 @@ BugContest_Print:
 ; ENDM
 
 Dex_Check_roaming:
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld hl, wRoamMon1Species
 	cp [hl]
 	jr z, .found
@@ -1212,7 +1212,7 @@ Dex_Check_roaming:
 	ld a, NUM_ROAMMONS
 	cp 3
 	jr nz, .no_third_roamer
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld hl, wRoamMon3Species
 	cp [hl]
 	jr z, .found
@@ -1239,12 +1239,12 @@ Pokedex_DetailedArea_roaming:
 	call Print_Category_text
 
 	ld bc, 0 ; print line counter for 'DexEntry_adjusthlcoord' in 'c'
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld hl, wRoamMon1Species
 	cp [hl]
 	call z, Dex_Print_Roamer_Info
 	
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld hl, wRoamMon2Species
 	cp [hl]
 	call z, Dex_Print_Roamer_Info
@@ -1254,7 +1254,7 @@ Pokedex_DetailedArea_roaming:
 	cp 3
 	jr nz, .donedone
 
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld hl, wRoamMon3Species
 	cp [hl]
 	call z, Dex_Print_Roamer_Info
@@ -1382,7 +1382,7 @@ Dex_Check_casino:
 	jr z, .check_kanto_casino
 	; we arent at the end yet, so this byte is the species
 	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ld a, [wCurSpecies] ; current pokedex entry species
+	ldh a, [hCurSpecies] ; current pokedex entry species
 	cp c
 	jr z, .found
 	; species didnt match, inc hl by 3, need to check for -1
@@ -1428,7 +1428,7 @@ Pokedex_DetailedArea_casino:
 	jr z, .kanto_loop_setup
 	; we arent at the end yet, so this byte is the species
 	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ld a, [wCurSpecies] ; current pokedex entry species
+	ldh a, [hCurSpecies] ; current pokedex entry species
 	ld de, CasinoMons ; johto casino map_id
 	cp c
 	call z, Print_casinomon
@@ -1448,7 +1448,7 @@ Pokedex_DetailedArea_casino:
 	jr z, .kanto_done
 	; we arent at the end yet, so this byte is the species
 	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ld a, [wCurSpecies] ; current pokedex entry species
+	ldh a, [hCurSpecies] ; current pokedex entry species
 	pop de ; kanto casino map_id ptr
 	push de ; kanto casino map_id ptr
 	cp c
@@ -1560,7 +1560,7 @@ Dex_Check_npctrades:
 	call GetFarByte
 	
 	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ld a, [wCurSpecies] ; current pokedex entry species
+	ldh a, [hCurSpecies] ; current pokedex entry species
 	cp c
 	jr z, .found
 	
@@ -1610,7 +1610,7 @@ Pokedex_DetailedArea_npctrades:
 	call GetFarByte
 	
 	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ld a, [wCurSpecies] ; current pokedex entry species
+	ldh a, [hCurSpecies] ; current pokedex entry species
 	cp c
 	jr z, .found
 .return
@@ -1693,13 +1693,13 @@ Dex_Print_TradeMon_Info:
 	push af ; real current mon species
 	ld a, BANK(NPCTrades)
 	call GetFarByte
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld [wTempSpecies], a
 	call GetPokemonName
 	hlcoord 8, 14
 	call PlaceString
 	pop af ; real species
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld [wTempSpecies], a
 ; if gender req, put at hlcoord 7, 15
 	pop hl ; pointing to base of NPCTrades entry, NPCTRADE_DIALOG
@@ -1744,7 +1744,7 @@ Dex_Print_TradeMon_Info:
 	hlcoord 8, 13
 	call PlaceString
 	pop af ; real species
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld [wTempSpecies], a
 
 ; traded mon nickname
@@ -1788,7 +1788,7 @@ Dex_Check_eventmons:
 	jr z, .notfound
 	; we arent at the end yet, so this byte is the species
 	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ld a, [wCurSpecies] ; current pokedex entry species
+	ldh a, [hCurSpecies] ; current pokedex entry species
 	cp c
 	jr z, .found
 	; species didnt match, inc hl by 7, need to check for -1
@@ -1814,7 +1814,7 @@ Pokedex_DetailedArea_eventmons:
 	jr z, .donedone
 
 	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ld a, [wCurSpecies] ; current pokedex entry species
+	ldh a, [hCurSpecies] ; current pokedex entry species
 	cp c
 	jr z, .found
 .notfound	

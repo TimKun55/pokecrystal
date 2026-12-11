@@ -9,7 +9,7 @@ ReadTrainerParty:
 	bit 0, a
 	ret nz
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret nz
 
@@ -74,15 +74,15 @@ ReadTrainerPartyPieces:
 	ret z
 
 ; level
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 ; species
 	call GetNextTrainerDataByte
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 
 ; add to party
 	ld a, OTPARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	push hl
 	predef TryAddMonToParty
 	pop hl
@@ -320,7 +320,7 @@ ComputeTrainerReward:
 	ld [hli], a ; hMultiplicand + 1
 	ld a, [wEnemyTrainerBaseReward]
 	ld [hli], a ; hMultiplicand + 2
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld [hl], a ; hMultiplier
 	call Multiply
 	ld hl, wBattleReward
@@ -391,13 +391,13 @@ INCLUDE "data/trainers/party_pointers.asm"
 
 SetTrainerBattleLevel:
 	ld a, 255
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 	ld a, [wInBattleTowerBattle]
 	bit 0, a
 	ret nz
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret nz
 
@@ -431,5 +431,5 @@ SetTrainerBattleLevel:
 
 	inc hl
 	ld a, [hl]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ret

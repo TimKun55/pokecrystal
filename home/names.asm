@@ -10,7 +10,7 @@ NamesPointers::
 	dbw 4, MoveDescriptions ; MOVE_DESC_NAME_BROKEN (wrong bank)
 
 GetName::
-; Return name wCurSpecies from name list wNamedObjectType in wStringBuffer1.
+; Return name hCurSpecies from name list wNamedObjectType in wStringBuffer1.
 
 	ldh a, [hROMBank]
 	push af
@@ -22,7 +22,7 @@ GetName::
 	cp MON_NAME
 	jr nz, .NotPokeName
 
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	jr .done
@@ -42,7 +42,7 @@ GetName::
 	ld h, [hl]
 	ld l, a
 
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	dec a
 	call GetNthString
 
@@ -179,7 +179,7 @@ GetItemName::
 	cp TM01
 	jr nc, .TM
 
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld a, ITEM_NAME
 	ld [wNamedObjectType], a
 	call GetName
@@ -280,7 +280,7 @@ GetMoveName::
 	ld [wNamedObjectType], a
 
 	ld a, [wNamedObjectIndex] ; move id
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 
 	call GetName
 	ld de, wStringBuffer1

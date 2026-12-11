@@ -46,7 +46,7 @@ TryTalkToFollower::
 	bit PAR, b
 	jr nz, .run
 	ld a, [wFollowerSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	call .location
 	; FollowerTalkScript jumps to the interaction after the greeting.
@@ -136,7 +136,7 @@ FollowerGreeting:
 	ld c, l
 	predef GetUnownLetter ; preserves bc
 	ld a, [wFollowerSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	farcall Pokepic
 	ld a, [wFollowerSpecies]
 	call PlayMonCry

@@ -11,7 +11,7 @@ String_STATS_text:
 	db " Stats     @" ; @ 8, 7
 DisplayDexMonStats::
 	ld a, [wTempSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 
 	ld a, DEXENTRY_BASESTATS
 	call HandlePageNumReset
@@ -181,7 +181,7 @@ Pokedex_BST:
 
 Pokedex_Get_Items:
 ; TODO: Add code to differentiate same items in both entries, special cases
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	push af
 
 	hlcoord 2, 13
@@ -217,7 +217,7 @@ Pokedex_Get_Items:
 	hlcoord 7, 15
 	call PlaceString
 	pop af
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld [wTempSpecies], a	
 	ret
 .ThreeDashes:

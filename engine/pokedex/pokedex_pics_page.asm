@@ -1,9 +1,9 @@
 Pokedex_PlaceAnimatedFrontpic:
-	ld a, [wCurSpecies]
-	ld [wCurPartySpecies], a
+	ldh a, [hCurSpecies]
+	ldh [hCurPartySpecies], a
 	ld [wTempSpecies], a
 	ld [wTempMonSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	farcall Pokedex_GetSelectedMon
 	call GetBaseData
 	farcall Pokedex_SetUnownLetter
@@ -16,7 +16,7 @@ Pokedex_PlaceAnimatedFrontpic:
 	ld hl, wSummaryScreenFlags
 	set 5, [hl]
 	ld a, [wTempSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	hlcoord 2, 2
 	
 ;;; Taken from _PrepMonFrontPic
@@ -33,7 +33,7 @@ Pokedex_PlaceAnimatedFrontpic:
 
 .get_animation
 	ld a, [wTempSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 
 	farcall Pokedex_LoadTextboxSpaceGFX
 	ld de, vTiles2 tile $00
@@ -67,8 +67,8 @@ Pokedex_StepFrontpicAnim:
 Pokedex_PlaceBackPic:
 	ld a, $1
 	ldh [rVBK], a
-	ld a, [wCurSpecies]
-	ld [wCurPartySpecies], a
+	ldh a, [hCurSpecies]
+	ldh [hCurPartySpecies], a
 	ld [wTempSpecies], a
 	ld [wTempMonSpecies], a
 	call GetBaseData

@@ -23,17 +23,17 @@ MoveTutor:
 	call CheckCanLearnMoveTutorMove
 	jr nc, .loop
 	xor a ; FALSE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	jr .quit
 
 .cancel
 	ld a, -1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 .quit
 	jmp CloseSubmenu
 
 .GetMoveTutorMove:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ret
 
 CheckCanLearnMoveTutorMove:
@@ -43,7 +43,7 @@ CheckCanLearnMoveTutorMove:
 	predef CanLearnTMHMMove
 
 	push bc
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
 	pop bc

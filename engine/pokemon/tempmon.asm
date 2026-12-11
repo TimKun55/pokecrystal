@@ -2,14 +2,14 @@ CopyMonToTempMon:
 ; gets the BaseData of a mon
 ; and copies the party_struct to wTempMon
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld e, a
 	call GetMonSpecies
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	call GetBaseData
 
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	ld hl, wPartyMon1Species
 	ld bc, PARTYMON_STRUCT_LENGTH
 	and a
@@ -24,7 +24,7 @@ CopyMonToTempMon:
 	jp @
 
 .copywholestruct
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	ld de, wTempMon
 	ld bc, PARTYMON_STRUCT_LENGTH
@@ -43,7 +43,7 @@ _TempMonStatsCalculation:
 	ld hl, MON_LEVEL
 	add hl, bc
 	ld a, [hl]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ld hl, MON_MAXHP
 	add hl, bc
 	ld d, h
@@ -58,7 +58,7 @@ _TempMonStatsCalculation:
 	add hl, bc
 	ld d, h
 	ld e, l
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr nz, .not_egg
 	xor a
@@ -84,10 +84,10 @@ _TempMonStatsCalculation:
 	ret
 
 GetMonSpecies:
-; [wMonType] has the type of the mon
-; e = Nr. of mon (i.e. [wCurPartyMon])
+; [hMonType] has the type of the mon
+; e = Nr. of mon (i.e. [hCurPartyMon])
 
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and a ; PARTYMON
 	jr z, .partymon
 	cp OTPARTYMON
@@ -121,5 +121,5 @@ GetMonSpecies:
 	ld a, [hl]
 
 .done2
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ret

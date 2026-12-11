@@ -791,7 +791,7 @@ PuzzlePieceBorderData:
 INCBIN "gfx/unown_puzzle/tile_borders.2bpp"
 
 LoadUnownPuzzlePiecesGFX:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	maskbits NUM_UNOWN_PUZZLES
 	ld e, a
 	ld d, 0

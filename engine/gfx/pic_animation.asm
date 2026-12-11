@@ -259,7 +259,7 @@ PokeAnim_DeinitFrames:
 	ret
 
 AnimateMon_CheckIfPokemon:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .fail
 	call IsAPokemon
@@ -302,9 +302,7 @@ PokeAnim_InitPicAttributes:
 	ld a, d
 	ld [wPokeAnimGraphicStartTile], a
 
-	ld a, BANK(wCurPartySpecies)
-	ld hl, wCurPartySpecies
-	call GetFarWRAMByte
+	ldh a, [hCurPartySpecies]
 	ld [wPokeAnimSpecies], a
 
 	ld a, BANK(wUnownLetter)
@@ -932,10 +930,10 @@ GetMonAnimPointer:
 PokeAnim_GetFrontpicDims:
 	ldh a, [rWBK]
 	push af
-	ld a, BANK(wCurPartySpecies)
+	ld a, BANK(wBasePicSize)
 	ldh [rWBK], a
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wBasePicSize]
 	and $f
@@ -1063,5 +1061,5 @@ HOF_AnimateFrontpic:
 	xor a
 	ld [wBoxAlignment], a
 	inc a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ret

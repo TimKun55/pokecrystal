@@ -12,7 +12,7 @@ SendMailToPC:
 	call AddNTimes
 	ld d, h
 	ld e, l
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, MAIL_STRUCT_LENGTH
 	ld hl, sPartyMail
 	call AddNTimes
@@ -89,7 +89,7 @@ MoveMailFromPCToParty:
 	ld hl, sMailboxes
 	call AddNTimes
 	push hl
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld bc, MAIL_STRUCT_LENGTH
 	ld hl, sPartyMail
 	call AddNTimes
@@ -103,7 +103,7 @@ MoveMailFromPCToParty:
 	ld de, MAIL_STRUCT_LENGTH - 1 ; message type
 	add hl, de
 	ld d, [hl]
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Item
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -126,7 +126,7 @@ CheckPokeMail::
 	ld a, POKEMAIL_REFUSED
 	jp c, .pop_return
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Item
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -137,7 +137,7 @@ CheckPokeMail::
 
 	ld a, BANK(sPartyMail)
 	call OpenSRAM
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, sPartyMail
 	ld bc, MAIL_STRUCT_LENGTH
 	call AddNTimes
@@ -202,7 +202,7 @@ CheckPokeMail::
 	pop bc
 
 .return
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 GivePokeMail::
@@ -250,7 +250,7 @@ GivePokeMail::
 	ld a, [hl]
 	ld [de], a
 	inc de
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [de], a
 	inc de
 	pop bc
@@ -497,7 +497,7 @@ MailboxPC:
 	ld bc, MAIL_STRUCT_LENGTH
 	call AddNTimes
 	ld a, [hl]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	jp CloseSRAM
 
 .AttachMail:
@@ -516,7 +516,7 @@ MailboxPC:
 	call DelayFrame
 	farcall PartyMenuSelect
 	jr c, .exit2
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .egg
 	ld a, MON_ITEM

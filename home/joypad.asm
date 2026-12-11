@@ -356,7 +356,7 @@ PromptButton::
 ; Show a blinking cursor in the lower right-hand
 ; corner of a textbox and wait until A or B is
 ; pressed, afterwards, play a sound.
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .link
 	call .wait_input

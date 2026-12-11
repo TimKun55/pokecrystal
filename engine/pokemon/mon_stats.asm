@@ -10,7 +10,7 @@ DrawHP:
 	push hl
 	push bc
 	; box mons have full HP
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BOXMON
 	jr z, .at_least_1_hp
 
@@ -35,7 +35,7 @@ DrawHP:
 	ld d, a
 	ld a, [wTempMonMaxHP + 1]
 	ld e, a
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BOXMON
 	jr nz, .not_boxmon
 
@@ -63,7 +63,7 @@ DrawHP:
 	bccoord 1, 1, 0
 	add hl, bc
 	ld de, wTempMonHP
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp BOXMON
 	jr nz, .not_boxmon_2
 	ld de, wTempMonMaxHP
@@ -339,8 +339,8 @@ GetGenderRatio::
 	ret
 
 GetGender:
-; Return the gender of a given monster (wCurPartyMon/wCurOTMon/wCurWildMon).
-; When calling this function, a should be set to an appropriate wMonType value.
+; Return the gender of a given monster (hCurPartyMon/wCurOTMon/wCurWildMon).
+; When calling this function, a should be set to an appropriate hMonType value.
 
 ; return values:
 ; a = 1: f = nc|nz; male
@@ -355,7 +355,7 @@ GetGender:
 ; 0: PartyMon
 	ld hl, wPartyMon1Personality
 	ld bc, PARTYMON_STRUCT_LENGTH
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and a
 	jr z, .PartyMon
 
@@ -389,7 +389,7 @@ GetGender:
 	jp @
 
 .PartyMon:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 
 .Personality:
@@ -403,7 +403,7 @@ GetGender:
 ; GetGenderRatio leaves the ratio in a as well as c, so the personality bit
 ; can be restored from the stack before the fixed-gender checks below.
 	push bc
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld c, a
 	call GetGenderRatio
 	pop bc
@@ -530,13 +530,13 @@ Unused_PlaceEnemyHPLevel:
 	push hl
 	push hl
 	ld hl, wPartyMonNicknames
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call GetNickname
 	pop hl
 	call PlaceString
 	call CopyMonToTempMon
 	pop hl
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .egg
 	push hl
@@ -566,7 +566,7 @@ ListMoves:
 	push de
 	push hl
 	push hl
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld a, MOVE_NAME
 	ld [wNamedObjectType], a
 	call GetName

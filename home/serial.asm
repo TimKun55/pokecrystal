@@ -336,7 +336,7 @@ endc
 LinkTransfer::
 	push bc
 	ld b, SERIAL_TRADECENTER
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	cp LINK_TRADECENTER
 	jr z, .got_high_nybble
 	ld b, SERIAL_TRADECENTER

@@ -326,7 +326,7 @@ FindEnemyMonsImmuneToLastCounterMove:
 	jr z, .next
 
 	ld a, [hl]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 
 	; the player's last move is damaging...
@@ -514,7 +514,7 @@ FindEnemyMonsThatResistPlayer:
 	jr z, .done
 
 	push hl
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wLastPlayerCounterMove]
 	and a

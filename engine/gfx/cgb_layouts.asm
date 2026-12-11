@@ -311,7 +311,7 @@ _CGB_SummaryScreenHPPals:
 	ld bc, HPBarPals
 	add hl, bc
 	call LoadPalette_White_Col1_Col2_Black ; hp palette, palette 0
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld bc, wTempMonDVs
 	call GetPlayerOrMonPalettePointer
 	call LoadPalette_White_Col1_Col2_Black ; mon palette, palette 1
@@ -535,7 +535,7 @@ _CGB_Pokedex:
 	call CheckPokedexColor
 	call GetPredefPal
 	call LoadHLPaletteIntoDE ; dex interface palette
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp $ff
 	jr nz, .is_pokemon
 	ld hl, PokedexQuestionMarkPalette
@@ -567,7 +567,7 @@ _CGB_Pokedex:
 							; but pokedex has black background
 ; mon type 1	
 	ld a, [wTempSpecies]
-	ld [wCurSpecies], a	
+	ldh [hCurSpecies], a	
 	call GetBaseData
 	ld a, [wBaseType1]
 	
@@ -761,7 +761,7 @@ _CGB_Pokedex_PicsPage:
 	call GetPredefPal
 	call LoadHLPaletteIntoDE ; dex interface palette
 ; pokemon pals
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	call GetMonPalettePointer
 	ld a, [wPokedexShinyToggle]
 	bit 0, a
@@ -961,7 +961,7 @@ _CGB_PokedexUnownMode:
 	call CheckPokedexColor
 	call GetPredefPal
 	call LoadHLPaletteIntoDE
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	call GetMonPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 	call WipeAttrmap
@@ -1180,7 +1180,7 @@ _CGB_Evolution:
 .pokemon
 	ld hl, wPartyMon1DVs
 	ld bc, PARTYMON_STRUCT_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	ld c, l
 	ld b, h
@@ -1539,7 +1539,7 @@ _CGB_MoveList:
 	call WipeAttrmap
 
 ; Category and Type Icon Pals
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld c, a
 	call GetMoveTypeCategory ; b = category, c = type
 	push bc
@@ -1689,7 +1689,7 @@ INCLUDE "gfx/splash/ditto.pal"
 
 _CGB_PlayerOrMonFrontpicPals:
 	ld de, wBGPals1
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld bc, wTempMonDVs
 	call GetPlayerOrMonPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
@@ -1700,7 +1700,7 @@ _CGB_PlayerOrMonFrontpicPals:
 
 _CGB_IntroPals:
 	ld de, wBGPals1
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld bc, wTempMonDVs
 	call GetFrontpicPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
@@ -1853,7 +1853,7 @@ INCLUDE "gfx/pc/pc_item_ui.pal"
 
 _CGB_TrainerOrMonFrontpicPals:
 	ld de, wBGPals1
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld bc, wTempMonDVs
 	call GetFrontpicPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
@@ -1862,7 +1862,7 @@ _CGB_TrainerOrMonFrontpicPals:
 	jmp ApplyPals
 
 LoadItemIconPalette:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 LoadItemIconPaletteFromA:
 	cp NUM_ITEMS + 1
 	jr c, .ok
@@ -1959,7 +1959,7 @@ _CGB_EggSummaryScreen:
 	ld bc, HPBarPals
 	add hl, bc
 	call LoadPalette_White_Col1_Col2_Black ; hp palette, palette 0
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld bc, wTempMonDVs
 	call GetPlayerOrMonPalettePointer
 	call LoadPalette_White_Col1_Col2_Black ; mon palette, palette 1

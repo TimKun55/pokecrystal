@@ -21,8 +21,8 @@ UpdatePartyStats::
 	push bc
 	push hl
 
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurSpecies], a
+	ldh [hCurPartySpecies], a
 	call GetBaseData ; doesn't clobber BC.
 
 	ld a, c
@@ -30,7 +30,7 @@ UpdatePartyStats::
 	ld hl, wPartyMon1Level
 	call AddNTimes
 	ld a, [hl]
-	ld [wCurPartyLevel], a	
+	ldh [hCurPartyLevel], a	
 
 	ld de, MON_MAXHP - MON_LEVEL
 	add hl, de
@@ -95,7 +95,7 @@ TryAddMonToParty:
 ; Check if to copy wild mon or generate a new one
 	; Whose is it?
 	ld de, wPartyCount
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and $f
 	jr z, .getpartylocation ; PARTYMON
 	ld de, wOTPartyCount
@@ -118,7 +118,7 @@ TryAddMonToParty:
 .loadspecies
 	; Load the species of the Pokemon into the party list.
 	; The terminator is usually here, but it'll be back.
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [de], a
 	; Load the terminator into the next slot.
 	inc de
@@ -126,7 +126,7 @@ TryAddMonToParty:
 	ld [de], a
 	; Now let's load the OT name.
 	ld hl, wPartyMonOTs
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and $f
 	jr z, .loadOTname
 	ld hl, wOTPartyMonOTs
@@ -141,10 +141,10 @@ TryAddMonToParty:
 	ld bc, NAME_LENGTH
 	call CopyBytes
 	; Only initialize the nickname for party mon
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and a
 	jr nz, .skipnickname
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, wPartyMonNicknames
@@ -159,7 +159,7 @@ TryAddMonToParty:
 
 .skipnickname
 	ld hl, wPartyMon1Species
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and $f
 	jr z, .initializeStats
 	ld hl, wOTPartyMon1Species
@@ -171,8 +171,8 @@ TryAddMonToParty:
 	call AddNTimes
 GeneratePartyMonStats:
 ; wBattleMode specifies whether it's a wild mon or not.
-; wMonType specifies whether it's an opposing mon or not.
-; wCurPartySpecies/wCurPartyLevel specify the species and level.
+; hMonType specifies whether it's an opposing mon or not.
+; hCurPartySpecies/hCurPartyLevel specify the species and level.
 ; hl points to the wPartyMon struct to fill.
 
 	ld e, l
@@ -180,8 +180,8 @@ GeneratePartyMonStats:
 	push hl
 
 	; Initialize the species
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseDexNo]
 	ld [de], a
@@ -204,7 +204,7 @@ GeneratePartyMonStats:
 	ld a, [wBattleMode]
 	and a
 	jr z, .randomlygeneratemoves
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and a
 	jr nz, .randomlygeneratemoves
 	ld de, wEnemyMonMoves
@@ -242,7 +242,7 @@ endr
 
 	; Initialize Exp.
 	push de
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld d, a
 	callfar CalcExpAtLevel
 	pop de
@@ -267,7 +267,7 @@ endr
 
 	pop hl
 	push hl
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and $f
 	jr z, .registerpokedex
 
@@ -278,7 +278,7 @@ endr
 	jr .generate_personality
 
 .registerpokedex
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wTempSpecies], a
 	dec a
 	push de
@@ -313,7 +313,7 @@ endr
 	push de
 	push hl
 	ld e, a
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld b, a
 	ld a, [wCurForm]
 	ld c, a
@@ -368,7 +368,7 @@ endr
 	inc de
 
 	; Initialize level.
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld [de], a
 	inc de
 
@@ -441,7 +441,7 @@ endr
 	inc de
 
 	; Initialize level.
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld [de], a
 	inc de
 
@@ -480,10 +480,10 @@ endr
 	call CalcMonStats
 
 .registerunowndex
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and $f
 	jr nz, .done
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp UNOWN
 	jr nz, .done
 	ld hl, wPartyMon1DVs
@@ -540,7 +540,7 @@ AddTempmonToParty:
 	ld c, a
 	ld b, 0
 	add hl, bc
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [hli], a
 	ld [hl], $ff
 
@@ -561,7 +561,7 @@ AddTempmonToParty:
 	ld d, h
 	ld e, l
 	ld hl, wOTPartyMonOTs
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call SkipNames
 	ld bc, NAME_LENGTH
 	call CopyBytes
@@ -573,12 +573,12 @@ AddTempmonToParty:
 	ld d, h
 	ld e, l
 	ld hl, wOTPartyMonNicknames
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call SkipNames
 	ld bc, MON_NAME_LENGTH
 	call CopyBytes
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	cp EGG
 	jr z, .egg
@@ -592,7 +592,7 @@ AddTempmonToParty:
 	ld [hl], BASE_HAPPINESS
 .egg
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp UNOWN
 	jr nz, .done
 	ld hl, wPartyMon1DVs
@@ -614,7 +614,7 @@ AddTempmonToParty:
 
 RetrieveMonFromDayCareMan:
 	ld a, [wBreedMon1Species]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld de, SFX_TRANSACTION
 	call PlaySFX
 	call WaitSFX
@@ -622,14 +622,14 @@ RetrieveMonFromDayCareMan:
 	ld a, b
 	ld [wPrevPartyLevel], a
 	ld a, e
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	xor a
 	ld [wPokemonWithdrawDepositParameter], a
 	jp RetrieveBreedmon
 
 RetrieveMonFromDayCareLady:
 	ld a, [wBreedMon2Species]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld de, SFX_TRANSACTION
 	call PlaySFX
 	call WaitSFX
@@ -637,7 +637,7 @@ RetrieveMonFromDayCareLady:
 	ld a, b
 	ld [wPrevPartyLevel], a
 	ld a, e
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ld a, PC_DEPOSIT
 	ld [wPokemonWithdrawDepositParameter], a
 	jp RetrieveBreedmon ; pointless
@@ -666,7 +666,7 @@ RetrieveBreedmon:
 
 .okay
 	ld [hli], a
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld a, $ff
 	ld [hl], a
 	ld hl, wPartyMonNicknames
@@ -698,7 +698,7 @@ RetrieveBreedmon:
 	ld c, e
 	ld hl, MON_LEVEL
 	add hl, bc
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld [hl], a
 	ld hl, MON_MAXHP
 	add hl, bc
@@ -721,7 +721,7 @@ RetrieveBreedmon:
 	predef FillMoves
 	ld a, [wPartyCount]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	farcall HealPartyMon
 	ld d, MAX_LEVEL
 	callfar CalcExpAtLevel
@@ -776,15 +776,15 @@ DepositMonWithDayCareLady:
 	jp RemoveMonFromParty
 
 DepositBreedmon:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call SkipNames
 	call CopyBytes
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonOTs
 	call SkipNames
 	call CopyBytes
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Species
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -802,8 +802,8 @@ SendMonIntoBox:
 
 .not_full
 	push bc
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 
 	call GetBaseData
 
@@ -812,7 +812,7 @@ SendMonIntoBox:
 	ld bc, NAME_LENGTH
 	call CopyBytes
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 
@@ -834,7 +834,7 @@ SendMonIntoBox:
 	ld [de], a
 	inc de
 	push de
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld d, a
 	callfar CalcExpAtLevel
 	pop de
@@ -878,12 +878,12 @@ SendMonIntoBox:
 	inc de
 	ld [de], a
 	inc de
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld [de], a
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 	call SetSeenAndCaughtMon
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp UNOWN
 	jr nz, .not_unown
 	ld hl, wBufferMonDVs
@@ -891,7 +891,7 @@ SendMonIntoBox:
 	callfar UpdateUnownDex
 
 .not_unown
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wBufferMonAltSpecies], a
 
 	pop bc
@@ -904,11 +904,11 @@ SendMonIntoBox:
 	ret
 
 GiveEgg::
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 	callfar GetPreEvolution
 	callfar GetPreEvolution
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 
 ; TryAddMonToParty sets Seen and Caught flags
@@ -930,7 +930,7 @@ GiveEgg::
 	ld a, c
 	and a
 	jr nz, .skip_caught_flag
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 	ld c, a
 	ld d, $0
@@ -946,7 +946,7 @@ GiveEgg::
 	ld a, c
 	and a
 	jr nz, .skip_seen_flag
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 	ld c, a
 	ld d, $0
@@ -956,13 +956,13 @@ GiveEgg::
 
 .skip_seen_flag
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, [wPartyCount]
 	dec a
 	ld bc, PARTYMON_STRUCT_LENGTH
 	ld hl, wPartyMon1Species
 	call AddNTimes
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [hl], a
 	ld hl, wPartyCount
 	ld a, [hl]
@@ -1006,7 +1006,7 @@ String_Egg:
 
 RemoveMonFromParty:
 	; Clear the follower if it leaves, or shift it down with the party.
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
 	ld hl, wSelectedFollower
 	cp [hl]
@@ -1022,7 +1022,7 @@ RemoveMonFromParty:
 	ld a, [hl]
 	dec a
 	ld [hli], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld c, a
 	ld b, 0
 	add hl, bc
@@ -1040,9 +1040,9 @@ RemoveMonFromParty:
 
 	; If this is the last mon in our party,
 	; shift all the other mons up to close the gap.
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call SkipNames
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	cp d
 	jr nz, .delete_inside
 	ld [hl], -1
@@ -1059,7 +1059,7 @@ RemoveMonFromParty:
 	; Shift the struct
 	ld hl, wPartyMons
 	ld bc, PARTYMON_STRUCT_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	ld d, h
 	ld e, l
@@ -1070,7 +1070,7 @@ RemoveMonFromParty:
 	; Shift the nicknames
 	ld hl, wPartyMonNicknames
 	ld bc, MON_NAME_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	ld d, h
 	ld e, l
@@ -1080,7 +1080,7 @@ RemoveMonFromParty:
 	call CopyDataUntil
 	; Mail time!
 .finish
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret nz
 	; Shift mail
@@ -1088,7 +1088,7 @@ RemoveMonFromParty:
 	call OpenSRAM
 	; If this is the last mon in our party, no need to shift mail.
 	ld hl, wPartyCount
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	cp [hl]
 	jr z, .clear_freed_slot
 	; Shift our mail messages up.
@@ -1098,7 +1098,7 @@ RemoveMonFromParty:
 	push hl
 	add hl, bc
 	pop de
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld b, a
 .loop2
 	push bc
@@ -1132,11 +1132,11 @@ ComputeNPCTrademonStats:
 	ld a, MON_LEVEL
 	call GetPartyParamLocation
 	ld a, [hl]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ld a, MON_SPECIES
 	call GetPartyParamLocation
 	ld a, [hl]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, MON_MAXHP
 	call GetPartyParamLocation
@@ -1289,7 +1289,7 @@ CalcMonStatC:
 	ldh [hMultiplicand + 1], a
 	xor a
 	ldh [hMultiplicand + 0], a
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ldh [hMultiplier], a
 	call Multiply
 	ldh a, [hProduct + 1]
@@ -1307,7 +1307,7 @@ CalcMonStatC:
 	cp STAT_HP
 	ld a, STAT_MIN_NORMAL
 	jr nz, .not_hp
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld b, a
 	ldh a, [hQuotient + 3]
 	add b
@@ -1489,13 +1489,13 @@ GivePoke::
 	push de
 	push bc
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	call TryAddMonToParty
 	jr nc, .failed
 	ld hl, wPartyMonNicknames
 	ld a, [wPartyCount]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	call SkipNames
 	ld d, h
 	ld e, l
@@ -1505,27 +1505,27 @@ GivePoke::
 	push bc
 	push de
 	push af
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	and a
 	jr z, .done
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Item
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [hl], a
 	jr .done
 
 .failed
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wTempEnemyMonSpecies], a
 	callfar LoadEnemyMon
 	call SendMonIntoBox
 	jp nc, .FailedToGiveMon
 	ld a, BOXMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld de, wMonOrItemNameBuffer
 	pop bc
 	ld a, b
@@ -1533,15 +1533,15 @@ GivePoke::
 	push bc
 	push de
 	push af
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	and a
 	jr z, .done
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [wBufferMonItem], a
 	newfarcall UpdateStorageBoxMonFromTemp
 
 .done
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	ld [wTempEnemyMonSpecies], a
 	call GetPokemonName
@@ -1575,7 +1575,7 @@ GivePoke::
 	jr nz, .send_to_box
 
 	push hl
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonOTs
 	call SkipNames
 	ld d, h
@@ -1593,7 +1593,7 @@ GivePoke::
 	call GetFarByte
 	ld b, a
 	push bc
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1ID
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes

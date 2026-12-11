@@ -28,7 +28,7 @@ BattleCommand_Teleport:
 	dec a
 	jr nz, .failed
 	; b = player level
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld b, a
 	; If player level >= enemy level, Teleport will succeed
 	ld a, [wBattleMonLevel]
@@ -63,7 +63,7 @@ BattleCommand_Teleport:
 	ld a, [wBattleMonLevel]
 	ld b, a
 	; If enemy level >= player level, Teleport will succeed
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	cp b
 	jr nc, .run_away
 	; c = enemy level + player level + 1

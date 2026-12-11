@@ -253,7 +253,7 @@ CheckVermilionGymTrashCan:
 	jr z, .done
 	dec a ; FALSE
 .done
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	pop af
 	ldh [rSVBK], a
 	ret

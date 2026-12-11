@@ -3,13 +3,13 @@ CheckBreedmonCompatibility:
 	ld c, $0
 	jp nc, .done
 	ld a, [wBreedMon1Species]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, [wBreedMon1Personality]
 	ld [wTempMonPersonality], a
 	ld a, [wBreedMon1Personality + 1]
 	ld [wTempMonPersonality + 1], a
 	ld a, TEMPMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef GetGender
 	jr c, .genderless
 	ld b, $1
@@ -19,13 +19,13 @@ CheckBreedmonCompatibility:
 .breedmon2
 	push bc
 	ld a, [wBreedMon2Species]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, [wBreedMon2Personality]
 	ld [wTempMonPersonality], a
 	ld a, [wBreedMon2Personality + 1]
 	ld [wTempMonPersonality + 1], a
 	ld a, TEMPMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef GetGender
 	pop bc
 	jr c, .genderless
@@ -85,14 +85,14 @@ CheckBreedmonCompatibility:
 ; If either mon is in the No Eggs group,
 ; they are not compatible.
 	ld a, [wBreedMon2Species]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseEggGroups]
 	cp EGG_NONE * $11
 	jr z, .Incompatible
 
 	ld a, [wBreedMon1Species]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseEggGroups]
 	cp EGG_NONE * $11
@@ -103,7 +103,7 @@ CheckBreedmonCompatibility:
 	ld a, [wBreedMon2Species]
 	cp DITTO
 	jr z, .Compatible
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseEggGroups]
 	push af
@@ -117,7 +117,7 @@ CheckBreedmonCompatibility:
 	ld a, [wBreedMon1Species]
 	cp DITTO
 	jr z, .Compatible
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	push bc
 	call GetBaseData
 	pop bc
@@ -186,7 +186,7 @@ HatchEggs:
 	ld de, wPartySpecies
 	ld hl, wPartyMon1Happiness
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 
 .loop
 	ld a, [de]
@@ -205,16 +205,16 @@ HatchEggs:
 	push de
 
 	farcall SetEggMonCaughtData
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Species
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
 	ld a, [hl]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	dec a
 	call SetSeenAndCaughtMon
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp TOGEPI
 	jr nz, .nottogepi
 	; set the event flag for hatching togepi
@@ -225,16 +225,16 @@ HatchEggs:
 
 	pop de
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec de
 	ld [de], a
 	ld [wNamedObjectIndex], a
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetPokemonName
 	xor a
 	ld [wUnusedEggHatchFlag], a
 	call GetBaseData
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -248,7 +248,7 @@ HatchEggs:
 	ld bc, MON_LEVEL
 	add hl, bc
 	ld a, [hl]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	pop hl
 	push hl
 	ld bc, MON_STATUS
@@ -280,7 +280,7 @@ HatchEggs:
 	ld [hli], a
 	ld a, [wPlayerID + 1]
 	ld [hl], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonOTs
 	ld bc, NAME_LENGTH
 	call AddNTimes
@@ -290,7 +290,7 @@ HatchEggs:
 	call CopyBytes
 	ld hl, .Text_HatchEgg
 	call PrintText
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
 	ld bc, MON_NAME_LENGTH
 	call AddNTimes
@@ -306,7 +306,7 @@ HatchEggs:
 	ld a, TRUE
 	ld [wUnusedEggHatchFlag], a
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 	push de
 	ld b, NAME_MON
 	farcall NamingScreen
@@ -321,7 +321,7 @@ HatchEggs:
 	call CopyBytes
 
 .next
-	ld hl, wCurPartyMon
+	ld hl, hCurPartyMon
 	inc [hl]
 	pop hl
 	ld de, PARTYMON_STRUCT_LENGTH
@@ -341,13 +341,13 @@ HatchEggs:
 	push hl
 	push de
 	push bc
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 	call EggHatch_AnimationSequence
 	ld hl, .BreedClearboxText
 	call PrintText
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	pop bc
 	pop de
 	pop hl
@@ -539,32 +539,32 @@ GetHeritableMoves:
 	ret
 
 .ditto1
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 	ld a, [wBreedMon2Species]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, [wBreedMon2Personality]
 	ld [wTempMonPersonality], a
 	ld a, [wBreedMon2Personality + 1]
 	ld [wTempMonPersonality + 1], a
 	ld a, TEMPMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef GetGender
 	jr c, .inherit_mon2_moves
 	jr nz, .inherit_mon2_moves
 	jr .inherit_mon1_moves
 
 .ditto2
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 	ld a, [wBreedMon1Species]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, [wBreedMon1Personality]
 	ld [wTempMonPersonality], a
 	ld a, [wBreedMon1Personality + 1]
 	ld [wTempMonPersonality + 1], a
 	ld a, TEMPMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef GetGender
 	jr c, .inherit_mon1_moves
 	jr nz, .inherit_mon1_moves
@@ -572,13 +572,13 @@ GetHeritableMoves:
 .inherit_mon2_moves
 	ld hl, wBreedMon2Moves
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ret
 
 .inherit_mon1_moves
 	ld hl, wBreedMon1Moves
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ret
 
 GetBreedmonMovePointer:
@@ -599,8 +599,8 @@ GetBreedmonMovePointer:
 
 GetEggFrontpic:
 	push de
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, MON_DVS
 	call GetPartyParamLocation
@@ -610,8 +610,8 @@ GetEggFrontpic:
 
 GetHatchlingFrontpic:
 	push de
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, MON_DVS
 	call GetPartyParamLocation
@@ -655,7 +655,7 @@ EggHatch_DoAnimFrame:
 EggHatch_AnimationSequence:
 	ld a, [wNamedObjectIndex]
 	ld [wJumptableIndex], a
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	push af
 	ld de, MUSIC_NONE
 	call PlayMusic
@@ -733,13 +733,13 @@ EggHatch_AnimationSequence:
 	call Hatch_ShellFragmentLoop
 	call WaitSFX
 	ld a, [wJumptableIndex]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	hlcoord 6, 3
 	ld d, $0
 	ld e, ANIM_MON_HATCH
 	predef AnimateFrontpic
 	pop af
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ret
 
 Hatch_LoadFrontpicPal:

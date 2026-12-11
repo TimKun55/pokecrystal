@@ -1,7 +1,7 @@
 ShowLinkBattleParticipants:
 ; If we're not in a communications room,
 ; we don't need to be here.
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret z
 
@@ -166,7 +166,7 @@ PlayBattleMusic:
 	jr .done
 
 .othertrainer
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .johtotrainer
 

@@ -77,7 +77,7 @@ PrepMonFrontpic::
 	ld [wBoxAlignment], a
 
 _PrepMonFrontpic::
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	call IsAPokemon
 	jr c, .not_pokemon
 
@@ -97,7 +97,7 @@ _PrepMonFrontpic::
 	xor a
 	ld [wBoxAlignment], a
 	inc a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ret
 
 PlayStereoCry::
@@ -236,7 +236,7 @@ GetBaseData::
 	rst Bankswitch
 
 ; Egg doesn't have BaseData
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	cp EGG
 	jr z, .egg
 
@@ -272,7 +272,7 @@ GetBaseData::
 
 .end
 ; Replace Pokedex # with species
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld [wBaseDexNo], a
 
 	pop af
@@ -280,7 +280,7 @@ GetBaseData::
 	jp PopBCDEHL
 
 GetCurNickname::
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
 
 GetNickname::

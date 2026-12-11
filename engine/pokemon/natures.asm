@@ -105,17 +105,17 @@ RollShininess:
 	ret
 
 RollGiftShininess::
-; Return TRUE in wScriptVar if shiny.
+; Return TRUE in hScriptVar if shiny.
 	call RollShininess
 	ld a, FALSE
 	rla
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 SetGiftShininess::
-; Make the next pokepic or givepoke shiny if wScriptVar is TRUE, or not shiny
+; Make the next pokepic or givepoke shiny if hScriptVar is TRUE, or not shiny
 ; if FALSE.
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	and a
 	ld a, PERSONALITY_NEVER_SHINY
 	jr z, .got_shininess

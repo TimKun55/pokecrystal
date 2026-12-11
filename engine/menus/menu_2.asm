@@ -27,7 +27,7 @@ PlaceMartMenuItemName:
 PlaceMenuItemQuantity:
 	push de
 	ld a, [wMenuSelection]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	farcall _CheckTossableItem
 	ld a, [wItemAttributeValue]
 	pop hl
@@ -283,7 +283,7 @@ FindApricornsInBag:
 	cp -1
 	jr z, .done
 	push hl
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	pop hl

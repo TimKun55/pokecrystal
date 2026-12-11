@@ -2,7 +2,7 @@ EvolutionAnimation:
 	push hl
 	push de
 	push bc
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	push af
 	ldh a, [rOBP0]
 	push af
@@ -16,7 +16,7 @@ EvolutionAnimation:
 	pop af
 	ldh [rOBP0], a
 	pop af
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	pop bc
 	pop de
 	pop hl
@@ -55,8 +55,8 @@ EvolutionAnimation:
 	call .GetCGBLayout
 
 	ld a, [wEvolutionOldSpecies]
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	call .PlaceFrontpic
 
 	ld de, vTiles2
@@ -68,13 +68,13 @@ EvolutionAnimation:
 	ld [wEvolutionPicOffset], a
 	call .ReplaceFrontpic
 	ld a, [wEvolutionNewSpecies]
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	call .LoadFrontpic
 
 	ld a, [wEvolutionOldSpecies]
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 
 	ld a, 1
 	ldh [hBGMapMode], a
@@ -119,18 +119,18 @@ EvolutionAnimation:
 	push af
 	ld a, $1
 	ld [wBoxAlignment], a
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 
 	ld a, [wPlayerHPPal]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	hlcoord 7, 2
 	ld d, $0
 	ld e, ANIM_MON_EVOLVE
 	predef AnimateFrontpic
 
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	pop af
 	ld [wBoxAlignment], a
 	ret
@@ -255,7 +255,7 @@ EvolutionAnimation:
 	ret
 
 .check_statused
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Species
 	call GetPartyLocation
 	ld b, h

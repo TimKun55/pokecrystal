@@ -7,7 +7,7 @@ AIChooseMove:
 	dec a
 	ret z
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	ret nz
 

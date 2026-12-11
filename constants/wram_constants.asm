@@ -25,7 +25,7 @@ DEF AUTO_INPUT EQU $ff
 	const DEXCOLOR_CYAN
 	const DEXCOLOR_GRAY
 
-; wMonType::
+; hMonType::
 	const_def
 	const PARTYMON   ; 0
 	const OTPARTYMON ; 1

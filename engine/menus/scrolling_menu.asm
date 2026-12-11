@@ -102,7 +102,7 @@ ScrollingMenuJoyAction:
 	dec a
 	call ScrollingMenu_GetListItemCoordAndFunctionArgs
 	ld a, [wMenuSelection]
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld a, [wMenuSelectionQuantity]
 	ld [wItemQuantity], a
 	call ScrollingMenu_GetCursorPosition
@@ -410,7 +410,7 @@ ScrollingMenu_UpdateDisplay:
 ; Hide the down arrow when there is nothing below the last visible row
 	ld a, [wMenuSelection]
 	push af
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	push af
 
 	ld a, [wMenuData_ScrollingMenuHeight]
@@ -429,7 +429,7 @@ ScrollingMenu_UpdateDisplay:
 
 .restore
 	pop af
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	pop af
 	ld [wMenuSelection], a
 
@@ -546,7 +546,7 @@ ScrollingMenu_GetListItemCoordAndFunctionArgs:
 	ld a, [wMenuData_ItemsPointerBank]
 	call GetFarByte
 	ld [wMenuSelection], a
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	inc hl
 	ld a, [wMenuData_ItemsPointerBank]
 	call GetFarByte

@@ -1,6 +1,6 @@
 CanLearnTMHMMove:
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld hl, wBaseTMHM
 	push hl

@@ -338,7 +338,7 @@ ChooseWildEncounter:
 	add d
 
 .GotLevel:
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 .startwildbattle
 	xor a
@@ -370,7 +370,7 @@ rept 4
 	dec hl
 endr
 
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	cp [hl]
 	jr nc, .encounter
 	and a
@@ -542,7 +542,7 @@ CheckEncounterRoamMon:
 	ld a, [hli]
 	ld [wTempWildMonSpecies], a
 	ld a, [hl]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ld a, BATTLETYPE_ROAMING
 	ld [wBattleType], a
 
@@ -816,12 +816,12 @@ RandomUnseenWildMon:
 	ld hl, .JustSawSomeRareMonText
 	call PrintText
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .done
 	ld a, $1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .JustSawSomeRareMonText:

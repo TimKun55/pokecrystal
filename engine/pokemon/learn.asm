@@ -8,7 +8,7 @@ DEF MAX_LIST_OFFSET EQU MOVESCREEN_LIST_LENGTH - NUM_MOVES ; four slots, five mo
 
 LearnMove:
 	call LoadTilemapToTempTilemap
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
 	ld hl, wStringBuffer1
@@ -19,7 +19,7 @@ LearnMove:
 .loop
 	ld hl, wPartyMon1Moves
 	ld bc, PARTYMON_STRUCT_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	ld d, h
 	ld e, l
@@ -87,7 +87,7 @@ LearnMove:
 	and a
 	jp z, .learned
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld b, a
 	ld a, [wCurBattleMon]
 	cp b
@@ -135,7 +135,7 @@ ForgetMove:
 	ret c
 
 .loop
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Moves
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -198,12 +198,12 @@ ChooseMoveToForget:
 	push af
 	ld a, [wCurItemQuantity]
 	push af
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	push af
 	call .BuildMoveList
 	farcall ChooseMoveToLearn
 	pop af
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	pop af
 	ld [wCurItemQuantity], a
 	pop af
@@ -222,7 +222,7 @@ ChooseMoveToForget:
 	cp [hl]
 	jr z, .cancel ; the move being learned, so declining it
 	ld d, a ; the chosen move, in d: ld bc below would wipe b
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Moves
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -256,7 +256,7 @@ ChooseMoveToForget:
 .BuildMoveList
 	ld a, NUM_MOVES
 	ld [wd002], a
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Moves
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -288,7 +288,7 @@ ChooseMoveToForget:
 
 .overworld
 ; Back to the party menu
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	push af
 	xor a
 	ld [wPartyMenuActionText], a
@@ -297,7 +297,7 @@ ChooseMoveToForget:
 	farcall InitPartyMenuGFX
 	farcall WritePartyMenuTilemap
 	pop af
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	call WaitBGMap
 	call SetDefaultBGPAndOBP
 	call SpeechTextbox

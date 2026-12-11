@@ -1,11 +1,11 @@
 _DoItemEffect::
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [wNamedObjectIndex], a
 	call GetItemName
 	call CopyName1
 	ld a, 1
 	ld [wItemEffectSucceeded], a
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	dec a
 	ld hl, ItemEffects
 	rst JumpTable
@@ -249,10 +249,10 @@ if DEF(_DEBUG)
 	and PAD_B
 	jmp nz, .catch_without_fail
 endc
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp MASTER_BALL
 	jp z, .catch_without_fail
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld c, a
 	ld hl, BallMultiplierFunctionTable
 
@@ -275,7 +275,7 @@ endc
 	jp hl
 
 .skip_or_return_from_ball_fn
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp LEVEL_BALL
 	ld a, b
 	jp z, .skip_hp_calc
@@ -400,7 +400,7 @@ endc
 	ld c, 20
 	call DelayFrames
 
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp POKE_BALL + 1 ; Assumes Master/Ultra/Great come before
 	jr c, .not_kurt_ball
 	ld a, POKE_BALL
@@ -464,9 +464,9 @@ endc
 
 .load_data
 	ld a, [wTempEnemyMonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, [wEnemyMonLevel]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	farcall LoadEnemyMon
 
 	pop af
@@ -500,7 +500,7 @@ endc
 .Transformed:
 	ld a, [wEnemyMonSpecies]
 	ld [wWildMon], a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld [wTempSpecies], a
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
@@ -514,16 +514,16 @@ endc
 
 	ld a, [wTempSpecies]
 	ld l, a
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld h, a
 	push hl
 	farcall ApplyExperienceAfterEnemyCaught
 	pop hl
 	ld a, l
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld [wTempSpecies], a
 	ld a, h
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 	ld a, [wTempSpecies]
 	dec a
@@ -566,14 +566,14 @@ endc
 	jr z, .SendToPC
 
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	call ClearSprites
 
 	predef TryAddMonToParty
 
 	farcall SetCaughtData
 
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp FRIEND_BALL
 	jr nz, .SkipPartyMonFriendBall
 
@@ -590,7 +590,7 @@ endc
 	ld hl, AskGiveNicknameText
 	call PrintText
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 
@@ -599,7 +599,7 @@ endc
 
 	ld a, [wPartyCount]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld hl, wPartyMonNicknames
 	ld bc, MON_NAME_LENGTH
 	call AddNTimes
@@ -608,7 +608,7 @@ endc
 	ld e, l
 	push de
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld b, NAME_MON
 	farcall NamingScreen
 
@@ -635,7 +635,7 @@ endc
 	ld hl, wBattleResult
 	set BATTLERESULT_BOX_FULL, [hl]
 .BoxNotFullYet:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp FRIEND_BALL
 	jr nz, .SkipBoxMonFriendBall
 	; The captured mon is now first in the box
@@ -645,7 +645,7 @@ endc
 	ld hl, AskGiveNicknameText
 	call PrintText
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 
@@ -653,9 +653,9 @@ endc
 	jr c, .SkipBoxMonNickname
 
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld a, BUFFERMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld de, wMonOrItemNameBuffer
 	ld b, NAME_MON
 	farcall NamingScreen
@@ -935,11 +935,11 @@ LoveBallMultiplier:
 	; check player mon species
 	push bc
 	ld a, [wTempBattleMonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld a, [wCurBattleMon]
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	farcall GetGender
 	jr c, .done1 ; no effect on genderless
 
@@ -951,9 +951,9 @@ LoveBallMultiplier:
 	; check wild mon species
 	push de
 	ld a, [wTempEnemyMonSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, WILDMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	farcall GetGender
 	jr c, .done2 ; no effect on genderless
 
@@ -987,7 +987,7 @@ LoveBallMultiplier:
 
 FastBallMultiplier:
 	ld a, [wTempEnemyMonSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld a, [wBaseSpeed]
 	cp 100
@@ -1324,7 +1324,7 @@ StatStrings:
 .sp_def  db "Sp.Def@"
 
 GetEVRelativePointer:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld hl, EVItemPointerOffsets
 .next
 	cp [hl]
@@ -1354,15 +1354,15 @@ EVItemPointerOffsets:
 	db TAMATO_BERRY, MON_SPD_EV - MON_EVS
 
 RareCandy_StatBooster_GetParameters:
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	ld [wTempSpecies], a
 	ld a, MON_LEVEL
 	call GetPartyParamLocation
 	ld a, [hl]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	call GetBaseData
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
 	jmp GetNickname
 
@@ -1383,7 +1383,7 @@ RareCandyEffect:
 
 	inc a
 	ld [hl], a
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	push de
 	ld d, a
 	farcall CalcExpAtLevel
@@ -1431,7 +1431,7 @@ RareCandyEffect:
 	call ItemActionText
 
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	predef CopyMonToTempMon
 
 ; Draw the stat box on the party menu.
@@ -1441,8 +1441,8 @@ RareCandyEffect:
 	predef PrintTempMonLevelUpStats
 
 	xor a ; PARTYMON
-	ld [wMonType], a
-	ld a, [wCurPartySpecies]
+	ldh [hMonType], a
+	ldh a, [hCurPartySpecies]
 	ld [wTempSpecies], a
 	predef LearnLevelMoves
 
@@ -1556,7 +1556,7 @@ HealStatus:
 
 GetItemHealingAction:
 	push hl
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld hl, StatusHealingActions
 	ld bc, 3
 .next
@@ -1621,7 +1621,7 @@ RevivePokemon:
 	and a
 	jr z, .skip_to_revive
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld c, a
 	ld d, 0
 	ld hl, wBattleParticipantsIncludingFainted
@@ -1631,7 +1631,7 @@ RevivePokemon:
 	and a
 	jr z, .skip_to_revive
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld c, a
 	ld hl, wBattleParticipantsNotFainted
 	ld b, SET_FLAG
@@ -1640,7 +1640,7 @@ RevivePokemon:
 .skip_to_revive
 	xor a
 	ld [wLowHealthAlarm], a
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	cp REVIVE
 	jr z, .revive_half_hp
 
@@ -1771,7 +1771,7 @@ HealHP_SFX_GFX:
 	ld de, SFX_POTION
 	call WaitPlaySFX
 	pop de
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	hlcoord 11, 0
 	ld bc, SCREEN_WIDTH * 2
 	call AddNTimes
@@ -1783,7 +1783,7 @@ UseItem_SelectMon:
 	call .SelectMon
 	ret c
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr nz, .not_egg
 
@@ -1821,9 +1821,9 @@ ChooseMonToUseItemOn:
 
 ItemActionText:
 	ld [wPartyMenuActionText], a
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	push af
 	push hl
 	push de
@@ -1837,9 +1837,9 @@ ItemActionText:
 	pop de
 	pop hl
 	pop af
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ret
 
 ItemActionTextWaitButton:
@@ -1871,7 +1871,7 @@ IsItemUsedOnBattleMon:
 	ld a, [wBattleMode]
 	and a
 	ret z
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	push hl
 	ld hl, wCurBattleMon
 	cp [hl]
@@ -2044,7 +2044,7 @@ GetOneFifthMaxHP:
 
 GetHealingItemAmount:
 	push hl
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld hl, HealingHPAmounts
 	ld d, a
 .next
@@ -2076,7 +2076,7 @@ FreshSnackFunction:
 	call .SelectFreshSnackRecipient ; select pokemon
 	jr c, .skip
 	ld a, b
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	call IsMonFainted
 	call GetOneFifthMaxHP
 	call RemoveHP
@@ -2085,7 +2085,7 @@ FreshSnackFunction:
 	pop bc
 	call GetOneFifthMaxHP
 	ld a, c
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	call IsMonFainted
 	call RestoreHealth
 	call HealHP_SFX_GFX
@@ -2113,7 +2113,7 @@ FreshSnackFunction:
 	cp c
 	jr z, .cant_use ; chose the same mon as user
 	ld a, c
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	call IsMonFainted
 	jr z, .cant_use
 	call IsMonAtFullHealth
@@ -2165,7 +2165,7 @@ UseRepel:
 
 	ld a, b
 	ld [wRepelEffect], a
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [wRepelType], a
 	jp UseItemText
 
@@ -2214,7 +2214,7 @@ DireHitEffect:
 XItemEffect:
 	call UseItemText
 
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld hl, XItemStats
 
 .loop
@@ -2238,7 +2238,7 @@ XItemEffect:
 	farcall BattleCommand_StatUpFailText
 
 	ld a, [wCurBattleMon]
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld c, HAPPINESS_USEDXITEM
 	farjp ChangeHappiness
 
@@ -2311,7 +2311,7 @@ ItemfinderEffect:
 	farjp ItemFinder
 
 RestorePPEffect:
-	ld a, [wCurItem]
+	ldh a, [hCurItem]
 	ld [wTempRestorePPItem], a
 
 .loop
@@ -2398,7 +2398,7 @@ BattleRestorePP:
 	ld a, [wBattleMode]
 	and a
 	jr z, .not_in_battle
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld b, a
 	ld a, [wCurBattleMon]
 	cp b
@@ -2415,7 +2415,7 @@ BattleRestorePP:
 	jr FinishPPRestore
 
 .UpdateBattleMonPP:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Moves
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -2496,7 +2496,7 @@ PPRestoreItem_Cancel:
 
 RestorePP:
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	call GetMaxPPOfMove
 	ld hl, wPartyMon1PP
 	ld bc, PARTYMON_STRUCT_LENGTH
@@ -2815,7 +2815,7 @@ RestoreBufferPP:
 	ld a, [wMenuCursorY]
 	push af
 	ld a, BUFFERMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	call _RestoreAllPP
 	pop af
 	ld [wMenuCursorY], a
@@ -2829,7 +2829,7 @@ RestoreAllPP:
 	call GetPartyParamLocation
 	pop de
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	; fallthrough
 _RestoreAllPP:
 	xor a
@@ -2865,7 +2865,7 @@ GetMaxPPOfMove:
 	ld a, [wStringBuffer1 + 1]
 	push af
 
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and a
 
 	ld hl, wPartyMon1Moves
@@ -2914,7 +2914,7 @@ GetMaxPPOfMove:
 
 	push bc
 	ld bc, MON_PP - MON_MOVES
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	cp WILDMON
 	jr nz, .notwild
 	ld bc, wEnemyMonPP - wEnemyMonMoves
@@ -2942,7 +2942,7 @@ GetMaxPPOfMove:
 	ret
 
 GetMthMoveOfNthPartymon:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 
 GetMthMoveOfCurrentMon:

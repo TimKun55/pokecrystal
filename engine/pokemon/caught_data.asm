@@ -2,8 +2,8 @@ CheckPartyFullAfterContest:
 	ld a, [wContestMonSpecies]
 	and a
 	jp z, .DidntCatchAnything
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	call GetBaseData
 	ld hl, wPartyCount
 	ld a, [hl]
@@ -16,7 +16,7 @@ CheckPartyFullAfterContest:
 	add hl, bc
 	ld a, [wContestMonSpecies]
 	ld [hli], a
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld a, -1
 	ld [hl], a
 	ld hl, wPartyMon1Species
@@ -37,7 +37,7 @@ CheckPartyFullAfterContest:
 	ld e, l
 	ld hl, wPlayerName
 	call CopyBytes
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, wStringBuffer1
@@ -48,9 +48,9 @@ CheckPartyFullAfterContest:
 	jr c, .Party_SkipNickname
 	ld a, [wPartyCount]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld de, wMonOrItemNameBuffer
 	callfar InitNickname
 
@@ -68,7 +68,7 @@ CheckPartyFullAfterContest:
 	ld hl, wPartyMon1Level
 	call GetPartyLocation
 	ld a, [hl]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	call SetCaughtData
 	ld a, [wPartyCount]
 	dec a
@@ -82,7 +82,7 @@ CheckPartyFullAfterContest:
 	xor a
 	ld [wContestMonSpecies], a
 	and a ; BUGCONTEST_CAUGHT_MON
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .TryAddToBox:
@@ -90,7 +90,7 @@ CheckPartyFullAfterContest:
 	jr c, .BoxFull
 	push bc
 	xor a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld hl, wContestMon
 	ld de, wBufferMon
 	ld bc, PARTYMON_STRUCT_LENGTH
@@ -99,7 +99,7 @@ CheckPartyFullAfterContest:
 	ld de, wBufferMonOT
 	ld bc, NAME_LENGTH
 	call CopyBytes
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wBufferMonAltSpecies], a
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
@@ -113,7 +113,7 @@ CheckPartyFullAfterContest:
 	ld hl, wStringBuffer1
 	jr c, .Box_SkipNickname
 	ld a, BUFFERMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld de, wMonOrItemNameBuffer
 	callfar InitNickname
 	ld hl, wMonOrItemNameBuffer
@@ -126,7 +126,7 @@ CheckPartyFullAfterContest:
 
 .BoxFull:
 	ld a, [wBufferMonLevel]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	call SetBoxMonCaughtData
 	ld hl, wBufferMonCaughtLocation
 	ld a, [hl]
@@ -138,12 +138,12 @@ CheckPartyFullAfterContest:
 	xor a
 	ld [wContestMon], a
 	ld a, BUGCONTEST_BOXED_MON
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .DidntCatchAnything:
 	ld a, BUGCONTEST_NO_CATCH
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 GiveANickname_YesNo:
@@ -164,7 +164,7 @@ SetCaughtData:
 SetBoxmonOrEggmonCaughtData:
 	ld de, MON_CAUGHTLEVEL - MON_CAUGHTBALL
 	add hl, de
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld [hl], a
 	ld de, MON_CAUGHTDATA - MON_CAUGHTLEVEL
 	add hl, de
@@ -223,7 +223,7 @@ SetGiftMonCaughtData:
 	ld [hl], a
 	ld de, MON_CAUGHTLEVEL - MON_CAUGHTBALL
 	add hl, de
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld [hl], a
 	ld de, MON_CAUGHTDATA - MON_CAUGHTLEVEL
 	add hl, de
@@ -244,21 +244,21 @@ SetGiftMonCaughtData:
 	ret
 
 SetEggMonCaughtData:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1CaughtBall
 	call GetPartyLocation
 	push hl
-	; An egg was not thrown in a ball; wCurItem is whatever the player last
+	; An egg was not thrown in a ball; hCurItem is whatever the player last
 	; had selected in the bag, so it must not be recorded here.
 	ld a, CAUGHT_BALL_DEFAULT
 	ld [hl], a
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	push af
 	ld a, CAUGHT_EGG_LEVEL
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	call SetBoxmonOrEggmonCaughtData
 	pop af
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	pop hl
 	ld de, MON_CAUGHTDATA - MON_CAUGHTBALL
 	add hl, de
@@ -268,9 +268,9 @@ SetEggMonCaughtData:
 	ret
 
 SetCaughtBall:
-; Records wCurItem as the ball the mon was caught with, or CAUGHT_BALL_DEFAULT
-; if wCurItem isn't a ball. hl points at the mon's CaughtBall byte.
-	ld a, [wCurItem]
+; Records hCurItem as the ball the mon was caught with, or CAUGHT_BALL_DEFAULT
+; if hCurItem isn't a ball. hl points at the mon's CaughtBall byte.
+	ldh a, [hCurItem]
 	call NormalizeCaughtBall
 	ld [hl], a
 	ret
@@ -285,17 +285,17 @@ NormalizeCaughtBall:
 ; Input: a = a candidate ball item id.
 ; Output: a = a valid ball item id, or CAUGHT_BALL_DEFAULT if the candidate
 ; isn't a ball. Also the tail of GetCaughtBall, so `a` must be the raw byte.
-; Clobbers b and c, and wItemAttributeValue. Preserves wCurItem.
+; Clobbers b and c, and wItemAttributeValue. Preserves hCurItem.
 	ld b, a
 	ld c, a
 	and a
 	jr z, .default ; NO_ITEM
 	cp NUM_ITEMS + 1
 	jr nc, .default ; past the end of the item table
-	ld a, [wCurItem]
-	push af ; wCurItem must survive: callers read it after this (FRIEND_BALL)
+	ldh a, [hCurItem]
+	push af ; hCurItem must survive: callers read it after this (FRIEND_BALL)
 	ld a, b
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld a, ITEMATTR_POCKET
 	newfarcall GetItemAttr ; returns the pocket in a; newfarcall preserves bc
 	cp BALL
@@ -307,7 +307,7 @@ NormalizeCaughtBall:
 .result
 	ld c, a
 	pop af
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld a, c
 	ret
 .default

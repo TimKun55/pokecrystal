@@ -261,7 +261,7 @@ endr
 	ld a, BANK(JohtoGrassWildMons)
 	call GetFarByte
 	ld [wNamedObjectIndex], a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	call GetPokemonName
 	ld hl, wStringBuffer1
 	ld de, wMonOrItemNameBuffer
@@ -321,7 +321,7 @@ OPT_OakText3:
 	text_end
 
 OaksPKMNTalk7:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, OPT_MaryText1
@@ -655,7 +655,7 @@ PokedexShow1:
 	jr z, .loop
 	inc c
 	ld a, c
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, PokedexShowText
@@ -663,7 +663,7 @@ PokedexShow1:
 	jp NextRadioLine
 
 PokedexShow2:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 	ld hl, PokedexDataPointerTable
 	ld c, a

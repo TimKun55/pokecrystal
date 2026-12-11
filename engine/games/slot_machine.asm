@@ -2165,7 +2165,7 @@ Slots_InitBias:
 	and a
 	ret z
 	ld hl, .Normal
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	and a
 	jr z, .okay
 	ld hl, .Lucky

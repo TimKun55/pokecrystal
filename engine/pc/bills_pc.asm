@@ -3,7 +3,7 @@ CheckCurPartyMonFainted:
 	ld de, PARTYMON_STRUCT_LENGTH
 	ld b, $0
 .loop
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	cp b
 	jr z, .skip
 	ld a, [hli]
@@ -126,7 +126,7 @@ SwapStorageBoxSlots:
 
 	; This is required for CheckCurPartyMonFainted
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 
 	; Is the party slot occupied? Also writes the partymon to wBufferMon.
 	call GetStorageBoxMon
@@ -1024,7 +1024,7 @@ INCLUDE "data/pc/bad_egg.asm"
 SetTempPartyMonData:
 	; Calculate stats
 	ld a, [wBufferMonSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld hl, wBufferMonDVs
 	predef GetUnownLetter
 	ld a, [wUnownLetter]
@@ -1034,7 +1034,7 @@ SetTempPartyMonData:
 	ld hl, wBufferMonEVs - 1
 	ld de, wBufferMonMaxHP
 	ld a, [wBufferMonLevel]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	predef CalcMonStats
 
 	; Reset status condition
@@ -1377,7 +1377,7 @@ GetStorageBoxMon:
 
 	; Calculate stats
 	ld a, [wBufferMonSpecies]
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	ld hl, wBufferMonDVs
 	predef GetUnownLetter
 	ld a, [wUnownLetter]
@@ -1474,13 +1474,13 @@ StorageFlagAction:
 	predef_jump SmallFarFlagAction
 
 Special_CurBoxFullCheck:
-; Returns [wScriptVar] = zero if wBufferMonBox == wCurBox
-; Returns [wScriptVar] = nonzero if wBufferMonBox != wCurBox
+; Returns [hScriptVar] = zero if wBufferMonBox == wCurBox
+; Returns [hScriptVar] = nonzero if wBufferMonBox != wCurBox
 	call CurBoxFullCheck
 	jr nz, .not_equal
 	xor a
 .not_equal
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 CurBoxFullCheck:

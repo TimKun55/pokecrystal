@@ -314,7 +314,7 @@ DebugColor_InitScreen:
 	call DebugColor_SetRGBMeter
 	ld a, [wDebugColorCurMon]
 	inc a
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld [wTextDecimalByte], a
 	hlcoord 0, 1
 	ld de, wTextDecimalByte
@@ -747,7 +747,7 @@ DebugColor_PrintTMHMMove:
 
 	ld a, [wDebugColorCurTMHM]
 	call .GetNumberedTMHM
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	predef CanLearnTMHMMove
 	ld a, c
 	and a

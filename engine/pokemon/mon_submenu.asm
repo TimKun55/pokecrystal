@@ -113,10 +113,10 @@ GetMonMenuString:
 
 GetMonSubmenuItems:
 	call ResetMonSubmenu
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .egg
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .skip_moves
 
@@ -134,7 +134,7 @@ GetMonSubmenuItems:
 	call AddMonMenuItem
 	ld a, MONMENUITEM_MOVE
 	call AddMonMenuItem
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	and a
 	jr nz, .skip2
 	push hl
@@ -269,9 +269,9 @@ BattleMonMenu:
 	db "Cancel@"
 	
 CheckMonCanLearn_TM_HM:
-; Check if wCurPartySpecies can learn move in 'a'
+; Check if hCurPartySpecies can learn move in 'a'
 	ld [wPutativeTMHMMove], a
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	farcall CanLearnTMHMMove
 .check
 	ld a, c
@@ -308,7 +308,7 @@ CheckMonKnowsMove:
 CheckLvlUpMoves:
 ; move looking for in a
 	ld d, a
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 	ld b, 0
 	ld c, a
@@ -386,7 +386,7 @@ CanUseFlash:
 
 ; Step 4: Check for TM/HM in bag
 	ld a, HM_FLASH
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	ret nc ; hm isnt in bag
@@ -427,7 +427,7 @@ CanUseFly:
 
 ; Step 4: Check if HM is in bag
 	ld a, HM_FLY
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	ret nc ; .fail, hm isnt in bag
@@ -463,7 +463,7 @@ Can_Use_Sweet_Scent:
 
 ; Step 3: Check if TM is in bag
 	ld a, TM_SWEET_SCENT
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	ret nc ; .fail, tm not in bag
@@ -498,7 +498,7 @@ CanUseDig:
 
 ; Step 3: Check if TM/HM is in bag
 	ld a, TM_DIG
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	ret nc ; .fail ; TM not in bag

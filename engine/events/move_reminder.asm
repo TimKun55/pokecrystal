@@ -33,7 +33,7 @@ MoveReminder:
 
 	; Checks if the current selection is an egg. Relative jump to
 	; the ".is_an_egg" local jump if so and continue if not.
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .is_an_egg
 
@@ -202,7 +202,7 @@ GetRemindableMoves:
 	ld a, MON_SPECIES
 	call GetPartyParamLocation
 	ld a, [hl]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 
 	; Retrieves and stores the level of the
 	; currently selected Pokémon.
@@ -210,7 +210,7 @@ GetRemindableMoves:
 	ld a, MON_LEVEL
 	call GetPartyParamLocation
 	ld a, [hl]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 	; The "b" register will contain the number of
 	; moves in the move list and "wd002 + 1"
@@ -222,7 +222,7 @@ GetRemindableMoves:
 	; and attack address from the "EvosAttacksPointers"
 	; table that is located in another bank. This is the
 	; list of evolutions and learnset of every Pokémon.
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 	push bc
 	ld c, a
@@ -258,7 +258,7 @@ GetRemindableMoves:
 	and a
 	jr z, .done
 	ld c, a
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	cp c
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarByte
@@ -290,7 +290,7 @@ GetRemindableMoves:
 .done
 	pop bc
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, b
 	ld [wd002], a
 	and a
@@ -391,15 +391,15 @@ ChooseMoveToLearn:
 	; In this case that is the
 	; top left of the screen.
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld hl, wPartyMonNicknames
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call GetNickname
 	hlcoord  5, 1
 	call PlaceString
 
 	farcall ClearSpriteAnims2
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld e, a
 	ld d, 0
 	ld hl, wPartySpecies
@@ -420,7 +420,7 @@ ChooseMoveToLearn:
 	call PrintLevel
 
 	ld a, TEMPMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	callfar GetGender
 	ld a, ' '
 	jr c, .got_gender
@@ -555,7 +555,7 @@ ChooseMoveToLearn:
 	pop de
 	ret z
 	dec a
-	ld [wCurSpecies], a
+	ldh [hCurSpecies], a
 	hlcoord 1, 15
 	predef PrintMoveDescription
 ; This code falls through into the ".print_move_stat_strings" local jump.
@@ -583,7 +583,7 @@ ChooseMoveToLearn:
 ; This prints the move's category ("PHYSICAL",
 ; "SPECIAL" or "STATUS").
 .print_move_category
-	ld a, [wCurSpecies]
+	ldh a, [hCurSpecies]
 	ld c, a ; farcall-safe input (farcall clobbers a)
 	farcall GetMoveTypeCategory ; b = category, c = type
 	push bc

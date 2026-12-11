@@ -1,7 +1,7 @@
 CheckForLuckyNumberWinners:
 ; Returns number of digits matching
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 
 	; Prepare lucky number buffer
 	ld hl, wStringBuffer1
@@ -46,7 +46,7 @@ CheckForLuckyNumberWinners:
 	cp 5
 	jr nz, .compare_loop
 .compare_end
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	and $f
 	cp b
 	ld a, b
@@ -54,7 +54,7 @@ CheckForLuckyNumberWinners:
 	jr nc, .next
 
 	; if matching digits were found...
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ld hl, sp+0 ; store box + position on the stack for mon with matching digits
 	ld [hl], c
 	inc hl
@@ -72,7 +72,7 @@ CheckForLuckyNumberWinners:
 	ld [wSkipMonStats], a
 	pop bc ; restores box + position, if applicable
 	call WaitSFX
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	cp 2
 	ret c ; found nothing
 

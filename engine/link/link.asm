@@ -37,7 +37,7 @@ Gen2ToGen2LinkComms:
 	call Link_PrepPartyData_Gen2
 	call FixDataForLinkTransfer
 	call CheckLinkTimeout_Gen2
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	and a
 	jp z, LinkTimeout
 	ldh a, [hSerialConnectionStatus]
@@ -99,7 +99,7 @@ endc
 	vc_hook Wireless_ExchangeBytes_patch_lists
 	call Serial_ExchangeBytes
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	cp LINK_TRADECENTER
 	jr nz, .not_trading
 	ld hl, wLinkSendMail
@@ -155,7 +155,7 @@ endc
 	dec c
 	jr nz, .party_patch_loop
 
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	cp LINK_TRADECENTER
 	jp nz, .skip_mail
 
@@ -270,7 +270,7 @@ endc
 	cp USING_INTERNAL_CLOCK
 	ld c, 66
 	call z, DelayFrames
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	cp LINK_COLOSSEUM
 	jr nz, .ready_to_trade
 	ld a, [wLinkOtherPlayerGender]
@@ -536,7 +536,7 @@ Link_PrepPartyData_Gen2:
 	call CopyBytes
 
 ; Okay, we did all that.  Now, are we in the trade center?
-	ld a, [wLinkMode]
+	ldh a, [hLinkMode]
 	cp LINK_TRADECENTER
 	ret nz
 
@@ -695,7 +695,7 @@ InitTradeMenuDisplay:
 
 LinkTrade_OTPartyMenu:
 	ld a, OTPARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld a, PAD_A | PAD_UP | PAD_DOWN
 	ld [wMenuJoypadFilter], a
 	ld a, [wOTPartyCount]
@@ -738,7 +738,7 @@ LinkTradeOTPartymonMenuLoop:
 	cp b
 	jp nz, LinkTradePartiesMenuMasterLoop
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 	call HideCursor
 	push hl
 	push bc
@@ -759,7 +759,7 @@ LinkTradeOTPartymonMenuLoop:
 LinkTrade_PlayerPartyMenu:
 	farcall InitMG_Mobile_LinkTradePalMap
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld a, PAD_A | PAD_UP | PAD_DOWN
 	ld [wMenuJoypadFilter], a
 	ld a, [wPartyCount]
@@ -799,7 +799,7 @@ LinkTradePartymonMenuLoop:
 	dec a
 	jp nz, LinkTradePartiesMenuMasterLoop
 	ld a, OTPARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	call HideCursor
 	push hl
 	push bc
@@ -831,7 +831,7 @@ LinkTradePartymonMenuLoop:
 	jp LinkTradePartymonMenuCheckCancel
 
 LinkTradePartiesMenuMasterLoop:
-	ld a, [wMonType]
+	ldh a, [hMonType]
 	and a
 	jp z, LinkTradePartymonMenuLoop ; PARTYMON
 	jp LinkTradeOTPartymonMenuLoop  ; OTPARTYMON
@@ -1353,7 +1353,7 @@ LinkTrade:
 	ld [wOTTrademonCaughtData], a
 
 	ld a, [wCurTradePartyMon]
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld hl, wPartySpecies
 	ld b, 0
 	ld c, a
@@ -1366,7 +1366,7 @@ LinkTrade:
 	callfar RemoveMonFromParty
 	ld a, [wPartyCount]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld a, TRUE
 	ld [wForceEvolution], a
 	ld a, [wCurOTTradePartyMon]
@@ -1396,13 +1396,13 @@ LinkTrade:
 .done_animation
 	pop af
 	ld c, a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld hl, wOTPartySpecies
 	ld d, 0
 	ld e, a
 	add hl, de
 	ld a, [hl]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld hl, wOTPartyMon1Species
 	ld a, c
 	call GetPartyLocation
@@ -1412,7 +1412,7 @@ LinkTrade:
 	predef AddTempmonToParty
 	ld a, [wPartyCount]
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	callfar EvolvePokemon
 	call ClearScreen
 	call LoadTradeScreenBorderGFX
@@ -1429,14 +1429,14 @@ LinkTrade:
 	ld c, a
 	cp MEW
 	jr z, .send_checkbyte
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp MEW
 	jr z, .send_checkbyte
 	ld b, 2
 	ld a, c
 	cp CELEBI
 	jr z, .send_checkbyte
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp CELEBI
 	jr z, .send_checkbyte
 
@@ -1561,7 +1561,7 @@ WaitForOtherPlayerToExit:
 	ld [hli], a
 	ld [hl], a
 	ldh [hVBlank], a
-	ld [wLinkMode], a
+	ldh [hLinkMode], a
 	vc_hook Wireless_term_exit
 	ret
 
@@ -1649,12 +1649,12 @@ WaitForLinkedFriend:
 	ld c, 50
 	call DelayFrames
 	ld a, $1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .done
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 CheckLinkTimeout_Receptionist:
@@ -1673,13 +1673,13 @@ CheckLinkTimeout_Receptionist:
 	call Link_CheckCommunicationError
 	xor a
 	ldh [hVBlank], a
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	and a
 	ret nz
 	jp Link_ResetSerialRegistersAfterLinkClosure
 
 CheckLinkTimeout_Gen2:
-; if wScriptVar = 0 on exit, link connection is closed
+; if hScriptVar = 0 on exit, link connection is closed
 	ld a, $5
 	ld [wPlayerLinkAction], a
 	ld hl, wLinkTimeoutFrames
@@ -1693,7 +1693,7 @@ CheckLinkTimeout_Gen2:
 	call DelayFrame
 	call DelayFrame
 	call Link_CheckCommunicationError
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	and a
 	jr z, .exit
 
@@ -1730,7 +1730,7 @@ endc
 
 .timeout
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .exit
@@ -1762,7 +1762,7 @@ Link_CheckCommunicationError:
 	ld a, TRUE
 
 .done
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ld hl, wLinkTimeoutFrames
 	xor a
 	ld [hli], a
@@ -1820,7 +1820,7 @@ TryQuickSave:
 	vc_hook Wireless_TryQuickSave_block_input_2
 	xor a ; FALSE
 .return_result
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	pop af
 	ld [wChosenCableClubRoom], a
 	ret
@@ -1850,22 +1850,22 @@ CheckBothSelectedSameRoom:
 	jr nz, .fail
 	ld a, [wChosenCableClubRoom]
 	inc a
-	ld [wLinkMode], a
+	ldh [hLinkMode], a
 	xor a
 	ldh [hVBlank], a
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .fail
 	xor a ; FALSE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 TradeCenter:
 	vc_hook Wireless_TradeCenter
 	ld a, LINK_TRADECENTER
-	ld [wLinkMode], a
+	ldh [hLinkMode], a
 	call DisableSpriteUpdates
 	callfar LinkCommunications
 	call EnableSpriteUpdates
@@ -1876,7 +1876,7 @@ TradeCenter:
 Colosseum:
 	vc_hook Wireless_Colosseum
 	ld a, LINK_COLOSSEUM
-	ld [wLinkMode], a
+	ldh [hLinkMode], a
 	call DisableSpriteUpdates
 	callfar LinkCommunications
 	call EnableSpriteUpdates
@@ -1886,7 +1886,7 @@ Colosseum:
 
 CloseLink:
 	xor a
-	ld [wLinkMode], a
+	ldh [hLinkMode], a
 	ld c, 3
 	call DelayFrames
 	vc_hook Wireless_room_check
@@ -1946,7 +1946,7 @@ CableClubCheckWhichPlayer:
 	dec a ; FALSE
 
 .yes
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 GSLinkCommsBorderGFX: ; unreferenced

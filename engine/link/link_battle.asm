@@ -23,7 +23,7 @@ _LinkBattleSendReceiveAction:
 	jr .use_move
 
 .switch
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	add BATTLEACTION_SWITCH1
 	jr .use_move
 

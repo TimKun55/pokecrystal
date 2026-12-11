@@ -407,7 +407,7 @@ LoadTrainerClassPaletteAsNthBGPal:
 	jr LoadNthMiddleBGPal
 
 LoadMonPaletteAsNthBGPal:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	call _GetMonPalettePointer
 	ld a, e
 	bit 7, a
@@ -441,7 +441,7 @@ LoadNthMiddleBGPal:
 ;	ld a, e
 ;	and a
 ;	jr z, .get_trainer
-;	ld a, [wCurPartySpecies]
+;	ld a, [hCurPartySpecies]
 ;	call GetMonPalettePointer
 ;	jr .load_palettes
 ;
@@ -493,7 +493,7 @@ ApplyHPBarPals:
 	inc e
 	hlcoord 11, 1, wAttrmap
 	ld bc, 2 * SCREEN_WIDTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 .loop
 	and a
 	jr z, .done
@@ -789,7 +789,7 @@ InitPartyMenuMonPals:
 	ld a, [wPartyCount]
 	and a
 	ret z
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	push af
 	ld a, [wPartyCount]
 	ld c, a
@@ -799,13 +799,13 @@ InitPartyMenuMonPals:
 	push bc
 	push de
 	ld a, b
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ld a, MON_DVS
 	call GetPartyParamLocation
 	ld b, h
 	ld c, l
 	ld hl, wPartySpecies ; the species list has EGG for eggs
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld e, a
 	ld d, 0
 	add hl, de
@@ -826,7 +826,7 @@ InitPartyMenuMonPals:
 	dec c
 	jr nz, .loop
 	pop af
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	ret
 
 GetStorageMonPalInBCDE::
@@ -1193,10 +1193,10 @@ LoadDayCareMonPal:
 	and a
 	ret z
 	ld b, a
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 	ld a, b
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	push de
 	assert wBreedMon1DVs - wBreedMon1Species == wBreedMon2DVs - wBreedMon2Species
 	ld de, wBreedMon1DVs - wBreedMon1Species
@@ -1215,7 +1215,7 @@ LoadDayCareMonPal:
 	ld bc, 1 palettes - COLOR_SIZE
 	call FarCopyColorWRAM
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ret
 
 INCLUDE "gfx/type_pals.asm"
@@ -1268,7 +1268,7 @@ INCLUDE "gfx/slots/slots.pal"
 
 LoadPokemonPalette:
 ; bc = DV-block pointer to check for shininess
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	; hl = palette
 	call GetMonNormalOrShinyPalettePointer
 	; load palette into de (set by caller)

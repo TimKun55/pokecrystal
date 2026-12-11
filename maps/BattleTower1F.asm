@@ -635,7 +635,7 @@ Text_AMonLevelExceeds:
 	text "One or more of"
 	line "your #mon's"
 	cont "levels exceeds @"
-	text_decimal wScriptVar, 1, 3
+	text_decimal hScriptVar, 1, 3
 	text "."
 	done
 
@@ -647,7 +647,7 @@ Text_MayNotEnterABattleRoomUnderL70:
 
 	para "This Battle Room"
 	line "is for L@"
-	text_decimal wScriptVar, 1, 3
+	text_decimal hScriptVar, 1, 3
 	text "."
 	done
 

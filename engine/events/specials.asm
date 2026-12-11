@@ -19,57 +19,57 @@ UnusedDummySpecial:
 	ret
 
 GameCornerPrizeMonCheckDex:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	dec a
 	call CheckCaughtMon
 	ret nz
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	dec a
 	call SetSeenAndCaughtMon
 	call FadeToMenu
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld [wNamedObjectIndex], a
 	farcall NewPokedexEntry
 	jmp ExitAllMenus
 
 ShowPokedexEntry:
-    ld a, [wScriptVar]
+    ldh a, [hScriptVar]
     dec a
     call SetSeenMon
     call FadeToMenu
-    ld a, [wScriptVar]
+    ldh a, [hScriptVar]
     ld [wNamedObjectIndex], a
     farcall NewPokedexEntry
     jmp ExitAllMenus
 
 UnusedSetSeenMon:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	dec a
 	jmp SetSeenMon
 
 FindPartyMonAboveLevel:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld b, a
 	farcall _FindPartyMonAboveLevel
 	jr z, FoundNone
 	jr FoundOne
 
 FindPartyMonAtLeastThatHappy:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld b, a
 	farcall _FindPartyMonAtLeastThatHappy
 	jr z, FoundNone
 	jr FoundOne
 
 FindPartyMonThatSpecies:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld b, a
 	farcall _FindPartyMonThatSpecies
 	jr z, FoundNone
 	jr FoundOne
 
 FindPartyMonThatSpeciesYourTrainerID:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld b, a
 	farcall _FindPartyMonThatSpeciesYourTrainerID
 	jr z, FoundNone
@@ -77,12 +77,12 @@ FindPartyMonThatSpeciesYourTrainerID:
 
 FoundOne:
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 FoundNone:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 NameRival:
@@ -111,20 +111,20 @@ DisplayLinkRecord:
 
 PlayersHousePC:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	farcall _PlayersHousePC
 	ld a, c
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 BugContestJudging:
 	farcall _BugContestJudging
 	ld a, b
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 MapRadio:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld e, a
 	farjp PlayRadio
 
@@ -132,7 +132,7 @@ UnownPuzzle:
 	call FadeToMenu
 	farcall _UnownPuzzle
 	ld a, [wSolvedUnownPuzzle]
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	jmp ExitAllMenus
 
 SlotMachine:
@@ -199,7 +199,7 @@ CheckCoinsAndCoinCase:
 	or [hl]
 	jr z, .no_coins
 	ld a, COIN_CASE
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	jr nc, .no_coin_case
@@ -233,21 +233,21 @@ ClearBGPalettesBufferScreen:
 ScriptReturnCarry:
 	jr c, .carry
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 .carry
 	ld a, 1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 UnusedCheckUnusedTwoDayTimer:
 	farcall CheckUnusedTwoDayTimer
 	ld a, [wUnusedTwoDayTimer]
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 ActivateFishingSwarm:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld [wFishingSwarmFlag], a
 	jr SetSwarmFlag
 
@@ -267,12 +267,12 @@ CheckSwarmFlag::
 	bit DAILYFLAGS1_SWARM_F, [hl]
 	jr z, .clear_swarm
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .clear_swarm
 	ld a, 1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	xor a
 	ld [wFishingSwarmFlag], a
 	ld [wSwarmMapGroup], a
@@ -297,7 +297,7 @@ SnorlaxAwake:
 ; next to Snorlax.
 
 ; outputs:
-; wScriptVar is 1 if the conditions are met, otherwise 0.
+; hScriptVar is 1 if the conditions are met, otherwise 0.
 
 ; check background music
 	ld a, [wMapMusic]
@@ -330,7 +330,7 @@ SnorlaxAwake:
 .nope
 	xor a
 .done
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .ProximityCoords:
@@ -342,7 +342,7 @@ SnorlaxAwake:
 	db -1
 
 PlayCurMonCry:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	jp PlayMonCry
 
 GameboyCheck:
@@ -363,7 +363,7 @@ GameboyCheck:
 .cgb
 	ld a, GBCHECK_CGB
 .done
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 FadeOutMusic:
@@ -502,16 +502,16 @@ FillPokedex:
 	ld a, UNOWN_A
 	ld [wFirstUnownSeen], a
 	ld a, 1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 .loop
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	dec a
 	call SetSeenAndCaughtMon
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	inc a
 	cp NUM_POKEMON + 1
 	ret z
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	jr .loop
 
 endc

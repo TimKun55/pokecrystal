@@ -25,47 +25,47 @@ GenerateSwarmShiny:
     jr .skipshine
 
 .sentret
-    ld a, [wCurPartySpecies]
+    ldh a, [hCurPartySpecies]
     cp SENTRET
     jr nz, .skipshine
     jr .rollshiny
 .qwilfish
-    ld a, [wCurPartySpecies]
+    ldh a, [hCurPartySpecies]
     cp QWILFISH
     jr nz, .skipshine
     jr .rollshiny
 .yanma
-    ld a, [wCurPartySpecies]
+    ldh a, [hCurPartySpecies]
     cp YANMA
     jr nz, .skipshine
     jr .rollshiny
 .mareep
-    ld a, [wCurPartySpecies]
+    ldh a, [hCurPartySpecies]
     cp MAREEP
     jr nz, .skipshine
     jr .rollshiny
 .miltank
-    ld a, [wCurPartySpecies]
+    ldh a, [hCurPartySpecies]
     cp MILTANK
     jr nz, .skipshine
     jr .rollshiny
 .mantine
-    ld a, [wCurPartySpecies]
+    ldh a, [hCurPartySpecies]
     cp MANTINE
     jr nz, .skipshine
     jr .rollshiny
 .girafarig
-    ld a, [wCurPartySpecies]
+    ldh a, [hCurPartySpecies]
     cp GIRAFARIG
     jr nz, .skipshine
     jr .rollshiny
 .dunsparce
-    ld a, [wCurPartySpecies]
+    ldh a, [hCurPartySpecies]
     cp DUNSPARCE
     jr nz, .skipshine
     jr .rollshiny
 .heracross
-    ld a, [wCurPartySpecies]
+    ldh a, [hCurPartySpecies]
     cp HERACROSS
     jr nz, .skipshine	
     jr .rollshiny

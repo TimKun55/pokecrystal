@@ -3,13 +3,13 @@ DEF MANIA_OT_ID EQU 00518
 GiveShuckle:
 ; Adding to the party.
 	xor a ; PARTYMON
-	ld [wMonType], a
+	ldh [hMonType], a
 
 ; Level 30 Shuckle.
 	ld a, SHUCKLE
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, 30
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 	predef TryAddMonToParty
 	jr nc, .NotGiven
@@ -58,12 +58,12 @@ GiveShuckle:
 	ld hl, wDailyFlags1
 	set DAILYFLAGS1_GOT_SHUCKIE_TODAY_F, [hl]
 	ld a, 1
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .NotGiven:
 	xor a
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 SpecialShuckleOT:
@@ -76,11 +76,11 @@ ReturnShuckie:
 	farcall SelectMonFromParty
 	jr c, .refused
 
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp SHUCKLE
 	jr nz, .DontReturn
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1ID
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -94,7 +94,7 @@ ReturnShuckie:
 	jr nz, .DontReturn
 
 ; OT
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonOTs
 	call SkipNames
 	ld de, SpecialShuckleOT
@@ -111,7 +111,7 @@ ReturnShuckie:
 .done
 	farcall CheckCurPartyMonFainted
 	jr c, .fainted
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Happiness
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call AddNTimes
@@ -124,20 +124,20 @@ ReturnShuckie:
 	callfar RemoveMonFromParty
 	ld a, SHUCKIE_RETURNED
 .HappyToStayWithYou:
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .refused
 	ld a, SHUCKIE_REFUSED
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .DontReturn:
 	xor a ; SHUCKIE_WRONG_MON
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .fainted
 	ld a, SHUCKIE_FAINTED
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret

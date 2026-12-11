@@ -98,7 +98,7 @@ RockItemEncounter:
 	jr z, .done
 	ld a, [hli]
 .done
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 	
 .RockItems:

@@ -20,7 +20,7 @@ OmanyteChamber:
 	jr nz, .nope
 
 	ld a, WATER_STONE
-	ld [wCurItem], a
+	ldh [hCurItem], a
 	ld hl, wNumItems
 	call CheckItem
 	jr c, .open
@@ -33,7 +33,7 @@ OmanyteChamber:
 	jr z, .nope
 	ld a, b
 	dec a
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 	push bc
 	ld a, MON_ITEM
 	call GetPartyParamLocation
@@ -100,7 +100,7 @@ SpecialKabutoChamber:
 	ret
 
 DisplayUnownWords:
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld hl, MenuHeaders_UnownWalls
 	and a
 	jr z, .load
@@ -125,7 +125,7 @@ DisplayUnownWords:
 	ld e, SCREEN_WIDTH
 	add hl, de
 	add hl, de
-	ld a, [wScriptVar]
+	ldh a, [hScriptVar]
 	ld c, a
 	ld de, UnownWalls
 	and a

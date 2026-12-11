@@ -261,7 +261,7 @@ StartTrainerBattle_DetermineWhichAnimation:
 	ld de, 0
 	ld a, [hl]
 	add 3
-	ld hl, wCurPartyLevel
+	ld hl, hCurPartyLevel
 	cp [hl]
 	jr nc, .not_stronger
 	set TRANS_STRONGER_F, e

@@ -14,7 +14,7 @@
 DEF NUM_MAIL EQU const_value
 
 ReadPartyMonMail:
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld hl, sPartyMail
 	ld bc, MAIL_STRUCT_LENGTH
 	call AddNTimes
@@ -71,7 +71,7 @@ ReadAnyMail:
 	ld a, [hli]
 	ld [wCurMailAuthorID + 1], a
 	ld a, [hli] ; species
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld b, [hl] ; type
 	call CloseSRAM
 	ld hl, MailGFXPointers

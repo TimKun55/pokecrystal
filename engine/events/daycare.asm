@@ -117,20 +117,20 @@ DayCareAskDepositPokemon:
 	ld b, PARTYMENUACTION_GIVE_MON
 	farcall SelectTradeOrDayCareMon
 	jr c, .Declined
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp EGG
 	jr z, .Egg
 	farcall CheckCurPartyMonFainted
 	jr c, .OutOfUsableMons
 	ld hl, wPartyMon1Item
 	ld bc, PARTYMON_STRUCT_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	ld d, [hl]
 	farcall ItemIsMail
 	jr c, .HoldingMail
 	ld hl, wPartyMonNicknames
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call GetNickname
 	and a
 	ret
@@ -163,7 +163,7 @@ DayCareAskDepositPokemon:
 DayCare_DepositPokemonText:
 	ld a, DAYCARETEXT_DEPOSIT
 	call PrintDayCareText
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	call PlayMonCry
 	ld a, DAYCARETEXT_COME_BACK_LATER
 	jmp PrintDayCareText
@@ -220,7 +220,7 @@ DayCare_GetBackMonForMoney:
 	farcall TakeMoney
 	ld a, DAYCARETEXT_WITHDRAW
 	call PrintDayCareText
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	call PlayMonCry
 	ld a, DAYCARETEXT_GOT_BACK
 	jr PrintDayCareText
@@ -399,14 +399,14 @@ DayCareManOutside:
 .Load0:
 	call PrintText
 	xor a ; FALSE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .PartyFull:
 	ld hl, .NoRoomForEggText
 	call PrintText
 	ld a, TRUE
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	ret
 
 .FoundAnEggText:
@@ -431,7 +431,7 @@ DayCareManOutside:
 
 DayCare_GiveEgg:
 	ld a, [wEggMonLevel]
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 	ld hl, wPartyCount
 	ld a, [hl]
 	cp PARTY_LENGTH
@@ -445,8 +445,8 @@ DayCare_GiveEgg:
 	ld a, EGG
 	ld [hli], a
 	ld a, [wEggMonSpecies]
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurSpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, -1
 	ld [hl], a
 
@@ -547,9 +547,9 @@ DayCare_InitBreeding:
 	ld a, [wBreedMon1Personality + 1]
 	ld [wTempMonPersonality + 1], a
 	ld a, [wBreedMon1Species]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, TEMPMON
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld a, [wBreedMon1Species]
 	cp DITTO
 	ld a, $1
@@ -571,14 +571,14 @@ DayCare_InitBreeding:
 	ld a, [wBreedMon2Species]
 
 .GotMother:
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	callfar GetPreEvolution
 	callfar GetPreEvolution
 	ld a, EGG_LEVEL
-	ld [wCurPartyLevel], a
+	ldh [hCurPartyLevel], a
 
 ; Nidoran♀ can give birth to either gender of Nidoran
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	cp NIDORAN_F
 	jr nz, .GotEggSpecies
 	call Random
@@ -587,8 +587,8 @@ DayCare_InitBreeding:
 	jr c, .GotEggSpecies
 	ld a, NIDORAN_M
 .GotEggSpecies:
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
+	ldh [hCurPartySpecies], a
+	ldh [hCurSpecies], a
 	ld [wEggMonSpecies], a
 
 	call GetBaseData
@@ -611,7 +611,7 @@ DayCare_InitBreeding:
 	ld [hli], a
 	ld a, [wPlayerID + 1]
 	ld [hl], a
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld d, a
 	callfar CalcExpAtLevel
 	ld hl, wEggMonExp
@@ -688,7 +688,7 @@ DayCare_InitBreeding:
 	ld e, a
 
 ; Gender, shininess (unless inherited), and Unown form are rolled at creation.
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	ld b, a
 	ld a, [wCurForm]
 	ld c, a
@@ -716,7 +716,7 @@ DayCare_InitBreeding:
 	ld [hli], a
 	ld [hli], a
 	ld [hl], a
-	ld a, [wCurPartyLevel]
+	ldh a, [hCurPartyLevel]
 	ld [wEggMonLevel], a
 	ret
 

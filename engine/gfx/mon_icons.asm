@@ -36,7 +36,7 @@ SetMenuMonIconColor:
 	push af
 
 	ld a, [wTempIconSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	call GetMenuMonIconPalette
 	ld hl, wShadowOAMSprite00Attributes
 	jp _ApplyMenuMonIconColor
@@ -50,7 +50,7 @@ LoadPartyMenuMonIconColors:
 
 	ld a, [wPartyCount]
 	sub c
-	ld [wCurPartyMon], a
+	ldh [hCurPartyMon], a
 
 ; Find this mon's first OAM slot. Each party icon uses 4 slots, plus a
 ; leading held item slot (which sets its own palette) if holding an item.
@@ -82,8 +82,8 @@ LoadPartyMenuMonIconColors:
 	ld d, 0
 	ld hl, wShadowOAMSprite00Attributes
 	add hl, de
-	ld a, [wCurPartyMon]
-	add 2 ; mon minis use palette [wCurPartyMon]+2
+	ldh a, [hCurPartyMon]
+	add 2 ; mon minis use palette [hCurPartyMon]+2
 
 _ApplyMenuMonIconColor:
 	ld c, 4
@@ -107,7 +107,7 @@ GetMenuMonIconPalette:
 	ld b, h
 	farcall CheckShininess
 	push af
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	dec a
 	ld c, a
 	ld b, 0
@@ -311,10 +311,10 @@ MoveList_InitAnimatedMonIcon:
 	ret
 
 Pokedex_InitAnimatedMonIcon:
-	ld a, [wCurPartySpecies]
+	ldh a, [hCurPartySpecies]
 	push af
 	ld a, [wTempSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 
 	ld a, [wTempIconSpecies]
 	ld [wCurIcon], a
@@ -407,7 +407,7 @@ Pokedex_InitAnimatedMonIcon:
 	call Pokedex_ApplyMiniPalette
 
 	pop af
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ret
 
 ; ---- Pokedex minis --------------------------------------------------------
@@ -499,7 +499,7 @@ Trade_LoadMonIconGFX:
 	ld h, b
 	ld l, c
 	ld a, [wTempIconSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld [wCurIcon], a
 	push hl
 	ld b, h
@@ -561,7 +561,7 @@ FlyFunction_GetMonIcon:
 SetOWFlyMonColor:
 	; Edit the OBJ 0 palette so that the cursor Pokémon has the right colors.
 	ld a, [wTempIconSpecies]
-	ld [wCurPartySpecies], a
+	ldh [hCurPartySpecies], a
 	ld a, MON_DVS
 	call GetPartyParamLocation
 	call GetMenuMonIconPalette

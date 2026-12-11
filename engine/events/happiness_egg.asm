@@ -13,7 +13,7 @@ GetFirstPokemonHappiness:
 .done
 	ld [wNamedObjectIndex], a
 	ld a, [hl]
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call GetPokemonName
 	jp CopyPokemonName_Buffer1_Buffer3
 
@@ -26,14 +26,14 @@ CheckFirstMonIsEgg:
 	xor a
 
 .egg
-	ld [wScriptVar], a
+	ldh [hScriptVar], a
 	call GetPokemonName
 	jp CopyPokemonName_Buffer1_Buffer3
 
 ChangeHappiness:
-; Perform happiness action c on wCurPartyMon
+; Perform happiness action c on hCurPartyMon
 
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	inc a
 	ld e, a
 	ld d, 0
@@ -46,7 +46,7 @@ ChangeHappiness:
 	push bc
 	ld hl, wPartyMon1Happiness
 	ld bc, PARTYMON_STRUCT_LENGTH
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	call AddNTimes
 	pop bc
 
@@ -93,7 +93,7 @@ ChangeHappiness:
 	ld a, [wBattleMode]
 	and a
 	ret z
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	ld b, a
 	ld a, [wPartyMenuCursor]
 	cp b

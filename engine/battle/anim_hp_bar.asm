@@ -292,7 +292,7 @@ HPBarAnim_BGMapUpdate:
 	jr z, .load_1
 ; party menu: mons 1-4 have their HP rows in the top half,
 ; mons 5-6 in the bottom half
-	ld a, [wCurPartyMon]
+	ldh a, [hCurPartyMon]
 	cp 4
 	ld c, 0
 	jr c, .got_half

@@ -19,15 +19,15 @@ BugContest_SetCaughtContestMon:
 
 .generatestats
 	ld a, [wTempEnemyMonSpecies]
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
+	ldh [hCurSpecies], a
+	ldh [hCurPartySpecies], a
 	call GetBaseData
 	xor a
 	ld bc, PARTYMON_STRUCT_LENGTH
 	ld hl, wContestMon
 	call ByteFill
 	xor a
-	ld [wMonType], a
+	ldh [hMonType], a
 	ld hl, wContestMon
 	jp GeneratePartyMonStats
 

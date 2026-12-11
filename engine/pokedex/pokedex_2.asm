@@ -217,8 +217,8 @@ DisplayDexEntry:
 	pop bc ; bank?
 	jp z, UncaughtMon_Info_Erase_PageNum ; ret z ; leave if we havent caught
 ; Get the height of the Pokemon.
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
+	ldh a, [hCurPartySpecies]
+	ldh [hCurSpecies], a
 	inc hl
 	ld a, b
 	push af
@@ -385,7 +385,7 @@ ENDC
 
 IF USE_GEN3_STYLE_TYPE_GFX == TRUE
 LoadDexTypeIconTiles:
-; Pull the type 1 and type 2 icon tiles for wCurSpecies into VRAM bank 1, ready
+; Pull the type 1 and type 2 icon tiles for hCurSpecies into VRAM bank 1, ready
 ; for DisplayDexMonType_CustomGFX to just point the tilemap at.
 ; Request2bpp blocks for at least a frame per request, so doing this while the
 ; player is still on the listing (Pokedex_LoadSelectedMonTiles) keeps the entry
