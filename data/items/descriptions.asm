@@ -154,7 +154,7 @@ ItemDescriptions:
 	dw DragonScaleDesc
 	dw BerserkGeneDesc
 	dw PremierBallDesc
-	dw BallRelicDesc
+	dw DestinyKnotDesc
 	dw MulchDesc
 	dw SacredAshDesc
 	dw HeavyBallDesc
@@ -190,7 +190,7 @@ ItemDescriptions:
 	dw BlueSkyMailDesc
 	dw MusicMailDesc
 	dw MirageMailDesc
-	dw DestinyKnotDesc
+	dw TeruSama25Desc
 	dw TeruSama25Desc
 	assert_table_length NUM_ITEMS
 	dw TeruSama26Desc
@@ -866,10 +866,6 @@ BerserkGeneDesc:
 PremierBallDesc:
 	db   "A rare, commemor-"
 	next "ative Ball.@"
-
-BallRelicDesc:
-	db   "A ball covered in"
-	next "dirt and grime.@"
 
 MulchDesc:
 	db   "Plant fertilizer"
