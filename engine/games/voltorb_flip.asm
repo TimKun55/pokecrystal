@@ -293,10 +293,10 @@ VFInput:
 	add c
 	add b
 	ld e, a
-	ld a, [$ffa4]
+	ldh a, [hJoypadDown]
 	bit 1, a
 	jp nz, .bbutton
-	ld a, [$ffa3]
+	ldh a, [hJoypadPressed]
 	and a
 	ret z
 	bit 0, a
@@ -445,7 +445,7 @@ VFInput:
 	and $f0
 	ret z
 	ld b, a
-	ld a, [$ffa3]
+	ldh a, [hJoypadPressed]
 	ld c, a
 	ld a, [de]
 	bit 7, b
@@ -588,8 +588,8 @@ VFInitMap:
 	ld bc, $0168
 	ld a, 17
 	call ByteFill
-	ld hl,$cdd9 ; blank the screen
-	ld bc, $0168
+	ld hl, wAttrmap ; blank the screen
+	ld bc, wAttrmapEnd - wAttrmap
 	ld a, 0
 	call ByteFill
 	ld b, 10
@@ -676,7 +676,7 @@ VFInitMap:
 .drawcounter
 	push bc
 	push hl
-	ld bc, $0939
+	ld bc, wAttrmap - wTilemap
 	add hl,bc
 	ldi [hl], a
 	ldi [hl], a
@@ -743,7 +743,7 @@ VFInitMap:
 	ld a, 2
 	push bc
 	push hl
-	ld bc, $0939
+	ld bc, wAttrmap - wTilemap
 	add hl,bc
 	ldi [hl], a
 	ldi [hl], a
@@ -834,7 +834,7 @@ VFRefreshMap:
 .g2x1
 	push bc
 	push hl
-	ld bc, $0938
+	ld bc, wAttrmap - wTilemap - 1
 	add hl,bc
 	xor a
 	ldi [hl], a
@@ -923,7 +923,7 @@ VFRefreshMap:
 	push de
 	push hl
 	ld b, 3
-	ld de, $90f
+	ld de, wAttrmap - wTilemap - (2 * SCREEN_WIDTH + 2) ; from the card's lower right tile to its upper left attribute
 	add hl, de
 	ld de, $11
 .highlightloopa
@@ -981,7 +981,7 @@ VFRefreshMap:
 	ldi [hl], a
 	push bc
 	push hl
-	ld bc, $0938
+	ld bc, wAttrmap - wTilemap - 1
 	add hl,bc
 	ldi [hl], a
 	ldi [hl], a
@@ -1056,7 +1056,7 @@ VFRefreshMap:
 	dec a
 	push bc
 	push hl
-	ld bc, $0938
+	ld bc, wAttrmap - wTilemap - 1
 	add hl,bc
 	ldi [hl], a
 	ldi [hl], a
@@ -1345,7 +1345,7 @@ VFFlipAnimation:
 	push bc
 	push af
 	push hl
-	ld bc, $0938
+	ld bc, wAttrmap - wTilemap - 1
 	add hl,bc
 	ld a, 1
 	ldi [hl], a
