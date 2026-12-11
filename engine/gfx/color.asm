@@ -962,17 +962,13 @@ _GetMonPalettePointer:
 	add hl, bc
 	ret
 
-GetMonNormalOrShinyPalettePointer:
-	push bc
-	call _GetMonPalettePointer
-	pop bc
-	push hl
-	call CheckShininess
-	pop hl
-	ret nc
-rept 4
-	inc hl
-endr
+GetMonNormalOrShinyPalettePointer::
+; a = species, bc = DV-block pointer. Returns hl = wMonPalBuffer, holding the
+; normal or shiny colours varied by the DVs. Preserves bc and de.
+; The far routine may sit in a bank above $7f, which farjp cannot reach,
+; and farcall takes a, so the species goes through the buffer.
+	ld [wMonPalBuffer], a
+	farcall _GetMonNormalOrShinyPalettePointer
 	ret
 
 InitCGBPals::

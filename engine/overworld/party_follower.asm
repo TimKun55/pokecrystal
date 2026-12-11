@@ -82,11 +82,11 @@ LoadPartyFollower::
 	add hl, de
 	ld b, h
 	ld c, l
-	farcall CheckShininess
+	newfarcall GetMonNormalOrShinyPalettePointer ; a = species
+	ld de, wFollowerColors
+	ld bc, 2 * COLOR_SIZE
+	call CopyBytes
 	pop de
-	sbc a
-	and 2 * COLOR_SIZE ; offset to the shiny colours in PokemonPalettes
-	ld [wFollowerShiny], a
 ; Force PAL_OW_FOLLOWER to be rebuilt in case the species changed.
 	ld hl, wLoadedObjPal0
 	ld b, NUM_OVERWORLD_OBJ_PALETTES

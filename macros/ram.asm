@@ -309,10 +309,13 @@ ENDM
 MACRO hof_mon
 \1Species::     db
 \1ID::          dw
-\1Personality:: dw ; only personality is stored; DVs are not needed in HoF
+\1DVs::         ds 3 ; for colour variation; personality must follow, as in box_struct
+\1Personality:: dw
 \1Level::       db
 \1Nickname:: ds MON_NAME_LENGTH - 1
 \1End::
+	assert \1End - \1Species == HOF_MON_LENGTH
+	assert \1Personality - \1DVs == MON_PERSONALITY - MON_DVS
 ENDM
 
 MACRO hall_of_fame

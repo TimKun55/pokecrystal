@@ -85,6 +85,7 @@ DEF NUM_FONTS EQU const_value
 	const MENU_ACCOUNT ; 0
 	const RUNNING      ; 1
 	const NO_RTC       ; 2
+	const NO_COLOR_VARY ; 3
 
 ; wWalkingDirection::
 	const_def -1

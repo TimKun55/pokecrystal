@@ -173,14 +173,12 @@ GetHallOfFameParty:
 	ld [de], a
 	inc de
 
-	ld hl, MON_PERSONALITY
+	ld hl, MON_DVS
 	add hl, bc
-	ld a, [hli]
-	ld [de], a
-	inc de
-	ld a, [hl]
-	ld [de], a
-	inc de
+	push bc
+	ld bc, MON_PERSONALITY + 2 - MON_DVS ; DVs and personality
+	call CopyBytes
+	pop bc
 
 	ld hl, MON_LEVEL
 	add hl, bc
@@ -222,10 +220,9 @@ AnimateHOFMonEntrance:
 	ld [wCurPartySpecies], a
 	inc hl
 	inc hl
-	ld a, [hli]
-	ld [wTempMonPersonality], a
-	ld a, [hli]
-	ld [wTempMonPersonality + 1], a
+	ld de, wTempMonDVs
+	ld bc, MON_PERSONALITY + 2 - MON_DVS ; DVs and personality
+	call CopyBytes
 	ld hl, wTempMonDVs
 	predef GetUnownLetter
 	hlcoord 0, 0
@@ -432,10 +429,9 @@ DisplayHOFMon:
 	ld [wTempMonID], a
 	ld a, [hli]
 	ld [wTempMonID + 1], a
-	ld a, [hli]
-	ld [wTempMonPersonality], a
-	ld a, [hli]
-	ld [wTempMonPersonality + 1], a
+	ld de, wTempMonDVs
+	ld bc, MON_PERSONALITY + 2 - MON_DVS ; DVs and personality
+	call CopyBytes
 	ld a, [hli]
 	ld [wTempMonLevel], a
 	ld de, wStringBuffer2

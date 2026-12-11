@@ -259,11 +259,11 @@ DEF MIN_MONDB_SLACK EQU 10
 DEF NUM_BOXES       EQU (MONDB_ENTRIES * 2 - MIN_MONDB_SLACK) / MONS_PER_BOX ; 16
 
 ; hall of fame
-; hof_mon: species, id, personality, level, nicknames
-DEF HOF_MON_LENGTH EQU 1 + 2 + 2 + 1 + (MON_NAME_LENGTH - 1) ; $10
+; hof_mon: species, id, dvs, personality, level, nicknames
+DEF HOF_MON_LENGTH EQU 1 + 2 + 3 + 2 + 1 + (MON_NAME_LENGTH - 1) ; $13
 ; hall_of_fame: win count, party, terminator
-DEF HOF_LENGTH EQU 1 + HOF_MON_LENGTH * PARTY_LENGTH + 1 ; $62
-DEF NUM_HOF_TEAMS EQU 30
+DEF HOF_LENGTH EQU 1 + HOF_MON_LENGTH * PARTY_LENGTH + 1 ; $74
+DEF NUM_HOF_TEAMS EQU 29 ; 30 no longer fits in SRAM bank 1 with DVs stored
 
 ; evolution types (used in data/pokemon/evos_attacks.asm)
 	const_def 1

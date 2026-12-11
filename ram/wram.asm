@@ -114,8 +114,6 @@ SECTION "WRAM", WRAM0
 wLZAddress:: dw
 wLZBank::    db
 
-	ds 1
-
 wBoxAlignment:: db
 
 wInputType::        db
@@ -133,8 +131,6 @@ wUnusedScriptByte:: db
 wMapTimeOfDay:: db
 
 wPalFlags:: db
-
-	ds 2
 
 wPrevDexEntry:: db
 wDisableTextAcceleration:: db
@@ -197,6 +193,10 @@ wTilePermissions::
 ; bit 1: left
 ; bit 0: right
 	db
+
+; The light and dark colours GetMonNormalOrShinyPalettePointer returns,
+; varied by the mon's DVs. WRAM0, so callers can read it in any bank.
+wMonPalBuffer:: ds 2 * COLOR_SIZE
 
 
 SECTION "wSpriteAnims", WRAM0
@@ -1853,6 +1853,7 @@ wOptions2::
 ; bit 0: menu account off/on
 ; bit 1: running off/on
 ; bit 2: real time clock on/off (NO_RTC set = the game's own clock)
+; bit 3: mon colours varied by DVs on/off (NO_COLOR_VARY set = off)
 	db
 	ds 1
 wOptionsEnd::
@@ -3306,7 +3307,7 @@ wSelectedFollower:: db
 ; in saved padding because WRAM0 and WRAMX bank 1 have no free space.
 wPartyFollower::
 wFollowerSpecies:: db
-wFollowerShiny:: db ; offset to the shiny colours in PokemonPalettes
+wFollowerColors:: ds 2 * COLOR_SIZE ; light and dark, shiny and DV variation applied
 wFollowerPalette:: db ; OBJ palette slot, or -1 if none is free
 wHeldObjectPals:: db ; OBJ palette slots that map objects only use as a last resort
 wFollowerSkipStep:: db ; set by the automatic step off a warp

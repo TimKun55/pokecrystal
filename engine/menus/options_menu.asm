@@ -9,8 +9,9 @@
 	const OPT_FRAME         ; 6
 	const OPT_FONT          ; 7
 	const OPT_NO_RTC        ; 8
-	const OPT_CANCEL        ; 9
-DEF NUM_OPTIONS EQU const_value ; 10
+	const OPT_COLOR_VARY    ; 9
+	const OPT_CANCEL        ; 10
+DEF NUM_OPTIONS EQU const_value ; 11
 ; Leave the lower rows free for the selected option's description.
 DEF NUM_VISIBLE_OPTIONS EQU 5
 DEF OPTIONS_SCROLL_BOTTOM EQU NUM_OPTIONS - NUM_VISIBLE_OPTIONS
@@ -142,6 +143,7 @@ Options_Names:
 	dw .Frame
 	dw .Font
 	dw .RTC
+	dw .ColorVary
 	dw .Done
 	assert_table_length NUM_OPTIONS
 
@@ -154,6 +156,7 @@ Options_Names:
 .Frame:       db "Frame@"
 .Font:        db "Font@"
 .RTC:         db "RTC@"
+.ColorVary:   db "Mon Colors@"
 .Done:        db "Done@"
 
 Options_TypePrefix: db "Type@"
@@ -255,6 +258,7 @@ GetOptionPointer:
 	dw Options_Frame
 	dw Options_Font
 	dw Options_RealTimeClock
+	dw Options_ColorVary
 	dw Options_Done
 
 	const_def
@@ -632,6 +636,24 @@ Options_RealTimeClock:
 	ld de, Options_OnText
 	ld a, [wOptions2]
 	bit NO_RTC, a
+	jr z, .Place
+	ld de, Options_OffText
+.Place:
+	jmp Options_DisplayValue
+
+Options_ColorVary:
+; NO_COLOR_VARY set = Off, so saves made before this option default to On.
+	ld hl, wOptions2
+	ldh a, [hJoyPressed]
+	and D_LEFT | D_RIGHT
+	jr z, .Display
+	ld a, [hl]
+	xor 1 << NO_COLOR_VARY
+	ld [hl], a
+
+.Display:
+	ld de, Options_OnText
+	bit NO_COLOR_VARY, [hl]
 	jr z, .Place
 	ld de, Options_OffText
 .Place:

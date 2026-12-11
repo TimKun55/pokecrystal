@@ -523,23 +523,8 @@ Trade_LoadMonIconGFX:
 
 Trade_SetMiniPalette:
 ; a = species, bc = DV-block pointer. Writes the mini's colours to OBJ palette 0.
-	push bc
-	ld l, a
-	ld h, 0
-	add hl, hl
-	add hl, hl
-	add hl, hl                        ; 8 bytes per species entry
-	ld de, PokemonPalettes
-	add hl, de                        ; hl = palette entry for species a
-	pop bc                            ; bc = DV-block pointer
-	push hl
-	farcall CheckShininess            ; carry = shiny, from personality in the block at bc
-	pop hl
-	jr nc, .not_shiny
-	ld de, 4
-	add hl, de
-.not_shiny
-	ld b, BANK(PokemonPalettes)
+	newfarcall GetMonNormalOrShinyPalettePointer ; hl = wMonPalBuffer
+	ld b, BANK(@)                     ; any ROM bank: the source is in WRAM0
 	ld c, BANK(wOBPals1)
 	ld de, wOBPals1 + 2
 	call CopyMiniPaletteBytes
@@ -923,23 +908,8 @@ Pokedex_SetUnownLetter::
 NamingScreen_SetMiniPalette:
 ; a = species, bc = DV-block pointer. Writes the mini's colours to OBJ palette 4
 ; and points the icon at palette 4.
-	push bc
-	ld l, a
-	ld h, 0
-	add hl, hl
-	add hl, hl
-	add hl, hl                        ; 8 bytes per species entry
-	ld de, PokemonPalettes
-	add hl, de                        ; hl = palette entry for the species
-	pop bc                            ; bc = DV-block pointer
-	push hl
-	farcall CheckShininess            ; carry = shiny, from personality in the block at bc
-	pop hl
-	jr nc, .not_shiny
-	ld de, 4
-	add hl, de
-.not_shiny
-	ld b, BANK(PokemonPalettes)
+	newfarcall GetMonNormalOrShinyPalettePointer ; hl = wMonPalBuffer
+	ld b, BANK(@)                     ; any ROM bank: the source is in WRAM0
 	ld c, BANK(wOBPals1)
 	ld de, wOBPals1 + 4 * 8 + 2
 	call CopyMiniPaletteBytes
@@ -984,22 +954,9 @@ FlyMap_SetMiniPalette::
 	ld a, d
 	ldh [hObjectStructIndex], a
 	ld a, [wTempIconSpecies]
-	ld l, a
-	ld h, 0
-	add hl, hl
-	add hl, hl
-	add hl, hl
-	ld de, PokemonPalettes
-	add hl, de
 	ld bc, wTempMonDVs
-	push hl
-	farcall CheckShininess            ; carry = shiny, from personality in the block at bc
-	pop hl
-	jr nc, .not_shiny
-	ld de, 4
-	add hl, de
-.not_shiny
-	ld b, BANK(PokemonPalettes)
+	newfarcall GetMonNormalOrShinyPalettePointer ; hl = wMonPalBuffer
+	ld b, BANK(@)                     ; any ROM bank: the source is in WRAM0
 	ld c, BANK(wOBPals2)
 	ld de, wOBPals2 + 4 * 8 + 2
 	call CopyMiniPaletteBytes
@@ -1235,22 +1192,9 @@ TrainerInfo_SetOAMSlot:
 ; shiny comes from the personality in that block, not the Pokedex toggle.
 TrainerInfo_SetMiniPalette:
 	push de
-	push hl
-	ld l, a
-	ld h, 0
-	add hl, hl
-	add hl, hl
-	add hl, hl
-	ld de, PokemonPalettes
-	add hl, de
-	pop bc                            ; bc = DV-block pointer
-	push hl
-	farcall CheckShininess            ; carry = shiny
-	pop hl
-	jr nc, .not_shiny
-	ld de, 4
-	add hl, de
-.not_shiny
+	ld b, h
+	ld c, l                           ; bc = DV-block pointer
+	newfarcall GetMonNormalOrShinyPalettePointer ; hl = wMonPalBuffer
 	pop de                            ; d = palette number
 	push de
 	push hl                           ; source
@@ -1265,7 +1209,7 @@ TrainerInfo_SetMiniPalette:
 	ld d, h
 	ld e, l                           ; de = destination
 	pop hl
-	ld b, BANK(PokemonPalettes)
+	ld b, BANK(@)                     ; any ROM bank: the source is in WRAM0
 	ld c, BANK(wOBPals1)
 	call CopyMiniPaletteBytes
 	pop de                            ; d = palette number

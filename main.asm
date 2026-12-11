@@ -791,6 +791,11 @@ SECTION "Options Menu", ROMX
 INCLUDE "engine/menus/options_menu.asm"
 
 
+SECTION "Color Variation", ROMX
+
+INCLUDE "engine/gfx/vary_colors.asm"
+
+
 SECTION "Party Follower", ROMX
 
 INCLUDE "engine/overworld/party_follower.asm"

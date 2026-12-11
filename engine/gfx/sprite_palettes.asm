@@ -136,35 +136,28 @@ GetSpritePalDaytime:
 	maskbits NUM_DAYTIMES
 	ret
 
-; Add the species' two colours, as for the party minis, after the white in
+; Add the follower's two colours, as for the party minis, after the white in
 ; the follower palette at hl. Its black is drawn with the player's palette.
 LoadFollowerSpeciesColors:
 	call GetSpritePalDaytime
 	push af
 	ld de, 2 * COLOR_SIZE
 	add hl, de
-	ld d, h
-	ld e, l
-	ld a, [wFollowerShiny]
-	ld c, a
-	ld b, 0
-	ld a, [wFollowerSpecies]
-	ld l, a
-	ld h, b
-	add hl, hl
-	add hl, hl
-	add hl, hl ; 2 palettes of 2 colours per species
-	add hl, bc
-	ld bc, PokemonPalettes
-	add hl, bc
+	push hl
+	; wFollowerColors is in WRAMX bank 1: stage it in WRAM0 first
+	ld hl, wFollowerColors
+	ld de, wMonPalBuffer
+	ld bc, 2 * COLOR_SIZE
+	call CopyBytes
+	pop de
 	ldh a, [rWBK]
 	push af
 	ld a, BANK(wOBPals1)
 	ldh [rWBK], a
 	push de
+	ld hl, wMonPalBuffer
 	ld bc, 2 * COLOR_SIZE
-	ld a, BANK(PokemonPalettes)
-	call FarCopyBytes
+	call CopyBytes
 	pop hl
 	pop bc ; WRAM bank
 	pop af ; daytime

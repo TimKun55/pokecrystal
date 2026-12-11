@@ -9,6 +9,7 @@ OptionsDescriptions:
 	dw .Frame
 	dw .Font
 	dw .RealTimeClock
+	dw .ColorVary
 	dw .Done
 	assert_table_length NUM_OPTIONS
 
@@ -38,6 +39,9 @@ OptionsDescriptions:
 
 .RealTimeClock:
 	db "On: in-game time<LINE>runs in real-time.<PARA>Off: in-game time<LINE>runs at 6x speed.<PROMPT>@"
+
+.ColorVary:
+	db "On: each Pokémon's<LINE>colors are unique.<PARA>Off: standard<LINE>species colors.<PROMPT>@"
 
 .Done:
 	db "Save changes<LINE>and Exit.<PROMPT>@"

@@ -133,11 +133,12 @@ sLinkBattleStatsEnd::
 SECTION "SRAM Hall of Fame", SRAM
 
 sHallOfFame::
-; sHallOfFame1 - sHallOfFame30
+; sHallOfFame1 - sHallOfFame29
 for n, 1, NUM_HOF_TEAMS + 1
 sHallOfFame{d:n}:: hall_of_fame sHallOfFame{d:n}
 endr
 sHallOfFameEnd::
+	assert sHallOfFameEnd - sHallOfFame == HOF_LENGTH * NUM_HOF_TEAMS
 
 
 SECTION "SRAM Crystal Data", SRAM
