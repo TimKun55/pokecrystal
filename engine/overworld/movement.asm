@@ -729,7 +729,11 @@ NormalStep:
 	ld hl, OBJECT_STEP_TYPE
 	add hl, bc
 	ld [hl], STEP_TYPE_PLAYER_WALK
-	ret
+	ld a, [wFollowInSync]
+	and a
+	ret z
+	ld de, SFX_SQUEAK ; riding a Spinarak cart
+	jmp PlaySFX
 
 TurningStep:
 	call InitStep

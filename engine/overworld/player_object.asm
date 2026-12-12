@@ -421,6 +421,16 @@ CopyTempObjectToObjectStruct:
 	ld a, [wTempObjectCopyMovement]
 	call CopySpriteMovementData
 
+; Spinarak carts are drawn aligned to the BG tile, 4px below their rider.
+; Walking never resets this offset, so it holds while the cart follows.
+	ld a, [wTempObjectCopyMovement]
+	cp SPRITEMOVEDATA_SPINARAK_CART
+	jr nz, .not_cart
+	ld hl, OBJECT_SPRITE_Y_OFFSET
+	add hl, de
+	ld [hl], 4
+.not_cart
+
 	ld a, [wTempObjectCopyPalette]
 	ld hl, OBJECT_PAL_INDEX
 	add hl, de
@@ -794,9 +804,13 @@ GetRelativeFacing::
 	ret
 
 QueueFollowerFirstStep:
+	ld a, [wFollowInSync]
+	and a
+	jr nz, .in_sync
 	call .QueueFirstStep
 	jr c, .same
 	ld [wFollowMovementQueue], a
+.in_sync
 	xor a
 	ld [wFollowerMovementQueueLength], a
 	ret

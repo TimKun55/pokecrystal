@@ -172,7 +172,8 @@ wTempObjectCopyY:: db
 wTempObjectCopyRadius:: db
 ENDU
 
-	ds 1
+; Followers step on the same frame as their leader (Spinarak carts).
+wFollowInSync:: db
 
 wTileDown::  db
 wTileUp::    db

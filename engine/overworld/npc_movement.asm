@@ -317,6 +317,8 @@ IsNPCAtCoord:
 	ldh [hObjectStructIndex], a
 	call DoesObjectHaveASprite
 	jr z, .next
+	cp SPRITE_SPINARAK_CART ; carts can be walked onto
+	jr z, .next
 
 	ld hl, OBJECT_FLAGS1
 	add hl, bc

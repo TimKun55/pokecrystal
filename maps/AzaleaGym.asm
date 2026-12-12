@@ -8,36 +8,64 @@
 	const AZALEAGYM_TWIN2
 	const AZALEAGYM_BUG_MANIAC
 	const AZALEAGYM_GYM_GUIDE
+	const AZALEAGYM_SPINARAK_CART1 ; the cart being ridden; see AzaleaGymTakeCart
+	const AZALEAGYM_SPINARAK_CART2
+	const AZALEAGYM_SPINARAK_CART3
+	const AZALEAGYM_SPINARAK_CART4
+DEF AZALEAGYM_LAST_CART EQU const_value - 1
 
 AzaleaGym_MapScripts:
 	def_scene_scripts
-	scene_script AzaleaGymNoop1Scene, SCENE_AZALEAGYM_ROPE_WALKDEF
-	scene_script AzaleaGymNoop2Scene, SCENE_AZALEAGYM_ROPE_WALKABC
 
 	def_callbacks
-	callback MAPCALLBACK_TILES, AzaleaGymRedBlueRopeActivationCallback
+	callback MAPCALLBACK_NEWMAP, AzaleaGymEnterCallback
+	callback MAPCALLBACK_TILES, AzaleaGymRopesCallback
 
-AzaleaGymNoop1Scene:
-AzaleaGymNoop2Scene:
+; Walking in resets the levers. Runs on warps only, not after a battle or
+; on Continue, and before the tiles callback draws the ropes.
+AzaleaGymEnterCallback:
+	clearevent EVENT_AZALEA_GYM_BLUE_LEVER
+	clearevent EVENT_AZALEA_GYM_RED_LEVER
+	endcallback
+
+AzaleaGymRopesCallback:
+	scall AzaleaGymUpdateRopes
+	endcallback
+
+; Draws each lever and its rope as pulled (grey) or not, from its event.
+AzaleaGymUpdateRopes:
+	checkevent EVENT_AZALEA_GYM_BLUE_LEVER
+	iftrue .blue_pulled
+	changeblock  4,  6, $47 ; blue lever
+	changeblock 10,  6, $43 ; blue lever
+	changeblock 10, 14, $f2 ; blue lever
+	changeblock  8, 10, $37 ; blue rope
+	changeblock 10, 10, $38 ; blue rope
+	changeblock 12, 10, $39 ; blue rope
+	sjump .red
+
+.blue_pulled:
+	changeblock  4,  6, $48 ; pulled blue lever
+	changeblock 10,  6, $44 ; pulled blue lever
+	changeblock 10, 14, $f3 ; pulled blue lever
+	changeblock  8, 10, $40 ; grey blue rope
+	changeblock 10, 10, $41 ; grey blue rope
+	changeblock 12, 10, $42 ; grey blue rope
+.red:
+	checkevent EVENT_AZALEA_GYM_RED_LEVER
+	iftrue .red_pulled
+	changeblock  2, 14, $45 ; red lever
+	changeblock  4,  8, $33 ; red rope
+	changeblock  6,  8, $34 ; red rope
+	changeblock  8,  8, $35 ; red rope
 	end
 
-AzaleaGymRedBlueRopeActivationCallback:
-	checkevent EVENT_AZALEA_GYM_BLUE_LEVER
-	iffalse .endcallback
-	changeblock  4,  6, $48 ; deactivated blue lever
-	changeblock 10,  6, $44 ; deactivated blue lever
-	changeblock 10, 14, $f3 ; deactivated blue lever
-	changeblock  8, 10, $40 ; deactivated blue rope
-	changeblock 10, 10, $41 ; deactivated blue rope
-	changeblock 12, 10, $42 ; deactivated blue rope
-	checkevent EVENT_AZALEA_GYM_RED_LEVER
-	iffalse .endcallback
-	changeblock  2, 14, $46 ; deactivated red lever
-	changeblock  4,  8, $3d ; deactivated red rope
-	changeblock  6,  8, $3e ; deactivated red rope
-	changeblock  8,  8, $3f ; deactivated red rope
-.endcallback:
-	endcallback
+.red_pulled:
+	changeblock  2, 14, $46 ; pulled red lever
+	changeblock  4,  8, $3d ; grey red rope
+	changeblock  6,  8, $3e ; grey red rope
+	changeblock  8,  8, $3f ; grey red rope
+	end
 
 AzaleaGymBugsyScript:
 	faceplayer
@@ -195,167 +223,253 @@ AzaleaGymStatue:
 
 AzaleaGymBlueLever:
 	opentext
+	writetext AzaleaGymBlueLeverText
+	waitbutton
+	closetext
 	checkevent EVENT_AZALEA_GYM_BLUE_LEVER
-	iftrue .BlueReset
-	writetext AzaleaGymBlueLeverText
-	waitbutton
-	closetext
-	setevent EVENT_AZALEA_GYM_BLUE_LEVER	
-	pause 15
-	playsound SFX_STRENGTH
-	changeblock  4,  6, $48 ; deactivated blue lever
-	changeblock 10,  6, $44 ; deactivated blue lever
-	changeblock 10, 14, $f3 ; deactivated blue lever
-	changeblock  8, 10, $40 ; deactivated blue rope
-	changeblock 10, 10, $41 ; deactivated blue rope
-	changeblock 12, 10, $42 ; deactivated blue rope
-	reloadmappart
-	end
+	iftrue .reset
+	setevent EVENT_AZALEA_GYM_BLUE_LEVER
+	sjump AzaleaGymPullLever
 
-.BlueReset:
-	writetext AzaleaGymBlueLeverText
-	waitbutton
-	closetext
+.reset:
 	clearevent EVENT_AZALEA_GYM_BLUE_LEVER
-	pause 15
-	playsound SFX_STRENGTH
-	changeblock  4,  6, $47 ; activated blue lever
-	changeblock 10,  6, $43 ; activated blue lever
-	changeblock 10, 14, $f2 ; activated blue lever
-	changeblock  8, 10, $37 ; activated blue rope
-	changeblock 10, 10, $38 ; activated blue rope
-	changeblock 12, 10, $39 ; activated blue rope
-	reloadmappart
-	end
+	sjump AzaleaGymPullLever
 
 AzaleaGymRedLever:
 	opentext
+	writetext AzaleaGymRedLeverText
+	waitbutton
+	closetext
 	checkevent EVENT_AZALEA_GYM_RED_LEVER
-	iftrue .RedReset
-	writetext AzaleaGymRedLeverText
-	waitbutton
-	closetext
+	iftrue .reset
 	setevent EVENT_AZALEA_GYM_RED_LEVER
-	pause 15
-	playsound SFX_STRENGTH
-	changeblock  2, 14, $46 ; deactivated red lever
-	changeblock  4,  8, $3d ; deactivated red rope
-	changeblock  6,  8, $3e ; deactivated red rope
-	changeblock  8,  8, $3f ; deactivated red rope
-	reloadmappart
-	end
+	sjump AzaleaGymPullLever
 
-.RedReset:
-	writetext AzaleaGymRedLeverText
-	waitbutton
-	closetext
+.reset:
 	clearevent EVENT_AZALEA_GYM_RED_LEVER
+	; fallthrough
+
+AzaleaGymPullLever:
 	pause 15
 	playsound SFX_STRENGTH
-	changeblock  2, 14, $45 ; activated red lever
-	changeblock  4,  8, $33 ; activated red rope
-	changeblock  6,  8, $34 ; activated red rope
-	changeblock  8,  8, $35 ; activated red rope
+	scall AzaleaGymUpdateRopes
 	reloadmappart
 	end
 
-AzaleaGymPit2SetUpScript:
-	setscene SCENE_AZALEAGYM_ROPE_WALKDEF
+; Spinarak carts can be walked onto. Stepping on a rope end boards the cart
+; there, or if there is none, the last cart ridden comes to the player.
+; The cart carries them along the rope and stays on the far rope end.
+AzaleaGymBoardCartScript:
+	callasm RecallPartyFollower
+	callasm AzaleaGymTakeCart
+	iftrue .board
+	disappear AZALEAGYM_SPINARAK_CART1
+	appear AZALEAGYM_SPINARAK_CART1
+.board
+	applymovement PLAYER, AzaleaGymBoardCartMovement
+	loadmem wFollowInSync, TRUE
+	follow PLAYER, AZALEAGYM_SPINARAK_CART1
 	end
 
-AzaleaGymPit1SetUpScript:
-	setscene SCENE_AZALEAGYM_ROPE_WALKABC
+AzaleaGymLeaveCartDownScript:
+	stopfollow
+	loadmem wFollowInSync, FALSE
+	writeobjectxy AZALEAGYM_SPINARAK_CART1
+	applymovement PLAYER, AzaleaGymLeaveCartDownMovement
+	callasm RecallPartyFollowerForRide
 	end
+
+AzaleaGymLeaveCartUpScript:
+	stopfollow
+	loadmem wFollowInSync, FALSE
+	writeobjectxy AZALEAGYM_SPINARAK_CART1
+	applymovement PLAYER, AzaleaGymLeaveCartUpMovement
+	callasm RecallPartyFollowerForRide
+	end
+
+; CART1 is always the cart being ridden. If another cart is on the player's
+; tile, it swaps places with CART1; the carts look the same, so nothing
+; visibly changes. Otherwise CART1 is moved to the player.
+; Returns hScriptVar TRUE if a cart was already on the player's tile.
+AzaleaGymTakeCart:
+	ld a, [wPlayerMapX]
+	ld d, a
+	ld a, [wPlayerMapY]
+	ld e, a
+	ld hl, wMapObjects + (AZALEAGYM_SPINARAK_CART1 - 1) * MAPOBJECT_LENGTH
+	ld b, AZALEAGYM_LAST_CART - AZALEAGYM_SPINARAK_CART1 + 1
+.find
+	push hl
+	inc hl
+	inc hl
+	assert MAPOBJECT_Y_COORD == 2 && MAPOBJECT_X_COORD == 3
+	ld a, [hli]
+	cp e
+	jr nz, .next
+	ld a, [hl]
+	cp d
+	jr z, .found
+.next
+	pop hl
+	ld a, MAPOBJECT_LENGTH
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	dec b
+	jr nz, .find
+
+	ld hl, wMapObjects + (AZALEAGYM_SPINARAK_CART1 - 1) * MAPOBJECT_LENGTH + MAPOBJECT_Y_COORD
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	xor a ; FALSE
+	ldh [hScriptVar], a
+	ret
+
+.found
+; Swap the struct id, sprite and coords with CART1's.
+	pop hl
+	ld de, wMapObjects + (AZALEAGYM_SPINARAK_CART1 - 1) * MAPOBJECT_LENGTH
+	assert MAPOBJECT_OBJECT_STRUCT_ID == 0
+	ld c, MAPOBJECT_X_COORD + 1
+.swap
+	ld a, [de]
+	ld b, [hl]
+	ld [hli], a
+	ld a, b
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .swap
+
+; Point each loaded cart's object struct back at its map object.
+	ld a, AZALEAGYM_SPINARAK_CART1 - 1
+.relink
+	push af
+	call GetMapObject
+	ld a, [bc]
+	cp -1
+	jr z, .not_loaded
+	call GetObjectStruct
+	ld hl, OBJECT_MAP_OBJECT_INDEX
+	add hl, bc
+	pop af
+	ld [hl], a
+	push af
+.not_loaded
+	pop af
+	inc a
+	cp AZALEAGYM_LAST_CART
+	jr nz, .relink
+	ld a, TRUE
+	ldh [hScriptVar], a
+	ret
 
 AzaleaGymPit1AScript:
+	scall AzaleaGymBoardCartScript
 	applymovement PLAYER, AzaleaGymPit1AMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKDEF
-	end
+	sjump AzaleaGymLeaveCartDownScript
 
 AzaleaGymPit1BScript:
+	scall AzaleaGymBoardCartScript
 	applymovement PLAYER, AzaleaGymPit1BMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKDEF
-	end
+	sjump AzaleaGymLeaveCartDownScript
 
 AzaleaGymPit1CScript:
+	scall AzaleaGymBoardCartScript
 	applymovement PLAYER, AzaleaGymPit1CMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKDEF
-	end
+	sjump AzaleaGymLeaveCartDownScript
 
 AzaleaGymPit1DScript:
+	scall AzaleaGymBoardCartScript
 	applymovement PLAYER, AzaleaGymPit1DMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKABC
-	end
+	sjump AzaleaGymLeaveCartUpScript
 
 AzaleaGymPit1EScript:
+	scall AzaleaGymBoardCartScript
 	applymovement PLAYER, AzaleaGymPit1EMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKABC
-	end
+	sjump AzaleaGymLeaveCartUpScript
 
 AzaleaGymPit1FScript:
+	scall AzaleaGymBoardCartScript
 	applymovement PLAYER, AzaleaGymPit1FMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKABC
-	end
+	sjump AzaleaGymLeaveCartUpScript
 
 AzaleaGymPit2AScript:
+	scall AzaleaGymBoardCartScript
 	checkevent EVENT_AZALEA_GYM_BLUE_LEVER
 	iftrue .Pit2ANoBlue
 	applymovement PLAYER, AzaleaGymPit2AMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKDEF
-	end
+	sjump AzaleaGymLeaveCartDownScript
 
 .Pit2ANoBlue:
 	applymovement PLAYER, AzaleaGymPit2ANoBlueMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKDEF
-	end
+	sjump AzaleaGymLeaveCartDownScript
 
 AzaleaGymPit2BScript:
+	scall AzaleaGymBoardCartScript
 	checkevent EVENT_AZALEA_GYM_BLUE_LEVER
 	iftrue .Pit2BNoBlue
 	applymovement PLAYER, AzaleaGymPit2BMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKDEF
-	end
+	sjump AzaleaGymLeaveCartDownScript
 
 .Pit2BNoBlue:
 	applymovement PLAYER, AzaleaGymPit2BNoBlueMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKDEF
-	end
+	sjump AzaleaGymLeaveCartDownScript
 
 AzaleaGymPit2CScript:
+	scall AzaleaGymBoardCartScript
 	applymovement PLAYER, AzaleaGymPit2CMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKDEF
-	end
+	sjump AzaleaGymLeaveCartDownScript
 
 AzaleaGymPit2DScript:
+	scall AzaleaGymBoardCartScript
 	checkevent EVENT_AZALEA_GYM_RED_LEVER
-	iftrue .Pit2BNoRed
+	iftrue .Pit2DNoRed
 	applymovement PLAYER, AzaleaGymPit2DMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKABC
-	end
+	sjump AzaleaGymLeaveCartUpScript
 
-.Pit2BNoRed:
+.Pit2DNoRed:
 	applymovement PLAYER, AzaleaGymPit2DNoRedMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKABC
-	end
+	sjump AzaleaGymLeaveCartUpScript
 
 AzaleaGymPit2EScript:
+	scall AzaleaGymBoardCartScript
 	checkevent EVENT_AZALEA_GYM_BLUE_LEVER
 	iftrue .Pit2ENoBlue
 	checkevent EVENT_AZALEA_GYM_RED_LEVER
 	iftrue .Pit2ENoRed
 	applymovement PLAYER, AzaleaGymPit2EMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKABC
-	end
+	sjump AzaleaGymLeaveCartUpScript
 
 .Pit2ENoBlue:
 	applymovement PLAYER, AzaleaGymPit2ENoBlueMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKABC
-	end
+	sjump AzaleaGymLeaveCartUpScript
 
-.Pit2ENoRed
+.Pit2ENoRed:
 	applymovement PLAYER, AzaleaGymPit2ENoRedMovement
-	setscene SCENE_AZALEAGYM_ROPE_WALKABC
-	end
+	sjump AzaleaGymLeaveCartUpScript
+
+AzaleaGymBoardCartMovement:
+	fix_facing
+	set_sliding
+	step_end
+
+AzaleaGymLeaveCartDownMovement:
+	remove_sliding
+	remove_fixed_facing
+	step DOWN
+	step_end
+
+AzaleaGymLeaveCartUpMovement:
+	remove_sliding
+	remove_fixed_facing
+	step UP
+	step_end
+
+; Ride paths: the step off the far rope end is in the LeaveCart movements.
 
 AzaleaGymPit1AMovement:
 	step DOWN
@@ -370,7 +484,6 @@ AzaleaGymPit1AMovement:
 	step RIGHT
 	step RIGHT
 	step RIGHT
-	step DOWN
 	step DOWN
 	step DOWN
 	step_end
@@ -395,7 +508,6 @@ AzaleaGymPit1BMovement:
 	step LEFT
 	step LEFT
 	step DOWN
-	step DOWN
 	step_end
 
 AzaleaGymPit1CMovement:
@@ -416,7 +528,6 @@ AzaleaGymPit1CMovement:
 	step RIGHT
 	step RIGHT
 	step RIGHT
-	step DOWN
 	step DOWN
 	step_end
 
@@ -440,7 +551,6 @@ AzaleaGymPit1DMovement:
 	step LEFT
 	step LEFT
 	step UP
-	step UP
 	step_end
 
 AzaleaGymPit1EMovement:
@@ -462,7 +572,6 @@ AzaleaGymPit1EMovement:
 	step RIGHT
 	step RIGHT
 	step UP
-	step UP
 	step_end
 
 AzaleaGymPit1FMovement:
@@ -478,7 +587,6 @@ AzaleaGymPit1FMovement:
 	step LEFT
 	step LEFT
 	step LEFT
-	step UP
 	step UP
 	step UP
 	step_end
@@ -503,7 +611,6 @@ AzaleaGymPit2AMovement:
 	step LEFT
 	step LEFT
 	step DOWN
-	step DOWN
 	step_end
 
 AzaleaGymPit2ANoBlueMovement:
@@ -518,7 +625,6 @@ AzaleaGymPit2ANoBlueMovement:
 	step LEFT
 	step LEFT
 	step LEFT
-	step DOWN
 	step DOWN
 	step DOWN
 	step_end
@@ -539,7 +645,6 @@ AzaleaGymPit2BMovement:
 	step LEFT
 	step LEFT
 	step DOWN
-	step DOWN
 	step_end
 
 AzaleaGymPit2BNoBlueMovement:
@@ -550,7 +655,6 @@ AzaleaGymPit2BNoBlueMovement:
 	step LEFT
 	step LEFT
 	step LEFT
-	step DOWN
 	step DOWN
 	step DOWN
 	step_end
@@ -565,7 +669,6 @@ AzaleaGymPit2CMovement:
 	step LEFT
 	step LEFT
 	step LEFT
-	step DOWN
 	step DOWN
 	step_end
 
@@ -583,7 +686,6 @@ AzaleaGymPit2DMovement:
 	step LEFT
 	step LEFT
 	step UP
-	step UP
 	step_end
 
 AzaleaGymPit2DNoRedMovement:
@@ -593,7 +695,6 @@ AzaleaGymPit2DNoRedMovement:
 	step RIGHT
 	step RIGHT
 	step RIGHT
-	step UP
 	step UP
 	step UP
 	step UP
@@ -619,7 +720,6 @@ AzaleaGymPit2EMovement:
 	step LEFT
 	step LEFT
 	step UP
-	step UP
 	step_end
 
 AzaleaGymPit2ENoBlueMovement:
@@ -629,7 +729,6 @@ AzaleaGymPit2ENoBlueMovement:
 	step RIGHT
 	step RIGHT
 	step RIGHT
-	step UP
 	step UP
 	step UP
 	step UP
@@ -650,7 +749,6 @@ AzaleaGymPit2ENoRedMovement:
 	step LEFT
 	step LEFT
 	step LEFT
-	step UP
 	step UP
 	step UP
 	step_end
@@ -985,19 +1083,17 @@ AzaleaGym_MapEvents:
 	warp_event  9, 31, AZALEA_TOWN, 5
 
 	def_coord_events
-	coord_event  4, 25, SCENE_AZALEAGYM_ROPE_WALKDEF, AzaleaGymPit1DScript
-	coord_event  8, 25, SCENE_AZALEAGYM_ROPE_WALKDEF, AzaleaGymPit1EScript
-	coord_event 13, 25, SCENE_AZALEAGYM_ROPE_WALKDEF, AzaleaGymPit1FScript
-	coord_event  4, 20, SCENE_AZALEAGYM_ROPE_WALKABC, AzaleaGymPit1AScript
-	coord_event  8, 20, SCENE_AZALEAGYM_ROPE_WALKABC, AzaleaGymPit1BScript
-	coord_event 13, 20, SCENE_AZALEAGYM_ROPE_WALKABC, AzaleaGymPit1CScript
-	coord_event  4, 13, SCENE_AZALEAGYM_ROPE_WALKDEF, AzaleaGymPit2DScript
-	coord_event  8, 13, SCENE_AZALEAGYM_ROPE_WALKDEF, AzaleaGymPit2EScript
-	coord_event  4,  8, SCENE_AZALEAGYM_ROPE_WALKABC, AzaleaGymPit2AScript
-	coord_event  8,  8, SCENE_AZALEAGYM_ROPE_WALKABC, AzaleaGymPit2BScript
-	coord_event 13,  8, SCENE_AZALEAGYM_ROPE_WALKABC, AzaleaGymPit2CScript
-	coord_event  8, 14, SCENE_AZALEAGYM_ROPE_WALKABC, AzaleaGymPit2SetUpScript
-	coord_event  8, 19, SCENE_AZALEAGYM_ROPE_WALKDEF, AzaleaGymPit1SetUpScript
+	coord_event  4, 25, -1, AzaleaGymPit1DScript
+	coord_event  8, 25, -1, AzaleaGymPit1EScript
+	coord_event 13, 25, -1, AzaleaGymPit1FScript
+	coord_event  4, 20, -1, AzaleaGymPit1AScript
+	coord_event  8, 20, -1, AzaleaGymPit1BScript
+	coord_event 13, 20, -1, AzaleaGymPit1CScript
+	coord_event  4, 13, -1, AzaleaGymPit2DScript
+	coord_event  8, 13, -1, AzaleaGymPit2EScript
+	coord_event  4,  8, -1, AzaleaGymPit2AScript
+	coord_event  8,  8, -1, AzaleaGymPit2BScript
+	coord_event 13,  8, -1, AzaleaGymPit2CScript
 
 	def_bg_events
 	bg_event  7, 29, BGEVENT_READ, AzaleaGymStatue
@@ -1017,3 +1113,7 @@ AzaleaGym_MapEvents:
 	object_event  4,  6, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerTwinsAmyandmay2, -1
 	object_event 13, 18, SPRITE_BUG_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerBugManiacXander, -1
 	object_event 11, 29, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, AzaleaGymGuideScript, -1
+	object_event  4, 25, SPRITE_SPINARAK_CART, SPRITEMOVEDATA_SPINARAK_CART, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event  8, 25, SPRITE_SPINARAK_CART, SPRITEMOVEDATA_SPINARAK_CART, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event 13, 25, SPRITE_SPINARAK_CART, SPRITEMOVEDATA_SPINARAK_CART, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event  8, 13, SPRITE_SPINARAK_CART, SPRITEMOVEDATA_SPINARAK_CART, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1

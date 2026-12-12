@@ -2053,6 +2053,11 @@ ApplyMovementToFollower:
 	ld d, 0
 	ld hl, wFollowMovementQueue
 	add hl, de
+	ld a, [wFollowInSync]
+	and a
+	jr z, .not_in_sync
+	dec hl
+.not_in_sync
 	pop af
 	ld [hl], a
 	ret

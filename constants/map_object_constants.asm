@@ -175,6 +175,7 @@ DEF MAPOBJECT_SCREEN_HEIGHT EQU (SCREEN_HEIGHT / 2) + 2
 	const SPRITEMOVEDATA_BIG_LUGIA            ; 26
 	const SPRITEMOVEDATA_BIG_HO_OH            ; 27
 	const SPRITEMOVEDATA_FRUIT                ; 28
+	const SPRITEMOVEDATA_SPINARAK_CART        ; 29
 DEF NUM_SPRITEMOVEDATA EQU const_value
 
 ; StepFunction_FromMovement.Pointers indexes (see engine/overworld/map_objects.asm)
