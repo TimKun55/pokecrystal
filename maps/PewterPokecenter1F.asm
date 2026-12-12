@@ -21,16 +21,7 @@ PewterPokecenter1FTeacherScript:
 	jumptextfaceplayer PewterPokecenter1FTeacherText
 
 PewterJigglypuff:
-	opentext
-	writetext PewterJigglypuffText
-	cry JIGGLYPUFF
-	waitbutton
-	refreshscreen
-	pokepic JIGGLYPUFF
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon JIGGLYPUFF
 
 PewterPokecenter1FBugCatcherScript:
 	jumptextfaceplayer PewterPokecenter1FBugCatcherText
@@ -51,11 +42,6 @@ PewterPokecenter1FTeacherText:
 
 	para "…Yes? I'm on the"
 	line "phone. Go away!"
-	done
-
-PewterJigglypuffText:
-	ntag " Jigglypuff "
-	text "Puu puffpuff."
 	done
 
 PewterPokecenter1FBugCatcherText:

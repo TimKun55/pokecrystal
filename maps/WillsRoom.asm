@@ -130,16 +130,7 @@ WillAfterBattle:
 	writetextend WillChampionMatchDefeatText
 	
 WillsRoomXatu:
-	opentext
-	writetext XatuText
-	cry XATU
-	waitbutton
-	refreshscreen
-	pokepic XATU
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon XATU
 
 WillsRoom_EnterMovement:
 	step UP
@@ -277,11 +268,6 @@ WillGrandChampionDefeatText:
 	text "You really have"
 	line "become one of the"
 	cont "best trainers!"
-	done
-
-XatuText:
-	ntag " Xatu "
-	text "Xaa! Xatuuu!"
 	done
 
 WillsRoom_MapEvents:

@@ -46,40 +46,13 @@ PrimosHousePrimoScript:
 	writetextend PrimoBeatFalknerText
 	
 PrimosHouseMareepScript:
-	opentext
-	writetext PrimosHouseMareepText
-	cry MAREEP
-	waitbutton
-	refreshscreen
-	pokepic MAREEP
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MAREEP
 
 PrimosHouseSlugmaScript:
-	opentext
-	writetext PrimosHouseSlugmaText
-	cry SLUGMA
-	waitbutton
-	refreshscreen
-	pokepic SLUGMA
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon SLUGMA
 
 PrimosHouseWooperScript:
-	opentext
-	writetext PrimosHouseWooperText
-	cry WOOPER
-	waitbutton
-	refreshscreen
-	pokepic WOOPER
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon WOOPER
 
 PrimoIntroText:
 	ntag " Primo "
@@ -165,21 +138,6 @@ PrimoLoveJohtoText:
 
 	para "But I absolutely"
 	line "love Johto!"
-	done
-
-PrimosHouseMareepText:
-	ntag " Mareep "
-	text "Meep!"
-	done
-
-PrimosHouseSlugmaText:
-	ntag " Slugma "
-	text "Maaag!"
-	done
-
-PrimosHouseWooperText:
-	ntag " Wooper "
-	text "Oopaa!"
 	done
 
 VioletPrimosHouse_MapEvents:

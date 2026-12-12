@@ -75,16 +75,7 @@ CeladonCityFatGuyScript:
 	jumptextfaceplayer CeladonCityFatGuyText
 
 CeladonCityPoliwrath:
-	opentext
-	writetext CeladonCityPoliwrathText
-	cry POLIWRATH
-	waitbutton
-	refreshscreen
-	pokepic POLIWRATH
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon POLIWRATH
 
 CeladonCityTeacher1Script:
 	jumptextfaceplayer CeladonCityTeacher1Text
@@ -186,11 +177,6 @@ CeladonCityFatGuyText:
 	para "I wonder if it'll"
 	line "ever evolve into a"
 	cont "frog #mon."
-	done
-
-CeladonCityPoliwrathText:
-	ntag " Poliwrath "
-	text "Croak!"
 	done
 
 CeladonCityTeacher1Text:

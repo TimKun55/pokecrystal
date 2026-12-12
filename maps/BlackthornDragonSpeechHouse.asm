@@ -11,16 +11,7 @@ BlackthornDragonSpeechHouseGrannyScript:
 	jumptextfaceplayer BlackthornDragonSpeechHouseGrannyText
 
 BlackthornDragonSpeechHouseDratiniScript:
-	opentext
-	writetext BlackthornDragonSpeechHouseDratiniText
-	cry DRATINI
-	waitbutton
-	refreshscreen
-	pokepic DRATINI
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon DRATINI
 
 BlackthornDragonSpeechHouseGrannyText:
 	text "A clan of trainers"
@@ -35,11 +26,6 @@ BlackthornDragonSpeechHouseGrannyText:
 
 	para "about dragons in"
 	line "this town."
-	done
-
-BlackthornDragonSpeechHouseDratiniText:
-	ntag " Dratini "
-	text "Draa!"
 	done
 
 BlackthornDragonSpeechHouse_MapEvents:

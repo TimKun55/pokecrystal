@@ -54,28 +54,10 @@ CeladonMansionRoofHouseGrannyWatch:
 	end
 	
 CeladonMansionRoofHousePsyduckScript:
-	opentext
-	writetext GrannyHousePsyduckText
-	cry PSYDUCK
-	waitbutton
-	refreshscreen
-	pokepic PSYDUCK
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PSYDUCK
 	
 CeladonMansionRoofHouseWooperScript:
-	opentext
-	writetext GrannyHouseWooperText
-	cry WOOPER
-	waitbutton
-	refreshscreen
-	pokepic WOOPER
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon WOOPER
 	
 GrannysPC:
 	readvar VAR_WEEKDAY
@@ -165,18 +147,6 @@ GrannyWatchingStreamText:
 	line "so well!"
 	
 	para "Raspberries!!!"
-	done
-	
-GrannyHousePsyduckText:
-	ntag " Psyduck "
-	text "Psyyy?"
-	done
-
-GrannyHouseWooperText::
-	ntag " Wooper "
-	text "Oopa?"
-	
-	para "        :0        "
 	done
 	
 GrannysPCText:

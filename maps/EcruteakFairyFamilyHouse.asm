@@ -137,16 +137,7 @@ EcruteakFairyFamilyHouseGrannyScript:
 	db "Cancel@"
 	
 EcruteakFairyFamilyHouseSylveonScript:
-	opentext
-	writetext FairySylveonText
-	cry SYLVEON
-	waitbutton
-	refreshscreen
-	pokepic SYLVEON
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon SYLVEON
 
 FairyMumWelcomeText:
 	text "Welcome! If you're"
@@ -339,11 +330,6 @@ EcruteakFairyFamilyHouseGrannyMoveText:
 	text_start
 	done
 	
-FairySylveonText:
-	ntag " Sylveon "
-	text "Syl! Veon! Syl!"
-	done
-
 EcruteakFairyFamilyHouse_MapEvents:
 
 	def_warp_events

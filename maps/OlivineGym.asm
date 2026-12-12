@@ -100,16 +100,7 @@ TrainerBeautyJaclyn:
 	jumptext BeautyJaclynAfterText
 	
 OlivineGymSteelix:
-	opentext
-	writetext SteelixText
-	cry STEELIX
-	waitbutton
-	refreshscreen
-	pokepic STEELIX
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon STEELIX
 
 OlivineGymActivateRockets:
 	ifequal 7, .RadioTowerRockets
@@ -366,11 +357,6 @@ OlivineGymGuidePreText:
 	cont "sionate."
 	done
 	
-SteelixText:
-	ntag " Steelix "
-	text "Stee! LixSteel!"
-	done
-
 OlivineGym_MapEvents:
 
 	def_warp_events

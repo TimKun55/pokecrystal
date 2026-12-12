@@ -17,40 +17,13 @@ MrFujisHouseLassScript:
 	jumptextfaceplayer MrFujisHouseLassText
 
 MrFujisPsyduck:
-	opentext
-	writetext MrFujisPsyduckText
-	cry PSYDUCK
-	waitbutton
-	refreshscreen
-	pokepic PSYDUCK
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PSYDUCK
 
 MrFujisNidorino:
-	opentext
-	writetext MrFujisNidorinoText
-	cry NIDORINO
-	waitbutton
-	refreshscreen
-	pokepic NIDORINO
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon NIDORINO
 
 MrFujisPidgey:
-	opentext
-	writetext MrFujisPidgeyText
-	cry PIDGEY
-	waitbutton
-	refreshscreen
-	pokepic PIDGEY
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PIDGEY
 
 MrFujisHouseBookshelf:
 	jumpstd DifficultBookshelfScript
@@ -73,21 +46,6 @@ MrFujisHouseLassText:
 	line "the poor homeless"
 	cont "#mon and takes"
 	cont "care of them."
-	done
-
-MrFujisPsyduckText:
-	ntag " Psyduck "
-	text "Gu-guwa?"
-	done
-
-MrFujisNidorinoText:
-	ntag " Nidorino "
-	text "Gyun!"
-	done
-
-MrFujisPidgeyText:
-	ntag " Pidgey "
-	text "Pijji!"
 	done
 
 MrFujisHouse_MapEvents:

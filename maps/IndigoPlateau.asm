@@ -35,16 +35,7 @@ Route23Clair:
 	end
 	
 Route23Kingdra:
-	opentext
-	writetext Route23KingdraText
-	cry KINGDRA
-	waitbutton
-	refreshscreen
-	pokepic KINGDRA
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon KINGDRA
 
 IndigoPlateauSign:
 	jumptext IndigoPlateauSignText
@@ -105,11 +96,6 @@ Route23ClairVictoryText:
 	cont "this time."
 	done
 	
-Route23KingdraText:
-	ntag " Kingdra "
-	text "Draa!"
-	done
-
 IndigoPlateauSignText:
 	text "Indigo Plateau"
 

@@ -100,16 +100,7 @@ BlackthornGymClairScript:
 	writetextend ClairNextTimeText
 	
 BlackthornGymKingdra:
-	opentext
-	writetext KingdraText
-	cry KINGDRA
-	waitbutton
-	refreshscreen
-	pokepic KINGDRA
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon KINGDRA
 
 TrainerCooltrainermPaul:
 	trainer COOLTRAINERM, PAUL, EVENT_BEAT_COOLTRAINERM_PAUL, CooltrainermPaulSeenText, CooltrainermPaulBeatenText, 0, .Script
@@ -452,11 +443,6 @@ BlackthornGymGuideWinText:
 	para "You're on the way"
 	line "to becoming the"
 	cont "#mon Champion!"
-	done
-
-KingdraText:
-	ntag " Kingdra "
-	text "Dra! DraKingdra!"
 	done
 
 BlackthornGym1F_MapEvents:

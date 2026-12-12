@@ -90,16 +90,7 @@ PokemonFanClubClefairyDollScript:
 	jumptext PokemonFanClubClefairyDollText
 
 PokemonFanClubBayleefScript:
-	opentext
-	writetext PokemonFanClubBayleefText
-	cry BAYLEEF
-	waitbutton
-	refreshscreen
-	pokepic BAYLEEF
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon BAYLEEF
 	
 PokemonFanClubListenSign:
 	jumptext PokemonFanClubListenSignText
@@ -262,10 +253,6 @@ PokemonFanClubClefairyDollText:
 	para "Oh, right. It's a"
 	line "Clefairy #"
 	cont "Doll."
-	done
-
-PokemonFanClubBayleefText:
-	text "Bayleef: Li liif!"
 	done
 
 PokemonFanClubListenSignText:

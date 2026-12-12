@@ -130,16 +130,7 @@ KogaAfterBattle:
 	writetextend KogaChampionMatchDefeatText
 	
 KogasRoomCrobat:
-	opentext
-	writetext CrobatText
-	cry CROBAT
-	waitbutton
-	refreshscreen
-	pokepic CROBAT
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon CROBAT
 
 KogasRoom_EnterMovement:
 	step UP
@@ -286,11 +277,6 @@ KogaGrandChampionDefeatText:
 	text "You truly have"
 	line "become one of the"
 	cont "best trainers."
-	done
-
-CrobatText:
-	ntag " Crobat "
-	text "Skreee!"
 	done
 
 KogasRoom_MapEvents:

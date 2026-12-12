@@ -149,10 +149,9 @@ AzaleaTownSlowpokeScript:
 	writetext AzaleaTownSlowpokeText1
 	pause 60
 	writetext AzaleaTownSlowpokeText2
-	cry SLOWPOKE
 	waitbutton
 	closetext
-	end
+	overworldmon SLOWPOKE
 
 AzaleaTownCelebiScene:
 	applymovement PLAYER, AzaleaTownPlayerLeavesKurtsHouseMovement
@@ -196,10 +195,9 @@ AzaleaTownProtonSlowpokeScript:
 	opentext
 	writetext AzaleaTownSlowpokeText1
 	pause 60
-	cry SLOWPOKE
 	waitbutton
 	closetext
-	end
+	overworldmon SLOWPOKE
 
 AzaleaTownSign:
 	jumptext AzaleaTownSignText

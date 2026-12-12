@@ -22,16 +22,7 @@ CopycatsHouse1FPokefanFScript:
 	writetextend CopycatsHouse1FPokefanFText_ReturnedMachinePart
 
 CopycatsHouse1FBlisseyScript:
-	opentext
-	writetext CopycatsHouse1FBlisseyText
-	cry BLISSEY
-	waitbutton
-	refreshscreen
-	pokepic BLISSEY
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon BLISSEY
 
 CopycatsHouse1FPokefanMText:
 	text "My daughter likes"
@@ -60,11 +51,6 @@ CopycatsHouse1FPokefanFText_ReturnedMachinePart:
 	para "Ever since then,"
 	line "she's gotten even"
 	cont "better at mimicry…"
-	done
-
-CopycatsHouse1FBlisseyText:
-	ntag " Blissey "
-	text "Bliisii!"
 	done
 
 CopycatsHouse1F_MapEvents:

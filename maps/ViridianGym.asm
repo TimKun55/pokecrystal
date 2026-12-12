@@ -69,16 +69,7 @@ ViridianGymBlueScript:
 	writetextend BlueNextTimeText
 	
 ViridianGymArcanine:
-	opentext
-	writetext ArcanineText
-	cry ARCANINE
-	waitbutton
-	refreshscreen
-	pokepic ARCANINE
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon ARCANINE
 
 TrainerCooltrainerMErick:
 	trainer COOLTRAINERM, ERICK, EVENT_BEAT_COOLTRAINERM_ERICK, CooltrainerMErickSeenText, CooltrainerMErickBeatenText, 0, .Script
@@ -420,11 +411,6 @@ ViridianGymGuideWinText:
 
 	para "It brought tears"
 	line "to my eyes."
-	done
-
-ArcanineText:
-	ntag " Arcanine "
-	text "Awooo!!"
 	done
 
 ViridianGym_MapEvents:

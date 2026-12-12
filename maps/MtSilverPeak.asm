@@ -58,16 +58,7 @@ Red:
 	sjump .FinishBattle
 	
 MtSilverPeakPikachu:
-	opentext
-	writetext PikachuText
-	cry PIKACHU
-	waitbutton
-	refreshscreen
-	pokepic PIKACHU
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PIKACHU
 
 MtSilverPeakRock:
 	jumpstd SmashRockScript
@@ -94,11 +85,6 @@ RedNtagText:
 	line "<……>"
 	done
 	
-PikachuText:
-	ntag " Pikachu "
-	text "Piii!"
-	done
-
 MtSilverPeak_MapEvents:
 
 	def_warp_events

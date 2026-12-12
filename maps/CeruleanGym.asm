@@ -116,16 +116,7 @@ CeruleanGymMistyScript:
 	writetextend MistyNextTimeText
 	
 CeruleanGymStarmie:
-	opentext
-	writetext StarmieText
-	cry STARMIE
-	waitbutton
-	refreshscreen
-	pokepic STARMIE
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon STARMIE
 
 TrainerSwimmerfDiana:
 	trainer SWIMMERF, DIANA, EVENT_BEAT_SWIMMERF_DIANA, SwimmerfDianaSeenText, SwimmerfDianaBeatenText, 0, .Script
@@ -428,11 +419,6 @@ CeruleanGymGuideWinText:
 	cont "great battle!"
 	done
 	
-StarmieText:
-	ntag " Starmie "
-	text "Staaar! Mieeeee!"
-	done
-
 CeruleanGym_MapEvents:
 
 	def_warp_events

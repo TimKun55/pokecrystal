@@ -130,16 +130,7 @@ KarenAfterBattle:
 	writetextend KarenChampionMatchDefeatText
 
 KarensRoomHoundoom:
-	opentext
-	writetext HoundoomText
-	cry HOUNDOOM
-	waitbutton
-	refreshscreen
-	pokepic HOUNDOOM
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon HOUNDOOM
 
 KarensRoom_EnterMovement:
 	step UP
@@ -284,11 +275,6 @@ KarenGrandChampionDefeatText:
 	line "waiting for you."
 	done
 	
-HoundoomText:
-	ntag " Houndoom "
-	text "Grr! Awooo!"
-	done
-
 KarensRoom_MapEvents:
 
 	def_warp_events

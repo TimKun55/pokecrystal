@@ -34,16 +34,7 @@ Route39FarmPokemon:
 	endcallback
 
 Route39Miltank:
-	opentext
-	writetext Route39MiltankText
-	cry MILTANK
-	waitbutton
-	refreshscreen
-	pokepic MILTANK
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MILTANK
 
 TrainerPokefanmDerek:
 	trainer POKEFANM, DEREK1, EVENT_BEAT_POKEFANM_DEREK, PokefanmDerekSeenText, PokefanmDerekBeatenText, 0, .Script
@@ -191,11 +182,6 @@ Route39ChestoTree:
 
 Route39HiddenNugget:
 	hiddenitem NUGGET, EVENT_ROUTE_39_HIDDEN_NUGGET
-
-Route39MiltankText:
-	ntag " Miltank "
-	text "Mooo!"
-	done
 
 SailorEugeneSeenText:
 	text "I just got back to"

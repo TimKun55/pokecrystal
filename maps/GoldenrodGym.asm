@@ -113,16 +113,7 @@ GoldenrodGymWhitneyScript:
 	writetextend WhitneyNextTimeText
 	
 GoldenrodGymMiltank:
-	opentext
-	writetext MiltankText
-	cry MILTANK
-	waitbutton
-	refreshscreen
-	pokepic MILTANK
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MILTANK
 
 GoldenrodGymActivateRockets:
 	ifequal 7, .RadioTowerRockets
@@ -478,11 +469,6 @@ GoldenrodGymGuideWinText:
 	cont "the ladies here."
 	done
 	
-MiltankText:
-	ntag " Miltank "
-	text "Mooo!"
-	done
-
 GoldenrodGym_MapEvents:
 
 	def_warp_events

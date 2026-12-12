@@ -81,16 +81,7 @@ CeladonGymErikaScript:
 	writetextend ErikaNextTimeText
 	
 CeladonGymBellossom:
-	opentext
-	writetext BellossomText
-	cry BELLOSSOM
-	waitbutton
-	refreshscreen
-	pokepic BELLOSSOM
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon BELLOSSOM
 
 TrainerLassMichelle:
 	trainer LASS, MICHELLE, EVENT_BEAT_LASS_MICHELLE, LassMichelleSeenText, LassMichelleBeatenText, 0, .Script
@@ -360,11 +351,6 @@ LassSandyAfterBattleText:
 	text "Our gym is pretty"
 	line "but it's a lot of"
 	cont "work to maintain."
-	done
-
-BellossomText:
-	ntag " Bellossom "
-	text "Som! BellBell!"
 	done
 
 CeladonGym_MapEvents:

@@ -29,18 +29,10 @@ VermilionCityGramps:
 	jumptextfaceplayer VermilionCityGrampsText
 
 VermilionCityMachop:
-	opentext
-	writetext VermilionCityMachopText1
-	cry MACHOP
-	waitbutton
-	refreshscreen
-	pokepic MACHOP
-	waitbutton
-	closepokepic
-	closetext
+	setval MACHOP
+	callstd OverworldMonScript
 	earthquake 30
-	opentext
-	writetextend VermilionCityMachopText2
+	jumptext VermilionCityMachopText
 
 VermilionCitySuperNerdScript:
 	jumptextfaceplayer VermilionCitySuperNerdText
@@ -144,12 +136,7 @@ VermilionCityGrampsText:
 	cont "project…"
 	done
 
-VermilionCityMachopText1:
-	ntag " Machop "
-	text "Guooh gogogoh!"
-	done
-
-VermilionCityMachopText2:
+VermilionCityMachopText:
 	text "A Machop is growl-"
 	line "ing while stomping"
 	cont "the ground flat."

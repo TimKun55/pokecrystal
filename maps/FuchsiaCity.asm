@@ -28,21 +28,6 @@ FuchsiaCityPokefanM:
 FuchsiaCityTeacher:
 	jumptextfaceplayer FuchsiaCityTeacherText
 	
-FuchsiaCityLapras:
-	jumptextfaceplayer FuchsiaCityLaprasText
-
-FuchsiaCityTauros:
-	jumptextfaceplayer FuchsiaCityTaurosText
-
-FuchsiaCityPinsir:
-	jumptextfaceplayer FuchsiaCityPinsirText
-
-FuchsiaCityNidoking:
-	jumptextfaceplayer FuchsiaCityNidokingText
-
-FuchsiaCityNidoqueen:
-	jumptextfaceplayer FuchsiaCityNidoqueenText
-
 FuchsiaCitySign:
 	jumptext FuchsiaCitySignText
 
@@ -58,65 +43,36 @@ WardensHomeSign:
 SafariZoneSign:
 	jumptext SafariZoneSignText
 
+; The pen Pokemon can't be reached, so they share their signs' scripts.
+FuchsiaCityLapras:
 LaprasSign:
-	refreshscreen
-	pokepic LAPRAS
-	cry LAPRAS
-	waitbutton
-	closepokepic
-	opentext
-	writetext LaprasSignText
-	waitbutton
-	closetext
-	end
-	
+	setval LAPRAS
+	callstd OverworldMonScript
+	jumptext LaprasSignText
+
+FuchsiaCityNidoking:
 NidokingSign:
-	refreshscreen
-	pokepic NIDOKING
-	cry NIDOKING
-	waitbutton
-	closepokepic
-	opentext
-	writetext NidokingSignText
-	waitbutton
-	closetext
-	end
-	
+	setval NIDOKING
+	callstd OverworldMonScript
+	jumptext NidokingSignText
+
+FuchsiaCityNidoqueen:
 NidoqueenSign:
-	refreshscreen
-	pokepic NIDOQUEEN
-	cry NIDOQUEEN
-	waitbutton
-	closepokepic
-	opentext
-	writetext NidoqueenSignText
-	waitbutton
-	closetext
-	end
-	
+	setval NIDOQUEEN
+	callstd OverworldMonScript
+	jumptext NidoqueenSignText
+
+FuchsiaCityPinsir:
 PinsirSign:
-	refreshscreen
-	pokepic PINSIR
-	cry PINSIR
-	waitbutton
-	closepokepic
-	opentext
-	writetext PinsirSignText
-	waitbutton
-	closetext
-	end
-	
+	setval PINSIR
+	callstd OverworldMonScript
+	jumptext PinsirSignText
+
+FuchsiaCityTauros:
 TaurosSign:
-	refreshscreen
-	pokepic TAUROS
-	cry TAUROS
-	waitbutton
-	closepokepic
-	opentext
-	writetext TaurosSignText
-	waitbutton
-	closetext
-	end
+	setval TAUROS
+	callstd OverworldMonScript
+	jumptext TaurosSignText
 
 FuchsiaCityAspearTree:
 	fruittree FRUITTREE_FUCHSIA_CITY_ASPEAR
@@ -146,26 +102,6 @@ FuchsiaCityTeacherText:
 	cont "attraction."
 	done
 	
-FuchsiaCityLaprasText:
-	ntag " Lapras "
-	text "Laaap!"
-
-FuchsiaCityTaurosText:
-	ntag " Tauros "
-	text "Rosss!"
-
-FuchsiaCityPinsirText:
-	ntag " Pinsir "
-	text "Sirrr!"
-
-FuchsiaCityNidokingText:
-	ntag " Nidoking "
-	text "Kinggg!"
-
-FuchsiaCityNidoqueenText:
-	ntag " Nidoqueen "
-	text "Qweeen!"
-
 FuchsiaCitySignText:
 	text "Fuchsia City"
 

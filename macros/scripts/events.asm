@@ -1093,3 +1093,9 @@ MACRO pluralise
 ENDM
 
 DEF NUM_EVENT_COMMANDS EQU const_value
+
+MACRO overworldmon
+; Show a Pokemon's picture while its cry plays.
+	setval \1
+	jumpstd OverworldMonScript
+ENDM

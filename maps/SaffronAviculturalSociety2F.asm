@@ -13,28 +13,10 @@ AviculturalSociety2FBirdKeeper1Script:
 	jumptextfaceplayer AviculturalSocietyBirdKeeper1Text
 
 AviculturalSocietyMurkrowScript:
-	opentext
-	writetext AviculturalSocietyMurkrowText
-	cry MURKROW
-	waitbutton
-	refreshscreen
-	pokepic MURKROW
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MURKROW
 	
 AviculturalSocietySkarmoryScript:
-	opentext
-	writetext AviculturalSocietySkarmoryText
-	cry SKARMORY
-	waitbutton
-	refreshscreen
-	pokepic SKARMORY
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon SKARMORY
 
 AviculturalSocietyArticunoBookshelf:
 	jumptext AviculturalSocietyArticunoBookshelfText
@@ -91,16 +73,6 @@ AviculturalSocietyBirdKeeper2YouMayPassText:
 	line "Blaine?"
 
 	para "Please go on up."
-	done
-
-AviculturalSocietyMurkrowText:
-	ntag " Murkrow "
-	text "Row! Krow! Mur!"
-	done
-
-AviculturalSocietySkarmoryText:
-	ntag " Skarmory "
-	text "Skaaaar!"
 	done
 
 AviculturalSocietyArticunoBookshelfText:

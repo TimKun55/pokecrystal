@@ -156,11 +156,9 @@ Copycat:
 	writetextend CopycatText_ItsAScream
 
 CopycatsDodrio:
-	opentext
-	writetext CopycatsDodrioText1
-	cry DODRIO
-	promptbutton
-	writetextend CopycatsDodrioText2
+	setval DODRIO
+	callstd OverworldMonScript
+	jumptext CopycatsDodrioText
 
 CopycatsHouse2FDoll:
 	jumptext CopycatsHouse2FDollText
@@ -354,12 +352,7 @@ CopycatText_Female_3:
 	cont "I say and do?"
 	done
 
-CopycatsDodrioText1:
-	ntag " Dodrio "
-	text "Gii giii!"
-	done
-
-CopycatsDodrioText2:
+CopycatsDodrioText:
 	ntag " Dodrio "
 	text "MIRROR, MIRROR ON"
 	line "THE WALL, WHO'S"

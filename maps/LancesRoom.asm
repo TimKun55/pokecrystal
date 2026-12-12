@@ -233,16 +233,7 @@ LancesRoomLanceScript:
 	end
 	
 LancesRoomDragoniteScript:
-	opentext
-	writetext DragoniteText
-	cry DRAGONITE
-	waitbutton
-	refreshscreen
-	pokepic DRAGONITE
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon DRAGONITE
 
 LancesRoom_EnterMovement:
 	step UP
@@ -565,11 +556,6 @@ LancesRoomMaryNoInterviewText:
 	cont "in Goldenrod City!"
 	done
 	
-DragoniteText:
-	ntag " Dragonite "
-	text "Drago!"
-	done
-
 LancesRoom_MapEvents:
 
 	def_warp_events

@@ -123,28 +123,10 @@ VioletGymGuideScript:
 	writetextend VioletGymGuideWinText
 
 VioletGymHoothoot:
-	opentext
-	writetext HoothootText
-	cry HOOTHOOT
-	waitbutton
-	refreshscreen
-	pokepic HOOTHOOT
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon HOOTHOOT
 	
 VioletGymNoctowl:
-	opentext
-	writetext NoctowlText
-	cry NOCTOWL
-	waitbutton
-	refreshscreen
-	pokepic NOCTOWL
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon NOCTOWL
 
 VioletGymStatue:
 	checkflag ENGINE_ZEPHYRBADGE
@@ -395,16 +377,6 @@ VioletGymGuideWinText:
 	cont "time at all!"
 	done
 	
-HoothootText:
-	ntag " Hoothoot "
-	text "Hoo! Hoohoo!"
-	done
-	
-NoctowlText:
-	ntag " Noctowl "
-	text "Noc! Towwwwl!"
-	done
-
 VioletGym_MapEvents:
 
 	def_warp_events

@@ -58,16 +58,7 @@ TrainerLadyEva:
 	end
 
 Route14Togekiss:
-	opentext
-	writetext Route14TogekissText
-	cry TOGEKISS
-	waitbutton
-	refreshscreen
-	pokepic TOGEKISS
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon TOGEKISS
 
 PokefanmCarterSeenText:
 	text "Let me tell you,"
@@ -168,11 +159,6 @@ LadyEvaAfterBattleText:
 	para "If you've beaten"
 	line "Lia and Zoe, go"
 	cont "see Granny!"
-	done
-
-Route14TogekissText:
-	ntag " Togekiss "
-	text "Toge!"
 	done
 
 Route14_MapEvents:

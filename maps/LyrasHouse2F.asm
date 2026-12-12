@@ -12,16 +12,7 @@ LyrasHouseLyraScript:
 	jumptextfaceplayer LyrasHouseLyraText
 
 LyrasHousePidgeotScript:
-	opentext
-	writetext LyrasHousePidgeotText
-	cry PIDGEOT
-	waitbutton
-	refreshscreen
-	pokepic PIDGEOT
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PIDGEOT
 
 LyrasHouseN64Script:
 	jumptextfaceplayer LyrasHouseN64Text
@@ -42,10 +33,6 @@ LyrasHouseLyraText:
 	line "may be putting"
 	cont "on some weight"
 	cont "lately…"
-	done
-
-LyrasHousePidgeotText:
-	text "Flappy: Pijiii!"
 	done
 
 PokemonJournalProfElmText:

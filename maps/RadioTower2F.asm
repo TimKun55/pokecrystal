@@ -32,16 +32,7 @@ RadioTower2FTeacherScript:
 	writetextend RadioTower2FTeacherText_Rockets
 
 RadioTowerJigglypuff:
-	opentext
-	writetext RadioTowerJigglypuffText
-	cry JIGGLYPUFF
-	waitbutton
-	refreshscreen
-	pokepic JIGGLYPUFF
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon JIGGLYPUFF
 
 RadioTower2FBlackBelt1Script:
 	jumptextfaceplayer RadioTower2FBlackBelt1Text
@@ -364,11 +355,6 @@ RadioTower2FTeacherText_Rockets:
 	text "Why would they"
 	line "want to take over"
 	cont "the Radio Tower?"
-	done
-
-RadioTowerJigglypuffText:
-	ntag " Jigglypuff "
-	text "Jiggly…"
 	done
 
 RadioTower2FBlackBelt1Text:

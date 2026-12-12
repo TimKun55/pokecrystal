@@ -204,28 +204,10 @@ NewBarkTownRivalScript:
 	end
 	
 NewBarkTownHoothootScript:
-	opentext
-	writetext NewBarkTownHoothootText
-	cry HOOTHOOT
-	waitbutton
-	refreshscreen
-	pokepic HOOTHOOT
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon HOOTHOOT
 
 NewBarkTownPidgeyScript:
-	opentext
-	writetext NewBarkTownPidgeyText
-	cry PIDGEY
-	waitbutton
-	refreshscreen
-	pokepic PIDGEY
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PIDGEY
 
 NewBarkTownSign:
 	jumptext NewBarkTownSignText
@@ -489,16 +471,6 @@ NewBarkTownLyraGoodbyeText2:
 	line "a great Champion!"
 	done
 	
-NewBarkTownHoothootText:
-	ntag " Hoothoot "
-	text "Hoo!"
-	done
-
-NewBarkTownPidgeyText:
-	ntag " Pidgey "
-	text "Pipipi!"
-	done
-
 NewBarkTownSignText:
 	text "New Bark Town"
 

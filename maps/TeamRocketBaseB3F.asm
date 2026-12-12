@@ -112,17 +112,10 @@ Petrel:
 	end
 
 RocketBaseMurkrow:
-	opentext
-	writetext RocketBaseMurkrowText
-	cry MURKROW
-	waitbutton
-	refreshscreen
-	pokepic MURKROW
-	waitbutton
-	closepokepic
-	closetext
+	setval MURKROW
+	callstd OverworldMonScript
 	setevent EVENT_LEARNED_HAIL_GIOVANNI
-	end
+	jumptext RocketBaseMurkrowText
 
 SlowpokeTailGrunt:
 	trainer GRUNTF, GRUNTF_5, EVENT_BEAT_ROCKET_GRUNTF_5, GruntF5SeenText, GruntF5BeatenText, 0, GruntF5Script

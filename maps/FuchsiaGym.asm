@@ -106,16 +106,7 @@ FuchsiaGymJanineScript:
 	writetextend JanineNextTimeText
 	
 FuchsiaGymWeezing:
-	opentext
-	writetext WeezingText
-	cry WEEZING
-	waitbutton
-	refreshscreen
-	pokepic WEEZING
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon WEEZING
 
 LassAliceScript:
 	checkevent EVENT_BEAT_LASS_ALICE
@@ -474,11 +465,6 @@ FuchsiaGymGuideWinText:
 	text "That was a great"
 	line "battle, trainer"
 	cont "from Johto!"
-	done
-
-WeezingText:
-	ntag " Weezing "
-	text "Zing! WeezingWee!"
 	done
 
 FuchsiaGym_MapEvents:

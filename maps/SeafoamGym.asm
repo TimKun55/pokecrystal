@@ -77,28 +77,10 @@ SeafoamGymBlaineScript:
 	writetextend BlaineNextTimeText
 	
 SeafoamGymMagmar:
-	opentext
-	writetext MagmarText
-	cry MAGMAR
-	waitbutton
-	refreshscreen
-	pokepic MAGMAR
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MAGMAR
 
 SeafoamGymMagmortar:
-	opentext
-	writetext MagmortarText
-	cry MAGMORTAR
-	waitbutton
-	refreshscreen
-	pokepic MAGMORTAR
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MAGMORTAR
 
 TrainerFirebreatherDick:
 	trainer FIREBREATHER, DICK, EVENT_BEAT_FIREBREATHER_DICK, FirebreatherDickSeenText, FirebreatherDickBeatenText, 0, .Script
@@ -289,16 +271,6 @@ SeafoamGymGuideWinText:
 
 	para "I have witnessed"
 	line "a hot battle!"
-	done
-
-MagmarText:
-	ntag " Magmar "
-	text "Maaaar! Magmaaar!"
-	done
-
-MagmortarText:
-	ntag " Magmortar "
-	text "Mooor! Taaar!"
 	done
 
 SeafoamGym_MapEvents:

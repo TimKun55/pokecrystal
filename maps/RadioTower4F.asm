@@ -214,16 +214,7 @@ RadioTower4FDJMaryScript:
 	writetextend RadioTower4FDJMaryText_ThanksForInterview
 
 RadioTowerMeowth:
-	opentext
-	writetext RadioTowerMeowthText
-	cry MEOWTH
-	waitbutton
-	refreshscreen
-	pokepic MEOWTH
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MEOWTH
 
 TrainerGruntM10:
 	trainer GRUNTM, GRUNTM_10, EVENT_BEAT_ROCKET_GRUNTM_10, GruntM10SeenText, GruntM10BeatenText, 0, .Script
@@ -611,11 +602,6 @@ RadioTower4FDJMaryText_ThanksForInterview:
 RadioTower4FDJMaryInterview_PlayerResponse:
 	ntag " <PLAYER> "
 	text "… … …@"
-	done
-
-RadioTowerMeowthText:
-	ntag " Meowth "
-	text "Nyaa…"
 	done
 
 GruntM10SeenText:

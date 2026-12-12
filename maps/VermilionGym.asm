@@ -96,16 +96,7 @@ VermilionGymSurgeScript:
 	writetextend LtSurgeNextTimeText
 
 VermilionGymRaichu:
-	opentext
-	writetext RaichuText
-	cry RAICHU
-	waitbutton
-	refreshscreen
-	pokepic RAICHU
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon RAICHU
 
 TrainerGentlemanGregory:
 	trainer GENTLEMAN, GREGORY, EVENT_BEAT_GENTLEMAN_GREGORY, GentlemanGregorySeenText, GentlemanGregoryBeatenText, 0, .Script
@@ -533,11 +524,6 @@ VermilionGymTrashCanText:
 VermilionGymElectricFenceText:
 	text "An electric fence!"
 	line "Don't touch it!"
-	done
-
-RaichuText:
-	ntag " Raichu "
-	text "Rai! Raichuuu!"
 	done
 
 VermilionGym_MapEvents:

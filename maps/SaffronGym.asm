@@ -87,16 +87,7 @@ SaffronGymSabrinaScript:
 	writetextend SabrinaNextTimeText
 
 SaffronGymAlakazam:
-	opentext
-	writetext AlakazamText
-	cry ALAKAZAM
-	waitbutton
-	refreshscreen
-	pokepic ALAKAZAM
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon ALAKAZAM
 
 TrainerHexManiacRebecca:
 	trainer HEX_MANIAC, REBECCA, EVENT_BEAT_HEX_MANIAC_REBECCA, HexManiacRebeccaSeenText, HexManiacRebeccaBeatenText, 0, .Script
@@ -358,11 +349,6 @@ SaffronGymGuideWinText:
 	line "fantastic battle!"
 	done
 	
-AlakazamText:
-	ntag " Alakazam "
-	text "Zaam! Kazaa!"
-	done
-
 SaffronGym_MapEvents:
 
 	def_warp_events

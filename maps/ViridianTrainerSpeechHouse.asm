@@ -15,16 +15,7 @@ ViridianTrainerSpeechHouseYoungsterScript:
 	jumptextfaceplayer ViridianTrainerSpeechHouseYoungsterText
 
 ViridianTrainerSpeechHouseBulbasaurScript:
-	opentext
-	writetext BulbasaurText
-	cry BULBASAUR
-	waitbutton
-	refreshscreen
-	pokepic BULBASAUR
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon BULBASAUR
 
 ViridianTrainerSpeechHousePokefanMText:
 	text "My son went to"
@@ -40,12 +31,6 @@ ViridianTrainerSpeechHousePokefanMText:
 ViridianTrainerSpeechHouseYoungsterText:
 	text "I love Bulbasaur!"
 	line "They're so cute!"
-	done
-
-BulbasaurText:
-	ntag " Bulbasaur "
-	text "Bulba!"
-	line "Bulbasaur!"
 	done
 
 ViridianTrainerSpeechHouse_MapEvents:

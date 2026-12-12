@@ -53,16 +53,7 @@ NationalParkTeacher2Script:
 	jumptextfaceplayer NationalParkTeacher2Text
 
 NationalParkPersian:
-	opentext
-	writetext NationalParkPersianText
-	cry PERSIAN
-	waitbutton
-	refreshscreen
-	pokepic PERSIAN
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PERSIAN
 
 NationalParkGameboyKidScript:
 	faceplayer
@@ -364,11 +355,6 @@ NationalParkTeacher2Text:
 
 	para "Trainers always"
 	line "want to battle…"
-	done
-
-NationalParkPersianText:
-	ntag " Persian "
-	text "Fufushaa!"
 	done
 
 NationalParkGameboyKidText:

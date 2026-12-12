@@ -72,16 +72,7 @@ PewterGymBrockScript:
 	writetextend BrockNextTimeText
 
 PewterGymOnix:
-	opentext
-	writetext OnixText
-	cry ONIX
-	waitbutton
-	refreshscreen
-	pokepic ONIX
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon ONIX
 
 TrainerCamperJerry:
 	trainer CAMPER, JERRY, EVENT_BEAT_CAMPER_JERRY, CamperJerrySeenText, CamperJerryBeatenText, 0, .Script
@@ -299,11 +290,6 @@ PewterGymGuideWinText:
 	cont "that seriously."
 	done
 	
-OnixText:
-	ntag " Onix "
-	text "Nix! Onixnix!"
-	done
-
 PewterGym_MapEvents:
 
 	def_warp_events

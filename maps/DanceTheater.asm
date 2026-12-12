@@ -154,16 +154,7 @@ SurfGuyAlreadyGaveSurf:
 
 DanceTheaterRhydon:
 	faceplayer
-	opentext
-	writetext DanceTheaterRhydonText
-	cry RHYDON
-	waitbutton
-	refreshscreen
-	pokepic RHYDON
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon RHYDON
 
 DanceTheaterCooltrainerMScript:
 	jumptextfaceplayer DanceTheaterCooltrainerMText
@@ -392,11 +383,6 @@ SurfGuyElegantKimonoGirlsText:
 	text "I wish my #mon"
 	line "were as elegant as"
 	cont "the Kimono Girls…"
-	done
-
-DanceTheaterRhydonText:
-	ntag " Rhydon "
-	text "Gugooh gugogooh!"
 	done
 
 DanceTheaterCooltrainerMText:

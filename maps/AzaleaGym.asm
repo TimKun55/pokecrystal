@@ -116,16 +116,7 @@ AzaleaGymBugsyScript:
 	writetextend BugsyNextTimeText
 
 AzaleaGymScyther:
-	opentext
-	writetext ScytherText
-	cry SCYTHER
-	waitbutton
-	refreshscreen
-	pokepic SCYTHER
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon SCYTHER
 
 AzaleaGymActivateRockets:
 	ifequal 7, .RadioTowerRockets
@@ -973,11 +964,6 @@ AzaleaGymGuideWinText:
 	cont "#mon is bright!"
 	done
 	
-ScytherText:
-	ntag " Scyther "
-	text "Scyth! Scytherrr!"
-	done
-
 AzaleaGymBlueLeverText:
 	text "It's a blue lever."
 	

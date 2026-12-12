@@ -57,6 +57,7 @@ StdScripts::
 	add_stdscript HappinessCheckScript
 	add_stdscript PokecenterChanseyScript
 	add_stdscript VendingMachineScript
+	add_stdscript OverworldMonScript
 
 PokecenterNurseScript:
 	opentext
@@ -1996,12 +1997,14 @@ Movement_ContestResults_WalkAfterWarp:
 	step_end
 	
 PokecenterChanseyScript:
-	opentext
-	farwritetext PokeCenterChanseyText
-	cry CHANSEY
-	waitbutton
+	setval CHANSEY
+	; fallthrough
+
+OverworldMonScript:
+; Show the picture of the species in hScriptVar while its cry plays.
 	refreshscreen
-	pokepic CHANSEY
+	callasm ScriptVarPokepic
+	cry 0
 	waitbutton
 	closepokepic
 	closetext

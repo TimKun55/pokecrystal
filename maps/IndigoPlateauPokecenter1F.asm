@@ -228,16 +228,7 @@ TeleportGuyScript:
 	writetextend TeleportGuyNoText
 
 AbraScript:
-	opentext
-	writetext AbraText
-	cry ABRA
-	waitbutton
-	refreshscreen
-	pokepic ABRA
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon ABRA
 	
 IndigoPlateauPokecenter1FTutorScript:
 	faceplayer
@@ -456,11 +447,6 @@ TeleportGuyNoText:
 	line "of luck to you!"
 	done
 
-AbraText:
-	ntag " Abra "
-	text "Aabraa…"
-	done
-	
 IndigoPlateauPokecenter1FTutorIntroText:
 	ntag " Move Tutor "
 	text "If you've made it"

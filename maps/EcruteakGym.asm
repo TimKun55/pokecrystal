@@ -170,16 +170,7 @@ EcruteakGymMortyScript:
 	writetextend MortyNextTimeText
 
 EcruteakGymGengar:
-	opentext
-	writetext GengarText
-	cry GENGAR
-	waitbutton
-	refreshscreen
-	pokepic GENGAR
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon GENGAR
 
 EcruteakGymActivateRockets:
 	ifequal 7, .RadioTowerRockets
@@ -754,11 +745,6 @@ EcruteakGymClosedText:
 	para "Hohohoho."
 	done
 	
-GengarText:
-	ntag " Gengar "
-	text "Gen! GengarGen!"
-	done
-
 EcruteakGym_MapEvents:
 
 	def_warp_events

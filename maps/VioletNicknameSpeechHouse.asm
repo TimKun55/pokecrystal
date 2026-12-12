@@ -16,16 +16,7 @@ VioletNicknameSpeechHouseLassScript:
 
 VioletNicknameSpeechHouseBirdScript:
 	faceplayer
-	opentext
-	writetext VioletNicknameSpeechHouseBirdText
-	cry PIDGEY
-	waitbutton
-	refreshscreen
-	pokepic PIDGEY
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PIDGEY
 	end
 
 VioletNicknameSpeechHouseTeacherText:
@@ -41,11 +32,6 @@ VioletNicknameSpeechHouseTeacherText:
 VioletNicknameSpeechHouseLassText:
 	text "I call my Pidgey"
 	line "Strawberry!"
-	done
-
-VioletNicknameSpeechHouseBirdText:
-	ntag " Strawberry "
-	text "Pijji!"
 	done
 
 VioletNicknameSpeechHouse_MapEvents:

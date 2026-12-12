@@ -432,16 +432,7 @@ MaizieFunScript:
 	writetextend MaizieFunText
 
 KurtsHouseSlowpoke:
-	opentext
-	writetext KurtsHouseSlowpokeText
-	cry SLOWPOKE	
-	waitbutton
-	refreshscreen
-	pokepic SLOWPOKE
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon SLOWPOKE
 
 KurtsHouseOakPhoto:
 	jumptext KurtsHouseOakPhotoText
@@ -749,12 +740,6 @@ MaizieGSBallText:
 
 	para "So I'm waiting"
 	line "till he's done."
-	done
-
-KurtsHouseSlowpokeText:
-	ntag " Slowpoke "
-	text "…"
-	line "Yawn?"
 	done
 
 KurtsHouseOakPhotoText:

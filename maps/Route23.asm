@@ -176,88 +176,25 @@ Route23Pryce:
 	end
 
 Route23Noctowl:
-	opentext
-	writetext Route23NoctowlText
-	cry NOCTOWL
-	waitbutton
-	refreshscreen
-	pokepic NOCTOWL
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon NOCTOWL
 	
 Route23Scyther:
-	opentext
-	writetext Route23ScytherText
-	cry SCYTHER
-	waitbutton
-	refreshscreen
-	pokepic SCYTHER
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon SCYTHER
 	
 Route23Miltank:
-	opentext
-	writetext Route23MiltankText
-	cry MILTANK
-	waitbutton
-	refreshscreen
-	pokepic MILTANK
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MILTANK
 	
 Route23Gengar:
-	opentext
-	writetext Route23GengarText
-	cry GENGAR
-	waitbutton
-	refreshscreen
-	pokepic GENGAR
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon GENGAR
 	
 Route23Poliwrath:
-	opentext
-	writetext Route23PoliwrathText
-	cry POLIWRATH
-	waitbutton
-	refreshscreen
-	pokepic POLIWRATH
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon POLIWRATH
 	
 Route23Steelix:
-	opentext
-	writetext Route23SteelixText
-	cry STEELIX
-	waitbutton
-	refreshscreen
-	pokepic STEELIX
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon STEELIX
 	
 Route23Mamoswine:
-	opentext
-	writetext Route23MamoswineText
-	cry MAMOSWINE
-	waitbutton
-	refreshscreen
-	pokepic MAMOSWINE
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MAMOSWINE
 
 VictoryRoadSign:
 	jumptext VictoryRoadSignText
@@ -364,11 +301,6 @@ Route23FalknerVictoryText:
 	text "Yeah! I won!!"
 	done
 	
-Route23NoctowlText:
-	ntag " Noctowl "
-	text "Towl! NocTowl!"
-	done
-
 Route23BugsyBeforeText:
 	ntag " Bugsy "
 	text "Hey <PLAYER>!"
@@ -411,11 +343,6 @@ Route23BugsyVictoryText:
 	text "Yeah! I won!!"
 	done
 	
-Route23ScytherText:
-	ntag " Scyther "
-	text "Scyth! Scythaaaa!"
-	done
-	
 Route23WhitneyBeforeText:
 	ntag " Whitney "
 	text "Hi <PLAYER>!"
@@ -451,11 +378,6 @@ Route23WhitneyAfterText:
 Route23WhitneyVictoryText:
 	ntag " Whitney "
 	text "Yeah! I won!!"
-	done
-	
-Route23MiltankText:
-	ntag " Miltank "
-	text "Miltaa!!"
 	done
 	
 Route23MortyBeforeText:
@@ -511,11 +433,6 @@ Route23MortyVictoryText:
 	text "I did it."
 	done
 	
-Route23GengarText:
-	ntag " Gengar "
-	text "Gen! GarGar!"
-	done
-	
 Route23ChuckBeforeText:
 	ntag " Chuck "
 	text "WAHAHAH!"
@@ -559,11 +476,6 @@ Route23ChuckVictoryText:
 	ntag " Chuck "
 	text "WAHAHAH!"
 	line "Victory!"
-	done
-	
-Route23PoliwrathText:
-	ntag " Poliwrath "
-	text "Wrath! Poli!"
 	done
 	
 Route23JasmineBeforeText:
@@ -613,11 +525,6 @@ Route23JasmineVictoryText:
 	text "Yay, I won!"
 	done
 	
-Route23SteelixText:
-	ntag " Steelix "
-	text "Stee! LixLix!"
-	done
-
 Route23PryceBeforeText:
 	ntag " Pryce "
 	text "Ah, its young"
@@ -659,11 +566,6 @@ Route23PryceVictoryText:
 	cont "strength in them."
 	done
 	
-Route23MamoswineText:
-	ntag " Mamoswine "
-	text "Mooo! Mammooo!"
-	done
-
 VictoryRoadSignText:
 	text "Victory Road"
 

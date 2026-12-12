@@ -13,40 +13,13 @@ CeladonMansionManager:
 	jumptextfaceplayer CeladonMansionManagerText
 
 CeladonMansion1FMeowth:
-	opentext
-	writetext CeladonMansion1FMeowthText
-	cry MEOWTH
-	waitbutton
-	refreshscreen
-	pokepic MEOWTH
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MEOWTH
 
 CeladonMansion1FClefairy:
-	opentext
-	writetext CeladonMansion1FClefairyText
-	cry CLEFAIRY
-	waitbutton
-	refreshscreen
-	pokepic CLEFAIRY
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon CLEFAIRY
 
 CeladonMansion1FNidoranF:
-	opentext
-	writetext CeladonMansion1FNidoranFText
-	cry NIDORAN_F
-	waitbutton
-	refreshscreen
-	pokepic NIDORAN_F
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon NIDORAN_F
 
 CeladonMansionManagersSuiteSign:
 	jumptext CeladonMansionManagersSuiteSignText
@@ -63,21 +36,6 @@ CeladonMansionManagerText:
 
 	para "Meowth even brings"
 	line "money home."
-	done
-
-CeladonMansion1FMeowthText:
-	ntag " Meowth "
-	text "Meow!"
-	done
-
-CeladonMansion1FClefairyText:
-	ntag " Clefairy "
-	text "Clef cleff!"
-	done
-
-CeladonMansion1FNidoranFText:
-	ntag " Nidoran♀ "
-	text "Kya kyaoo!"
 	done
 
 CeladonMansionManagersSuiteSignText:

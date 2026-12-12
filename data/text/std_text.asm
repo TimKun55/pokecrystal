@@ -415,11 +415,6 @@ RegisteredNumber2Text:
 	text "'s number."
 	done
 
-PokeCenterChanseyText:
-	ntag " Chansey "
-	text "Chansey!"
-	done
-
 VendingMachineText:
 	text "A vending machine!"
 	line "Here's the menu."

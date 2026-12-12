@@ -11,24 +11,10 @@ PewterNidoranSpeechHouseSuperNerdScript:
 	jumptextfaceplayer PewterNidoranSpeechHouseSuperNerdText
 
 PewterNidoran:
-	opentext
-	writetext PewterNidoranText
-	cry NIDORAN_M
-	waitbutton
-	refreshscreen
-	pokepic NIDORAN_M
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon NIDORAN_M
 
 PewterNidoranSpeechHouseSuperNerdText:
 	text "Nidoran, shake!"
-	done
-
-PewterNidoranText:
-	ntag " Nidoran♂ "
-	text "Gau gau!"
 	done
 
 PewterNidoranSpeechHouse_MapEvents:

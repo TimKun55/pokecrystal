@@ -55,10 +55,6 @@ OlivineLighthouseJasmine:
 	special LoadMapPalettes
 	pause 10
 	special FadeInFromWhite
-	opentext
-	writetext AmphyPaluPaluluText
-	waitbutton
-	closetext
 	turnobject OLIVINELIGHTHOUSE6F_AMPHAROS, RIGHT
 	pause 10
 	turnobject OLIVINELIGHTHOUSE6F_AMPHAROS, LEFT
@@ -97,20 +93,15 @@ OlivineLighthouseJasmine:
 
 OlivineLighthouseAmphy:
 	faceplayer
-	opentext
 	checkevent EVENT_JASMINE_RETURNED_TO_GYM
 	iftrue .HealthyNow
-	writetext AmphyPalPalooText
 	setval AMPHAROS
 	special PlaySlowCry
-	promptbutton
-	writetextend AmphyBreathingLaboredText
+	jumptext AmphyBreathingLaboredText
 
 .HealthyNow:
-	writetext AmphyPaluPaluluText
-	cry AMPHAROS
-	waitbutton
-	closetext
+	setval AMPHAROS
+	callstd OverworldMonScript
 	special FadeOutPalettes
 	special LoadMapPalettes
 	special FadeInFromWhite
@@ -309,20 +300,9 @@ JasmineAmphyHangOnText:
 	text "…Amphy, hang on!"
 	done
 
-AmphyPalPalooText:
-	ntag " Amphy "
-	text " …"
-	line "…Pa… paloo…"
-	done
-
 AmphyBreathingLaboredText:
 	text "Its breathing is"
 	line "terribly labored…"
-	done
-
-AmphyPaluPaluluText:
-	ntag " Amphy "
-	text "Palu! Palulu!"
 	done
 
 ElevatorSailorFixedText:

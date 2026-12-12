@@ -114,21 +114,12 @@ CianwoodGymChuckScript:
 	writetextend WaterfallTrainingText
 	
 CianwoodGymPoliwrath:
-	opentext
 	checkevent EVENT_BUTTON_2_IN_CIANWOOD_GYM
 	iffalse .PoliwrathWaterfallTraining
-	writetext PoliwrathText
-	cry POLIWRATH
-	waitbutton
-	refreshscreen
-	pokepic POLIWRATH
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon POLIWRATH
 
 .PoliwrathWaterfallTraining
-	writetextend WaterfallTrainingText
+	jumptext WaterfallTrainingText
 
 CianwoodGymActivateRockets:
 	ifequal 7, .RadioTowerRockets
@@ -473,11 +464,6 @@ BlackbeltLungAfterText:
 	cont "shattered…"
 	done
 	
-PoliwrathText:
-	ntag " Poliwrath "
-	text "Poli!"
-	done
-
 CianwoodGymButtonPressText:
 	text "It's a big red"
 	line "button."

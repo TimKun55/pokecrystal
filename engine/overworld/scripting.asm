@@ -434,6 +434,12 @@ Script_pokepic:
 	ld [wGiftShininess], a
 	ret
 
+ScriptVarPokepic::
+; Show the non-shiny species in hScriptVar.
+	ldh a, [hScriptVar]
+	ld bc, wGiftShininess - (MON_SHINY - MON_DVS)
+	jr Script_pokepic.ok
+
 Script_closepokepic:
 	farjp ClosePokepic
 

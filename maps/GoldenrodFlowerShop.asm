@@ -161,16 +161,7 @@ FlowerShopFloriaScript:
 	writetextend DescribeMulchText
 
 FlowerShopBellossomScript:
-	opentext
-	writetext FlowerShopBellossomText
-	cry BELLOSSOM	
-	waitbutton
-	refreshscreen
-	pokepic BELLOSSOM
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon BELLOSSOM
 
 FlowerShopDoor:
 	conditional_event EVENT_FLOWER_SHOP_UNLOCKED_DOOR, .Script
@@ -338,11 +329,6 @@ GoldenrodFlowerShopFloriaItReallyWasAMonText:
 	line "#mon!"
 	done
 	
-FlowerShopBellossomText:
-	ntag " Bellossom "
-	text "Bel! Loslos!"
-	done
-
 OpenDoorText:
 	text "The door is"
 	line "unlocked."

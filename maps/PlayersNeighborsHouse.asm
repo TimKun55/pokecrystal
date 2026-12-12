@@ -16,29 +16,15 @@ PlayersNeighborScript:
 	jumptextfaceplayer PlayersNeighborText
 	
 PlayersNeighborMagnemiteScript:
+	setval MAGNEMITE
+	callstd OverworldMonScript
 	opentext
-	writetext PlayersNeighborMagnemiteText
-	cry MAGNEMITE	
-	waitbutton
-	refreshscreen
-	pokepic MAGNEMITE
-	waitbutton
-	closepokepic
 	verbosegiveitem RARE_CANDY, 50
 	closetext
 	end
 	
 PlayersNeighborPikachuScript:
-	opentext
-	writetext PlayersNeighborPikachuText
-	cry PIKACHU	
-	waitbutton
-	refreshscreen
-	pokepic PIKACHU
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PIKACHU
 
 PlayersNeighborsHouseBookshelfScript:
 	jumpstd MagazineBookshelfScript
@@ -104,16 +90,6 @@ PlayersNeighborText:
 	para "But then, so do I!"
 	done
 	
-PlayersNeighborMagnemiteText:
-	ntag " Magnemite "
-	text "Mag! MiteMagne!"
-	done
-
-PlayersNeighborPikachuText:
-	ntag " Pikachu "
-	text "Pika! Pi!"
-	done
-
 PlayerNeighborRadioText1:
 	text "Prof.Oak's #mon"
 	line "Talk! Please tune"

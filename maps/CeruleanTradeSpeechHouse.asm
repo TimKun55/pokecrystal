@@ -16,28 +16,10 @@ CeruleanTradeSpeechHouseGrampsScript:
 	jumptextfaceplayer CeruleanTradeSpeechHouseGrampsText
 
 CeruleanTradeSpeechHouseKangaskhanScript:
-	opentext
-	writetext CeruleanTradeSpeechHouseKangaskhanText
-	cry KANGASKHAN
-	waitbutton
-	refreshscreen
-	pokepic KANGASKHAN
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon KANGASKHAN
 
 CeruleanTradeSpeechHouseZubatScript:
-	opentext
-	writetext CeruleanTradeSpeechHouseZubatText
-	cry ZUBAT
-	waitbutton
-	refreshscreen
-	pokepic ZUBAT
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon ZUBAT
 
 CeruleanTradeSpeechHouseGrannyText:
 	text "My husband lives"
@@ -48,16 +30,6 @@ CeruleanTradeSpeechHouseGrannyText:
 
 CeruleanTradeSpeechHouseGrampsText:
 	text "Ah… I'm so happy…"
-	done
-
-CeruleanTradeSpeechHouseKangaskhanText:
-	ntag " Kangaskhan "
-	text "Garu garuu."
-	done
-
-CeruleanTradeSpeechHouseZubatText:
-	ntag " Zubat "
-	text "Zuba zubaa."
 	done
 
 CeruleanTradeSpeechHouse_MapEvents:

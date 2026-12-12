@@ -15,16 +15,7 @@ CeruleanPoliceStationPokefanFScript:
 	jumptextfaceplayer CeruleanPoliceStationPokefanFText
 
 CeruleanDiglett:
-	opentext
-	writetext CeruleanDiglettText
-	cry DIGLETT
-	waitbutton
-	refreshscreen
-	pokepic DIGLETT
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon DIGLETT
 
 CeruleanPoliceStationFishingGuruText:
 	text "I heard that some"
@@ -39,11 +30,6 @@ CeruleanPoliceStationFishingGuruText:
 CeruleanPoliceStationPokefanFText:
 	text "We were held up by"
 	line "robbers before."
-	done
-
-CeruleanDiglettText:
-	ntag " Diglett "
-	text "Dug dug."
 	done
 
 CeruleanPoliceStation_MapEvents:

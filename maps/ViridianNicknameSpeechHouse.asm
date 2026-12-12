@@ -16,28 +16,10 @@ ViridianNicknameSpeechHouseLassScript:
 	jumptextfaceplayer ViridianNicknameSpeechHouseLassText
 
 Kwaxs:
-	opentext
-	writetext KwaxsText
-	cry FARFETCH_D
-	waitbutton
-	refreshscreen
-	pokepic FARFETCH_D
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon FARFETCH_D
 
 Rattey:
-	opentext
-	writetext RatteyText
-	cry RATTATA
-	waitbutton
-	refreshscreen
-	pokepic RATTATA
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon RATTATA
 
 ViridianNicknameSpeechHousePokefanMText:
 	text "Do you put a lot"
@@ -55,16 +37,6 @@ ViridianNicknameSpeechHouseLassText:
 	text "They're Kwaxs--"
 	line "a Farfetch'd--and"
 	cont "Rattey--a Rattata."
-	done
-
-KwaxsText:
-	ntag " Kwaxs "
-	text "Farrfarr!"
-	done
-
-RatteyText:
-	ntag " Rattey "
-	text "Kikiii!"
 	done
 
 ViridianNicknameSpeechHouse_MapEvents:

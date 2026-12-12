@@ -142,16 +142,7 @@ CeladonRocketHideoutB4GiovanniMoveForward:
 	step_end
 
 CeladonRocketHideoutB4FWeavile:
-	opentext
-	writetext WeavileText
-	cry WEAVILE
-	waitbutton
-	refreshscreen
-	pokepic WEAVILE
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon WEAVILE
 
 CeladonRocketHideoutB4FComputer:	
 	jumptext CeladonRocketHideoutB4FComputerText
@@ -455,11 +446,6 @@ CeladonRocketHideoutB4FArianaAfterBattleText:
 	
 	para "the right to do or"
 	line "say anything else."
-	done
-	
-WeavileText:
-	ntag " Weavile "
-	text "Wea!"
 	done
 	
 CeladonRocketHideoutB4FComputerText:

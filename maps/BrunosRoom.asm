@@ -140,16 +140,7 @@ BrunoAfterBattle:
 	end
 
 BrunosRoomMachamp:
-	opentext
-	writetext MachampText
-	cry MACHAMP
-	waitbutton
-	refreshscreen
-	pokepic MACHAMP
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MACHAMP
 
 BrunosRoom_EnterMovement:
 	step UP
@@ -285,11 +276,6 @@ BrunoGrandChampionDefeatText:
 	cont "the best trainers!"
 	done
 	
-MachampText:
-	ntag " Machamp "
-	text "Champ! Machmach!"
-	done
-
 BrunosRoom_MapEvents:
 
 	def_warp_events

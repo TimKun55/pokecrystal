@@ -36,16 +36,7 @@ CeruleanCitySuperNerdScript:
 	jumptextfaceplayer CeruleanCitySuperNerdText
 
 CeruleanCitySlowbro:
-	opentext
-	writetext CeruleanCitySlowbroText
-	cry SLOWBRO
-	waitbutton
-	refreshscreen
-	pokepic SLOWBRO
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon SLOWBRO
 
 CeruleanCityCooltrainerFScript:
 	faceplayer

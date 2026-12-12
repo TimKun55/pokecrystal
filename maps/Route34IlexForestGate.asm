@@ -62,16 +62,7 @@ Route34IlexForestGateTeacherScript:
 	end
 
 Route34IlexForestGateButterfreeScript:
-	opentext
-	writetext Route34IlexForestGateButterfreeText
-	cry BUTTERFREE
-	waitbutton
-	refreshscreen
-	pokepic BUTTERFREE
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon BUTTERFREE
 
 Route34IlexForestGateLassScript:
 	jumptextfaceplayer Route34IlexForestGateLassText
@@ -112,11 +103,6 @@ Route34IlexForestGateTeacher_ForestIsRestless:
 
 	para "You should stay"
 	line "away right now."
-	done
-
-Route34IlexForestGateButterfreeText:
-	ntag " Butterfree "
-	text "Freeh!"
 	done
 
 Route34IlexForestGateLassText:

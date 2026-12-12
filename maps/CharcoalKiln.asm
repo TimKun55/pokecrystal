@@ -50,16 +50,7 @@ CharcoalKilnApprentice:
 
 CharcoalKilnFarfetchd:
 	faceplayer
-	opentext
-	writetext FarfetchdText
-	cry FARFETCH_D
-	waitbutton
-	refreshscreen
-	pokepic FARFETCH_D
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon FARFETCH_D
 
 CharcoalKilnBookshelf:
 	jumpstd MagazineBookshelfScript
@@ -137,11 +128,6 @@ CharcoalKilnApprenticeText3:
 
 	para "You're the cool-"
 	line "est, man!"
-	done
-
-FarfetchdText:
-	ntag " Farfetch'd "
-	text "Kwaa!"
 	done
 
 CharcoalKiln_MapEvents:

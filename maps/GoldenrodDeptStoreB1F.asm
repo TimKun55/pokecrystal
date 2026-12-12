@@ -54,16 +54,7 @@ GoldenrodDeptStoreB1FBlackBelt3Script:
 	jumptextfaceplayer GoldenrodDeptStoreB1FBlackBelt3Text
 
 GoldenrodDeptStoreB1FMachokeScript:
-	opentext
-	writetext GoldenrodDeptStoreB1FMachokeText
-	cry MACHOKE
-	waitbutton
-	refreshscreen
-	pokepic MACHOKE
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MACHOKE
 
 GoldenrodDeptStoreB1FElevatorButton:
 	jumpstd ElevatorButtonScript
@@ -107,11 +98,6 @@ GoldenrodDeptStoreB1FBlackBelt3Text:
 
 	para "Take it if you"
 	line "want it!"
-	done
-
-GoldenrodDeptStoreB1FMachokeText:
-	ntag " Machoke "
-	text "Maaacho!"
 	done
 
 GoldenrodDeptStoreB1F_MapEvents:

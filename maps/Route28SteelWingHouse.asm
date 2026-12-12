@@ -20,16 +20,7 @@ Celebrity:
 	writetextend CelebrityText2
 
 CelebritysSkarmory:
-	opentext
-	writetext CelebritysSkarmoryText
-	cry SKARMORY
-	waitbutton
-	refreshscreen
-	pokepic SKARMORY
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon SKARMORY
 
 CelebrityHouseBookshelf:
 	jumpstd MagazineBookshelfScript
@@ -55,10 +46,6 @@ CelebrityText2:
 
 	para "I just want to be"
 	line "left alone…"
-	done
-
-CelebritysSkarmoryText:
-	text "Skarmory: Skarr!"
 	done
 
 Route28SteelWingHouse_MapEvents:

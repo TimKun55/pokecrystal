@@ -11,16 +11,7 @@ ViridianForestRoute2GateOfficerScript:
 	jumptextfaceplayer ViridianForestRoute2GateOfficerText
 	
 ViridianForestRoute2GateParasectScript:
-	opentext
-	writetext ViridianForestRoute2GateParasectText
-	cry PARASECT
-	waitbutton
-	refreshscreen
-	pokepic PARASECT
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PARASECT
 
 ViridianForestRoute2GateOfficerText:
 	text "We've got some"
@@ -28,11 +19,6 @@ ViridianForestRoute2GateOfficerText:
 	cont "patrol."
 	done
 	
-ViridianForestRoute2GateParasectText:
-	ntag " Parasect "
-	text "Parasss!"
-	done
-
 ViridianForestRoute2Gate_MapEvents:
 
 	def_warp_events

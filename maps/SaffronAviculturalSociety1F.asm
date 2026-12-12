@@ -52,28 +52,10 @@ AviculturalSociety1FBirdKeeper2Script:
 	jumptextfaceplayer AviculturalSociety1FBirdKeeper2Text
 	
 AviculturalSocietyPidgeotScript:
-	opentext
-	writetext AviculturalSocietyPidgeotText
-	cry PIDGEOT
-	waitbutton
-	refreshscreen
-	pokepic PIDGEOT
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PIDGEOT
 
 AviculturalSocietyDodrioScript:
-	opentext
-	writetext AviculturalSocietyDodrioText
-	cry DODRIO
-	waitbutton
-	refreshscreen
-	pokepic DODRIO
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon DODRIO
 	
 AviculturalSocietySign1:
 	jumptext AviculturalSocietySign1Text
@@ -148,16 +130,6 @@ AviculturalSocietyBirdKeeper3YouMayPassText:
 	line "go up, feel free."
 	done
 
-AviculturalSocietyPidgeotText:
-	ntag " Pidgeot "
-	text "Geot!"
-	done
-	
-AviculturalSocietyDodrioText:
-	ntag " Dodrio "
-	text "Drio! Dododo!"
-	done
-	
 AviculturalSocietySign1Text:
 	text "Love birds?"
 	line "So do we!"

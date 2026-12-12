@@ -92,28 +92,10 @@ MahoganyGymPryceScript:
 	writetextend PryceNextTimeText
 
 MahoganyGymPiloswine:
-	opentext
-	writetext PiloswineText
-	cry PILOSWINE
-	waitbutton
-	refreshscreen
-	pokepic PILOSWINE
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon PILOSWINE
 	
 MahoganyGymMamoswine:
-	opentext
-	writetext MamoswineText
-	cry MAMOSWINE
-	waitbutton
-	refreshscreen
-	pokepic MAMOSWINE
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon MAMOSWINE
 
 MahoganyGymActivateRockets:
 	ifequal 7, .RadioTowerRockets
@@ -486,16 +468,6 @@ MahoganyGymGuideWinText:
 	line "battle that"
 	cont "bridged the gen-"
 	cont "eration gap!"
-	done
-
-PiloswineText:
-	ntag " Piloswine "
-	text "Lo! PiloPilo!"
-	done
-	
-MamoswineText:
-	ntag " Mamoswine "
-	text "Mooo! Mammooo!"
 	done
 
 MahoganyGym_MapEvents:

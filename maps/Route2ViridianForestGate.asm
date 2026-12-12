@@ -11,16 +11,7 @@ Route2ViridianForestGateOfficerScript:
 	jumptextfaceplayer Route2ViridianForestGateOfficerText
 	
 Route2ViridianForestGateBeedrillScript:
-	opentext
-	writetext Route2ViridianForestGateBeedrillText
-	cry BEEDRILL
-	waitbutton
-	refreshscreen
-	pokepic BEEDRILL
-	waitbutton
-	closepokepic
-	closetext
-	end
+	overworldmon BEEDRILL
 
 Route2ViridianForestGateOfficerText:
 	text "The Forest has"
@@ -28,11 +19,6 @@ Route2ViridianForestGateOfficerText:
 	cont "Be careful!"
 	done
 	
-Route2ViridianForestGateBeedrillText:
-	ntag " Beedrill "
-	text "Beeeeee!"
-	done
-
 Route2ViridianForestGate_MapEvents:
 
 	def_warp_events

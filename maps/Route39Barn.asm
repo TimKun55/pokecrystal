@@ -66,9 +66,9 @@ Route39BarnTwin2Script:
 	end
 
 MoomooScript:
-	opentext
 	checkevent EVENT_HEALED_MOOMOO
 	iftrue .HappyCow
+	opentext
 	writetext MoomooWeakMooText
 	setval MILTANK
 	special PlaySlowCry
@@ -122,41 +122,35 @@ MoomooScript:
 	writetextend Route39BarnRefusedBerryText
 
 .HappyCow:
-	writetext MoomooHappyMooText
-	cry MILTANK
-	waitbutton
+	setval MILTANK
+	callstd OverworldMonScript
 	random 5
 	ifequal 4, .Gives3MooMooMilk
-	closetext
 	end
 
 .Gives3MooMooMilk:
+	opentext
 	verbosegiveitem MOOMOO_MILK, 3
 	closetext
 	end
 
 Route39BarnMiltank:
-	opentext
-	writetext Route39BarnMiltankText
-	cry MILTANK
-	waitbutton
-	refreshscreen
-	pokepic MILTANK
-	waitbutton
-	closepokepic
+	setval MILTANK
+	callstd OverworldMonScript
 	random 10
 	ifequal 5, .Gives1MooMooMilk
 	ifequal 6, .Gives1MooMooMilk
 	ifequal 9, .Gives2MooMooMilk
-	closetext
 	end
 
 .Gives1MooMooMilk:
+	opentext
 	verbosegiveitem MOOMOO_MILK
 	closetext
 	end
 
 .Gives2MooMooMilk:
+	opentext
 	verbosegiveitem MOOMOO_MILK, 2
 	closetext
 	end
@@ -180,11 +174,6 @@ MoomooWeakMooText:
 
 Route39BarnItsCryIsWeakText:
 	text "Its cry is weak…"
-	done
-
-MoomooHappyMooText:
-	ntag " Miltank "
-	text "Moomooo!"
 	done
 
 Route39BarnAskGiveBerryText:
@@ -222,11 +211,6 @@ Route39BarnRefusedBerryText:
 	line "give a Berry."
 
 	para "Miltank looks sad."
-	done
-
-Route39BarnMiltankText:
-	ntag " Miltank "
-	text "Mooo!"
 	done
 
 Route39Barn_MapEvents:
