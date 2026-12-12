@@ -301,7 +301,10 @@ InitPokegearTilemap:
 	and a
 	jp z, WaitBGMap
 	ld b, 3 ; keep any pending palette update
-	farjp _SafeCopyTilemapAtOnce
+	farcall _SafeCopyTilemapAtOnce
+	ld a, 1 ; keep streaming tilemap edits (e.g. map landmark names)
+	ldh [hBGMapMode], a
+	ret
 
 .Jumptable:
 ; entries correspond to POKEGEARCARD_* constants
