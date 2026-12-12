@@ -16,9 +16,14 @@ CopySpritePal::
 	push hl
 	push de
 	; The follower starts from the time-of-day white (or the darkness
-	; palette), then takes its species colours.
+	; palette), then takes its species colours. While its ball is shown,
+	; the slot has the overworld Poke Ball colours instead.
 	ld a, [wNeededPalIndex]
 	cp PAL_OW_FOLLOWER
+	jr nz, .got_index
+	ld a, [wFollowerBallTimer]
+	and a
+	ld a, PAL_OW_POKE_BALL
 	jr nz, .got_index
 	ld a, PAL_OW_FOLLOWER_WHITE
 .got_index
@@ -36,6 +41,9 @@ CopySpritePal::
 	ld a, [wNeededPalIndex]
 	cp PAL_OW_FOLLOWER
 	jr nz, .not_follower
+	ld a, [wFollowerBallTimer]
+	and a
+	jr nz, .weather_tint
 	push hl
 	call LoadFollowerSpeciesColors
 	pop hl
