@@ -830,6 +830,14 @@ CountStep:
 	call DoRepelStep
 	jr c, .doscript
 
+	; Count down to the follower's next chance to find an item
+	ld hl, wFollowerPickupSteps
+	ld a, [hl]
+	and a
+	jr z, .pickup_ready
+	dec [hl]
+.pickup_ready
+
 	; Count the step for poison and total steps
 	ld hl, wPoisonStepCount
 	inc [hl]

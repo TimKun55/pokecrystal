@@ -119,7 +119,117 @@ TryTalkToFollower::
 
 FollowerTalkScript:
 	callasm FollowerGreeting
+	callasm FollowerPickupRoll
+	iftrue FollowerFoundItemScript
 	memjump wScriptTextBank
+
+DEF FOLLOWER_PICKUP_STEPS EQU 128
+
+; Talking gives a 4% roll once every FOLLOWER_PICKUP_STEPS steps.
+; A miss still uses up the roll. Sets hScriptVar to TRUE on a find.
+FollowerPickupRoll:
+	ld hl, wFollowerPickupSteps
+	ld a, [hl]
+	and a
+	jr nz, .none
+	ld [hl], FOLLOWER_PICKUP_STEPS
+	ld a, 25
+	call RandomRange
+	and a
+	ld a, TRUE
+	jr z, .done
+.none
+	xor a
+.done
+	ldh [hScriptVar], a
+	ret
+
+; Status afflictions use their own scripts, so only a healthy follower
+; reaches this. Held items do not block it.
+FollowerFoundItemScript:
+	opentext
+	writetext .text
+	yesorno
+	iffalse .done
+	callasm GetFollowerPickupItem
+	verbosegiveitem ITEM_FROM_MEM
+.done
+	closetext
+	end
+
+.text
+	text "@"
+	text_ram wStringBuffer1
+	text " seems"
+	line "to have found"
+	cont "something."
+
+	para "Take it?"
+	done
+
+; Pick an item from the Pickup table by the follower's level.
+; Each 10-level band starts one item further along FollowerPickupItems.
+GetFollowerPickupItem:
+	newfarcall FindPartyFollower
+	ld hl, MON_LEVEL
+	add hl, de
+	ld a, [hl]
+	dec a
+	ld c, -1
+.band
+	inc c
+	sub 10
+	jr nc, .band
+	ld a, c
+	cp 10
+	jr c, .got_band
+	ld c, 9
+.got_band
+	ld a, 100
+	call RandomRange
+	ld hl, .thresholds
+.slot
+	cp [hl]
+	jr c, .found
+	inc hl
+	inc c
+	jr .slot
+.found
+	ld b, 0
+	ld hl, FollowerPickupItems
+	add hl, bc
+	ld a, [hl]
+	ldh [hScriptVar], a
+	ret
+
+.thresholds
+	; 30%, 10% x6, 4% x2, 1% x2
+	db 30, 40, 50, 60, 70, 80, 90, 94, 98, 99, 100
+
+; Band n (levels 10n+1 to 10n+10) uses entries n to n + 10, so each
+; item enters at 1% and climbs a slot per band.
+FollowerPickupItems:
+	db POTION       ; 30% at 1-10
+	db ANTIDOTE     ; 30% at 11-20
+	db SUPER_POTION ; 30% at 21-30
+	db GREAT_BALL   ; 30% at 31-40
+	db REPEL        ; 30% at 41-50
+	db ESCAPE_ROPE  ; 30% at 51-60
+	db FULL_HEAL    ; 30% at 61-70
+	db HYPER_POTION ; 30% at 71-80
+	db ULTRA_BALL   ; 30% at 81-90
+	db REVIVE       ; 30% at 91-100
+	db NUGGET
+	db KINGS_ROCK
+	db RARE_CANDY
+	db ETHER
+	db FULL_RESTORE
+	db MAX_REVIVE
+	db ELIXER
+	db PP_UP
+	db LEFTOVERS
+	db MAX_ELIXER
+	assert @ - FollowerPickupItems == 10 + 10
 
 FollowerStatusGreeting:
 	callasm ShowFollowerEmote
@@ -337,20 +447,8 @@ DancingHappilyText:
 	done
 
 DefaultInteraction:
-	random 50
-	ifequal 1, .give_item
 	callasm FollowerHop
 	jumptext .text
-
-.give_item
-	opentext
-	writetext .found_item
-	yesorno
-	iffalse .done
-	verbosegiveitem NUGGET
-.done
-	closetext
-	end
 
 .text
 	text "@"
@@ -358,16 +456,6 @@ DefaultInteraction:
 	text " is"
 	line "happy to be with"
 	cont "you!"
-	done
-
-.found_item
-	text "@"
-	text_ram wStringBuffer1
-	text " seems"
-	line "to have found"
-	cont "something."
-
-	para "Take it?"
 	done
 
 SleepInteraction:

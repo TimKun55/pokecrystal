@@ -3300,7 +3300,10 @@ wCurBox:: db
 ; Selected follower, 1-based party slot; 0 means none.
 wSelectedFollower:: db
 
-	ds 126 - 1 ; unused (party follower state moved to WRAM0)
+; Steps until talking to the follower can roll for an item; 0 = ready.
+wFollowerPickupSteps:: db
+
+	ds 124 ; unused (was 126 bytes of party follower state)
 
 wPlayerCaught:: db
 wPlayerCaught2:: db
