@@ -8,6 +8,8 @@ ENDM
 
 MACRO newfarcall ; bank, address
 	; We can't replace previous farcalls because it breaks saves...
+	; Bit 7 of the bank byte marks a farjp, so targets must be below $80.
+	assert BANK(\1) < $80, "newfarcall target \1 must be in a bank below $80"
 	rst BetterFarCall
 	dbw BANK(\1), \1
 ENDM

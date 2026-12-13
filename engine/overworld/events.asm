@@ -467,7 +467,10 @@ CheckAPressOW:
 	ret z
 	call TryObjectEvent
 	ret c
-	newfarcall TryTalkToFollower
+	; TryTalkToFollower can sit above bank $7f, where newfarcall would
+	; become a farjp. farcall keeps the carry but not a.
+	farcall TryTalkToFollower
+	ld a, PLAYEREVENT_MAPSCRIPT
 	ret c
 	call TryBGEvent
 	ret c
