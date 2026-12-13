@@ -232,6 +232,9 @@ DEF MON_CAUGHT        EQU %00000000 ; wild
 DEF MON_GIFT          EQU %00010000 ; handed to you
 DEF MON_TRADE         EQU %00100000 ; received from an NPC in a trade
 DEF MON_HATCHED       EQU %00110000 ; hatched from an egg
+; Set once the mon has been in the party at a landmark other than where it
+; was caught. Writers clear it by masking with CAUGHT_TIME_MASK.
+DEF CAUGHT_AWAY_F     EQU 3
 
 DEF CAUGHT_BALL_DEFAULT EQU POKE_BALL
 

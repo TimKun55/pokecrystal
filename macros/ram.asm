@@ -32,7 +32,7 @@ MACRO box_struct
 \1Happiness::      db
 \1PokerusStatus::  db
 \1CaughtData::
-\1CaughtTime::     db ; 7-6 time of day, 5-4 verb, 3-0 unused
+\1CaughtTime::     db ; 7-6 time of day, 5-4 verb, 3 away, 2-0 unused
 \1CaughtGender::
 \1CaughtLocation:: db ; bits 6-0 landmark, bit 7 met gender
 \1Level::          db
@@ -64,7 +64,7 @@ MACRO savemon_struct
 \1Happiness::      db
 \1PokerusStatus::  db
 \1CaughtData::
-\1CaughtTime::     db ; 7-6 time of day, 5-4 verb, 3-0 unused
+\1CaughtTime::     db ; 7-6 time of day, 5-4 verb, 3 away, 2-0 unused
 \1CaughtGender::
 \1CaughtLocation:: db ; bits 6-0 landmark, bit 7 met gender
 \1Level::          db
