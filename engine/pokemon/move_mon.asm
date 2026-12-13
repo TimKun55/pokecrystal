@@ -1637,11 +1637,11 @@ GivePoke::
 	ld a, b
 	and a
 	jr z, .party
-	farcall SetBoxMonCaughtData
+	farcall SetGivenBoxMonCaughtData
 	jr .set_caught_data
 
 .party
-	farcall SetCaughtData
+	farcall SetGivenPartyMonCaughtData
 .set_caught_data
 	farcall GiveANickname_YesNo
 	pop de

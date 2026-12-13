@@ -206,6 +206,26 @@ SetBoxMonCaughtData:
 	call SetBoxmonOrEggmonCaughtData
 	farjp UpdateStorageBoxMonFromTemp
 
+; givepoke without an OT: the player's own data, but marked as a gift.
+SetGivenPartyMonCaughtData:
+	call SetCaughtData
+	jr MarkCaughtDataGift
+
+SetGivenBoxMonCaughtData:
+	ld hl, wBufferMonCaughtBall
+	call SetCaughtBall
+	call SetBoxmonOrEggmonCaughtData
+	call MarkCaughtDataGift
+	farjp UpdateStorageBoxMonFromTemp
+
+MarkCaughtDataGift:
+; hl points just past the CaughtTime byte.
+	dec hl
+	ld a, [hl]
+	or MON_GIFT
+	ld [hl], a
+	ret
+
 SetGiftBoxMonCaughtData:
 	ld hl, wBufferMonCaughtBall
 	call SetGiftMonCaughtData
@@ -236,7 +256,7 @@ SetGiftMonCaughtData:
 	ld [hli], a
 	ld a, b
 	and CAUGHT_BY_GIRL
-	swap a
+	rrca ; bit 0 to bit 7 (CAUGHT_GENDER_MASK)
 	ld e, a
 	call GetCaughtLocationLandmark
 	or e
