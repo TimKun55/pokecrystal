@@ -417,6 +417,12 @@ DEF NUM_VBLANK_HANDLERS EQU const_value
 	const FOLLOWER_JUMPING     ; 2: two tiles behind, jumping a ledge
 	const FOLLOWER_CATCHING_UP ; 3: walking through wFollowerTrail
 
+; wFollowerStowed::
+	const_def
+	const FOLLOWER_OUT           ; 0
+	const FOLLOWER_STOWED        ; 1: until ReleasePartyFollower
+	const FOLLOWER_STOWED_SCRIPT ; 2: until the script ends and no NPC follows the player
+
 ; wFollowerBallTimer::
 DEF FOLLOWER_BALL_FRAMES EQU 12
 

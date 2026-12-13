@@ -1055,6 +1055,13 @@ Script_follow:
 	call GetScriptByte
 	call GetScriptObject
 	ld c, a
+	ld a, b
+	and a ; PLAYER?
+	jr nz, .start
+	push bc
+	farcall StowPartyFollowerForScript
+	pop bc
+.start
 	farjp StartFollow
 
 Script_stopfollow:
