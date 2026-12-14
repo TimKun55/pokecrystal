@@ -119,10 +119,32 @@ HandleMapDefaultWeather:
 	cp MAP_WHIRL_ISLAND_LUGIA_CHAMBER
 	jr z, .outdoor
 .not_weather_map
+	; Buildings and gates keep the chain to the last outdoor map's weather;
+	; caves, forests and dungeons break it.
+	call GetMapEnvironment
+	cp INDOOR
+	jr z, .keep_chain
+	cp GATE
+	jr z, .keep_chain
+	xor a ; WEATHER_NONE
+	ld [wWeatherChain], a
+.keep_chain
 	ld a, WEATHER_NONE
-	jp .done
+	jr .done
 
 .outdoor
+	; Only walking in (doors, holes, connections) carries the last outdoor
+	; map's weather over. Fly, Teleport, whiteout and scripted warps break it.
+	ldh a, [hMapEntryMethod]
+	cp MAPSETUP_DOOR
+	jr z, .walked_in
+	cp MAPSETUP_FALL
+	jr z, .walked_in
+	cp MAPSETUP_CONNECTION
+	jr z, .walked_in
+	xor a ; WEATHER_NONE
+	ld [wWeatherChain], a
+.walked_in
 	ld a, [wMapGroup]
 	ld hl, wLastWeatherMapGroup
 	cp [hl]
@@ -142,64 +164,6 @@ HandleMapDefaultWeather:
 	ld [wWeatherRerollSeconds], a
 	ld a, WEATHER_REROLL_SECONDS >> 8
 	ld [wWeatherRerollSeconds + 1], a
-	jr .same_map
-
-.RollMapWeather:
-; Weighted/conditional map pools live in the weather bank.
-	ld hl, wWeatherFlags
-	res WEATHER_PERMANENT_SUN_F, [hl]
-	newfarcall GetTableMapWeather
-	jr c, .save_group
-	; Non-outdoor weather maps fall back to no weather, not the outdoor pool.
-	call GetMapEnvironment
-	cp ROUTE
-	jr z, .outdoor_default
-	cp TOWN
-	jr z, .outdoor_default
-	ld a, WEATHER_NONE
-	jr .save_group
-.outdoor_default
-; Cherrygrove City: 35% rain, 65% cherry blossoms.
-; Bellchime Trail: always cherry blossoms.
-	ld a, [wMapGroup]
-	cp MAPGROUP_CHERRYGROVE
-	jr nz, .not_cherry_map
-	ld a, [wMapNumber]
-	cp MAP_CHERRYGROVE_CITY
-	jr nz, .normal_roll
-	call Random
-	cp 35 percent
-	jr c, .rain
-	jr .blossoms
-.not_cherry_map
-	cp MAPGROUP_ECRUTEAK
-	jr nz, .normal_roll
-	ld a, [wMapNumber]
-	cp MAP_BELLCHIME_TRAIL
-	jr nz, .normal_roll
-.blossoms
-	ld a, WEATHER_CHERRY_BLOSSOMS
-	jr .save_group
-; Other outdoor maps: 35% rain, 35% sun, 30% clear.
-.normal_roll
-	call Random
-	cp 35 percent
-	jr c, .rain
-	cp 70 percent
-	jr c, .sun
-	ld a, WEATHER_NONE
-	jr .save_group
-
-.rain
-	ld a, WEATHER_RAIN
-	jr .save_group
-
-.sun
-	ld a, WEATHER_SUN
-.save_group
-	ld [wGroupWeather], a
-	ret
-
 .same_map
 ; A legendary appearing or disappearing on this same map must replace the
 ; stored roll immediately. Check only the condition first so an unchanged
@@ -217,9 +181,9 @@ HandleMapDefaultWeather:
 	jr .condition_updated
 
 .same_condition
-	call .GetGroupWeather
-	jr .done
-
+	; Back on this map (e.g. out of a building or cave): carry its weather on.
+	ld a, [wGroupWeather]
+	ld [wWeatherChain], a
 .condition_updated
 	call .GetGroupWeather
 	jr .done
@@ -250,6 +214,126 @@ HandleMapDefaultWeather:
 .done
 	ld [wFieldWeather], a
 	ret
+
+.RollMapWeather:
+; Weighted/conditional map pools live in the weather bank.
+	ld hl, wWeatherFlags
+	res WEATHER_PERMANENT_SUN_F, [hl]
+	; Weather sanity: coming from weather W, a map that can roll both W and
+	; clear has 50% W / 50% clear. A map that can be clear but not W is clear.
+	; Clear (or a broken chain) rolls the map's normal pool.
+	call .GetCarriedWeather
+	ld [wWeatherChain], a
+	; Clear skies until Lyra's catching tutorial on Route 29 is over (either
+	; answer sets the flag); only Cherrygrove keeps its petals.
+	ld b, CHECK_FLAG
+	ld de, EVENT_LEARNED_TO_CATCH_POKEMON
+	call EventFlagAction
+	jr nz, .weather_unlocked
+	ld a, [wMapGroup]
+	cp MAPGROUP_CHERRYGROVE
+	jr nz, .roll_clear
+	ld a, [wMapNumber]
+	cp MAP_CHERRYGROVE_CITY
+	jr z, .blossoms
+	jr .roll_clear
+.weather_unlocked
+	newfarcall GetTableMapWeather
+	jr c, .save_group
+	; Non-outdoor weather maps fall back to no weather, not the outdoor pool.
+	call GetMapEnvironment
+	cp ROUTE
+	jr z, .outdoor_default
+	cp TOWN
+	jr z, .outdoor_default
+	ld a, WEATHER_NONE
+	jr .save_group
+.outdoor_default
+; Cherrygrove City: 35% rain, 65% cherry blossoms.
+; Bellchime Trail: always cherry blossoms.
+	ld a, [wMapGroup]
+	cp MAPGROUP_CHERRYGROVE
+	jr nz, .not_cherry_map
+	ld a, [wMapNumber]
+	cp MAP_CHERRYGROVE_CITY
+	jr nz, .normal_roll
+	; Blossoms stand in for clear weather here.
+	ld a, [wWeatherChain]
+	cp WEATHER_RAIN
+	jr z, .carry_rain
+	and a
+	jr nz, .blossoms
+	call Random
+	cp 35 percent
+	jr c, .rain
+	jr .blossoms
+.carry_rain
+	call Random
+	add a ; carry 50%
+	jr c, .rain
+	jr .blossoms
+.not_cherry_map
+	cp MAPGROUP_ECRUTEAK
+	jr nz, .normal_roll
+	ld a, [wMapNumber]
+	cp MAP_BELLCHIME_TRAIL
+	jr nz, .normal_roll
+.blossoms
+	ld a, WEATHER_CHERRY_BLOSSOMS
+	jr .save_group
+; Other outdoor maps: 35% rain, 35% sun, 30% clear.
+.normal_roll
+	ld a, [wWeatherChain]
+	cp WEATHER_RAIN
+	jr z, .carry
+	cp WEATHER_SUN
+	jr z, .carry
+	and a
+	jr nz, .roll_clear ; sandstorm or hail can't happen here
+	call Random
+	cp 35 percent
+	jr c, .rain
+	cp 70 percent
+	jr c, .sun
+.roll_clear
+	xor a ; WEATHER_NONE
+	jr .save_group
+
+.carry
+	ld b, a
+	call Random ; preserves bc
+	add a ; carry 50%
+	ld a, b
+	jr nc, .roll_clear
+	jr .save_group
+
+.rain
+	ld a, WEATHER_RAIN
+	jr .save_group
+
+.sun
+	ld a, WEATHER_SUN
+.save_group
+	ld [wGroupWeather], a
+	ld [wWeatherChain], a
+	ret
+
+.GetCarriedWeather:
+; wWeatherChain as the player saw it: sun shows as clear in the evening
+; and at night, and cherry blossoms are scenery, not weather.
+	ld a, [wWeatherChain]
+	cp WEATHER_CHERRY_BLOSSOMS
+	jr z, .no_carry
+	cp WEATHER_SUN
+	ret nz
+	ld a, [wTimeOfDay]
+	cp NITE_F
+	ld a, WEATHER_SUN
+	ret c
+.no_carry
+	xor a ; WEATHER_NONE
+	ret
+
 
 RerollMapWeather::
 	call HandleMapDefaultWeather.RollMapWeather

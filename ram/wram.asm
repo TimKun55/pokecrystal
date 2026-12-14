@@ -1910,6 +1910,10 @@ wGiftShininess:: db
 ; space with anything else.
 wSurfingMinigameHiScore:: dw ; little-endian BCD
 
+; Weather the next outdoor map can carry over (the current or last outdoor
+; map's roll). WEATHER_NONE when a cave or a non-walking arrival broke it.
+wWeatherChain:: db
+
 
 SECTION "WRAM 1", WRAMX
 

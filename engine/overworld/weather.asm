@@ -73,6 +73,15 @@ GetTableMapWeather:
 .condition_met
 	ld a, c
 	ld [wWeatherCondition], a
+	; Legendary pools always roll as listed. Ordinary pools follow the
+	; weather sanity rule (see HandleMapDefaultWeather.RollMapWeather).
+	and a ; MAPWEATHER_COND_NONE?
+	jr nz, .roll_pool
+	ld a, [wWeatherChain]
+	and a
+	call nz, .CarryWeather
+	ret c
+.roll_pool
 	push hl
 	ld c, 0
 .count
@@ -103,6 +112,44 @@ GetTableMapWeather:
 	ld a, [hli]
 	cp -1
 	jr nz, .SkipList
+	ret
+
+.CarryWeather:
+; a = carried weather (not WEATHER_NONE), hl = pool. If the pool can be
+; clear, return carry with 50% a / 50% clear, or clear if it can't roll a.
+; Otherwise return nc with hl unchanged.
+	ld b, a
+	ld d, 0 ; bit 0: pool has a, bit 1: pool has clear
+	push hl
+.scan
+	ld a, [hli]
+	cp -1
+	jr z, .scanned
+	and a ; WEATHER_NONE
+	jr nz, .not_clear
+	set 1, d
+	jr .scan
+.not_clear
+	cp b
+	jr nz, .scan
+	set 0, d
+	jr .scan
+.scanned
+	pop hl
+	bit 1, d
+	jr z, .no_carry
+	bit 0, d
+	jr z, .carry_clear
+	call Random ; preserves bc, de and hl
+	add a ; carry 50%
+	ld a, b
+	ret c
+.carry_clear
+	xor a ; WEATHER_NONE
+	scf
+	ret
+.no_carry
+	and a
 	ret
 
 CheckMapWeatherConditionSignature:
