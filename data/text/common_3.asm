@@ -552,7 +552,7 @@ _MadamItems_InsufficientFundsText::
 	done
 
 _MadamItems_BagFullText::
-	text "Your bag is full."
+	text "Your Pack is full."
 	done
 
 _MadamItems_HereYouGoText::

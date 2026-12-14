@@ -210,7 +210,7 @@ SilphCoEmployeeDayBallFamilyText:
 SilphCoEmployeeDayBagFullText:
 	ntag " Ron "
 	text "Oh, looks like"
-	line "your bag is full."
+	line "your Pack is full."
 	done
 
 SilphCoEmployeeDayGotBallText:

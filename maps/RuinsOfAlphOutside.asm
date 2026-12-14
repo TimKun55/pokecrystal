@@ -374,7 +374,7 @@ RuinsOfAlphOutsideFossilScientistThatsAShameText:
 
 RuinsOfAlphOutsideFossilScientistFullBagText:
 	text "Oh no!"
-	line "Your bag is full."
+	line "Your Pack is full."
 	done
 
 RuinsOfAlphOutside_MapEvents:

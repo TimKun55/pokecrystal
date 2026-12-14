@@ -45,10 +45,10 @@ PlaceMenuItemQuantity:
 	ret
 
 PlaceItemInBagQuantity:
-	; Place a text box of size 1x7 at 0, 0.
+	; Place a text box of size 1x8 at 0, 0.
 	hlcoord 0, 0
 	ld b, 1
-	ld c, 7
+	ld c, 8
 	call Textbox
 
 	ld a, [wMenuSelection]
@@ -59,7 +59,7 @@ PlaceItemInBagQuantity:
 	ld de, InBagString
 	call PlaceString
 
-	hlcoord 5, 1
+	hlcoord 6, 1
 	ld [hl], '×'
 	inc hl
 	ld de, wMenuSelectionQuantity
@@ -67,7 +67,7 @@ PlaceItemInBagQuantity:
 	jmp PrintNum
 
 InBagString:
-	db "Bag@"
+	db "Pack@"
 
 PlaceMoneyTopRight:
 	ld hl, MoneyTopRightMenuHeader

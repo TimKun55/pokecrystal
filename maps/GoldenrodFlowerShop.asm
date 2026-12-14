@@ -291,7 +291,7 @@ NotEnoughMulchMoneyText:
 	done
 
 NoRoomForMulchText:
-	text "Oh no, your Bag"
+	text "Oh no, your Pack"
 	line "is full!"
 	done
 
