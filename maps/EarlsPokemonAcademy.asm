@@ -114,12 +114,19 @@ TeacherEnomotoScript:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_TEACHER_ENOMOTO
 	opentext
+.FightDone
+	checkevent EVENT_GOT_EVIOLITE
+	iftrue .GotEviolite
 	writetext TeacherEnomotoTakeThisText
 	waitbutton
 	verbosegiveitem EVIOLITE
+	iffalse .BagFull
 	setevent EVENT_GOT_EVIOLITE
-.FightDone
+.GotEviolite
 	writetextend TeacherEnomotoStrongerText
+
+.BagFull
+	writetextend TeacherEnomotoBagFullText
 
 .EnomotoEnd
 	writetextend TeacherEnomotoEndText
@@ -625,6 +632,16 @@ TeacherEnomotoTakeThisText:
 	
 	para "I found it while"
 	line "overseas in Unova."
+	done
+
+TeacherEnomotoBagFullText:
+	ntag " Enomoto "
+	text "Oh, your Pack is"
+	line "full."
+
+	para "I'll hold onto it"
+	line "until you make"
+	cont "room for it."
 	done
 
 TeacherEnomotoStrongerText:
