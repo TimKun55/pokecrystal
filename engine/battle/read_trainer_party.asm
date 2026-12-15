@@ -137,14 +137,9 @@ ReadTrainerPartyPieces:
 	ld e, l
 	pop hl
 
-; When reading DVs, treat PERFECT_DV as $ff
 	ld b, NUM_STATS / 2
 .read_dv
 	call GetNextTrainerDataByte
-	cp PERFECT_DV
-	jr nz, .dv_nonzero
-	ld a, $ff
-.dv_nonzero
 	ld [de], a
 	inc de
 	dec b

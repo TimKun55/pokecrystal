@@ -3,7 +3,7 @@
 ; - 1 to 6 Pokémon:
 ;    * in all cases:              db level, species
 ;    * with TRAINERTYPE_NICKNAME: db "NICKNAME@"
-;    * with TRAINERTYPE_DVS:      db hp|atk dv, def|spe dv, sat|sdf dv (supported, currently unused)
+;    * with TRAINERTYPE_DVS:      dn hp, atk, def, spe, sat, sdf (each 0-15)
 ;    * with TRAINERTYPE_PERSONALITY: db gender|form override (0 = keep roll)
 ;    * with TRAINERTYPE_SHINY:    db 0/1 (1 = force shiny)
 ;    * with TRAINERTYPE_ITEM:     db item
@@ -4215,18 +4215,21 @@ BugManiacGroup:
 
 Lyra1Group:
 	; LYRA1 (1)
-	db "Lyra@", TRAINERTYPE_NICKNAME
+	db "Lyra@", TRAINERTYPE_NICKNAME | TRAINERTYPE_DVS
 	db  5, CHIKORITA, "Chicory@"
+	dn 4, 4, 4, 4, 4, 4 ; HP, Attack, Defense, Speed, Special Attack, Special Defense
 	db -1 ; end
 
 	; LYRA1 (2)
-	db "Lyra@", TRAINERTYPE_NICKNAME
+	db "Lyra@", TRAINERTYPE_NICKNAME | TRAINERTYPE_DVS
 	db  5, CYNDAQUIL, "Cinder@"
+	dn 4, 4, 4, 4, 4, 4 ; HP, Attack, Defense, Speed, Special Attack, Special Defense
 	db -1 ; end	
 
 	; LYRA1 (3)
-	db "Lyra@", TRAINERTYPE_NICKNAME
+	db "Lyra@", TRAINERTYPE_NICKNAME | TRAINERTYPE_DVS
 	db  5, TOTODILE,  "Toto@"
+	dn 4, 4, 4, 4, 4, 4 ; HP, Attack, Defense, Speed, Special Attack, Special Defense
 	db -1 ; end
 
 	; LYRA1 (4)
