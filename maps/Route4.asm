@@ -76,9 +76,9 @@ BirdKeeperHankAfterBattleText:
 	text "If you have a"
 	line "specific #mon"
 	cont "that you want to"
-	line "raise, put it out"
+	cont "raise, put it out"
 	cont "first, then switch"
-	line "it right away."
+	cont "it right away."
 
 	para "That's how to do"
 	line "it."

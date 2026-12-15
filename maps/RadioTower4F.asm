@@ -369,7 +369,7 @@ RadioTower4FDJMaryText_IntroduceInterview3:
 	line "<PLAYER>."
 	
 	para "They recently def-"
-	cont "eated the Gym"
+	line "eated the Gym"
 	cont "Leaders of Kanto,"
 
 	para "is our new Grand"

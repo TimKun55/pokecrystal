@@ -142,7 +142,7 @@ OakOpenMtSilverText:
 	cont "off limits."
 	
 	para "But we can make an"
-	cont "exception in your"
+	line "exception in your"
 	cont "case, <PLAY_G>."
 
 	para "Go west from"

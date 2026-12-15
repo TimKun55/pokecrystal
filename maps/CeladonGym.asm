@@ -191,7 +191,7 @@ ErikaExplainTMText:
 	para "It is a wonderful"
 	line "move that drains"
 	cont "half the damage it"
-	line "inflicts to heal"
+	cont "inflicts to heal"
 	cont "your #mon."
 
 	para "Please use it if"

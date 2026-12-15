@@ -227,7 +227,7 @@ BlackbeltChuuSpAtkSpecialistText:
 	ntag " Chuu "
 	text "I'm Chuu and I've"
 	line "been training"
-	line "#mon to boost"
+	cont "#mon to boost"
 	cont "their Sp.Atk stat!"
 	
 	para "Shall we battle?"
@@ -254,7 +254,7 @@ BlackbeltShinSpDefSpecialistText:
 	ntag " Shin "
 	text "I'm Shin and I've"
 	line "been training"
-	line "#mon to boost"
+	cont "#mon to boost"
 	cont "their Sp.Def stat!"
 	
 	para "Shall we battle?"
@@ -281,7 +281,7 @@ BlackbeltAanSpeedSpecialistText:
 	ntag " Aan "
 	text "I'm Aan and I've"
 	line "been training"
-	line "#mon to boost"
+	cont "#mon to boost"
 	cont "their Speed stat!"
 	
 	para "Shall we battle?"

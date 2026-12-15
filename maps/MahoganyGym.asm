@@ -218,7 +218,7 @@ PryceText_GlacierBadgeSpeech:
 	text "The GlacierBadge"
 	line "will let your"
 	cont "#mon use Whirl-"
-	line "pool to get across"
+	cont "pool to get across"
 	cont "real whirlpools."
 
 	para "And this… This is"

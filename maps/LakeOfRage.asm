@@ -249,7 +249,7 @@ LakeOfRageLanceIntroText:
 
 	ntag " Lance "
 	text "I'm Lance, a"
-	cont "trainer like you."
+	line "trainer like you."
 
 	para "I heard some ru-"
 	line "mors, so I came to"

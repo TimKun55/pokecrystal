@@ -125,7 +125,7 @@ FisherBarneyAfterBattleText:
 	text "I think electric-"
 	line "ity is the most"
 	cont "important thing in"
-	line "our daily lives."
+	cont "our daily lives."
 
 	para "If it weren't,"
 	line "people wouldn't"
