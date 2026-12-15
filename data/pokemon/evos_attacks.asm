@@ -73,6 +73,7 @@ VenusaurEvosAttacks:
 	db 24, SWEET_SCENT
 	db 27, TAKE_DOWN
 	db 30, GROWTH
+	db 31, PETAL_DANCE
 	db 35, ENERGY_BALL
 	db 40, ANCIENTPOWER
 	db 44, HEALINGLIGHT
@@ -434,9 +435,9 @@ ArbokEvosAttacks:
 	db 11, SCREECH
 	db 14, PURSUIT
 	db 17, ACID
+	db 20, GLARE
 	db 21, CRUNCH
-	db 25, GLARE
-	db 29, SLUDGE
+	db 26, SLUDGE
 	db 31, THIEF
 	db 35, SLAM
 	db 40, SLUDGE_BOMB
@@ -459,10 +460,9 @@ PikachuEvosAttacks:
 	db 28, IRON_TAIL
 	db 32, EXTREMESPEED
 	db 36, THUNDERBOLT
-	db 40, SLAM
-	db 44, AGILITY
-	db 48, LIGHT_SCREEN
-	db 52, THUNDER
+	db 40, AGILITY
+	db 44, LIGHT_SCREEN
+	db 48, THUNDER
 	db 0 ; no more level-up moves
 
 RaichuEvosAttacks:
@@ -966,9 +966,10 @@ GolduckEvosAttacks:
 	db 17, WATER_PULSE
 	db 20, SCREECH
 	db 23, ZEN_HEADBUTT
-	db 26, AQUA_JET
+	db 26, RAIN_DANCE
 	db 29, AQUA_TAIL
 	db 32, SLASH
+	db 32, AQUA_JET
 	db 35, PSYBEAM
 	db 40, NASTY_PLOT
 	db 45, AMNESIA
@@ -1193,7 +1194,8 @@ MachampEvosAttacks:
 	db 23, BULK_UP
 	db 26, REVERSAL
 	db 34, VITAL_THROW
-	db 39, SCARY_FACE 
+	db 39, SCARY_FACE
+	db 39, STRENGTH
 	db 45, DRAIN_PUNCH 
 	db 49, MEGA_PUNCH
 	db 55, CROSS_CHOP
@@ -1417,7 +1419,7 @@ SlowbroEvosAttacks:
 	db 24, PSYBEAM
 	db 28, ZEN_HEADBUTT
 	db 31, AMNESIA
-	db 36, HARDEN
+	db 31, HARDEN
 	db 43, SURF
 	db 47, RAIN_DANCE
 	db 54, PSYCHIC_M
@@ -2501,7 +2503,7 @@ OmanyteEvosAttacks:
 	db 24, BUBBLEBEAM
 	db 28, ROCK_BLAST
 	db 32, ROLLOUT
-	db 36, PROTECT 
+	db 36, PROTECT
 	db 41, ANCIENTPOWER
 	db 45, HYDRO_PUMP
 	db 49, STONE_EDGE
@@ -2519,8 +2521,8 @@ OmastarEvosAttacks:
 	db 24, BUBBLEBEAM
 	db 28, ROCK_BLAST
 	db 32, ROLLOUT
-	db 36, ICICLE_SPEAR 
-	db 39, PROTECT
+	db 36, PROTECT 
+	db 39, ICICLE_SPEAR
 	db 45, ANCIENTPOWER
 	db 49, HYDRO_PUMP
 	db 53, STONE_EDGE
@@ -2721,8 +2723,8 @@ DragoniteEvosAttacks:
 	db 36, AGILITY
 	db 41, SAFEGUARD
 	db 47, DRAGON_PULSE
+	db 53, HYPER_BEAM
 	db 54, AERIAL_ACE
-	db 60, HYPER_BEAM
 	db 65, HURRICANE
 	db 70, OUTRAGE
 	db 0 ; no more level-up moves
@@ -2976,6 +2978,7 @@ FurretEvosAttacks:
 	db 7, QUICK_ATTACK
 	db 10, FORESIGHT
 	db 13, FURY_STRIKES
+	db 14, AGILITY
 	db 17, DIZZY_PUNCH
 	db 21, SUPER_FANG
 	db 25, HEADBUTT
@@ -3019,7 +3022,6 @@ NoctowlEvosAttacks:
 	db 16, GUST
 	db 19, ZEN_HEADBUTT
 	db 19, NIGHT_SHADE
-	db 21, CONFUSION
 	db 25, REFLECT
 	db 29, TAKE_DOWN
 	db 33, AIR_SLASH
@@ -4048,8 +4050,8 @@ MagcargoEvosAttacks:
 	db 18, SMOKESCREEN
 	db 22, ANCIENTPOWER
 	db 25, FLAME_WHEEL
+	db 28, ROCK_SLIDE
 	db 28, SANDSTORM
-	db 30, ROCK_SLIDE
 	db 33, FLAME_CHARGE
 	db 37, AMNESIA
 	db 42, BODY_SLAM
@@ -4092,9 +4094,9 @@ PiloswineEvosAttacks:
 	db 14, ENDURE
 	db 18, MAGNITUDE
 	db 21, ICY_WIND
+	db 24, FURY_STRIKES
 	db 25, HAIL
 	db 28, TAKE_DOWN
-	db 32, FURY_STRIKES
 	db 37, BULLDOZE
 	db 41, EARTHQUAKE
 	db 46, BLIZZARD
@@ -4176,7 +4178,7 @@ PhanpyEvosAttacks:
 	db 28, BULLDOZE
 	db 33, TAKE_DOWN 
 	db 37, CHARM
-	db 42, TAKE_DOWN
+	db 42, EARTHQUAKE
 	db 0 ; no more level-up moves
 
 DonphanEvosAttacks:
@@ -4270,7 +4272,6 @@ KingdraEvosAttacks:
 	db 18, FOCUS_ENERGY
 	db 22, BUBBLEBEAM
 	db 26, DRAGONBREATH
-	db 26, BUBBLEBEAM
 	db 30, WATER_PULSE
 	db 36, AGILITY
 	db 41, RAIN_DANCE
