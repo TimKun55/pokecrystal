@@ -76,13 +76,6 @@ TrainerCooltrainerfBeth1:
 .PhoneFull:
 	jumpstd PhoneFullFScript
 
-TrainerPsychicRichard:
-	trainer PSYCHIC_T, RICHARD, EVENT_BEAT_PSYCHIC_RICHARD, PsychicRichardSeenText, PsychicRichardBeatenText, 0, .Script
-
-.Script:
-	endifjustbattled
-	jumptext PsychicRichardAfterBattleText
-
 TrainerCooltrainermBlake:
 	trainer COOLTRAINERM, BLAKE, EVENT_BEAT_COOLTRAINERM_BLAKE, CooltrainermBlakeSeenText, CooltrainermBlakeBeatenText, 0, .Script
 

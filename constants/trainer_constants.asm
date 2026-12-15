@@ -217,7 +217,6 @@ DEF KRIS EQU __trainer_class__
 	const DANA1
 	const ELLEN
 	const VERITY ; Mount Moon 1F
-	const CONNIE3 ; unused
 	const DANA2
 	const DANA3
 	const DANA4
@@ -288,10 +287,6 @@ DEF KRIS EQU __trainer_class__
 	const CAROLINE ; Route 2
 	const CARLENE ; Route 2
 	const JESSICA ; Viridian Gym
-	const RACHAEL ; unused
-	const ANGELICA ; unused
-	const KENDRA ; unused
-	const VERONICA ; unused
 	const JULIA
 	const THERESA ; Route 6
 	const VALERIE
@@ -313,7 +308,6 @@ DEF KRIS EQU __trainer_class__
 	const ZACH
 	const BRENT4
 	const MILLER
-	const JORDAN
 
 	trainerclass GRUNTM ; 1f
 	const GRUNTM_1
@@ -427,11 +421,8 @@ DEF KRIS EQU __trainer_class__
 	const TONY ; Celadon Hotel Pool
 	const JEROME
 	const TUCKER
-	const RICK ; unused
 	const CAMERON
 	const SETH
-	const JAMES ; unused
-	const LEWIS ; unused
 	const PARKER
 
 	trainerclass SWIMMERF ; 27
@@ -444,13 +435,9 @@ DEF KRIS EQU __trainer_class__
 	const WENDY
 	const LISA ; Route 21
 	const JILL ; Route 19
-	const MARY ; unused
-	const KATIE ; unused
 	const DAWN
-	const TARA ; unused
 	const NICOLE
 	const LORI
-	const JODY ; unused
 	const NIKKI
 	const DIANA
 	const BRIANA
@@ -471,7 +458,6 @@ DEF KRIS EQU __trainer_class__
 	const HUEY4
 
 	trainerclass SUPER_NERD ; 29
-	const STAN
 	const ERIC
 	const GREGG ; ; Route 5
 	const JAY ; ; Route 5
@@ -564,7 +550,6 @@ DEF KRIS EQU __trainer_class__
 	const HORTON
 	const NEDD ; Mount Moon B2F
 	const ANGUS ; Route 11
-	const IRWIN4 ; unused
 
 	trainerclass BLACKBELT_T ; 32
 	const KENJI
@@ -644,7 +629,6 @@ DEF KRIS EQU __trainer_class__
 	const THOMAS ; Route 2
 	const LEROY ; Route 2
 	const DAVID ; Pewter Gym
-	const JOHN ; unused
 	const JERRY
 	const SPENCER
 	const TODD4
@@ -675,7 +659,6 @@ DEF KRIS EQU __trainer_class__
 	const GRACE
 	const BETHANY ; Mount Moon B2F
 	const MARGRET ; Viridian Gym
-	const ETHEL ; unused
 	const REBECCA
 	const DORIS
 
@@ -722,13 +705,10 @@ DEF KRIS EQU __trainer_class__
 	const MEGANDPEG1
 	const MEGANDPEG2
 	const LEAANDPIA1
-	const LEAANDPIA2 ; unused
 
 	trainerclass POKEFANF ; 3e
 	const BEVERLY1
 	const RUTH
-	const BEVERLY2 ; unused
-	const BEVERLY3 ; unused
 	const GEORGIA
 	const JAIME
 
