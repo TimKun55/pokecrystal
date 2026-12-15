@@ -19,7 +19,7 @@ MahoganyGymPryceScript:
 	opentext
 	readvar VAR_BADGES
 	ifequal 16, .PryceScript_16Badges
-	checkevent EVENT_BEAT_ROUTE_23_PRYCE
+	checkevent EVENT_BEAT_ELITE_FOUR
 	iftrue .PryceScript_Rematch
 	checkevent EVENT_BEAT_PRYCE
 	iftrue .FightDone
