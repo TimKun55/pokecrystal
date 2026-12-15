@@ -224,6 +224,7 @@ UseBillsPC:
 	ld a, $12
 	ld [wBillsPC_CursorPos], a
 	xor a
+	ld [wBillsPC_CursorHeldBox], a
 	ld [wBillsPC_CursorHeldSlot], a
 
 	ld a, 1
@@ -1646,13 +1647,20 @@ BillsPC_SetIcon:
 	pop hl
 	pop bc
 
-	; Load the silhouette mask first when this is a held/quick slot,
-	; so it is already in VRAM before the mini.
+	; Load the mini first. The mini and mask reach VRAM on separate frames,
+	; and a mini without its mask looks the same as the icon underneath it,
+	; whereas a mask without its mini flashes as a bare silhouette.
+	push bc
+	push hl
+	newfarcall GetStorageIcon
+	pop hl
+	pop bc
+
+	; Held and quick slots also need the silhouette mask.
 	ld a, b
 	inc a
-	jr nz, .load_mini_only
+	ret nz
 
-	push hl
 	ld de, 4 tiles
 	add hl, de                        ; mask goes straight after the mini's frame 1
 	ldh a, [rVBK]
@@ -1665,14 +1673,6 @@ BillsPC_SetIcon:
 	call BillsPC_SafeGet2bpp
 	pop af
 	ldh [rVBK], a
-	pop hl
-
-.load_mini_only
-	push bc
-	push hl
-	newfarcall GetStorageIcon
-	pop hl
-	pop bc
 	ret
 
 BillsPC_MoveIconData:
@@ -1762,12 +1762,18 @@ BillsPC_MoveIconData:
 	ld a, 2
 	call .GetAddr
 
-	; If we're blanking held or quick, blank 2x4 instead of 1x4 to include mask.
+	; If we're blanking held or quick, blank the mask before the mini,
+	; so the mask is never shown without its mini.
 	inc b
-	ld a, 2
-	jr z, .got_blanking_range
-	dec a
-.got_blanking_range
+	jr nz, .blank_mini
+	push hl
+	ld de, 4 tiles
+	add hl, de
+	ld a, 1
+	call BillsPC_BlankTiles
+	pop hl
+.blank_mini
+	ld a, 1
 	call BillsPC_BlankTiles
 
 .done
