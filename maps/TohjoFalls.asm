@@ -20,8 +20,8 @@ TohjoFalls_MapEvents:
 
 	def_warp_events
 	warp_event  7, 31, ROUTE_27, 2
-	warp_event 25,  3, ROUTE_26, 4
-	warp_event 35, 17, ROUTE_26, 5
+	warp_event 25,  3, ROUTE_26, 5
+	warp_event 35, 17, ROUTE_26, 6
 
 	def_coord_events
 
