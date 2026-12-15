@@ -47,13 +47,16 @@ ManiaScript:
 	ifequal SHUCKIE_WRONG_MON, .wrong
 	ifequal SHUCKIE_REFUSED, .refused
 	ifequal SHUCKIE_HAPPY, .superhappy
-	ifequal SHUCKIE_FAINTED, .default_postevent
+	ifequal SHUCKIE_FAINTED, .lastmon
 	; SHUCKIE_RETURNED
 	setevent EVENT_MANIA_TOOK_SHUCKIE_OR_LET_YOU_KEEP_HIM
 	writetextend ManiaText_ThankYou
 
 .wrong
 	writetextend ManiaText_ShuckleNotThere
+
+.lastmon
+	writetextend ManiaText_ShuckleIsYourLastMon
 
 .superhappy
 	setevent EVENT_MANIA_TOOK_SHUCKIE_OR_LET_YOU_KEEP_HIM

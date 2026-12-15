@@ -833,11 +833,6 @@ LadyBeaAfterBattleText:
 	line "find them!"
 	done
 
-Route34IlexForestSignText:
-	text "Ilex Forest"
-	line "through the Gate"
-	done
-
 Route34SignText:
 	text "Route 34"
 

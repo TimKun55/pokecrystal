@@ -44,9 +44,6 @@ GoldenrodCityRocketTakeover:
 	changeblock 8, 12, $ca ; rocket takeover
 	endcallback
 
-MoveTutorScript:
-
-
 GoldenrodCityPokefanMScript:
 	jumptextfaceplayer GoldenrodCityPokefanMText
 

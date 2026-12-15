@@ -118,13 +118,6 @@ GoldenrodBikeShopClerkRefusedText:
 	cont "people…"
 	done
 
-GoldenrodBikeShopJustReleasedCompactBikeText:
-	text "Just released!"
-
-	para "First-rate compact"
-	line "Bicycles!"
-	done
-
 GoldenrodBikeShopYoungsterText:
 	text "Just released!"
 

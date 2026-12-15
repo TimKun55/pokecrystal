@@ -219,28 +219,6 @@ ClairText_TooMuchToExpect:
 	line "expect of you?"
 	done
 
-BlackthornGymClairText_YouKeptMeWaiting:
-	ntag " Clair "
-	text "You've kept me"
-	line "waiting!"
-
-	para "Here! Take this!"
-	done
-
-BlackthornGymClairText_DescribeTM24:
-	ntag " Clair "
-	text "That contains"
-	line "DragonBreath."
-
-	para "No, it doesn't"
-	line "have anything to"
-	cont "do with my breath."
-
-	para "If you don't want"
-	line "it, you don't have"
-	cont "to take it."
-	done
-
 BlackthornGymClairText_League:
 	ntag " Clair "
 	text "What's the matter?"

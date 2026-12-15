@@ -224,16 +224,6 @@ Script_BattleTowerSettings:
 	promptbutton
 	sjump Script_Menu_ChallengeExplanationCancel
 
-Script_AMonLevelExceeds:
-	writetext Text_AMonLevelExceeds
-	waitbutton
-	sjump Script_Menu_ChallengeExplanationCancel
-
-Script_MayNotEnterABattleRoomUnderL70:
-	writetext Text_MayNotEnterABattleRoomUnderL70
-	waitbutton
-	sjump Script_Menu_ChallengeExplanationCancel
-
 BattleTower_LeftWithoutSaving:
 	opentext
 	writetext Text_BattleTower_LeftWithoutSaving
@@ -403,24 +393,6 @@ Text_BattleTowerIntroduction_2:
 	para ""
 	done
 
-Text_ReceivedAListOfLeadersOnTheHonorRoll:
-	text "Received a list of"
-	line "Leaders on the"
-	cont "Honor Roll."
-
-	para ""
-	done
-
-Text_PleaseConfirmOnThisMonitor:
-	text "Please confirm on"
-	line "this monitor."
-	done
-
-Text_ThanksForVisiting:
-	text "Thanks for"
-	line "visiting!"
-	done
-
 Text_CongratulationsYouveBeatenAllTheTrainers:
 	text "Congratulations!"
 
@@ -509,26 +481,6 @@ Text_BattleTower_SetToTypelessMode:
 	line "to neutral mode."
 	done
 
-Text_CantBeRegistered:
-	text "Your record from"
-	line "the previous"
-
-	para "Battle Room can't"
-	line "be registered. OK?"
-	done
-
-Text_CantBeRegistered_PreviousRecordDeleted:
-	text "Your record from"
-	line "the previous"
-
-	para "Battle Room can't"
-	line "be registered."
-
-	para "Also, the existing"
-	line "record will be"
-	cont "deleted. OK?"
-	done
-
 Text_ReadBattleTowerRules:
 	text "Battle Tower rules"
 	line "are written here."
@@ -594,14 +546,6 @@ Text_SaveAndEndTheSession:
 	line "session?"
 	done
 
-Text_SaveBeforeReentry:
-	text "Your record will"
-	line "be Saved before"
-
-	para "you go back into"
-	line "the previous Room."
-	done
-
 Text_CancelYourBattleRoomChallenge:
 	text "Cancel your Battle"
 	line "Room challenge?"
@@ -615,41 +559,6 @@ Text_WeveBeenWaitingForYou:
 	line "please."
 	done
 
-
-Text_TooMuchTimeElapsedNoRegister:
-	text "Sorry, but it's"
-	line "not possible to"
-
-	para "register your"
-	line "current record at"
-
-	para "the Center because"
-	line "too much time has"
-
-	para "elapsed since the"
-	line "start of your"
-	cont "challenge."
-	done
-
-Text_AMonLevelExceeds:
-	text "One or more of"
-	line "your #mon's"
-	cont "levels exceeds @"
-	text_decimal hScriptVar, 1, 3
-	text "."
-	done
-
-Text_MayNotEnterABattleRoomUnderL70:
-	text_ram wcd49
-	text " may not"
-	line "enter a Battle"
-	cont "Room under L70."
-
-	para "This Battle Room"
-	line "is for L@"
-	text_decimal hScriptVar, 1, 3
-	text "."
-	done
 
 Text_BattleTowerYoungster:
 	text "Destroyed by the"

@@ -329,11 +329,6 @@ GoldenrodFlowerShopFloriaItReallyWasAMonText:
 	line "#mon!"
 	done
 	
-OpenDoorText:
-	text "The door is"
-	line "unlocked."
-	done
-
 LockedDoorText:
 	text "The door is"
 	line "locked."

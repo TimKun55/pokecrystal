@@ -53,7 +53,7 @@ AviculturalSocietyGrampsIntroText:
 	line "learn more about"
 	cont "the great Legends"
 	cont "or are you think-"
-	cont "ing of challening"
+	cont "ing of challenging"
 	cont "the Guardians of"
 	cont "the Birds?"
 

@@ -30,47 +30,6 @@ Route5OfficerScript:
 Route5UndergroundPathSign:
 	jumptext Route5UndergroundPathSignText
 
-Route5DisguisedRunDownMovement:
-	big_step DOWN
-	big_step DOWN
-	big_step DOWN
-	big_step DOWN
-	big_step DOWN
-	big_step RIGHT
-	big_step RIGHT
-	step_end
-
-Route5DisguisedRunsIntoYouMovement:
-	fix_facing
-	set_sliding
-	jump_step LEFT
-	remove_sliding
-	remove_fixed_facing
-	step_end
-
-Route5DisguisedFast1Movement:
-	big_step DOWN
-	big_step RIGHT
-	big_step RIGHT
-	big_step RIGHT
-	big_step RIGHT
-	big_step RIGHT
-	big_step RIGHT
-	big_step UP
-	big_step UP
-	step_end
-
-Route5DisguisedFast2Movement:
-	big_step UP
-	big_step RIGHT
-	big_step RIGHT
-	big_step RIGHT
-	big_step RIGHT
-	big_step RIGHT
-	big_step RIGHT
-	big_step UP
-	step_end
-
 SupernerdGreggSeenText:
 	text "You're from Johto?"
 	line "You must have some"

@@ -36,10 +36,6 @@ AviculturalSocietyHoOhBookshelf:
 AviculturalSocietyBook:
 	jumptext AviculturalSocietyBookText
 	
-AviculturalSociety2FStepUpMovement:
-	step UP
-	step_end
-
 AviculturalSocietyBirdKeeper1Text:
 	text "We've gathered as"
 	line "much information"
@@ -51,28 +47,6 @@ AviculturalSocietyBirdKeeper1Text:
 	para "They're such maje-"
 	line "stic and powerful"
 	cont "creatures."
-	done
-
-AviculturalSociety2FBirdKeeper2Text:
-	text "You've done well"
-	line "to make it up"
-	cont "here, but to go"
-	cont "to the top floor"
-	cont "you'll need to"
-	cont "have defeated"
-	cont "Blaine in battle."
-	done
-
-AviculturalSocietyBirdKeeper2NoEntryText:
-	text "Sorry, I can't let"
-	line "you through."
-	done
-
-AviculturalSocietyBirdKeeper2YouMayPassText:
-	text "You've defeated"
-	line "Blaine?"
-
-	para "Please go on up."
 	done
 
 AviculturalSocietyArticunoBookshelfText:

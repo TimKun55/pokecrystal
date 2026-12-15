@@ -12,6 +12,7 @@
 	const RUINSOFALPHOUTSIDE_ROCK5
 	const RUINSOFALPHOUTSIDE_ROCK6
 	const RUINSOFALPHOUTSIDE_ROCK7
+	const RUINSOFALPHOUTSIDE_SUPER_NERD
 
 RuinsOfAlphOutside_MapScripts:
 	def_scene_scripts
@@ -151,6 +152,13 @@ TrainerPsychicNathan:
 .Script:
 	endifjustbattled
 	jumptext PsychicNathanAfterBattleText
+
+TrainerSuperNerdStan:
+	trainer SUPER_NERD, STAN, EVENT_BEAT_SUPER_NERD_STAN, SuperNerdStanSeenText, SuperNerdStanBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	jumptext SuperNerdStanAfterBattleText
 
 RuinsOfAlphOutsideMysteryChamberSign:
 	jumptext RuinsOfAlphOutsideMysteryChamberSignText
@@ -417,3 +425,4 @@ RuinsOfAlphOutside_MapEvents:
 	object_event 12, 27, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphOutsideRock, -1
 	object_event 19, 17, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphOutsideRock, -1
 	object_event 19, 10, SPRITE_ROCK, SPRITEMOVEDATA_SMASHABLE_ROCK, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphOutsideRock, -1
+	object_event  8, 37, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, TrainerSuperNerdStan, -1

@@ -55,9 +55,6 @@ CharcoalKilnFarfetchd:
 CharcoalKilnBookshelf:
 	jumpstd MagazineBookshelfScript
 
-CharcoalKilnRadio:
-	jumpstd Radio2Script
-
 CharcoalKilnBossText1:
 	ntag " Kiln Boss "
 	text "All the Slowpoke"

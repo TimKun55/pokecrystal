@@ -137,7 +137,7 @@ PewterMuseum1FFossilScientistScript:
 	ifequal $2, PewterIsDomeFossil
 	ifequal $3, PewterIsOldAmber
 .no_fossil:
-	writetextend PewterMuseumFossilScientistNoFossilText
+	writetextend PewterMuseumFossilScientistNoText
 
 PewterHelixDomeMenuDataHeader:
 	db $40 ; flags
@@ -272,7 +272,7 @@ PewterIsOldAmber:
 	sjump PewterMuseum1FFossilScientistScript
 
 PewterDeniedRessurection:
-	writetextend PewterMuseumFossilScientistNoFossilText
+	writetextend PewterMuseumFossilScientistNoText
 
 AerodactylFossilScript:
 	opentext
@@ -445,15 +445,6 @@ PewterMuseumFossilScientistIsOldAmberText:
 
 	para "Should I bring it"
 	line "back to life?"
-	done
-
-PewterMuseumFossilScientistGiveText:
-	ntag " Fossil Scientist "
-	text "So! You hurry and"
-	line "give me that!"
-
-	para "<PLAYER> handed"
-	line "over the fossil."
 	done
 
 PewterMuseumReceivedAerodactylText:

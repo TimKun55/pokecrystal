@@ -284,20 +284,13 @@ Falkner16AfterBattleText:
 	cont "for a rematch!"
 	done
 
-FalknerComeBackTomorrowText:
-	ntag " Falkner "
-	text "We already battled"
-	line "today, but come"
-	cont "back tomorrow."
-	done
-
 FalknerNextTimeText:
 	ntag " Falkner "
 	text "Come back"
 	line "anytime!"
 	done
 
-FalknerComeBackTomorrow:
+FalknerComeBackTomorrowText:
 	ntag " Falkner "
 	text "Battle again?"
 	line "Haha, we need a"

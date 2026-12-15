@@ -94,7 +94,7 @@ GoldenrodArtGalleryHoOhPaintingScript:
 GoldenrodArtGalleryAerodactylPaintingScript:
 	checkevent EVENT_SOLVED_AERODACTYL_PUZZLE
 	iffalse .NotCompleted
-	refreshscreen
+	scall GoldenrodArtGalleryPuzzleCaption
 	paintingpic AERODACTYL_PUZZLE
 	waitbutton
 	closepaintingpic
@@ -107,7 +107,7 @@ GoldenrodArtGalleryAerodactylPaintingScript:
 GoldenrodArtGalleryHoOhRoAPaintingScript:
 	checkevent EVENT_SOLVED_HO_OH_PUZZLE
 	iffalse GoldenrodArtGalleryAerodactylPaintingScript.NotCompleted
-	refreshscreen
+	scall GoldenrodArtGalleryPuzzleCaption
 	paintingpic HO_OH_PUZZLE
 	waitbutton
 	closepaintingpic
@@ -116,7 +116,7 @@ GoldenrodArtGalleryHoOhRoAPaintingScript:
 GoldenrodArtGalleryKabutoPaintingScript:
 	checkevent EVENT_SOLVED_KABUTO_PUZZLE
 	iffalse GoldenrodArtGalleryAerodactylPaintingScript.NotCompleted
-	refreshscreen
+	scall GoldenrodArtGalleryPuzzleCaption
 	paintingpic KABUTO_PUZZLE
 	waitbutton
 	closepaintingpic
@@ -125,10 +125,18 @@ GoldenrodArtGalleryKabutoPaintingScript:
 GoldenrodArtGalleryOmanytePaintingScript:
 	checkevent EVENT_SOLVED_OMANYTE_PUZZLE
 	iffalse GoldenrodArtGalleryAerodactylPaintingScript.NotCompleted
-	refreshscreen
+	scall GoldenrodArtGalleryPuzzleCaption
 	paintingpic OMANYTE_PUZZLE
 	waitbutton
 	closepaintingpic
+	end
+
+GoldenrodArtGalleryPuzzleCaption:
+	opentext
+	writetext CompletedRoASignText
+	waitbutton
+	closetext
+	refreshscreen
 	end
 
 GoldenrodArtGalleryWestWingSignScript:

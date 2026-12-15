@@ -151,12 +151,6 @@ CeladonHomeDecoStoreB2FNextTimeText:
 	text "See you next time!"
 	done
 
-CeladonHomeDecoStoreB2FClerk2Text:
-	text "Gaming consoles"
-	line "are a great way"
-	cont "to relax!"
-	done
-
 CeladonHomeDecoStoreB2FClerkSaleText:
 	text "Clerk: Our very"
 	line "rare Virtual Boy"

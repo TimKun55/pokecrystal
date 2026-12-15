@@ -2518,6 +2518,13 @@ SuperNerdGroup:
 	db 18, OMANYTE
 	db -1 ; end
 
+	; SUPER_NERD (15) (Ruins of Alph)
+	db "Stan@", TRAINERTYPE_NORMAL
+	db 27, GRIMER
+	db 27, OMANYTE
+	db 28, SUDOWOODO
+	db -1 ; end
+
 Rival2Group:
 	; RIVAL2 (1) (Mt.Moon)
 	db "?@", TRAINERTYPE_ITEM_MOVES

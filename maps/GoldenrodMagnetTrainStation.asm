@@ -84,12 +84,6 @@ GoldenrodMagnetTrainStationOfficerArriveFromSaffronDoorMovement:
 	turn_head RIGHT
 	step_end
 
-GoldenrodMagnetTrainStationOfficerReturnToBoardingGateMovement:
-	step LEFT
-	step DOWN
-	step DOWN
-	step_end
-
 GoldenrodMagnetTrainStationOfficerReturnToBoardingGateArriveMovement:
 	step RIGHT
 	step DOWN

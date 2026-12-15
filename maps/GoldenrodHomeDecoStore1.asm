@@ -184,9 +184,6 @@ GoldenrodHomeDecoStore1Clerk2Script:
 	db "Pikachu   ¥126000@"
 	db "Cancel@"
 	
-HomeDecorVendingMachine:
-	jumpstd VendingMachineScript
-	
 GoldenrodHomeDecoStore1BugManiacScript:
 	jumptextfaceplayer GoldenrodHomeDecoStore1BugManiacText
 
@@ -201,15 +198,6 @@ GoldenrodHomeDecoStore1CindaquilDollScript:
 	
 GoldenrodHomeDecoStore1TotodileDollScript:
 	jumptext GoldenrodHomeDecoStore1TotodileDollText
-
-GoldenrodHomeDecoStore1ReceptionistText:
-	text "Hello! Welcome to"
-	line "Goldenrod City"
-	cont "Home Decor Store!"
-
-	para "The directory is"
-	line "on the wall."
-	done
 
 GoldenrodHomeDecoStore1Clerk1Text:
 	text "Welcome! Would you"

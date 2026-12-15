@@ -6,9 +6,6 @@ RedsHouse1F_MapScripts:
 
 	def_callbacks
 
-RedHouse1FNoopScene:
-	end
-
 RedsMum:
 	faceplayer
 	opentext

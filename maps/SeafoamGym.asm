@@ -11,9 +11,6 @@ SeafoamGym_MapScripts:
 
 	def_callbacks
 
-SeafoamGymNoopScene:
-	end
-
 SeafoamGymBlaineScript:
 	faceplayer
 	opentext

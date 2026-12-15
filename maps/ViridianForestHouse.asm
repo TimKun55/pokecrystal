@@ -160,11 +160,6 @@ GiovanniSecretKeyText:
 	para "Take this."
 	done
 
-Text_ReceivedSecretKey:
-	text "<PLAYER> received"
-	line "the Secret Key."
-	done
-
 GiovanniSecretKeySpeech:
 	ntag " Giovanni "
 	text "That's the Key to"

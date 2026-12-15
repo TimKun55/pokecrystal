@@ -66,7 +66,12 @@ RuinsOfAlphResearchCenterScientist3Script:
 .CaveDoorOpen:
 	checkevent EVENT_RESEARCH_CENTER_GS_BALL
 	iffalse .CheckBallRelic
+	checkevent EVENT_CAN_GIVE_GS_BALL_TO_KURT
+	iffalse .KurtIsFinished
 	writetextend RuinsOfAlphResearchCenterScientist3_GSBall
+
+.KurtIsFinished:
+	writetextend RuinsOfAlphResearchCenterScientist3_MoreToDiscover
 
 .CheckBallRelic:
 	checkitem GS_BALL
@@ -208,10 +213,7 @@ RuinsOfAlphResearchCenterFossilScientist:
 	ifequal $1, IsHelixFossil
 	ifequal $2, IsDomeFossil
 .no_fossil:
-	writetext FossilScientistNoFossilText
-	waitbutton
-	closetext
-	end
+	writetextend FossilScientistNoText
 
 HelixDomeMenuDataHeader:
 	db $40 ; flags
@@ -278,7 +280,7 @@ IsDomeFossil:
 	sjump RuinsOfAlphResearchCenterFossilScientist
 
 DeniedRessurection:
-	writetextend FossilScientistNoFossilText
+	writetextend FossilScientistNoText
 
 RuinsOfAlphResearchCenterBookshelf:
 	jumptext RuinsOfAlphResearchCenterAcademicBooksText
@@ -528,31 +530,6 @@ FossilScientistIsDomeFossilText:
 	line "back to life?"
 	done
 
-FossilScientistIsOldAmberText:
-	text "Oh! That's some"
-	line "Old Amber!"
-
-	para "That's the fossil"
-	line "of Aerodactyl, an"
-	cont "extinct #mon."
-
-	para "Should I bring it"
-	line "back to life?"
-	done
-
-FossilScientistGiveText:
-	text "So! You hurry and"
-	line "give me that!"
-
-	para "<PLAYER> handed"
-	line "over the fossil."
-	done
-
-ReceivedAerodactylText:
-	text "<PLAYER> received"
-	line "Aerodactyl!"
-	done
-
 ReceivedOmanyteText:
 	text "<PLAYER> received"
 	line "Omanyte!"
@@ -581,14 +558,6 @@ RuinsOfAlphResearchCenterComputerText_GotAllUnown:
 
 	para "A total of {d:NUM_UNOWN}"
 	line "kinds found."
-	done
-
-RuinsOfAlphResearchCenterProfSilktreePhotoText:
-	text "It's a photo of"
-	line "the Research"
-
-	para "Center's founder,"
-	line "Prof.Silktree."
 	done
 
 RuinsOfAlphResearchCenterAcademicBooksText:

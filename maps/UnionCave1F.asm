@@ -178,10 +178,6 @@ FirebreatherRayAfterBattleText:
 	cont "up this cave."
 	done
 
-UnionCave1FUnusedSignText:
-	text "Union Cave"
-	done
-
 UnionCave1F_MapEvents:
 
 	def_warp_events

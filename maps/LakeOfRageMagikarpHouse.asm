@@ -163,16 +163,6 @@ MagikarpLengthRaterText_Refused:
 	cont "Maybe next time."
 	done
 
-LakeOfRageMagikarpHouseUnusedRecordText:
-	text "Current Record"
-
-	para "@"
-	text_ram wStringBuffer3
-	text " caught by"
-	line "@"
-	text_ram wStringBuffer4
-	text_end
-
 LakeOfRageMagikarpHouse_MapEvents:
 
 	def_warp_events
