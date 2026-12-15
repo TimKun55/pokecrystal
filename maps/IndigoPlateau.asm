@@ -24,7 +24,6 @@ Route23Clair:
 	startbattle
 	disappear ROUTE23_KINGDRA
 	reloadmapafterbattle
-	setevent EVENT_BEAT_ROUTE_23_CLAIR
 	setevent EVENT_ROUTE_23_CLAIR
 	opentext
 	writetext Route23ClairAfterText

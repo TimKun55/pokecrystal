@@ -57,7 +57,6 @@ ViridianForestHouseGiovanniScript:
 	writetext GiovanniSecretKeyText
 	promptbutton
 	verbosegiveitem SECRET_KEY
-	setevent EVENT_GOT_SECRET_KEY
 	writetext GiovanniSecretKeySpeech
 	waitbutton
 .GotSecretKey:

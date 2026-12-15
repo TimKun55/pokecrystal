@@ -53,7 +53,6 @@ Route23Bugsy:
 	startbattle
 	disappear ROUTE23_SCYTHER
 	reloadmapafterbattle
-	setevent EVENT_BEAT_ROUTE_23_BUGSY
 	setevent EVENT_ROUTE_23_BUGSY
 	opentext
 	writetext Route23BugsyAfterText
@@ -75,7 +74,6 @@ Route23Whitney:
 	startbattle
 	disappear ROUTE23_MILTANK
 	reloadmapafterbattle
-	setevent EVENT_BEAT_ROUTE_23_WHITNEY
 	setevent EVENT_ROUTE_23_WHITNEY
 	opentext
 	writetext Route23WhitneyAfterText
@@ -97,7 +95,6 @@ Route23Morty:
 	startbattle
 	disappear ROUTE23_GENGAR
 	reloadmapafterbattle
-	setevent EVENT_BEAT_ROUTE_23_MORTY
 	setevent EVENT_ROUTE_23_MORTY
 	opentext
 	writetext Route23MortyAfterText
@@ -119,7 +116,6 @@ Route23Chuck:
 	startbattle
 	disappear ROUTE23_POLIWRATH
 	reloadmapafterbattle
-	setevent EVENT_BEAT_ROUTE_23_CHUCK
 	setevent EVENT_ROUTE_23_CHUCK
 	opentext
 	writetext Route23ChuckAfterText
@@ -141,7 +137,6 @@ Route23Jasmine:
 	startbattle
 	disappear ROUTE23_STEELIX
 	reloadmapafterbattle
-	setevent EVENT_BEAT_ROUTE_23_JASMINE
 	setevent EVENT_ROUTE_23_JASMINE
 	opentext
 	writetext Route23JasmineAfterText
@@ -163,7 +158,6 @@ Route23Pryce:
 	startbattle
 	disappear ROUTE23_MAMOSWINE
 	reloadmapafterbattle
-	setevent EVENT_BEAT_ROUTE_23_PRYCE
 	setevent EVENT_ROUTE_23_PRYCE
 	setevent EVENT_MAHOGANY_GYM_PILOSWINE
 	clearevent EVENT_MAHOGANY_GYM_MAMOSWINE

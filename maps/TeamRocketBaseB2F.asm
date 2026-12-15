@@ -168,7 +168,6 @@ LanceHealsCommon:
 	waitbutton
 	closetext
 	setscene SCENE_TEAMROCKETBASEB2F_ARIANA
-	setevent EVENT_LANCE_HEALED_YOU_IN_TEAM_ROCKET_BASE
 	readvar VAR_FACING
 	ifequal RIGHT, .FacingRight
 	applymovement TEAMROCKETBASEB2F_LANCE, RocketBaseLanceLeavesAfterHealMovement
