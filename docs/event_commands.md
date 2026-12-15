@@ -313,7 +313,9 @@ If <code><i>item_id</i></code> = `USE_SCRIPT_VAR`, then it uses `[wScriptVar]` i
 ## `$59`: `verticalmenu`
 
 
-## `$5A`: `loadpikachudata`
+## `$5A`: <code>phonetext <i>table</i></code>
+
+Writes the text for the current caller (`wCurCaller`) from a table of `dba`s in the script's bank.
 
 
 ## `$5B`: `randomwildmon`

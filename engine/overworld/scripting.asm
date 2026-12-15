@@ -151,7 +151,7 @@ ScriptCommandTable:
 	dw Script_closepokepic               ; 57
 	dw Script__2dmenu                    ; 58
 	dw Script_verticalmenu               ; 59
-	dw Script_loadpikachudata            ; 5a
+	dw Script_phonetext                  ; 5a
 	dw Script_randomwildmon              ; 5b
 	dw Script_loadtemptrainer            ; 5c
 	dw Script_loadwildmon                ; 5d
@@ -355,6 +355,27 @@ Script_farwritetext:
 	ld l, a
 	call GetScriptByte
 	ld h, a
+	jmp MapTextbox
+
+Script_phonetext:
+; Write the current phone trainer's text from a table in the script's bank.
+	call GetScriptByte
+	ld l, a
+	call GetScriptByte
+	ld h, a
+	ld a, [wCurCaller]
+	sub FIRST_PHONE_TRAINER
+	ld c, a
+	ld b, 0
+	add hl, bc
+	add hl, bc
+	add hl, bc
+	ld a, [wScriptBank]
+	call GetFarByte
+	ld b, a
+	inc hl
+	ld a, [wScriptBank]
+	call GetFarWord
 	jmp MapTextbox
 
 Script_repeattext:
@@ -1161,13 +1182,6 @@ EarthquakeMovement:
 	step_sleep 16 ; the 16 gets overwritten with the lower 6 bits of the script byte
 	step_end
 .End
-
-Script_loadpikachudata:
-	ld a, PIKACHU
-	ld [wTempWildMonSpecies], a
-	ld a, 5
-	ldh [hCurPartyLevel], a
-	ret
 
 Script_randomwildmon:
 	xor a

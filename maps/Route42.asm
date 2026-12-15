@@ -178,101 +178,58 @@ TrainerFisherTully:
 	writetext FisherTullyAfterBattleText
 	promptbutton
 	setevent EVENT_TULLY_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
+	callstd AskNumber1MScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall .AskNumber2
+	callstd AskNumber2MScript
 .AskForNumber:
 	askforphonenumber PHONE_FISHER_TULLY
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, FISHER, TULLY1
-	scall .RegisteredNumber
+	callstd RegisteredNumberMScript
 	sjump .NumberAccepted
 
 .WantsBattle:
-	scall .Rematch
+	callstd RematchMScript
 	winlosstext FisherTullyBeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight3
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight2
-	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .LoadFight1
-	loadtrainer FISHER, TULLY1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_TULLY_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer FISHER, TULLY2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_TULLY_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer FISHER, TULLY3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_TULLY_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
 	loadtrainer FISHER, TULLY4
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer FISHER, TULLY3
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer FISHER, TULLY2
+	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
+	iftrue .StartBattle
+	loadtrainer FISHER, TULLY1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_TULLY_READY_FOR_REMATCH
 	end
 
 .HasWaterStone:
-	scall .Gift
+	callstd GiftMScript
 	verbosegiveitem WATER_STONE
-	iffalse .NoRoom
+	iffalse .PackFull
 	clearflag ENGINE_TULLY_HAS_WATER_STONE
 	setevent EVENT_TULLY_GAVE_WATER_STONE
 	sjump .NumberAccepted
 
-.NoRoom:
-	sjump .PackFull
-
-.AskNumber1:
-	jumpstd AskNumber1MScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2MScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberMScript
-	end
-
 .NumberAccepted:
 	jumpstd NumberAcceptedMScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedMScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullMScript
-	end
-
-.Rematch:
-	jumpstd RematchMScript
-	end
-
-.Gift:
-	jumpstd GiftMScript
-	end
 
 .PackFull:
 	jumpstd PackFullMScript
-	end
 
 TrainerPokemaniacShane:
 	trainer POKEMANIAC, SHANE, EVENT_BEAT_POKEMANIAC_SHANE, PokemaniacShaneSeenText, PokemaniacShaneBeatenText, 0, .Script

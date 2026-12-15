@@ -27,43 +27,33 @@ TrainerSailorHuey:
 	checkevent EVENT_HUEY_ASKED_FOR_PHONE_NUMBER
 	iftrue .AskedBefore
 	setevent EVENT_HUEY_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
+	callstd AskNumber1MScript
 	sjump .AskForNumber
 
 .AskedBefore:
-	scall .AskNumber2
+	callstd AskNumber2MScript
 .AskForNumber:
 	askforphonenumber PHONE_SAILOR_HUEY
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, SAILOR, HUEY1
-	scall .RegisteredNumber
+	callstd RegisteredNumberMScript
 	sjump .NumberAccepted
 
 .WantsBattle:
-	scall .Rematch
+	callstd RematchMScript
 	winlosstext SailorHueyBeatenText, 0
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight3
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight2
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight1
-	loadtrainer SAILOR, HUEY1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_HUEY_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer SAILOR, HUEY2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_HUEY_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
 	loadtrainer SAILOR, HUEY3
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer SAILOR, HUEY2
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .StartBattle
+	loadtrainer SAILOR, HUEY1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_HUEY_READY_FOR_REMATCH
@@ -78,7 +68,7 @@ TrainerSailorHuey:
 	iftrue .HasProtein
 	checkevent EVENT_GOT_PROTEIN_FROM_HUEY
 	iftrue .SkipGift
-	scall .RematchGift
+	callstd RematchGiftMScript
 	verbosegiveitem PROTEIN
 	iffalse .PackFull
 	setevent EVENT_GOT_PROTEIN_FROM_HUEY
@@ -97,42 +87,18 @@ TrainerSailorHuey:
 	setevent EVENT_GOT_PROTEIN_FROM_HUEY
 	sjump .NumberAccepted
 
-.AskNumber1:
-	jumpstd AskNumber1MScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2MScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberMScript
-	end
-
 .NumberAccepted:
 	jumpstd NumberAcceptedMScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedMScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullMScript
-	end
-
-.Rematch:
-	jumpstd RematchMScript
-	end
 
 .PackFull:
 	setevent EVENT_HUEY_PROTEIN
 	jumpstd PackFullMScript
-	end
-
-.RematchGift:
-	jumpstd RematchGiftMScript
-	end
 
 SailorHueySeenText:
 	text "Men of the sea are"

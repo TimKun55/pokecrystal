@@ -62,73 +62,44 @@ TrainerCooltrainermGaven:
 	writetext CooltrainermGavenAfterText
 	promptbutton
 	setevent EVENT_GAVEN_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
+	callstd AskNumber1MScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall .AskNumber2
+	callstd AskNumber2MScript
 .AskForNumber:
 	askforphonenumber PHONE_COOLTRAINERM_GAVEN
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, COOLTRAINERM, GAVEN1
-	scall .RegisteredNumber
+	callstd RegisteredNumberMScript
 	sjump .NumberAccepted
 
 .WantsBattle:
-	scall .Rematch
+	callstd RematchMScript
 	winlosstext CooltrainermGavenBeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight2
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight1
-	loadtrainer COOLTRAINERM, GAVEN1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_GAVEN_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer COOLTRAINERM, GAVEN2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_GAVEN_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
 	loadtrainer COOLTRAINERM, GAVEN3
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer COOLTRAINERM, GAVEN2
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer COOLTRAINERM, GAVEN1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_GAVEN_READY_FOR_REMATCH
-	end
-
-.AskNumber1:
-	jumpstd AskNumber1MScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2MScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberMScript
 	end
 
 .NumberAccepted:
 	jumpstd NumberAcceptedMScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedMScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullMScript
-	end
-
-.Rematch:
-	jumpstd RematchMScript
-	end
 
 TrainerCooltrainerfJoyce:
 	trainer COOLTRAINERF, JOYCE, EVENT_BEAT_COOLTRAINERF_JOYCE, CooltrainerfJoyceSeenText, CooltrainerfJoyceBeatenText, 0, .Script
@@ -154,91 +125,54 @@ TrainerBirdKeeperJose:
 	writetext BirdKeeperJoseAfterBattleText
 	promptbutton
 	setevent EVENT_JOSE_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
+	callstd AskNumber1MScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall .AskNumber2
+	callstd AskNumber2MScript
 .AskForNumber:
 	askforphonenumber PHONE_BIRDKEEPER_JOSE
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, BIRD_KEEPER, JOSE1
-	scall .RegisteredNumber
+	callstd RegisteredNumberMScript
 	sjump .NumberAccepted
 
 .WantsBattle:
-	scall .Rematch
+	callstd RematchMScript
 	winlosstext BirdKeeperJoseBeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight2
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight1
-	loadtrainer BIRD_KEEPER, JOSE1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_JOSE_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer BIRD_KEEPER, JOSE2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_JOSE_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
 	loadtrainer BIRD_KEEPER, JOSE3
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer BIRD_KEEPER, JOSE2
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer BIRD_KEEPER, JOSE1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_JOSE_READY_FOR_REMATCH
 	end
 
 .HasStarPiece:
-	scall .Gift
+	callstd GiftMScript
 	verbosegiveitem STAR_PIECE
-	iffalse .NoRoom
+	iffalse .PackFull
 	clearflag ENGINE_JOSE_HAS_STAR_PIECE
 	sjump .NumberAccepted
 
-.NoRoom:
-	sjump .PackFull
-
-.AskNumber1:
-	jumpstd AskNumber1MScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2MScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberMScript
-	end
-
 .NumberAccepted:
 	jumpstd NumberAcceptedMScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedMScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullMScript
-	end
-
-.Rematch:
-	jumpstd RematchMScript
-	end
-
-.Gift:
-	jumpstd GiftMScript
-	end
 
 .PackFull:
 	jumpstd PackFullMScript
-	end
 
 TrainerBeautyBrenda:
 	trainer BEAUTY, BRENDA, EVENT_BEAT_BEAUTY_BRENDA, BeautyBrendaSeenText, BeautyBrendaBeatenText, 0, .Script

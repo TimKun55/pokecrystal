@@ -26,91 +26,50 @@ TrainerHikerAnthony:
 	writetext HikerAnthonyAfterText
 	promptbutton
 	setevent EVENT_ANTHONY_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
+	callstd AskNumber1MScript
 	sjump .AskForPhoneNumber
 
 .AskAgain:
-	scall .AskNumber2
+	callstd AskNumber2MScript
 .AskForPhoneNumber:
 	askforphonenumber PHONE_HIKER_ANTHONY
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, HIKER, ANTHONY1
-	scall .RegisteredNumber
+	callstd RegisteredNumberMScript
 	sjump .NumberAccepted
 
 .Rematch:
-	scall .RematchStd
+	callstd RematchMScript
 	winlosstext HikerAnthonyBeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight4
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight3
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight2
-	checkflag ENGINE_FLYPOINT_OLIVINE
-	iftrue .LoadFight1
-	loadtrainer HIKER, ANTHONY1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_ANTHONY_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer HIKER, ANTHONY2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_ANTHONY_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer HIKER, ANTHONY3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_ANTHONY_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
-	loadtrainer HIKER, ANTHONY4
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_ANTHONY_READY_FOR_REMATCH
-	end
-
-.LoadFight4:
 	loadtrainer HIKER, ANTHONY5
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer HIKER, ANTHONY4
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer HIKER, ANTHONY3
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .StartBattle
+	loadtrainer HIKER, ANTHONY2
+	checkflag ENGINE_FLYPOINT_OLIVINE
+	iftrue .StartBattle
+	loadtrainer HIKER, ANTHONY1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_ANTHONY_READY_FOR_REMATCH
-	end
-
-.AskNumber1:
-	jumpstd AskNumber1MScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2MScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberMScript
 	end
 
 .NumberAccepted:
 	jumpstd NumberAcceptedMScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedMScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullMScript
-	end
-
-.RematchStd:
-	jumpstd RematchMScript
-	end
 
 Route33Sign:
 	jumptext Route33SignText

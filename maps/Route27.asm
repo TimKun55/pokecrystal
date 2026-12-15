@@ -37,73 +37,44 @@ TrainerCooltrainerfBeth1:
 	writetext CooltrainerfBethAfterText
 	promptbutton
 	setevent EVENT_BETH_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
+	callstd AskNumber1FScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall .AskNumber2
+	callstd AskNumber2FScript
 .AskForNumber:
 	askforphonenumber PHONE_COOLTRAINERF_BETH
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, COOLTRAINERF, BETH1
-	scall .RegisteredNumber
+	callstd RegisteredNumberFScript
 	sjump .NumberAccepted
 
 .WantsBattle:
-	scall .Rematch
+	callstd RematchFScript
 	winlosstext CooltrainerfBeth1BeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight2
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight1
-	loadtrainer COOLTRAINERF, BETH1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_BETH_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer COOLTRAINERF, BETH2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_BETH_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
 	loadtrainer COOLTRAINERF, BETH3
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer COOLTRAINERF, BETH2
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer COOLTRAINERF, BETH1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_BETH_READY_FOR_REMATCH
-	end
-
-.AskNumber1:
-	jumpstd AskNumber1FScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2FScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberFScript
 	end
 
 .NumberAccepted:
 	jumpstd NumberAcceptedFScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedFScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullFScript
-	end
-
-.Rematch:
-	jumpstd RematchFScript
-	end
 
 TrainerPsychicRichard:
 	trainer PSYCHIC_T, RICHARD, EVENT_BEAT_PSYCHIC_RICHARD, PsychicRichardSeenText, PsychicRichardBeatenText, 0, .Script
@@ -141,73 +112,44 @@ TrainerCooltrainerfReena:
 	writetext CooltrainerfReenaAfterBattleText
 	promptbutton
 	setevent EVENT_REENA_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
+	callstd AskNumber1FScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall .AskNumber2
+	callstd AskNumber2FScript
 .AskForNumber:
 	askforphonenumber PHONE_COOLTRAINERF_REENA
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, COOLTRAINERF, REENA1
-	scall .RegisteredNumber
+	callstd RegisteredNumberFScript
 	sjump .NumberAccepted
 
 .WantsBattle:
-	scall .Rematch
+	callstd RematchFScript
 	winlosstext CooltrainerfReenaBeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight2
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight1
-	loadtrainer COOLTRAINERF, REENA1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_REENA_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer COOLTRAINERF, REENA2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_REENA_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
 	loadtrainer COOLTRAINERF, REENA3
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer COOLTRAINERF, REENA2
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer COOLTRAINERF, REENA1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_REENA_READY_FOR_REMATCH
-	end
-
-.AskNumber1:
-	jumpstd AskNumber1FScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2FScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberFScript
 	end
 
 .NumberAccepted:
 	jumpstd NumberAcceptedFScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedFScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullFScript
-	end
-
-.Rematch:
-	jumpstd RematchFScript
-	end
 
 TrainerCooltrainerfMegan:
 	trainer COOLTRAINERF, MEGAN, EVENT_BEAT_COOLTRAINERF_MEGAN, CooltrainerfMeganSeenText, CooltrainerfMeganBeatenText, 0, .Script

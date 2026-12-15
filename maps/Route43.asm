@@ -90,82 +90,47 @@ TrainerPokemaniacBrent:
 	writetext PokemaniacBrentAfterBattleText
 	promptbutton
 	setevent EVENT_BRENT_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
+	callstd AskNumber1MScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall .AskNumber2
+	callstd AskNumber2MScript
 .AskForNumber:
 	askforphonenumber PHONE_POKEMANIAC_BRENT
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, POKEMANIAC, BRENT1
-	scall .RegisteredNumber
+	callstd RegisteredNumberMScript
 	sjump .NumberAccepted
 
 .WantsBattle:
-	scall .Rematch
+	callstd RematchMScript
 	winlosstext PokemaniacBrentBeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight3
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight2
-	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .LoadFight1
-	loadtrainer POKEMANIAC, BRENT1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_BRENT_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer POKEMANIAC, BRENT2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_BRENT_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer POKEMANIAC, BRENT3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_BRENT_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
 	loadtrainer POKEMANIAC, BRENT4
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer POKEMANIAC, BRENT3
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer POKEMANIAC, BRENT2
+	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
+	iftrue .StartBattle
+	loadtrainer POKEMANIAC, BRENT1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_BRENT_READY_FOR_REMATCH
-	end
-
-.AskNumber1:
-	jumpstd AskNumber1MScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2MScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberMScript
 	end
 
 .NumberAccepted:
 	jumpstd NumberAcceptedMScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedMScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullMScript
-	end
-
-.Rematch:
-	jumpstd RematchMScript
-	end
 
 TrainerPokemaniacRon:
 	trainer POKEMANIAC, RON, EVENT_BEAT_POKEMANIAC_RON, PokemaniacRonSeenText, PokemaniacRonBeatenText, 0, .Script
@@ -200,104 +165,61 @@ TrainerPicnickerTiffany:
 	writetext PicnickerTiffanyWantsPicnicText
 	promptbutton
 	setevent EVENT_TIFFANY_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
+	callstd AskNumber1FScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall .AskNumber2
+	callstd AskNumber2FScript
 .AskForNumber:
 	askforphonenumber PHONE_PICNICKER_TIFFANY
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, PICNICKER, TIFFANY1
-	scall .RegisteredNumber
+	callstd RegisteredNumberFScript
 	sjump .NumberAccepted
 
 .WantsBattle:
-	scall .Rematch
+	callstd RematchFScript
 	winlosstext PicnickerTiffanyBeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight3
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight2
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight1
-	loadtrainer PICNICKER, TIFFANY1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_TIFFANY_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer PICNICKER, TIFFANY2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_TIFFANY_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer PICNICKER, TIFFANY3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_TIFFANY_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
 	loadtrainer PICNICKER, TIFFANY4
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer PICNICKER, TIFFANY3
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer PICNICKER, TIFFANY2
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .StartBattle
+	loadtrainer PICNICKER, TIFFANY1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_TIFFANY_READY_FOR_REMATCH
 	end
 
 .HasPinkBow:
-	scall .Gift
+	callstd GiftFScript
 	verbosegiveitem PINK_BOW
-	iffalse .NoRoom
+	iffalse .PackFull
 	clearflag ENGINE_TIFFANY_HAS_PINK_BOW
 	setevent EVENT_TIFFANY_GAVE_PINK_BOW
 	sjump .NumberAccepted
 
-.NoRoom:
-	sjump .PackFull
-
 .NoClefairy:
 	writetextend PicnickerTiffanyClefairyText
 
-.AskNumber1:
-	jumpstd AskNumber1FScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2FScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberFScript
-	end
-
 .NumberAccepted:
 	jumpstd NumberAcceptedFScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedFScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullFScript
-	end
-
-.Rematch:
-	jumpstd RematchFScript
-	end
-
-.Gift:
-	jumpstd GiftFScript
-	end
 
 .PackFull:
 	jumpstd PackFullFScript
-	end
 	
 TrainerLadyKai:
 	trainer LADY, KAI, EVENT_BEAT_LADY_KAI, LadyKaiSeenText, LadyKaiBeatenText, 0, .Script

@@ -705,658 +705,261 @@ InitializeEventsScript:
 
 AskNumber1MScript:
 	special RandomPhoneMon
-	readvar VAR_CALLERID
-	ifequal PHONE_SCHOOLBOY_JACK, .Jack
-	ifequal PHONE_SAILOR_HUEY, .Huey
-	ifequal PHONE_COOLTRAINERM_GAVEN, .Gaven
-	ifequal PHONE_BIRDKEEPER_JOSE, .Jose
-	ifequal PHONE_YOUNGSTER_JOEY, .Joey
-	ifequal PHONE_BUG_CATCHER_WADE, .Wade
-	ifequal PHONE_FISHER_RALPH, .Ralph
-	ifequal PHONE_HIKER_ANTHONY, .Anthony
-	ifequal PHONE_CAMPER_TODD, .Todd
-	ifequal PHONE_JUGGLER_IRWIN, .Irwin
-	ifequal PHONE_BUG_CATCHER_ARNIE, .Arnie
-	ifequal PHONE_SCHOOLBOY_ALAN, .Alan
-	ifequal PHONE_SCHOOLBOY_CHAD, .Chad
-	ifequal PHONE_POKEFANM_DEREK, .Derek
-	ifequal PHONE_FISHER_TULLY, .Tully
-	ifequal PHONE_POKEMANIAC_BRENT, .Brent
-	ifequal PHONE_BIRDKEEPER_VANCE, .Vance
-	ifequal PHONE_FISHER_WILTON, .Wilton
-	ifequal PHONE_BLACKBELT_KENJI, .Kenji
-	ifequal PHONE_HIKER_PARRY, .Parry
+AskNumber1FScript:
+	phonetext .Texts
+	end
 
-.Jack:
-	farwritetext JackAskNumber1Text
-	end
-.Huey:
-	farwritetext HueyAskNumber1Text
-	end
-.Gaven:
-	farwritetext GavenAskNumber1Text
-	end
-.Jose:
-	farwritetext JoseAskNumber1Text
-	end
-.Joey:
-	farwritetext JoeyAskNumber1Text
-	end
-.Wade:
-	farwritetext WadeAskNumber1Text
-	end
-.Ralph:
-	farwritetext RalphAskNumber1Text
-	end
-.Anthony:
-	farwritetext AnthonyAskNumber1Text
-	end
-.Todd:
-	farwritetext ToddAskNumber1Text
-	end
-.Irwin:
-	farwritetext IrwinAskNumber1Text
-	end
-.Arnie:
-	farwritetext ArnieAskNumber1Text
-	end
-.Alan:
-	farwritetext AlanAskNumber1Text
-	end
-.Chad:
-	farwritetext ChadAskNumber1Text
-	end
-.Derek:
-	farwritetext DerekAskNumber1Text
-	end
-.Tully:
-	farwritetext TullyAskNumber1Text
-	end
-.Brent:
-	farwritetext BrentAskNumber1Text
-	end
-.Vance:
-	farwritetext VanceAskNumber1Text
-	end
-.Wilton:
-	farwritetext WiltonAskNumber1Text
-	end
-.Kenji:
-	farwritetext KenjiAskNumber1Text
-	end
-.Parry:
-	farwritetext ParryAskNumber1Text
-	end
+.Texts:
+	table_width 3
+	dba JackAskNumber1Text
+	dba BeverlyAskNumber1Text
+	dba HueyAskNumber1Text
+	dba JackAskNumber1Text ; unused, no contact
+	dba JackAskNumber1Text ; unused, no contact
+	dba GavenAskNumber1Text
+	dba BethAskNumber1Text
+	dba JoseAskNumber1Text
+	dba ReenaAskNumber1Text
+	dba JoeyAskNumber1Text
+	dba WadeAskNumber1Text
+	dba RalphAskNumber1Text
+	dba LizAskNumber1Text
+	dba AnthonyAskNumber1Text
+	dba ToddAskNumber1Text
+	dba GinaAskNumber1Text
+	dba IrwinAskNumber1Text
+	dba ArnieAskNumber1Text
+	dba AlanAskNumber1Text
+	dba JackAskNumber1Text ; unused, no contact
+	dba DanaAskNumber1Text
+	dba ChadAskNumber1Text
+	dba DerekAskNumber1Text
+	dba TullyAskNumber1Text
+	dba BrentAskNumber1Text
+	dba TiffanyAskNumber1Text
+	dba VanceAskNumber1Text
+	dba WiltonAskNumber1Text
+	dba KenjiAskNumber1Text
+	dba ParryAskNumber1Text
+	dba ErinAskNumber1Text
+	assert_table_length NUM_PHONE_TRAINERS
 
 AskNumber2MScript:
 	special RandomPhoneMon
-	readvar VAR_CALLERID
-	ifequal PHONE_SCHOOLBOY_JACK, .Jack
-	ifequal PHONE_SAILOR_HUEY, .Huey
-	ifequal PHONE_COOLTRAINERM_GAVEN, .Gaven
-	ifequal PHONE_BIRDKEEPER_JOSE, .Jose
-	ifequal PHONE_YOUNGSTER_JOEY, .Joey
-	ifequal PHONE_BUG_CATCHER_WADE, .Wade
-	ifequal PHONE_FISHER_RALPH, .Ralph
-	ifequal PHONE_HIKER_ANTHONY, .Anthony
-	ifequal PHONE_CAMPER_TODD, .Todd
-	ifequal PHONE_JUGGLER_IRWIN, .Irwin
-	ifequal PHONE_BUG_CATCHER_ARNIE, .Arnie
-	ifequal PHONE_SCHOOLBOY_ALAN, .Alan
-	ifequal PHONE_SCHOOLBOY_CHAD, .Chad
-	ifequal PHONE_POKEFANM_DEREK, .Derek
-	ifequal PHONE_FISHER_TULLY, .Tully
-	ifequal PHONE_POKEMANIAC_BRENT, .Brent
-	ifequal PHONE_BIRDKEEPER_VANCE, .Vance
-	ifequal PHONE_FISHER_WILTON, .Wilton
-	ifequal PHONE_BLACKBELT_KENJI, .Kenji
-	ifequal PHONE_HIKER_PARRY, .Parry
+AskNumber2FScript:
+	phonetext .Texts
+	end
 
-.Jack:
-	farwritetext JackAskNumber2Text
-	end
-.Huey:
-	farwritetext HueyAskNumber2Text
-	end
-.Gaven:
-	farwritetext GavenAskNumber2Text
-	end
-.Jose:
-	farwritetext JoseAskNumber2Text
-	end
-.Joey:
-	farwritetext JoeyAskNumber2Text
-	end
-.Wade:
-	farwritetext WadeAskNumber2Text
-	end
-.Ralph:
-	farwritetext RalphAskNumber2Text
-	end
-.Anthony:
-	farwritetext AnthonyAskNumber2Text
-	end
-.Todd:
-	farwritetext ToddAskNumber2Text
-	end
-.Irwin:
-	farwritetext IrwinAskNumber2Text
-	end
-.Arnie:
-	farwritetext ArnieAskNumber2Text
-	end
-.Alan:
-	farwritetext AlanAskNumber2Text
-	end
-.Chad:
-	farwritetext ChadAskNumber2Text
-	end
-.Derek:
-	farwritetext DerekAskNumber2Text
-	end
-.Tully:
-	farwritetext TullyAskNumber2Text
-	end
-.Brent:
-	farwritetext BrentAskNumber2Text
-	end
-.Vance:
-	farwritetext VanceAskNumber2Text
-	end
-.Wilton:
-	farwritetext WiltonAskNumber2Text
-	end
-.Kenji:
-	farwritetext KenjiAskNumber2Text
-	end
-.Parry:
-	farwritetext ParryAskNumber2Text
-	end
+.Texts:
+	table_width 3
+	dba JackAskNumber2Text
+	dba BeverlyAskNumber2Text
+	dba HueyAskNumber2Text
+	dba JackAskNumber2Text ; unused, no contact
+	dba JackAskNumber2Text ; unused, no contact
+	dba GavenAskNumber2Text
+	dba BethAskNumber2Text
+	dba JoseAskNumber2Text
+	dba ReenaAskNumber2Text
+	dba JoeyAskNumber2Text
+	dba WadeAskNumber2Text
+	dba RalphAskNumber2Text
+	dba LizAskNumber2Text
+	dba AnthonyAskNumber2Text
+	dba ToddAskNumber2Text
+	dba GinaAskNumber2Text
+	dba IrwinAskNumber2Text
+	dba ArnieAskNumber2Text
+	dba AlanAskNumber2Text
+	dba JackAskNumber2Text ; unused, no contact
+	dba DanaAskNumber2Text
+	dba ChadAskNumber2Text
+	dba DerekAskNumber2Text
+	dba TullyAskNumber2Text
+	dba BrentAskNumber2Text
+	dba TiffanyAskNumber2Text
+	dba VanceAskNumber2Text
+	dba WiltonAskNumber2Text
+	dba KenjiAskNumber2Text
+	dba ParryAskNumber2Text
+	dba ErinAskNumber2Text
+	assert_table_length NUM_PHONE_TRAINERS
 
 RegisteredNumberMScript:
-	farwritetext RegisteredNumber1Text
+RegisteredNumberFScript:
+	farwritetext RegisteredNumberText
 	playsound SFX_REGISTER_PHONE_NUMBER
 	waitsfx
 	promptbutton
 	end
 
 NumberAcceptedMScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_SCHOOLBOY_JACK, .Jack
-	ifequal PHONE_SAILOR_HUEY, .Huey
-	ifequal PHONE_COOLTRAINERM_GAVEN, .Gaven
-	ifequal PHONE_BIRDKEEPER_JOSE, .Jose
-	ifequal PHONE_YOUNGSTER_JOEY, .Joey
-	ifequal PHONE_BUG_CATCHER_WADE, .Wade
-	ifequal PHONE_FISHER_RALPH, .Ralph
-	ifequal PHONE_HIKER_ANTHONY, .Anthony
-	ifequal PHONE_CAMPER_TODD, .Todd
-	ifequal PHONE_JUGGLER_IRWIN, .Irwin
-	ifequal PHONE_BUG_CATCHER_ARNIE, .Arnie
-	ifequal PHONE_SCHOOLBOY_ALAN, .Alan
-	ifequal PHONE_SCHOOLBOY_CHAD, .Chad
-	ifequal PHONE_POKEFANM_DEREK, .Derek
-	ifequal PHONE_FISHER_TULLY, .Tully
-	ifequal PHONE_POKEMANIAC_BRENT, .Brent
-	ifequal PHONE_BIRDKEEPER_VANCE, .Vance
-	ifequal PHONE_FISHER_WILTON, .Wilton
-	ifequal PHONE_BLACKBELT_KENJI, .Kenji
-	ifequal PHONE_HIKER_PARRY, .Parry
+NumberAcceptedFScript:
+	phonetext .Texts
+	waitbutton
+	closetext
+	end
 
-.Jack:
-	farwritetext JackNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Huey:
-	farwritetext HueyNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Gaven:
-	farwritetext GavenNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Jose:
-	farwritetext JoseNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Joey:
-	farwritetext JoeyNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Wade:
-	farwritetext WadeNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Ralph:
-	farwritetext RalphNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Anthony:
-	farwritetext AnthonyNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Todd:
-	farwritetext ToddNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Irwin:
-	farwritetext IrwinNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Arnie:
-	farwritetext ArnieNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Alan:
-	farwritetext AlanNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Chad:
-	farwritetext ChadNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Derek:
-	farwritetext DerekNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Tully:
-	farwritetext TullyNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Brent:
-	farwritetext BrentNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Vance:
-	farwritetext VanceNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Wilton:
-	farwritetext WiltonNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Kenji:
-	farwritetext KenjiNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Parry:
-	farwritetext ParryNumberAcceptedText
-	waitbutton
-	closetext
-	end
+.Texts:
+	table_width 3
+	dba JackNumberAcceptedText
+	dba BeverlyNumberAcceptedText
+	dba HueyNumberAcceptedText
+	dba JackNumberAcceptedText ; unused, no contact
+	dba JackNumberAcceptedText ; unused, no contact
+	dba GavenNumberAcceptedText
+	dba BethNumberAcceptedText
+	dba JoseNumberAcceptedText
+	dba ReenaNumberAcceptedText
+	dba JoeyNumberAcceptedText
+	dba WadeNumberAcceptedText
+	dba RalphNumberAcceptedText
+	dba LizNumberAcceptedText
+	dba AnthonyNumberAcceptedText
+	dba ToddNumberAcceptedText
+	dba GinaNumberAcceptedText
+	dba IrwinNumberAcceptedText
+	dba ArnieNumberAcceptedText
+	dba AlanNumberAcceptedText
+	dba JackNumberAcceptedText ; unused, no contact
+	dba DanaNumberAcceptedText
+	dba ChadNumberAcceptedText
+	dba DerekNumberAcceptedText
+	dba TullyNumberAcceptedText
+	dba BrentNumberAcceptedText
+	dba TiffanyNumberAcceptedText
+	dba VanceNumberAcceptedText
+	dba WiltonNumberAcceptedText
+	dba KenjiNumberAcceptedText
+	dba ParryNumberAcceptedText
+	dba ErinNumberAcceptedText
+	assert_table_length NUM_PHONE_TRAINERS
 
 NumberDeclinedMScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_SCHOOLBOY_JACK, .Jack
-	ifequal PHONE_SAILOR_HUEY, .Huey
-	ifequal PHONE_COOLTRAINERM_GAVEN, .Gaven
-	ifequal PHONE_BIRDKEEPER_JOSE, .Jose
-	ifequal PHONE_YOUNGSTER_JOEY, .Joey
-	ifequal PHONE_BUG_CATCHER_WADE, .Wade
-	ifequal PHONE_FISHER_RALPH, .Ralph
-	ifequal PHONE_HIKER_ANTHONY, .Anthony
-	ifequal PHONE_CAMPER_TODD, .Todd
-	ifequal PHONE_JUGGLER_IRWIN, .Irwin
-	ifequal PHONE_BUG_CATCHER_ARNIE, .Arnie
-	ifequal PHONE_SCHOOLBOY_ALAN, .Alan
-	ifequal PHONE_SCHOOLBOY_CHAD, .Chad
-	ifequal PHONE_POKEFANM_DEREK, .Derek
-	ifequal PHONE_FISHER_TULLY, .Tully
-	ifequal PHONE_POKEMANIAC_BRENT, .Brent
-	ifequal PHONE_BIRDKEEPER_VANCE, .Vance
-	ifequal PHONE_FISHER_WILTON, .Wilton
-	ifequal PHONE_BLACKBELT_KENJI, .Kenji
-	ifequal PHONE_HIKER_PARRY, .Parry
+NumberDeclinedFScript:
+	phonetext .Texts
+	waitbutton
+	closetext
+	end
 
-.Jack:
-	farwritetext JackNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Huey:
-	farwritetext HueyNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Gaven:
-	farwritetext GavenNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Jose:
-	farwritetext JoseNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Joey:
-	farwritetext JoeyNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Wade:
-	farwritetext WadeNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Ralph:
-	farwritetext RalphNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Anthony:
-	farwritetext AnthonyNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Todd:
-	farwritetext ToddNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Irwin:
-	farwritetext IrwinNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Arnie:
-	farwritetext ArnieNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Alan:
-	farwritetext AlanNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Chad:
-	farwritetext ChadNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Derek:
-	farwritetext DerekNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Tully:
-	farwritetext TullyNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Brent:
-	farwritetext BrentNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Vance:
-	farwritetext VanceNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Wilton:
-	farwritetext WiltonNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Kenji:
-	farwritetext KenjiNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Parry:
-	farwritetext ParryNumberDeclinedText
-	waitbutton
-	closetext
-	end
+.Texts:
+	table_width 3
+	dba JackNumberDeclinedText
+	dba BeverlyNumberDeclinedText
+	dba HueyNumberDeclinedText
+	dba JackNumberDeclinedText ; unused, no contact
+	dba JackNumberDeclinedText ; unused, no contact
+	dba GavenNumberDeclinedText
+	dba BethNumberDeclinedText
+	dba JoseNumberDeclinedText
+	dba ReenaNumberDeclinedText
+	dba JoeyNumberDeclinedText
+	dba WadeNumberDeclinedText
+	dba RalphNumberDeclinedText
+	dba LizNumberDeclinedText
+	dba AnthonyNumberDeclinedText
+	dba ToddNumberDeclinedText
+	dba GinaNumberDeclinedText
+	dba IrwinNumberDeclinedText
+	dba ArnieNumberDeclinedText
+	dba AlanNumberDeclinedText
+	dba JackNumberDeclinedText ; unused, no contact
+	dba DanaNumberDeclinedText
+	dba ChadNumberDeclinedText
+	dba DerekNumberDeclinedText
+	dba TullyNumberDeclinedText
+	dba BrentNumberDeclinedText
+	dba TiffanyNumberDeclinedText
+	dba VanceNumberDeclinedText
+	dba WiltonNumberDeclinedText
+	dba KenjiNumberDeclinedText
+	dba ParryNumberDeclinedText
+	dba ErinNumberDeclinedText
+	assert_table_length NUM_PHONE_TRAINERS
 
 PhoneFullMScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_SCHOOLBOY_JACK, .Jack
-	ifequal PHONE_SAILOR_HUEY, .Huey
-	ifequal PHONE_COOLTRAINERM_GAVEN, .Gaven
-	ifequal PHONE_BIRDKEEPER_JOSE, .Jose
-	ifequal PHONE_YOUNGSTER_JOEY, .Joey
-	ifequal PHONE_BUG_CATCHER_WADE, .Wade
-	ifequal PHONE_FISHER_RALPH, .Ralph
-	ifequal PHONE_HIKER_ANTHONY, .Anthony
-	ifequal PHONE_CAMPER_TODD, .Todd
-	ifequal PHONE_JUGGLER_IRWIN, .Irwin
-	ifequal PHONE_BUG_CATCHER_ARNIE, .Arnie
-	ifequal PHONE_SCHOOLBOY_ALAN, .Alan
-	ifequal PHONE_SCHOOLBOY_CHAD, .Chad
-	ifequal PHONE_POKEFANM_DEREK, .Derek
-	ifequal PHONE_FISHER_TULLY, .Tully
-	ifequal PHONE_POKEMANIAC_BRENT, .Brent
-	ifequal PHONE_BIRDKEEPER_VANCE, .Vance
-	ifequal PHONE_FISHER_WILTON, .Wilton
-	ifequal PHONE_BLACKBELT_KENJI, .Kenji
-	ifequal PHONE_HIKER_PARRY, .Parry
+PhoneFullFScript:
+	phonetext .Texts
+	waitbutton
+	closetext
+	end
 
-.Jack:
-	farwritetext JackPhoneFullText
-	waitbutton
-	closetext
-	end
-.Huey:
-	farwritetext HueyPhoneFullText
-	waitbutton
-	closetext
-	end
-.Gaven:
-	farwritetext GavenPhoneFullText
-	waitbutton
-	closetext
-	end
-.Jose:
-	farwritetext JosePhoneFullText
-	waitbutton
-	closetext
-	end
-.Joey:
-	farwritetext JoeyPhoneFullText
-	waitbutton
-	closetext
-	end
-.Wade:
-	farwritetext WadePhoneFullText
-	waitbutton
-	closetext
-	end
-.Ralph:
-	farwritetext RalphPhoneFullText
-	waitbutton
-	closetext
-	end
-.Anthony:
-	farwritetext AnthonyPhoneFullText
-	waitbutton
-	closetext
-	end
-.Todd:
-	farwritetext ToddPhoneFullText
-	waitbutton
-	closetext
-	end
-.Irwin:
-	farwritetext IrwinPhoneFullText
-	waitbutton
-	closetext
-	end
-.Arnie:
-	farwritetext ArniePhoneFullText
-	waitbutton
-	closetext
-	end
-.Alan:
-	farwritetext AlanPhoneFullText
-	waitbutton
-	closetext
-	end
-.Chad:
-	farwritetext ChadPhoneFullText
-	waitbutton
-	closetext
-	end
-.Derek:
-	farwritetext DerekPhoneFullText
-	waitbutton
-	closetext
-	end
-.Tully:
-	farwritetext TullyPhoneFullText
-	waitbutton
-	closetext
-	end
-.Brent:
-	farwritetext BrentPhoneFullText
-	waitbutton
-	closetext
-	end
-.Vance:
-	farwritetext VancePhoneFullText
-	waitbutton
-	closetext
-	end
-.Wilton:
-	farwritetext WiltonPhoneFullText
-	waitbutton
-	closetext
-	end
-.Kenji:
-	farwritetext KenjiPhoneFullText
-	waitbutton
-	closetext
-	end
-.Parry:
-	farwritetext ParryPhoneFullText
-	waitbutton
-	closetext
-	end
+.Texts:
+	table_width 3
+	dba JackPhoneFullText
+	dba BeverlyPhoneFullText
+	dba HueyPhoneFullText
+	dba JackPhoneFullText ; unused, no contact
+	dba JackPhoneFullText ; unused, no contact
+	dba GavenPhoneFullText
+	dba BethPhoneFullText
+	dba JosePhoneFullText
+	dba ReenaPhoneFullText
+	dba JoeyPhoneFullText
+	dba WadePhoneFullText
+	dba RalphPhoneFullText
+	dba LizPhoneFullText
+	dba AnthonyPhoneFullText
+	dba ToddPhoneFullText
+	dba GinaPhoneFullText
+	dba IrwinPhoneFullText
+	dba ArniePhoneFullText
+	dba AlanPhoneFullText
+	dba JackPhoneFullText ; unused, no contact
+	dba DanaPhoneFullText
+	dba ChadPhoneFullText
+	dba DerekPhoneFullText
+	dba TullyPhoneFullText
+	dba BrentPhoneFullText
+	dba TiffanyPhoneFullText
+	dba VancePhoneFullText
+	dba WiltonPhoneFullText
+	dba KenjiPhoneFullText
+	dba ParryPhoneFullText
+	dba ErinPhoneFullText
+	assert_table_length NUM_PHONE_TRAINERS
 
 RematchMScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_SCHOOLBOY_JACK, .Jack
-	ifequal PHONE_SAILOR_HUEY, .Huey
-	ifequal PHONE_COOLTRAINERM_GAVEN, .Gaven
-	ifequal PHONE_BIRDKEEPER_JOSE, .Jose
-	ifequal PHONE_YOUNGSTER_JOEY, .Joey
-	ifequal PHONE_BUG_CATCHER_WADE, .Wade
-	ifequal PHONE_FISHER_RALPH, .Ralph
-	ifequal PHONE_HIKER_ANTHONY, .Anthony
-	ifequal PHONE_CAMPER_TODD, .Todd
-	ifequal PHONE_BUG_CATCHER_ARNIE, .Arnie
-	ifequal PHONE_SCHOOLBOY_ALAN, .Alan
-	ifequal PHONE_SCHOOLBOY_CHAD, .Chad
-	ifequal PHONE_FISHER_TULLY, .Tully
-	ifequal PHONE_POKEMANIAC_BRENT, .Brent
-	ifequal PHONE_BIRDKEEPER_VANCE, .Vance
-	ifequal PHONE_FISHER_WILTON, .Wilton
-	ifequal PHONE_HIKER_PARRY, .Parry
+RematchFScript:
+	phonetext .Texts
+	waitbutton
+	closetext
+	end
 
-.Jack:
-	farwritetext JackRematchText
-	waitbutton
-	closetext
-	end
-.Huey:
-	farwritetext HueyRematchText
-	waitbutton
-	closetext
-	end
-.Gaven:
-	farwritetext GavenRematchText
-	waitbutton
-	closetext
-	end
-.Jose:
-	farwritetext JoseRematchText
-	waitbutton
-	closetext
-	end
-.Joey:
-	farwritetext JoeyRematchText
-	waitbutton
-	closetext
-	end
-.Wade:
-	farwritetext WadeRematchText
-	waitbutton
-	closetext
-	end
-.Ralph:
-	farwritetext RalphRematchText
-	waitbutton
-	closetext
-	end
-.Anthony:
-	farwritetext AnthonyRematchText
-	waitbutton
-	closetext
-	end
-.Todd:
-	farwritetext ToddRematchText
-	waitbutton
-	closetext
-	end
-.Arnie:
-	farwritetext ArnieRematchText
-	waitbutton
-	closetext
-	end
-.Alan:
-	farwritetext AlanRematchText
-	waitbutton
-	closetext
-	end
-.Chad:
-	farwritetext ChadRematchText
-	waitbutton
-	closetext
-	end
-.Tully:
-	farwritetext TullyRematchText
-	waitbutton
-	closetext
-	end
-.Brent:
-	farwritetext BrentRematchText
-	waitbutton
-	closetext
-	end
-.Vance:
-	farwritetext VanceRematchText
-	waitbutton
-	closetext
-	end
-.Wilton:
-	farwritetext WiltonRematchText
-	waitbutton
-	closetext
-	end
-.Parry:
-	farwritetext ParryRematchText
-	waitbutton
-	closetext
-	end
+.Texts:
+	table_width 3
+	dba JackRematchText
+	dba BethRematchText ; unused, PHONE_POKEFAN_BEVERLY never uses this
+	dba HueyRematchText
+	dba JackRematchText ; unused, no contact
+	dba JackRematchText ; unused, no contact
+	dba GavenRematchText
+	dba BethRematchText
+	dba JoseRematchText
+	dba ReenaRematchText
+	dba JoeyRematchText
+	dba WadeRematchText
+	dba RalphRematchText
+	dba LizRematchText
+	dba AnthonyRematchText
+	dba ToddRematchText
+	dba GinaRematchText
+	dba JackRematchText ; unused, PHONE_JUGGLER_IRWIN never uses this
+	dba ArnieRematchText
+	dba AlanRematchText
+	dba JackRematchText ; unused, no contact
+	dba DanaRematchText
+	dba ChadRematchText
+	dba JackRematchText ; unused, PHONE_POKEFANM_DEREK never uses this
+	dba TullyRematchText
+	dba BrentRematchText
+	dba TiffanyRematchText
+	dba VanceRematchText
+	dba WiltonRematchText
+	dba JackRematchText ; unused, PHONE_BLACKBELT_KENJI never uses this
+	dba ParryRematchText
+	dba ErinRematchText
+	assert_table_length NUM_PHONE_TRAINERS
 
 GiftMScript:
 	readvar VAR_CALLERID
@@ -1398,74 +1001,46 @@ GiftMScript:
 	end
 
 PackFullMScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_SAILOR_HUEY, .Huey
-	ifequal PHONE_BIRDKEEPER_JOSE, .Jose
-	ifequal PHONE_YOUNGSTER_JOEY, .Joey
-	ifequal PHONE_BUG_CATCHER_WADE, .Wade
-	ifequal PHONE_SCHOOLBOY_ALAN, .Alan
-	ifequal PHONE_POKEFANM_DEREK, .Derek
-	ifequal PHONE_FISHER_TULLY, .Tully
-	ifequal PHONE_BIRDKEEPER_VANCE, .Vance
-	ifequal PHONE_FISHER_WILTON, .Wilton
-	ifequal PHONE_BLACKBELT_KENJI, .Kenji
-	ifequal PHONE_HIKER_PARRY, .Parry
+PackFullFScript:
+	phonetext .Texts
+	waitbutton
+	closetext
+	end
 
-.Huey:
-	farwritetext HueyPackFullText
-	waitbutton
-	closetext
-	end
-.Jose:
-	farwritetext JosePackFullText
-	waitbutton
-	closetext
-	end
-.Joey:
-	farwritetext JoeyPackFullText
-	waitbutton
-	closetext
-	end
-.Wade:
-	farwritetext WadePackFullText
-	waitbutton
-	closetext
-	end
-.Alan:
-	farwritetext AlanPackFullText
-	waitbutton
-	closetext
-	end
-.Derek:
-	farwritetext DerekPackFullText
-	waitbutton
-	closetext
-	end
-.Tully:
-	farwritetext TullyPackFullText
-	waitbutton
-	closetext
-	end
-.Vance:
-	farwritetext VancePackFullText
-	waitbutton
-	closetext
-	end
-.Wilton:
-	farwritetext WiltonPackFullText
-	waitbutton
-	closetext
-	end
-.Kenji:
-	farwritetext KenjiPackFullText
-	waitbutton
-	closetext
-	end
-.Parry:
-	farwritetext ParryPackFullText
-	waitbutton
-	closetext
-	end
+.Texts:
+	table_width 3
+	dba HueyPackFullText ; unused, PHONE_SCHOOLBOY_JACK never uses this
+	dba BeverlyPackFullText
+	dba HueyPackFullText
+	dba HueyPackFullText ; unused, no contact
+	dba HueyPackFullText ; unused, no contact
+	dba HueyPackFullText ; unused, PHONE_COOLTRAINERM_GAVEN never uses this
+	dba BeverlyPackFullText ; unused, PHONE_COOLTRAINERF_BETH never uses this
+	dba JosePackFullText
+	dba BeverlyPackFullText ; unused, PHONE_COOLTRAINERF_REENA never uses this
+	dba JoeyPackFullText
+	dba WadePackFullText
+	dba HueyPackFullText ; unused, PHONE_FISHER_RALPH never uses this
+	dba BeverlyPackFullText ; unused, PHONE_PICNICKER_LIZ never uses this
+	dba HueyPackFullText ; unused, PHONE_HIKER_ANTHONY never uses this
+	dba HueyPackFullText ; unused, PHONE_CAMPER_TODD never uses this
+	dba GinaPackFullText
+	dba HueyPackFullText ; unused, PHONE_JUGGLER_IRWIN never uses this
+	dba HueyPackFullText ; unused, PHONE_BUG_CATCHER_ARNIE never uses this
+	dba AlanPackFullText
+	dba HueyPackFullText ; unused, no contact
+	dba DanaPackFullText
+	dba HueyPackFullText ; unused, PHONE_SCHOOLBOY_CHAD never uses this
+	dba DerekPackFullText
+	dba TullyPackFullText
+	dba HueyPackFullText ; unused, PHONE_POKEMANIAC_BRENT never uses this
+	dba TiffanyPackFullText
+	dba VancePackFullText
+	dba WiltonPackFullText
+	dba KenjiPackFullText
+	dba ParryPackFullText
+	dba ErinPackFullText
+	assert_table_length NUM_PHONE_TRAINERS
 
 RematchGiftMScript:
 	opentext
@@ -1492,287 +1067,6 @@ RematchGiftMScript:
 	promptbutton
 	end
 
-AskNumber1FScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_POKEFAN_BEVERLY, .Beverly
-	ifequal PHONE_COOLTRAINERF_BETH, .Beth
-	ifequal PHONE_COOLTRAINERF_REENA, .Reena
-	ifequal PHONE_PICNICKER_LIZ, .Liz
-	ifequal PHONE_PICNICKER_GINA, .Gina
-	ifequal PHONE_LASS_DANA, .Dana
-	ifequal PHONE_PICNICKER_TIFFANY, .Tiffany
-	ifequal PHONE_PICNICKER_ERIN, .Erin
-
-.Beverly:
-	farwritetext BeverlyAskNumber1Text
-	end
-.Beth:
-	farwritetext BethAskNumber1Text
-	end
-.Reena:
-	farwritetext ReenaAskNumber1Text
-	end
-.Liz:
-	farwritetext LizAskNumber1Text
-	end
-.Gina:
-	farwritetext GinaAskNumber1Text
-	end
-.Dana:
-	farwritetext DanaAskNumber1Text
-	end
-.Tiffany:
-	farwritetext TiffanyAskNumber1Text
-	end
-.Erin:
-	farwritetext ErinAskNumber1Text
-	end
-
-AskNumber2FScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_POKEFAN_BEVERLY, .Beverly
-	ifequal PHONE_COOLTRAINERF_BETH, .Beth
-	ifequal PHONE_COOLTRAINERF_REENA, .Reena
-	ifequal PHONE_PICNICKER_LIZ, .Liz
-	ifequal PHONE_PICNICKER_GINA, .Gina
-	ifequal PHONE_LASS_DANA, .Dana
-	ifequal PHONE_PICNICKER_TIFFANY, .Tiffany
-	ifequal PHONE_PICNICKER_ERIN, .Erin
-
-.Beverly:
-	farwritetext BeverlyAskNumber2Text
-	end
-.Beth:
-	farwritetext BethAskNumber2Text
-	end
-.Reena:
-	farwritetext ReenaAskNumber2Text
-	end
-.Liz:
-	farwritetext LizAskNumber2Text
-	end
-.Gina:
-	farwritetext GinaAskNumber2Text
-	end
-.Dana:
-	farwritetext DanaAskNumber2Text
-	end
-.Tiffany:
-	farwritetext TiffanyAskNumber2Text
-	end
-.Erin:
-	farwritetext ErinAskNumber2Text
-	end
-
-RegisteredNumberFScript:
-	farwritetext RegisteredNumber2Text
-	playsound SFX_REGISTER_PHONE_NUMBER
-	waitsfx
-	promptbutton
-	end
-
-NumberAcceptedFScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_POKEFAN_BEVERLY, .Beverly
-	ifequal PHONE_COOLTRAINERF_BETH, .Beth
-	ifequal PHONE_COOLTRAINERF_REENA, .Reena
-	ifequal PHONE_PICNICKER_LIZ, .Liz
-	ifequal PHONE_PICNICKER_GINA, .Gina
-	ifequal PHONE_LASS_DANA, .Dana
-	ifequal PHONE_PICNICKER_TIFFANY, .Tiffany
-	ifequal PHONE_PICNICKER_ERIN, .Erin
-
-.Beverly:
-	farwritetext BeverlyNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Beth:
-	farwritetext BethNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Reena:
-	farwritetext ReenaNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Liz:
-	farwritetext LizNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Gina:
-	farwritetext GinaNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Dana:
-	farwritetext DanaNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Tiffany:
-	farwritetext TiffanyNumberAcceptedText
-	waitbutton
-	closetext
-	end
-.Erin:
-	farwritetext ErinNumberAcceptedText
-	waitbutton
-	closetext
-	end
-
-NumberDeclinedFScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_POKEFAN_BEVERLY, .Beverly
-	ifequal PHONE_COOLTRAINERF_BETH, .Beth
-	ifequal PHONE_COOLTRAINERF_REENA, .Reena
-	ifequal PHONE_PICNICKER_LIZ, .Liz
-	ifequal PHONE_PICNICKER_GINA, .Gina
-	ifequal PHONE_LASS_DANA, .Dana
-	ifequal PHONE_PICNICKER_TIFFANY, .Tiffany
-	ifequal PHONE_PICNICKER_ERIN, .Erin
-
-.Beverly:
-	farwritetext BeverlyNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Beth:
-	farwritetext BethNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Reena:
-	farwritetext ReenaNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Liz:
-	farwritetext LizNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Gina:
-	farwritetext GinaNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Dana:
-	farwritetext DanaNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Tiffany:
-	farwritetext TiffanyNumberDeclinedText
-	waitbutton
-	closetext
-	end
-.Erin:
-	farwritetext ErinNumberDeclinedText
-	waitbutton
-	closetext
-	end
-
-PhoneFullFScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_POKEFAN_BEVERLY, .Beverly
-	ifequal PHONE_COOLTRAINERF_BETH, .Beth
-	ifequal PHONE_COOLTRAINERF_REENA, .Reena
-	ifequal PHONE_PICNICKER_LIZ, .Liz
-	ifequal PHONE_PICNICKER_GINA, .Gina
-	ifequal PHONE_LASS_DANA, .Dana
-	ifequal PHONE_PICNICKER_TIFFANY, .Tiffany
-	ifequal PHONE_PICNICKER_ERIN, .Erin
-
-.Beverly:
-	farwritetext BeverlyPhoneFullText
-	waitbutton
-	closetext
-	end
-.Beth:
-	farwritetext BethPhoneFullText
-	waitbutton
-	closetext
-	end
-.Reena:
-	farwritetext ReenaPhoneFullText
-	waitbutton
-	closetext
-	end
-.Liz:
-	farwritetext LizPhoneFullText
-	waitbutton
-	closetext
-	end
-.Gina:
-	farwritetext GinaPhoneFullText
-	waitbutton
-	closetext
-	end
-.Dana:
-	farwritetext DanaPhoneFullText
-	waitbutton
-	closetext
-	end
-.Tiffany:
-	farwritetext TiffanyPhoneFullText
-	waitbutton
-	closetext
-	end
-.Erin:
-	farwritetext ErinPhoneFullText
-	waitbutton
-	closetext
-	end
-
-RematchFScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_COOLTRAINERF_BETH, .Beth
-	ifequal PHONE_COOLTRAINERF_REENA, .Reena
-	ifequal PHONE_PICNICKER_LIZ, .Liz
-	ifequal PHONE_PICNICKER_GINA, .Gina
-	ifequal PHONE_LASS_DANA, .Dana
-	ifequal PHONE_PICNICKER_TIFFANY, .Tiffany
-	ifequal PHONE_PICNICKER_ERIN, .Erin
-
-.Beth:
-	farwritetext BethRematchText
-	waitbutton
-	closetext
-	end
-.Reena:
-	farwritetext ReenaRematchText
-	waitbutton
-	closetext
-	end
-.Liz:
-	farwritetext LizRematchText
-	waitbutton
-	closetext
-	end
-.Gina:
-	farwritetext GinaRematchText
-	waitbutton
-	closetext
-	end
-.Dana:
-	farwritetext DanaRematchText
-	waitbutton
-	closetext
-	end
-.Tiffany:
-	farwritetext TiffanyRematchText
-	waitbutton
-	closetext
-	end
-.Erin:
-	farwritetext ErinRematchText
-	waitbutton
-	closetext
-	end
-
 GiftFScript:
 	readvar VAR_CALLERID
 	ifequal PHONE_POKEFAN_BEVERLY, .Beverly
@@ -1795,40 +1089,6 @@ GiftFScript:
 .Tiffany:
 	farwritetext TiffanyGiftText
 	promptbutton
-	end
-
-PackFullFScript:
-	readvar VAR_CALLERID
-	ifequal PHONE_POKEFAN_BEVERLY, .Beverly
-	ifequal PHONE_PICNICKER_GINA, .Gina
-	ifequal PHONE_LASS_DANA, .Dana
-	ifequal PHONE_PICNICKER_TIFFANY, .Tiffany
-	ifequal PHONE_PICNICKER_ERIN, .Erin
-
-.Beverly:
-	farwritetext BeverlyPackFullText
-	waitbutton
-	closetext
-	end
-.Gina:
-	farwritetext GinaPackFullText
-	waitbutton
-	closetext
-	end
-.Dana:
-	farwritetext DanaPackFullText
-	waitbutton
-	closetext
-	end
-.Tiffany:
-	farwritetext TiffanyPackFullText
-	waitbutton
-	closetext
-	end
-.Erin:
-	farwritetext ErinPackFullText
-	waitbutton
-	closetext
 	end
 
 RematchGiftFScript:

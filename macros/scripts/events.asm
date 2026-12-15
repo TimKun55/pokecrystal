@@ -581,9 +581,10 @@ MACRO verticalmenu
 	db verticalmenu_command
 ENDM
 
-	const loadpikachudata_command ; $5a
-MACRO loadpikachudata
-	db loadpikachudata_command
+	const phonetext_command ; $5a
+MACRO phonetext
+	db phonetext_command
+	dw \1 ; table of text dbas, in the same bank as the script
 ENDM
 
 	const randomwildmon_command ; $5b

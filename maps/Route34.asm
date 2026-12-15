@@ -228,59 +228,37 @@ TrainerCamperTodd1:
 	writetext CamperTodd1AfterText
 	promptbutton
 	setevent EVENT_TODD_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber
+	callstd AskNumber1MScript
 	sjump .FinishAsk
 
 .AskAgain:
-	scall .AskNumber2
+	callstd AskNumber2MScript
 .FinishAsk:
 	askforphonenumber PHONE_CAMPER_TODD
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, CAMPER, TODD1
-	scall .RegisteredNumber
+	callstd RegisteredNumberMScript
 	sjump .NumberAccepted
 
 .Rematch:
-	scall .RematchStd
+	callstd RematchMScript
 	winlosstext CamperTodd1BeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight4
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight3
-	checkflag ENGINE_FLYPOINT_BLACKTHORN
-	iftrue .LoadFight2
-	checkflag ENGINE_FLYPOINT_CIANWOOD
-	iftrue .LoadFight1
-	loadtrainer CAMPER, TODD1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_TODD_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer CAMPER, TODD2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_TODD_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer CAMPER, TODD3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_TODD_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
-	loadtrainer CAMPER, TODD4
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_TODD_READY_FOR_REMATCH
-	end
-
-.LoadFight4:
 	loadtrainer CAMPER, TODD5
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer CAMPER, TODD4
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer CAMPER, TODD3
+	checkflag ENGINE_FLYPOINT_BLACKTHORN
+	iftrue .StartBattle
+	loadtrainer CAMPER, TODD2
+	checkflag ENGINE_FLYPOINT_CIANWOOD
+	iftrue .StartBattle
+	loadtrainer CAMPER, TODD1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_TODD_READY_FOR_REMATCH
@@ -289,33 +267,14 @@ TrainerCamperTodd1:
 .SaleIsOn:
 	writetextend CamperToddSaleText
 
-.AskNumber:
-	jumpstd AskNumber1MScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2MScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberMScript
-	end
-
 .NumberAccepted:
 	jumpstd NumberAcceptedMScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedMScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullMScript
-	end
-
-.RematchStd:
-	jumpstd RematchMScript
-	end
 
 TrainerPicnickerGina1:
 	trainer PICNICKER, GINA1, EVENT_BEAT_PICNICKER_GINA, PicnickerGina1SeenText, PicnickerGina1BeatenText, 0, .Script
@@ -334,110 +293,61 @@ TrainerPicnickerGina1:
 	writetext PicnickerGina1AfterText
 	promptbutton
 	setevent EVENT_GINA_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
+	callstd AskNumber1FScript
 	sjump .FinishAsk
 
 .AskAgain:
-	scall .AskNumber2
+	callstd AskNumber2FScript
 .FinishAsk:
 	askforphonenumber PHONE_PICNICKER_GINA
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, PICNICKER, GINA1
-	scall .RegisteredNumber
+	callstd RegisteredNumberFScript
 	sjump .NumberAccepted
 
 .Rematch:
-	scall .RematchStd
+	callstd RematchFScript
 	winlosstext PicnickerGina1BeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight4
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight3
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight2
-	checkflag ENGINE_FLYPOINT_MAHOGANY
-	iftrue .LoadFight1
-	loadtrainer PICNICKER, GINA1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_GINA_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer PICNICKER, GINA2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_GINA_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer PICNICKER, GINA3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_GINA_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
-	loadtrainer PICNICKER, GINA4
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_GINA_READY_FOR_REMATCH
-	end
-
-.LoadFight4:
 	loadtrainer PICNICKER, GINA5
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer PICNICKER, GINA4
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer PICNICKER, GINA3
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .StartBattle
+	loadtrainer PICNICKER, GINA2
+	checkflag ENGINE_FLYPOINT_MAHOGANY
+	iftrue .StartBattle
+	loadtrainer PICNICKER, GINA1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_GINA_READY_FOR_REMATCH
 	end
 
 .LeafStone:
-	scall .Gift
+	callstd GiftFScript
 	verbosegiveitem LEAF_STONE
-	iffalse .BagFull
+	iffalse .PackFull
 	clearflag ENGINE_GINA_HAS_LEAF_STONE
 	setevent EVENT_GINA_GAVE_LEAF_STONE
 	sjump .NumberAccepted
 
-.BagFull:
-	sjump .PackFull
-
-.AskNumber1:
-	jumpstd AskNumber1FScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2FScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberFScript
-	end
-
 .NumberAccepted:
 	jumpstd NumberAcceptedFScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedFScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullFScript
-	end
-
-.RematchStd:
-	jumpstd RematchFScript
-	end
-
-.Gift:
-	jumpstd GiftFScript
-	end
 
 .PackFull:
 	jumpstd PackFullFScript
-	end
 
 OfficerKeithScript:
 	faceplayer

@@ -77,110 +77,61 @@ TrainerLassDana1:
 	writetext LassDanaMoomooMilkText
 	promptbutton
 	setevent EVENT_DANA_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1F
+	callstd AskNumber1FScript
 	sjump .AskForPhoneNumber
 
 .SecondTimeAsking:
-	scall .AskNumber2F
+	callstd AskNumber2FScript
 .AskForPhoneNumber:
 	askforphonenumber PHONE_LASS_DANA
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .DeclinedPhoneNumber
 	gettrainername STRING_BUFFER_3, LASS, DANA1
-	scall .RegisteredPhoneNumber
+	callstd RegisteredNumberFScript
 	sjump .NumberAccepted
 
 .DanaRematch:
-	scall .Rematch
+	callstd RematchFScript
 	winlosstext LassDana1BeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight4
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight3
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight2
-	checkflag ENGINE_FLYPOINT_CIANWOOD
-	iftrue .LoadFight1
-	loadtrainer LASS, DANA1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_DANA_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer LASS, DANA2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_DANA_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer LASS, DANA3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_DANA_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
-	loadtrainer LASS, DANA4
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_DANA_READY_FOR_REMATCH
-	end
-
-.LoadFight4:
 	loadtrainer LASS, DANA5
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer LASS, DANA4
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer LASS, DANA3
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .StartBattle
+	loadtrainer LASS, DANA2
+	checkflag ENGINE_FLYPOINT_CIANWOOD
+	iftrue .StartBattle
+	loadtrainer LASS, DANA1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_DANA_READY_FOR_REMATCH
 	end
 
 .TryGiveThunderstone:
-	scall .Gift
+	callstd GiftFScript
 	verbosegiveitem THUNDERSTONE
-	iffalse .NoRoomForThunderstone
+	iffalse .PackFull
 	clearflag ENGINE_DANA_HAS_THUNDERSTONE
 	setevent EVENT_DANA_GAVE_THUNDERSTONE
 	sjump .NumberAccepted
 
-.NoRoomForThunderstone:
-	sjump .PackFull
-
-.AskNumber1F:
-	jumpstd AskNumber1FScript
-	end
-
-.AskNumber2F:
-	jumpstd AskNumber2FScript
-	end
-
-.RegisteredPhoneNumber:
-	jumpstd RegisteredNumberFScript
-	end
-
 .NumberAccepted:
 	jumpstd NumberAcceptedFScript
-	end
 
 .DeclinedPhoneNumber:
 	jumpstd NumberDeclinedFScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullFScript
-	end
-
-.Rematch:
-	jumpstd RematchFScript
-	end
-
-.Gift:
-	jumpstd GiftFScript
-	end
 
 .PackFull:
 	jumpstd PackFullFScript
-	end
 
 TrainerSchoolboyChad1:
 	trainer SCHOOLBOY, CHAD1, EVENT_BEAT_SCHOOLBOY_CHAD, SchoolboyChad1SeenText, SchoolboyChad1BeatenText, 0, .Script
@@ -197,91 +148,50 @@ TrainerSchoolboyChad1:
 	writetext SchoolboyChadSoManyTestsText
 	promptbutton
 	setevent EVENT_CHAD_ASKED_FOR_PHONE_NUMBER
-	scall .AskPhoneNumber1
+	callstd AskNumber1MScript
 	sjump .AskToRegisterNumber
 
 .SecondTimeAsking:
-	scall .AskPhoneNumber2
+	callstd AskNumber2MScript
 .AskToRegisterNumber:
 	askforphonenumber PHONE_SCHOOLBOY_CHAD
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .SaidNo
 	gettrainername STRING_BUFFER_3, SCHOOLBOY, CHAD1
-	scall .RegisteredChad
+	callstd RegisteredNumberMScript
 	sjump .HaveChadsNumber
 
 .ChadRematch:
-	scall .Rematch
+	callstd RematchMScript
 	winlosstext SchoolboyChad1BeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight4
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight3
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight2
-	checkflag ENGINE_FLYPOINT_MAHOGANY
-	iftrue .LoadFight1
-	loadtrainer SCHOOLBOY, CHAD1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_CHAD_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer SCHOOLBOY, CHAD2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_CHAD_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer SCHOOLBOY, CHAD3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_CHAD_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
-	loadtrainer SCHOOLBOY, CHAD4
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_CHAD_READY_FOR_REMATCH
-	end
-
-.LoadFight4:
 	loadtrainer SCHOOLBOY, CHAD5
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer SCHOOLBOY, CHAD4
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer SCHOOLBOY, CHAD3
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .StartBattle
+	loadtrainer SCHOOLBOY, CHAD2
+	checkflag ENGINE_FLYPOINT_MAHOGANY
+	iftrue .StartBattle
+	loadtrainer SCHOOLBOY, CHAD1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_CHAD_READY_FOR_REMATCH
-	end
-
-.AskPhoneNumber1:
-	jumpstd AskNumber1MScript
-	end
-
-.AskPhoneNumber2:
-	jumpstd AskNumber2MScript
-	end
-
-.RegisteredChad:
-	jumpstd RegisteredNumberMScript
 	end
 
 .HaveChadsNumber:
 	jumpstd NumberAcceptedMScript
-	end
 
 .SaidNo:
 	jumpstd NumberDeclinedMScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullMScript
-	end
-
-.Rematch:
-	jumpstd RematchMScript
-	end
 
 TrainerBeautyValerie:
 	trainer BEAUTY, VALERIE, EVENT_BEAT_BEAUTY_VALERIE, BeautyValerieSeenText, BeautyValerieBeatenText, 0, .Script

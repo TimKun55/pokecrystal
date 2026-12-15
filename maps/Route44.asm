@@ -68,34 +68,30 @@ TrainerBirdKeeperVance1:
 	writetext BirdKeeperVanceLegendaryBirdsText
 	promptbutton
 	setevent EVENT_VANCE_ASKED_FOR_PHONE_NUMBER
-	scall Route44AskNumber1M
+	callstd AskNumber1MScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall Route44AskNumber2M
+	callstd AskNumber2MScript
 .AskForNumber:
 	askforphonenumber PHONE_BIRDKEEPER_VANCE
 	ifequal PHONE_CONTACTS_FULL, Route44PhoneFullM
 	ifequal PHONE_CONTACT_REFUSED, Route44NumberDeclinedM
 	gettrainername STRING_BUFFER_3, BIRD_KEEPER, VANCE1
-	scall Route44RegisteredNumberM
+	callstd RegisteredNumberMScript
 	sjump Route44NumberAcceptedM
 
 .WantsBattle:
-	scall Route44RematchM
+	callstd RematchMScript
 	winlosstext BirdKeeperVance1BeatenText, 0
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight2
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight1
-	loadtrainer BIRD_KEEPER, VANCE1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_VANCE_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
 	loadtrainer BIRD_KEEPER, VANCE2
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer BIRD_KEEPER, VANCE1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_VANCE_READY_FOR_REMATCH
@@ -110,7 +106,7 @@ TrainerBirdKeeperVance1:
 	iftrue .Carbos
 	checkevent EVENT_GOT_CARBOS_FROM_VANCE
 	iftrue .ReceivedCarbosBefore
-	scall Route44RematchGiftM
+	callstd RematchGiftMScript
 	verbosegiveitem CARBOS
 	iffalse VancePackFull
 	setevent EVENT_GOT_CARBOS_FROM_VANCE
@@ -129,50 +125,21 @@ TrainerBirdKeeperVance1:
 	setevent EVENT_GOT_CARBOS_FROM_VANCE
 	sjump Route44NumberAcceptedM
 
-Route44AskNumber1M:
-	jumpstd AskNumber1MScript
-	end
-
-Route44AskNumber2M:
-	jumpstd AskNumber2MScript
-	end
-
-Route44RegisteredNumberM:
-	jumpstd RegisteredNumberMScript
-	end
-
 Route44NumberAcceptedM:
 	jumpstd NumberAcceptedMScript
-	end
 
 Route44NumberDeclinedM:
 	jumpstd NumberDeclinedMScript
-	end
 
 Route44PhoneFullM:
 	jumpstd PhoneFullMScript
-	end
-
-Route44RematchM:
-	jumpstd RematchMScript
-	end
-
-Route44GiftM:
-	jumpstd GiftMScript
-	end
 
 Route44PackFullM:
 	jumpstd PackFullMScript
-	end
 
 VancePackFull:
 	setevent EVENT_VANCE_CARBOS
 	jumpstd PackFullMScript
-	end
-
-Route44RematchGiftM:
-	jumpstd RematchGiftMScript
-	end
 
 TrainerPsychicPhil:
 	trainer PSYCHIC_T, PHIL, EVENT_BEAT_PSYCHIC_PHIL, PsychicPhilSeenText, PsychicPhilBeatenText, 0, .Script
@@ -198,48 +165,38 @@ TrainerFisherWilton1:
 	writetext FisherWiltonHugePoliwagText
 	promptbutton
 	setevent EVENT_WILTON_ASKED_FOR_PHONE_NUMBER
-	scall Route44AskNumber1M
+	callstd AskNumber1MScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall Route44AskNumber2M
+	callstd AskNumber2MScript
 .AskForNumber:
 	askforphonenumber PHONE_FISHER_WILTON
 	ifequal PHONE_CONTACTS_FULL, Route44PhoneFullM
 	ifequal PHONE_CONTACT_REFUSED, Route44NumberDeclinedM
 	gettrainername STRING_BUFFER_3, FISHER, WILTON1
-	scall Route44RegisteredNumberM
+	callstd RegisteredNumberMScript
 	sjump Route44NumberAcceptedM
 
 .WantsBattle:
-	scall Route44RematchM
+	callstd RematchMScript
 	winlosstext FisherWilton1BeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight2
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight1
-	loadtrainer FISHER, WILTON1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_WILTON_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer FISHER, WILTON2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_WILTON_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
 	loadtrainer FISHER, WILTON3
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer FISHER, WILTON2
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer FISHER, WILTON1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_WILTON_READY_FOR_REMATCH
 	end
 
 .HasItem:
-	scall Route44GiftM
+	callstd GiftMScript
 	checkevent EVENT_WILTON_HAS_ULTRA_BALL
 	iftrue .UltraBall
 	checkevent EVENT_WILTON_HAS_GREAT_BALL
@@ -248,23 +205,20 @@ TrainerFisherWilton1:
 	iftrue .PokeBall
 .UltraBall:
 	verbosegiveitem ULTRA_BALL
-	iffalse .Route44PackFullM
+	iffalse Route44PackFullM
 	sjump .ItemReceived
 
 .GreatBall:
 	verbosegiveitem GREAT_BALL
-	iffalse .Route44PackFullM
+	iffalse Route44PackFullM
 	sjump .ItemReceived
 
 .PokeBall:
 	verbosegiveitem POKE_BALL
-	iffalse .Route44PackFullM
+	iffalse Route44PackFullM
 .ItemReceived:
 	clearflag ENGINE_WILTON_HAS_ITEM
 	sjump Route44NumberAcceptedM
-
-.Route44PackFullM:
-	sjump Route44PackFullM
 
 TrainerFisherEdgar:
 	trainer FISHER, EDGAR, EVENT_BEAT_FISHER_EDGAR, FisherEdgarSeenText, FisherEdgarBeatenText, 0, .Script

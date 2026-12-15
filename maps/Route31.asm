@@ -39,66 +39,44 @@ TrainerBugCatcherWade1:
 	writetext BugCatcherWade1AfterText
 	waitbutton
 	setevent EVENT_WADE_ASKED_FOR_PHONE_NUMBER
-	scall .AskPhoneNumberSTD
+	callstd AskNumber1MScript
 	sjump .Continue
 
 .AskAgain:
-	scall .AskAgainSTD
+	callstd AskNumber2MScript
 .Continue:
 	askforphonenumber PHONE_BUG_CATCHER_WADE
 	ifequal PHONE_CONTACTS_FULL, .PhoneFullSTD
 	ifequal PHONE_CONTACT_REFUSED, .DeclinedNumberSTD
 	gettrainername STRING_BUFFER_3, BUG_CATCHER, WADE1
-	scall .RegisterNumberSTD
+	callstd RegisteredNumberMScript
 	sjump .AcceptedNumberSTD
 
 .WadeRematch:
-	scall .RematchSTD
+	callstd RematchMScript
 	winlosstext BugCatcherWade1BeatenText, 0
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight4
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight3
-	checkflag ENGINE_FLYPOINT_MAHOGANY
-	iftrue .LoadFight2
-	checkflag ENGINE_FLYPOINT_GOLDENROD
-	iftrue .LoadFight1
-	loadtrainer BUG_CATCHER, WADE1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_WADE_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer BUG_CATCHER, WADE2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_WADE_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer BUG_CATCHER, WADE3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_WADE_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
-	loadtrainer BUG_CATCHER, WADE4
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_WADE_READY_FOR_REMATCH
-	end
-
-.LoadFight4:
 	loadtrainer BUG_CATCHER, WADE5
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer BUG_CATCHER, WADE4
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .StartBattle
+	loadtrainer BUG_CATCHER, WADE3
+	checkflag ENGINE_FLYPOINT_MAHOGANY
+	iftrue .StartBattle
+	loadtrainer BUG_CATCHER, WADE2
+	checkflag ENGINE_FLYPOINT_GOLDENROD
+	iftrue .StartBattle
+	loadtrainer BUG_CATCHER, WADE1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_WADE_READY_FOR_REMATCH
 	end
 
 .WadeItem:
-	scall .ItemSTD
+	callstd GiftMScript
 	checkevent EVENT_WADE_HAS_ORAN_BERRY
 	iftrue .OranBerry
 	checkevent EVENT_WADE_HAS_PECHA_BERRY
@@ -109,60 +87,34 @@ TrainerBugCatcherWade1:
 	iftrue .PersimBerry
 .OranBerry:
 	verbosegiveitem ORAN_BERRY
-	iffalse .PackFull
+	iffalse .PackFullSTD
 	sjump .Done
 .Pechaberry:
 	verbosegiveitem PECHA_BERRY
-	iffalse .PackFull
+	iffalse .PackFullSTD
 	sjump .Done
 .Cheriberry:
 	verbosegiveitem CHERI_BERRY
-	iffalse .PackFull
+	iffalse .PackFullSTD
 	sjump .Done
 .PersimBerry:
 	verbosegiveitem PERSIM_BERRY
-	iffalse .PackFull
+	iffalse .PackFullSTD
 .Done:
 	clearflag ENGINE_WADE_HAS_ITEM
 	sjump .AcceptedNumberSTD
-.PackFull:
-	sjump .PackFullSTD
-
-.AskPhoneNumberSTD:
-	jumpstd AskNumber1MScript
-	end
-
-.AskAgainSTD:
-	jumpstd AskNumber2MScript
-	end
-
-.RegisterNumberSTD:
-	jumpstd RegisteredNumberMScript
-	end
 
 .AcceptedNumberSTD:
 	jumpstd NumberAcceptedMScript
-	end
 
 .DeclinedNumberSTD:
 	jumpstd NumberDeclinedMScript
-	end
 
 .PhoneFullSTD:
 	jumpstd PhoneFullMScript
-	end
-
-.RematchSTD:
-	jumpstd RematchMScript
-	end
-
-.ItemSTD:
-	jumpstd GiftMScript
-	end
 
 .PackFullSTD:
 	jumpstd PackFullMScript
-	end
 
 Route31MailRecipientScript:
 	faceplayer

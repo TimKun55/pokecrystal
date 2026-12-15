@@ -49,17 +49,17 @@ TrainerBlackbeltKenji:
 	writetext BlackbeltKenjiAfterBattleText
 	waitbutton
 	setevent EVENT_KENJI_ASKED_FOR_PHONE_NUMBER
-	scall Route45AskNumber1M
+	callstd AskNumber1MScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall Route45AskNumber2M
+	callstd AskNumber2MScript
 .AskForNumber:
 	askforphonenumber PHONE_BLACKBELT_KENJI
 	ifequal PHONE_CONTACTS_FULL, Route45PhoneFullM
 	ifequal PHONE_CONTACT_REFUSED, Route45NumberDeclinedM
 	gettrainername STRING_BUFFER_3, BLACKBELT_T, KENJI
-	scall Route45RegisteredNumberM
+	callstd RegisteredNumberMScript
 	sjump Route45NumberAcceptedM
 
 .Registered:
@@ -71,9 +71,9 @@ TrainerBlackbeltKenji:
 	iftrue .Night
 	checkevent EVENT_KENJI_ON_BREAK
 	iffalse Route45NumberAcceptedM
-	scall Route45GiftM
+	callstd GiftMScript
 	verbosegiveitem PP_UP
-	iffalse .NoRoom
+	iffalse Route45PackFullM
 	clearevent EVENT_KENJI_ON_BREAK
 	special SampleKenjiBreakCountdown
 	sjump Route45NumberAcceptedM
@@ -84,53 +84,21 @@ TrainerBlackbeltKenji:
 .Night:
 	writetextend BlackbeltKenjiNightText
 
-.NoRoom:
-	sjump Route45PackFullM
-
-Route45AskNumber1M:
-	jumpstd AskNumber1MScript
-	end
-
-Route45AskNumber2M:
-	jumpstd AskNumber2MScript
-	end
-
-Route45RegisteredNumberM:
-	jumpstd RegisteredNumberMScript
-	end
-
 Route45NumberAcceptedM:
 	jumpstd NumberAcceptedMScript
-	end
 
 Route45NumberDeclinedM:
 	jumpstd NumberDeclinedMScript
-	end
 
 Route45PhoneFullM:
 	jumpstd PhoneFullMScript
-	end
-
-Route45RematchM:
-	jumpstd RematchMScript
-	end
-
-Route45GiftM:
-	jumpstd GiftMScript
-	end
 
 Route45PackFullM:
 	jumpstd PackFullMScript
-	end
 
 HikerParryHasIron:
 	setevent EVENT_PARRY_IRON
 	jumpstd PackFullMScript
-	end
-
-Route45RematchGiftM:
-	jumpstd RematchGiftMScript
-	end
 
 TrainerHikerErik:
 	trainer HIKER, ERIK, EVENT_BEAT_HIKER_ERIK, HikerErikSeenText, HikerErikBeatenText, 0, .Script
@@ -161,34 +129,30 @@ TrainerHikerParry:
 	writetext HikerParryAfterBattleText
 	promptbutton
 	setevent EVENT_PARRY_ASKED_FOR_PHONE_NUMBER
-	scall Route45AskNumber1M
+	callstd AskNumber1MScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall Route45AskNumber2M
+	callstd AskNumber2MScript
 .AskForNumber:
 	askforphonenumber PHONE_HIKER_PARRY
 	ifequal PHONE_CONTACTS_FULL, Route45PhoneFullM
 	ifequal PHONE_CONTACT_REFUSED, Route45NumberDeclinedM
 	gettrainername STRING_BUFFER_3, HIKER, PARRY1
-	scall Route45RegisteredNumberM
+	callstd RegisteredNumberMScript
 	sjump Route45NumberAcceptedM
 
 .WantsBattle:
-	scall Route45RematchM
+	callstd RematchMScript
 	winlosstext HikerParryBeatenText, 0
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight2
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight1
-	loadtrainer HIKER, PARRY1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_PARRY_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
 	loadtrainer HIKER, PARRY2
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer HIKER, PARRY1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_PARRY_READY_FOR_REMATCH
@@ -203,7 +167,7 @@ TrainerHikerParry:
 	iftrue .HasIron
 	checkevent EVENT_GOT_IRON_FROM_PARRY
 	iftrue .GotIron
-	scall Route45RematchGiftM
+	callstd RematchGiftMScript
 	verbosegiveitem IRON
 	iffalse HikerParryHasIron
 	setevent EVENT_GOT_IRON_FROM_PARRY

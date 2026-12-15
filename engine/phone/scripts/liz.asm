@@ -20,10 +20,10 @@ LizPhoneCalleeScript:
 
 LizPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, PICNICKER, LIZ1
-	farscall PhoneScript_Random4
+	random 4
 	ifequal 0, LizWrongNumber
 	farscall PhoneScript_GreetPhone_Female
-	farscall PhoneScript_Random2
+	random 2
 	ifequal 0, LizGossip
 	checkflag ENGINE_LIZ_READY_FOR_REMATCH
 	iftrue .Generic
@@ -31,7 +31,7 @@ LizPhoneCallerScript:
 	iftrue .Generic
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalse .Generic
-	farscall PhoneScript_Random2
+	random 2
 	ifequal 0, LizWantsBattle
 
 .Generic:

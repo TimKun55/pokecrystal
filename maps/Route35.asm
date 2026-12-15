@@ -36,46 +36,27 @@ TrainerJugglerIrwin:
 	writetext JugglerIrwinAfterBattleText
 	promptbutton
 	setevent EVENT_IRWIN_ASKED_FOR_PHONE_NUMBER
-	scall Route35AskNumber1M
+	callstd AskNumber1MScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall Route35AskNumber2M
+	callstd AskNumber2MScript
 .AskForNumber:
 	askforphonenumber PHONE_JUGGLER_IRWIN
 	ifequal PHONE_CONTACTS_FULL, Route35PhoneFullM
 	ifequal PHONE_CONTACT_REFUSED, Route35NumberDeclinedM
 	gettrainername STRING_BUFFER_3, JUGGLER, IRWIN1
-	scall Route35RegisteredNumberM
+	callstd RegisteredNumberMScript
 	sjump Route35NumberAcceptedM
-
-Route35AskNumber1M:
-	jumpstd AskNumber1MScript
-	end
-
-Route35AskNumber2M:
-	jumpstd AskNumber2MScript
-	end
-
-Route35RegisteredNumberM:
-	jumpstd RegisteredNumberMScript
-	end
 
 Route35NumberAcceptedM:
 	jumpstd NumberAcceptedMScript
-	end
 
 Route35NumberDeclinedM:
 	jumpstd NumberDeclinedMScript
-	end
 
 Route35PhoneFullM:
 	jumpstd PhoneFullMScript
-	end
-
-Route35RematchM:
-	jumpstd RematchMScript
-	end
 
 TrainerCamperIvan:
 	trainer CAMPER, IVAN, EVENT_BEAT_CAMPER_IVAN, CamperIvanSeenText, CamperIvanBeatenText, 0, .Script
@@ -120,59 +101,37 @@ TrainerBugCatcherArnie:
 	writetext BugCatcherArnieAfterBattleText
 	promptbutton
 	setevent EVENT_ARNIE_ASKED_FOR_PHONE_NUMBER
-	scall Route35AskNumber1M
+	callstd AskNumber1MScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall Route35AskNumber2M
+	callstd AskNumber2MScript
 .AskForNumber:
 	askforphonenumber PHONE_BUG_CATCHER_ARNIE
 	ifequal PHONE_CONTACTS_FULL, Route35PhoneFullM
 	ifequal PHONE_CONTACT_REFUSED, Route35NumberDeclinedM
 	gettrainername STRING_BUFFER_3, BUG_CATCHER, ARNIE1
-	scall Route35RegisteredNumberM
+	callstd RegisteredNumberMScript
 	sjump Route35NumberAcceptedM
 
 .WantsBattle:
-	scall Route35RematchM
+	callstd RematchMScript
 	winlosstext BugCatcherArnieBeatenText, 0
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight4
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight3
-	checkflag ENGINE_FLYPOINT_BLACKTHORN
-	iftrue .LoadFight2
-	checkflag ENGINE_FLYPOINT_LAKE_OF_RAGE
-	iftrue .LoadFight1
-	loadtrainer BUG_CATCHER, ARNIE1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_ARNIE_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer BUG_CATCHER, ARNIE2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_ARNIE_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer BUG_CATCHER, ARNIE3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_ARNIE_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
-	loadtrainer BUG_CATCHER, ARNIE4
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_ARNIE_READY_FOR_REMATCH
-	end
-
-.LoadFight4:
 	loadtrainer BUG_CATCHER, ARNIE5
+	checkevent EVENT_RESTORED_POWER_TO_KANTO
+	iftrue .StartBattle
+	loadtrainer BUG_CATCHER, ARNIE4
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer BUG_CATCHER, ARNIE3
+	checkflag ENGINE_FLYPOINT_BLACKTHORN
+	iftrue .StartBattle
+	loadtrainer BUG_CATCHER, ARNIE2
+	checkflag ENGINE_FLYPOINT_LAKE_OF_RAGE
+	iftrue .StartBattle
+	loadtrainer BUG_CATCHER, ARNIE1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_ARNIE_READY_FOR_REMATCH

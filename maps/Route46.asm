@@ -34,34 +34,30 @@ TrainerPicnickerErin1:
 	writetext PicnickerErinAfterBattleText
 	promptbutton
 	setevent EVENT_ERIN_ASKED_FOR_PHONE_NUMBER
-	scall Route46AskNumber1F
+	callstd AskNumber1FScript
 	sjump .AskForNumber
 
 .AskedAlready:
-	scall Route46AskNumber2F
+	callstd AskNumber2FScript
 .AskForNumber:
 	askforphonenumber PHONE_PICNICKER_ERIN
 	ifequal PHONE_CONTACTS_FULL, Route46PhoneFullF
 	ifequal PHONE_CONTACT_REFUSED, Route46NumberDeclinedF
 	gettrainername STRING_BUFFER_3, PICNICKER, ERIN1
-	scall Route46RegisteredNumberF
+	callstd RegisteredNumberFScript
 	sjump Route46NumberAcceptedF
 
 .WantsBattle:
-	scall Route46RematchF
+	callstd RematchFScript
 	winlosstext PicnickerErin1BeatenText, 0
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftrue .LoadFight2
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight1
-	loadtrainer PICNICKER, ERIN1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_ERIN_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
 	loadtrainer PICNICKER, ERIN2
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .StartBattle
+	loadtrainer PICNICKER, ERIN1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_ERIN_READY_FOR_REMATCH
@@ -76,7 +72,7 @@ TrainerPicnickerErin1:
 	iftrue .HasCalcium
 	checkevent EVENT_GOT_CALCIUM_FROM_ERIN
 	iftrue .GotCalciumAlready
-	scall Route46RematchGiftF
+	callstd RematchGiftFScript
 	verbosegiveitem CALCIUM
 	iffalse ErinNoRoomForCalcium
 	setevent EVENT_GOT_CALCIUM_FROM_ERIN
@@ -95,42 +91,18 @@ TrainerPicnickerErin1:
 	setevent EVENT_GOT_CALCIUM_FROM_ERIN
 	sjump Route46NumberAcceptedF
 
-Route46AskNumber1F:
-	jumpstd AskNumber1FScript
-	end
-
-Route46AskNumber2F:
-	jumpstd AskNumber2FScript
-	end
-
-Route46RegisteredNumberF:
-	jumpstd RegisteredNumberFScript
-	end
-
 Route46NumberAcceptedF:
 	jumpstd NumberAcceptedFScript
-	end
 
 Route46NumberDeclinedF:
 	jumpstd NumberDeclinedFScript
-	end
 
 Route46PhoneFullF:
 	jumpstd PhoneFullFScript
-	end
-
-Route46RematchF:
-	jumpstd RematchFScript
-	end
 
 ErinNoRoomForCalcium:
 	setevent EVENT_ERIN_CALCIUM
 	jumpstd PackFullFScript
-	end
-
-Route46RematchGiftF:
-	jumpstd RematchGiftFScript
-	end
 
 TrainerHikerBailey:
 	trainer HIKER, BAILEY, EVENT_BEAT_HIKER_BAILEY, HikerBaileySeenText, HikerBaileyBeatenText, 0, .Script

@@ -26,7 +26,7 @@ AnthonyPhoneCallerScript:
 	iftrue .Generic
 	checkflag ENGINE_ANTHONY_FRIDAY_NIGHT
 	iftrue .Generic
-	farscall PhoneScript_Random2
+	random 2
 	ifequal 0, AnthonyWantsBattle
 
 .Generic:

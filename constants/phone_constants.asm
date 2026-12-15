@@ -40,6 +40,10 @@
 	const PHONE_BUENA
 DEF NUM_PHONE_CONTACTS EQU const_value - 1
 
+; phonetext tables have one entry per contact in this range
+DEF FIRST_PHONE_TRAINER EQU PHONE_SCHOOLBOY_JACK
+DEF NUM_PHONE_TRAINERS  EQU PHONE_PICNICKER_ERIN - FIRST_PHONE_TRAINER + 1
+
 ; SpecialPhoneCallList indexes (see data/phone/special_calls.asm)
 	const_def
 	const SPECIALCALL_NONE

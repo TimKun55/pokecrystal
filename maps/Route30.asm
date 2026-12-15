@@ -87,52 +87,36 @@ TrainerYoungsterJoey:
 	writetext YoungsterJoey1AfterText
 	promptbutton
 	setevent EVENT_JOEY_ASKED_FOR_PHONE_NUMBER
-	scall .AskNumber1
+	callstd AskNumber1MScript
 	sjump .RequestNumber
 
 .AskAgain:
-	scall .AskNumber2
+	callstd AskNumber2MScript
 .RequestNumber:
 	askforphonenumber PHONE_YOUNGSTER_JOEY
 	ifequal PHONE_CONTACTS_FULL, .PhoneFull
 	ifequal PHONE_CONTACT_REFUSED, .NumberDeclined
 	gettrainername STRING_BUFFER_3, YOUNGSTER, JOEY1
-	scall .RegisteredNumber
+	callstd RegisteredNumberMScript
 	sjump .NumberAccepted
 
 .Rematch:
-	scall .RematchStd
+	callstd RematchMScript
 	winlosstext YoungsterJoey1BeatenText, 0
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iftrue .LoadFight4
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight3
-	checkflag ENGINE_FLYPOINT_OLIVINE
-	iftrue .LoadFight2
-	checkflag ENGINE_FLYPOINT_GOLDENROD
-	iftrue .LoadFight1
-	loadtrainer YOUNGSTER, JOEY1
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_JOEY_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer YOUNGSTER, JOEY2
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_JOEY_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer YOUNGSTER, JOEY3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_JOEY_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
 	loadtrainer YOUNGSTER, JOEY4
+	checkevent EVENT_CLEARED_RADIO_TOWER
+	iftrue .StartBattle
+	loadtrainer YOUNGSTER, JOEY3
+	checkflag ENGINE_FLYPOINT_OLIVINE
+	iftrue .StartBattle
+	loadtrainer YOUNGSTER, JOEY2
+	checkflag ENGINE_FLYPOINT_GOLDENROD
+	iftrue .StartBattle
+	loadtrainer YOUNGSTER, JOEY1
+
+.StartBattle:
 	startbattle
 	reloadmapafterbattle
 	clearflag ENGINE_JOEY_READY_FOR_REMATCH
@@ -147,7 +131,7 @@ TrainerYoungsterJoey:
 	iftrue .GiveHPUp
 	checkevent EVENT_GOT_HP_UP_FROM_JOEY
 	iftrue .done
-	scall .RematchGift
+	callstd RematchGiftMScript
 	verbosegiveitem HP_UP
 	iffalse .PackFull
 	setevent EVENT_GOT_HP_UP_FROM_JOEY
@@ -166,42 +150,18 @@ TrainerYoungsterJoey:
 	setevent EVENT_GOT_HP_UP_FROM_JOEY
 	sjump .NumberAccepted
 
-.AskNumber1:
-	jumpstd AskNumber1MScript
-	end
-
-.AskNumber2:
-	jumpstd AskNumber2MScript
-	end
-
-.RegisteredNumber:
-	jumpstd RegisteredNumberMScript
-	end
-
 .NumberAccepted:
 	jumpstd NumberAcceptedMScript
-	end
 
 .NumberDeclined:
 	jumpstd NumberDeclinedMScript
-	end
 
 .PhoneFull:
 	jumpstd PhoneFullMScript
-	end
-
-.RematchStd:
-	jumpstd RematchMScript
-	end
 
 .PackFull:
 	setevent EVENT_JOEY_HP_UP
 	jumpstd PackFullMScript
-	end
-
-.RematchGift:
-	jumpstd RematchGiftMScript
-	end
 
 TrainerYoungsterMikey:
 	trainer YOUNGSTER, MIKEY, EVENT_BEAT_YOUNGSTER_MIKEY, YoungsterMikeySeenText, YoungsterMikeyBeatenText, 0, .Script
