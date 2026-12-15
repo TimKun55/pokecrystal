@@ -402,7 +402,9 @@ PlayerWithdrawItemMenu:
 	jr .loop
 
 .quit
-	call WaitSFX
+; let the menu click reach its final note before the LCD is turned off
+	ld c, 4
+	call DelayFrames
 	call CloseSubmenu
 	xor a
 	ret
@@ -478,7 +480,9 @@ PlayerTossItemMenu:
 	jr .loop
 
 .quit
-	call WaitSFX
+; let the menu click reach its final note before the LCD is turned off
+	ld c, 4
+	call DelayFrames
 	call CloseSubmenu
 	xor a
 	ret
@@ -512,7 +516,9 @@ PlayerDepositItemMenu:
 	jr .loop
 
 .close
-	call WaitSFX
+; let the menu click reach its final note before the LCD is turned off
+	ld c, 4
+	call DelayFrames
 	call CloseSubmenu
 
 .nope

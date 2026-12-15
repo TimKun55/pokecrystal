@@ -344,6 +344,9 @@ BuyMenu:
 .loop
 	call BuyMenuLoop ; menu loop
 	jr nc, .loop
+; let the menu click reach its final note before the LCD is turned off
+	ld c, 4
+	call DelayFrames
 	jmp ReturnToMapWithSpeechTextbox
 
 BuyMenu_InitGFX:
@@ -868,6 +871,9 @@ SellMenu:
 	jr .loop
 
 .quit
+; let the menu click reach its final note before the LCD is turned off
+	ld c, 4
+	call DelayFrames
 	call ReturnToMapWithSpeechTextbox
 	and a
 	ret
