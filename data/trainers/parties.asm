@@ -1632,32 +1632,27 @@ PokemaniacGroup:
 	db -1 ; end
 
 GruntMGroup:
-	; GRUNTM (1) ;replaced for Proton
-	db "Grunt@", TRAINERTYPE_NORMAL
-	db 14, KOFFING
-	db -1 ; end
-	
-	; GRUNTM (2)
+	; GRUNTM (1) (Slowpoke Well B1F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 12, RATTATA
 	db 14, ZUBAT
 	db 14, EKANS
 	db -1 ; end
 
-	; GRUNTM (3)
+	; GRUNTM (2) (Radio Tower 1F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 33, RATICATE
 	db 35, ARBOK
 	db -1 ; end
 
-	; GRUNTM (4)
+	; GRUNTM (3) (Radio Tower 2F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 32, GRIMER
 	db 32, KOFFING
 	db 35, MUK
 	db -1 ; end
 
-	; GRUNTM (5)
+	; GRUNTM (4) (Radio Tower 2F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 31, RATTATA
 	db 31, NIDORAN_M
@@ -1666,13 +1661,13 @@ GruntMGroup:
 	db 33, RATTATA
 	db -1 ; end
 
-	; GRUNTM (6)
+	; GRUNTM (5) (Radio Tower 2F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 32, ZUBAT
 	db 34, GOLBAT
 	db -1 ; end
 
-	; GRUNTM (7)
+	; GRUNTM (6) (Radio Tower 3F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 32, KOFFING
 	db 32, GRIMER
@@ -1680,55 +1675,50 @@ GruntMGroup:
 	db 34, RATICATE
 	db -1 ; end
 
-	; GRUNTM (8)
+	; GRUNTM (7) (Radio Tower 3F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 35, WEEZING
 	db -1 ; end
 
-	; GRUNTM (9)
+	; GRUNTM (8) (Radio Tower 3F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 35, RATICATE
 	db 33, KOFFING
 	db -1 ; end
 
-	; GRUNTM (10)
+	; GRUNTM (9) (Radio Tower 4F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 33, VENONAT
 	db 35, GOLBAT
 	db 33, GRIMER
 	db -1 ; end
 
-	; GRUNTM (11)
+	; GRUNTM (10) (Goldenrod Underground Switch Room)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 35, MUK
 	db 34, KOFFING
 	db 35, RATICATE
 	db -1 ; end
 
-	; GRUNTM (12) ; unused?
-	db "Executive@", TRAINERTYPE_NORMAL
-	db 33, HOUNDOUR
-	db -1 ; end
-
-	; GRUNTM (13)
+	; GRUNTM (11) (Goldenrod Underground Switch Room)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 35, RATICATE
 	db 35, FURRET
 	db -1 ; end
 
-	; GRUNTM (14)
+	; GRUNTM (12) (Goldenrod Underground Warehouse)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 35, RATICATE
 	db 35, GOLBAT
 	db -1 ; end
 
-	; GRUNTM (15)
+	; GRUNTM (13) (Goldenrod Underground Warehouse)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 35, GRIMER
 	db 36, WEEZING
 	db -1 ; end
 
-	; GRUNTM (16)
+	; GRUNTM (14) (Team Rocket Base B1F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 27, RATTATA
 	db 27, SENTRET
@@ -1736,89 +1726,54 @@ GruntMGroup:
 	db 28, FURRET
 	db -1 ; end
 
-	; GRUNTM (17)
+	; GRUNTM (15) (Team Rocket Base B2F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 30, GOLBAT
 	db -1 ; end
 
-	; GRUNTM (18)
+	; GRUNTM (16) (Team Rocket Base B2F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 29, VENONAT
 	db 29, ZUBAT
 	db 30, RATICATE
 	db -1 ; end
 
-	; GRUNTM (19)
+	; GRUNTM (17) (Team Rocket Base B2F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 30, VENONAT
 	db 30, GRIMER
 	db -1 ; end
 
-	; GRUNTM (20)
-	db "Grunt@", TRAINERTYPE_NORMAL
-	db 28, DROWZEE
-	db 30, GOLBAT
-	db -1 ; end
-
-	; GRUNTM (21)
-	db "Grunt@", TRAINERTYPE_NORMAL
-	db 28, ZUBAT
-	db 29, GRIMER
-	db 30, RATICATE
-	db -1 ; end
-
-	; GRUNTM (22)
-	db "Executive@", TRAINERTYPE_NORMAL
-	db 38, GOLBAT
-	db -1 ; end
-
-	; GRUNTM (23)
-	db "Executive@", TRAINERTYPE_NORMAL
-	db 30, KOFFING
-	db -1 ; end
-
-	; GRUNTM (24)
+	; GRUNTM (18) (Goldenrod Underground Warehouse)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 34, KOFFING
 	db 34, KOFFING
 	db -1 ; end
 
-	; GRUNTM (25)
+	; GRUNTM (19) (Goldenrod Underground Switch Room)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 35, KOFFING
 	db 36, MUK
 	db -1 ; end
 
-	; GRUNTM (26)
-	db "Grunt@", TRAINERTYPE_NORMAL
-	db 15, RATTATA
-	db 15, SENTRET
-	db -1 ; end
-
-	; GRUNTM (27)
-	db "Executive@", TRAINERTYPE_NORMAL
-	db 22, ZUBAT
-	db -1 ; end
-
-	; GRUNTM (28)
+	; GRUNTM (20) (Team Rocket Base B3F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 31, RATICATE
 	db -1 ; end
 
-	; GRUNTM (29)
+	; GRUNTM (21) (Slowpoke Well B1F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 13, RATTATA
 	db 13, SENTRET
 	db -1 ; end
 
-	; GRUNTM (30)
+	; GRUNTM (22) (Team Rocket Base B1F, scripted)
 	db "Grunt@", TRAINERTYPE_NORMAL
-	db 25, GOLBAT
-	db 25, GOLBAT
-	db 30, ARBOK
+	db 28, DROWZEE
+	db 30, GOLBAT
 	db -1 ; end
 
-	; GRUNTM (31)
+	; GRUNTM (23) (Route 24, scripted)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 55, GOLBAT
 	db 55, FURRET
@@ -4059,24 +4014,24 @@ OfficerGroup:
 	db -1 ; end
 
 GruntFGroup:
-	; GRUNTF (1)
+	; GRUNTF (1) (Slowpoke Well B1F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 12, ZUBAT
 	db 14, EKANS
 	db -1 ; end
 
-	; GRUNTF (2)
+	; GRUNTF (2) (Radio Tower 2F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 35, ARBOK
 	db -1 ; end
 
-	; GRUNTF (3)
+	; GRUNTF (3) (Goldenrod Underground Switch Room)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 34, GLOOM
 	db 34, GLOOM
 	db -1 ; end
 
-	; GRUNTF (4)
+	; GRUNTF (4) (Radio Tower 4F)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 31, EKANS
 	db 31, ODDISH
@@ -4084,13 +4039,13 @@ GruntFGroup:
 	db 34, GLOOM
 	db -1 ; end
 
-	; GRUNTF (5)
+	; GRUNTF (5) (Team Rocket Base B3F)
 	db "Grunt@", TRAINERTYPE_MOVES
 	db 29, EKANS,      GLARE, ACID, PURSUIT, SCREECH
 	db 31, GLOOM,      ABSORB, SWEET_SCENT, STUN_SPORE, SLEEP_POWDER
 	db -1 ; end
 
-	; GRUNTF (6)
+	; GRUNTF (6) (Team Rocket Base B1F, scripted)
 	db "Grunt@", TRAINERTYPE_NORMAL
 	db 28, ZUBAT
 	db 29, GRIMER

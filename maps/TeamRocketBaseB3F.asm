@@ -126,12 +126,12 @@ GruntF5Script:
 	jumptext GruntF5AfterBattleText
 
 RaticateTailGrunt:
-	trainer GRUNTM, GRUNTM_28, EVENT_BEAT_ROCKET_GRUNTM_28, GruntM28SeenText, GruntM28BeatenText, 0, GruntM28Script
+	trainer GRUNTM, GRUNTM_20, EVENT_BEAT_ROCKET_GRUNTM_20, GruntM20SeenText, GruntM20BeatenText, 0, GruntM20Script
 
-GruntM28Script:
+GruntM20Script:
 	endifjustbattled
 	setevent EVENT_LEARNED_RATICATE_TAIL
-	jumptext GruntM28AfterBattleText
+	jumptext GruntM20AfterBattleText
 
 TrainerScientistRoss:
 	trainer SCIENTIST, ROSS, EVENT_BEAT_SCIENTIST_ROSS, ScientistRossSeenText, ScientistRossBeatenText, 0, .Script
@@ -428,7 +428,7 @@ GruntF5AfterBattleText:
 	cont "two passwords."
 	done
 
-GruntM28SeenText:
+GruntM20SeenText:
 	text "Hyuck-hyuck-hyuck!"
 
 	para "You're challenging"
@@ -445,12 +445,12 @@ GruntM28SeenText:
 	cont "boss's room!"
 	done
 
-GruntM28BeatenText:
+GruntM20BeatenText:
 	text "Hyuck-hyuck-hyuck!"
 	line "You're good!"
 	done
 
-GruntM28AfterBattleText:
+GruntM20AfterBattleText:
 	text "Hyuck-hyuck-hyuck!"
 
 	para "The password to"

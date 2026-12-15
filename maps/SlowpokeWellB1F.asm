@@ -14,12 +14,12 @@ SlowpokeWellB1F_MapScripts:
 
 	def_callbacks
 
-TrainerGruntM29:
-	trainer GRUNTM, GRUNTM_29, EVENT_BEAT_ROCKET_GRUNTM_29, GruntM29SeenText, GruntM29BeatenText, 0, .Script
+TrainerGruntM21:
+	trainer GRUNTM, GRUNTM_21, EVENT_BEAT_ROCKET_GRUNTM_21, GruntM21SeenText, GruntM21BeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
-	jumptext GruntM29AfterBattleText
+	jumptext GruntM21AfterBattleText
 
 SlowpokeWellProton:
 	trainer PROTON, PROTON1, EVENT_BEAT_PROTON_1, SlowpokeWellProtonSeenText, SlowpokeWellProtonBeatenText, 0, .Script
@@ -63,12 +63,12 @@ SlowpokeWellProton:
 	warp KURTS_HOUSE, 3, 3
 	end
 
-TrainerGruntM2:
-	trainer GRUNTM, GRUNTM_2, EVENT_BEAT_ROCKET_GRUNTM_2, GruntM2SeenText, GruntM2BeatenText, 0, .Script
+TrainerGruntM1:
+	trainer GRUNTM, GRUNTM_1, EVENT_BEAT_ROCKET_GRUNTM_1, GruntM1SeenText, GruntM1BeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
-	jumptext GruntM2AfterBattleText
+	jumptext GruntM1AfterBattleText
 
 TrainerGruntF1:
 	trainer GRUNTF, GRUNTF_1, EVENT_BEAT_ROCKET_GRUNTF_1, GruntF1SeenText, GruntF1BeatenText, 0, .Script
@@ -136,7 +136,7 @@ KurtLeaveSlowpokeWellText:
 	cont "of here."
 	done
 
-GruntM29SeenText:
+GruntM21SeenText:
 	text "Darn! I was stand-"
 	line "ing guard up top"
 	cont "when some old coot"
@@ -151,12 +151,12 @@ GruntM29SeenText:
 	cont "it out on you!"
 	done
 
-GruntM29BeatenText:
+GruntM21BeatenText:
 	text "Arrgh! This is NOT"
 	line "my day!"
 	done
 
-GruntM29AfterBattleText:
+GruntM21AfterBattleText:
 	text "Sure, we've been"
 	line "hacking the tails"
 	cont "off Slowpoke and"
@@ -201,7 +201,7 @@ SlowpokeWellProtonWhenTalkText:
 	cont "stir up trouble!"
 	done
 
-GruntM2SeenText:
+GruntM1SeenText:
 	text "Quit taking Slow-"
 	line "pokeTails?"
 
@@ -210,12 +210,12 @@ GruntM2SeenText:
 	cont "would be ruined!"
 	done
 
-GruntM2BeatenText:
+GruntM1BeatenText:
 	text "Just…"
 	line "Too strong…"
 	done
 
-GruntM2AfterBattleText:
+GruntM1AfterBattleText:
 	text "We need the money,"
 	line "but selling Slow-"
 	cont "pokeTails?"
@@ -279,9 +279,9 @@ SlowpokeWellB1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event 15,  7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM29, EVENT_SLOWPOKE_WELL_ROCKETS
+	object_event 15,  7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM21, EVENT_SLOWPOKE_WELL_ROCKETS
 	object_event  5,  2, SPRITE_PROTON, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, SlowpokeWellProton, EVENT_SLOWPOKE_WELL_ROCKETS
-	object_event  5,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM2, EVENT_SLOWPOKE_WELL_ROCKETS
+	object_event  5,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM1, EVENT_SLOWPOKE_WELL_ROCKETS
 	object_event 10,  3, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 4, TrainerGruntF1, EVENT_SLOWPOKE_WELL_ROCKETS
 	object_event  7,  4, SPRITE_SLOWPOKE_2, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FSlowpokeWithMailScript, EVENT_SLOWPOKE_WELL_SLOWPOKES
 	object_event  6,  2, SPRITE_SLOWPOKE_2, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SlowpokeWellB1FTaillessSlowpokeScript, EVENT_SLOWPOKE_WELL_SLOWPOKES

@@ -77,6 +77,13 @@ RadioTower3FCooltrainerFScript:
 	closetext
 	end
 
+TrainerGruntM6:
+	trainer GRUNTM, GRUNTM_6, EVENT_BEAT_ROCKET_GRUNTM_6, GruntM6SeenText, GruntM6BeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	jumptext GruntM6AfterBattleText
+
 TrainerGruntM7:
 	trainer GRUNTM, GRUNTM_7, EVENT_BEAT_ROCKET_GRUNTM_7, GruntM7SeenText, GruntM7BeatenText, 0, .Script
 
@@ -90,13 +97,6 @@ TrainerGruntM8:
 .Script:
 	endifjustbattled
 	jumptext GruntM8AfterBattleText
-
-TrainerGruntM9:
-	trainer GRUNTM, GRUNTM_9, EVENT_BEAT_ROCKET_GRUNTM_9, GruntM9SeenText, GruntM9BeatenText, 0, .Script
-
-.Script:
-	endifjustbattled
-	jumptext GruntM9AfterBattleText
 
 TrainerScientistMarc:
 	trainer SCIENTIST, MARC, EVENT_BEAT_SCIENTIST_MARC, ScientistMarcSeenText, ScientistMarcBeatenText, 0, .Script
@@ -216,7 +216,7 @@ RadioTower3FCooltrainerFYouWereMarvelousText:
 	line "marvelous!"
 	done
 
-GruntM7SeenText:
+GruntM6SeenText:
 	text "I've been given"
 	line "strict orders."
 
@@ -225,11 +225,11 @@ GruntM7SeenText:
 	cont "Team Rocket!"
 	done
 
-GruntM7BeatenText:
+GruntM6BeatenText:
 	text "What?!"
 	done
 
-GruntM7AfterBattleText:
+GruntM6AfterBattleText:
 	text "I failed in my"
 	line "duties…"
 
@@ -237,17 +237,17 @@ GruntM7AfterBattleText:
 	line "for this…"
 	done
 
-GruntM8SeenText:
+GruntM7SeenText:
 	text "It feels great"
 	line "ordering #mon"
 	cont "to commit crimes."
 	done
 
-GruntM8BeatenText:
+GruntM7BeatenText:
 	text "You're kidding!"
 	done
 
-GruntM8AfterBattleText:
+GruntM7AfterBattleText:
 	text "I feel lousy over"
 	line "losing!"
 
@@ -255,7 +255,7 @@ GruntM8AfterBattleText:
 	line "useless #mon!"
 	done
 
-GruntM9SeenText:
+GruntM8SeenText:
 	text "Why did the shut-"
 	line "ter open? Did you"
 
@@ -263,11 +263,11 @@ GruntM9SeenText:
 	line "do with this?"
 	done
 
-GruntM9BeatenText:
+GruntM8BeatenText:
 	text "I'm done for!"
 	done
 
-GruntM9AfterBattleText:
+GruntM8AfterBattleText:
 	text "What?! You made it"
 	line "past our men in"
 	cont "the Underground?"
@@ -344,8 +344,8 @@ RadioTower3F_MapEvents:
 	object_event  7,  4, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower3FSuperNerdScript, EVENT_RADIO_TOWER_CIVILIANS_AFTER
 	object_event  3,  4, SPRITE_GYM_GUIDE, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower3FGymGuideScript, -1
 	object_event 11,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RadioTower3FCooltrainerFScript, -1
-	object_event  5,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM7, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event  6,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM8, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event 16,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM9, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  5,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM6, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  6,  2, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM7, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event 16,  6, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM8, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  9,  6, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 5, TrainerScientistMarc, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 10,  1, SPRITE_PETREL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower3FPetrelScript, EVENT_REPENTING_ROCKETS

@@ -216,12 +216,12 @@ RadioTower4FDJMaryScript:
 RadioTowerMeowth:
 	overworldmon MEOWTH
 
-TrainerGruntM10:
-	trainer GRUNTM, GRUNTM_10, EVENT_BEAT_ROCKET_GRUNTM_10, GruntM10SeenText, GruntM10BeatenText, 0, .Script
+TrainerGruntM9:
+	trainer GRUNTM, GRUNTM_9, EVENT_BEAT_ROCKET_GRUNTM_9, GruntM9SeenText, GruntM9BeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
-	jumptext GruntM10AfterBattleText
+	jumptext GruntM9AfterBattleText
 
 RadioTowerProton:
 	trainer PROTON, PROTON2, EVENT_BEAT_PROTON_2, RadioTowerProtonSeenText, RadioTowerProtonBeatenText, 0, .Script
@@ -604,7 +604,7 @@ RadioTower4FDJMaryInterview_PlayerResponse:
 	text "… … …@"
 	done
 
-GruntM10SeenText:
+GruntM9SeenText:
 	text "You plan to rescue"
 	line "the Director?"
 
@@ -613,11 +613,11 @@ GruntM10SeenText:
 	cont "going to beat you!"
 	done
 
-GruntM10BeatenText:
+GruntM9BeatenText:
 	text "No! Unbelievable!"
 	done
 
-GruntM10AfterBattleText:
+GruntM9AfterBattleText:
 	text "I don't believe"
 	line "it! I was beaten!"
 	done
@@ -719,7 +719,7 @@ RadioTower4F_MapEvents:
 	object_event  6,  4, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower4FHikerScript, EVENT_RADIO_TOWER_CIVILIANS_AFTER
 	object_event 14,  5, SPRITE_MARY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower4FDJMaryScript, -1
 	object_event 12,  7, SPRITE_MEOWTH, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTowerMeowth, -1
-	object_event  5,  6, SPRITE_ROCKET, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM10, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  5,  6, SPRITE_ROCKET, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM9, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 14,  1, SPRITE_PROTON, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, RadioTowerProton, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 12,  4, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerGruntF4, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  4,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerScientistRich, EVENT_RADIO_TOWER_ROCKET_TAKEOVER

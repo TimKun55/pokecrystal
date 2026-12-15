@@ -33,26 +33,26 @@ GoldenrodUndergroundWarehouseResetSwitchesCallback:
 	writemem wUndergroundSwitchPositions
 	endcallback
 
-TrainerGruntM24:
-	trainer GRUNTM, GRUNTM_24, EVENT_BEAT_ROCKET_GRUNTM_24, GruntM24SeenText, GruntM24BeatenText, 0, .Script
+TrainerGruntM18:
+	trainer GRUNTM, GRUNTM_18, EVENT_BEAT_ROCKET_GRUNTM_18, GruntM18SeenText, GruntM18BeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
-	jumptext GruntM24AfterBattleText
+	jumptext GruntM18AfterBattleText
 
-TrainerGruntM14:
-	trainer GRUNTM, GRUNTM_14, EVENT_BEAT_ROCKET_GRUNTM_14, GruntM14SeenText, GruntM14BeatenText, 0, .Script
-
-.Script:
-	endifjustbattled
-	jumptext GruntM14AfterBattleText
-
-TrainerGruntM15:
-	trainer GRUNTM, GRUNTM_15, EVENT_BEAT_ROCKET_GRUNTM_15, GruntM15SeenText, GruntM15BeatenText, 0, .Script
+TrainerGruntM12:
+	trainer GRUNTM, GRUNTM_12, EVENT_BEAT_ROCKET_GRUNTM_12, GruntM12SeenText, GruntM12BeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
-	jumptext GruntM15AfterBattleText
+	jumptext GruntM12AfterBattleText
+
+TrainerGruntM13:
+	trainer GRUNTM, GRUNTM_13, EVENT_BEAT_ROCKET_GRUNTM_13, GruntM13SeenText, GruntM13BeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	jumptext GruntM13AfterBattleText
 
 GoldenrodUndergroundWarehouseDirectorScript:
 	faceplayer
@@ -80,7 +80,7 @@ GoldenrodUndergroundWarehouseTMSleepTalk:
 GoldenrodUndergroundWarehouseUltraBall:
 	itemball ULTRA_BALL
 
-GruntM24SeenText:
+GruntM18SeenText:
 	text "How did you get"
 	line "this far?"
 
@@ -89,11 +89,11 @@ GruntM24SeenText:
 	cont "dispose of you."
 	done
 
-GruntM24BeatenText:
+GruntM18BeatenText:
 	text "I got disposed of…"
 	done
 
-GruntM24AfterBattleText:
+GruntM18AfterBattleText:
 	text "Team Rocket will"
 	line "keep going, wait-"
 	cont "ing for the return"
@@ -103,7 +103,7 @@ GruntM24AfterBattleText:
 	line "it takes."
 	done
 
-GruntM14SeenText:
+GruntM12SeenText:
 	text "You're not going"
 	line "any farther!"
 
@@ -112,18 +112,18 @@ GruntM14SeenText:
 	cont "even brats!"
 	done
 
-GruntM14BeatenText:
+GruntM12BeatenText:
 	text "Blast it!"
 	done
 
-GruntM14AfterBattleText:
+GruntM12AfterBattleText:
 	text "I lost…"
 
 	para "Please forgive me,"
 	line "Giovanni!"
 	done
 
-GruntM15SeenText:
+GruntM13SeenText:
 	text "Hyuck-hyuck-hyuck!"
 	line "I remember you!"
 
@@ -131,12 +131,12 @@ GruntM15SeenText:
 	line "at our hideout!"
 	done
 
-GruntM15BeatenText:
+GruntM13BeatenText:
 	text "Hyuck-hyuck-hyuck!"
 	line "So, that's how?"
 	done
 
-GruntM15AfterBattleText:
+GruntM13AfterBattleText:
 	text "Hyuck-hyuck-hyuck!"
 	line "That was a blast!"
 	cont "I'll remember you!"
@@ -206,9 +206,9 @@ GoldenrodUndergroundWarehouse_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  9,  8, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM24, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event  8, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM14, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event 14,  3, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, TrainerGruntM15, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  9,  8, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM18, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  8, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM12, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event 14,  3, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, TrainerGruntM13, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 12,  8, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodUndergroundWarehouseDirectorScript, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 18, 15, SPRITE_BALL_BOOK_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, GoldenrodUndergroundWarehouseMaxEther, EVENT_GOLDENROD_UNDERGROUND_WAREHOUSE_MAX_ETHER
 	object_event 13,  9, SPRITE_BALL_BOOK_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_TM_BALL, OBJECTTYPE_ITEMBALL, 0, GoldenrodUndergroundWarehouseTMSleepTalk, EVENT_GOLDENROD_UNDERGROUND_WAREHOUSE_TM_SLEEP_TALK

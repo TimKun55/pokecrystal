@@ -157,19 +157,19 @@ UndergroundRivalBattleScript:
 	opentext
 	writetextend UndergroundRivalAfterText
 
-TrainerGruntM11:
-	trainer GRUNTM, GRUNTM_11, EVENT_BEAT_ROCKET_GRUNTM_11, GruntM11SeenText, GruntM11BeatenText, 0, .Script
+TrainerGruntM10:
+	trainer GRUNTM, GRUNTM_10, EVENT_BEAT_ROCKET_GRUNTM_10, GruntM10SeenText, GruntM10BeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
-	jumptext GruntM11AfterBattleText
+	jumptext GruntM10AfterBattleText
 
-TrainerGruntM25:
-	trainer GRUNTM, GRUNTM_25, EVENT_BEAT_ROCKET_GRUNTM_25, GruntM25SeenText, GruntM25BeatenText, 0, .Script
+TrainerGruntM19:
+	trainer GRUNTM, GRUNTM_19, EVENT_BEAT_ROCKET_GRUNTM_19, GruntM19SeenText, GruntM19BeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
-	jumptext GruntM25AfterBattleText
+	jumptext GruntM19AfterBattleText
 
 TrainerBurglarDuncan:
 	trainer BURGLAR, DUNCAN, EVENT_BEAT_BURGLAR_DUNCAN, BurglarDuncanSeenText, BurglarDuncanBeatenText, 0, .Script
@@ -185,12 +185,12 @@ TrainerBurglarEddie:
 	endifjustbattled
 	jumptext BurglarEddieAfterBattleText
 
-TrainerGruntM13:
-	trainer GRUNTM, GRUNTM_13, EVENT_BEAT_ROCKET_GRUNTM_13, GruntM13SeenText, GruntM13BeatenText, 0, .Script
+TrainerGruntM11:
+	trainer GRUNTM, GRUNTM_11, EVENT_BEAT_ROCKET_GRUNTM_11, GruntM11SeenText, GruntM11BeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
-	jumptext GruntM13AfterBattleText
+	jumptext GruntM11AfterBattleText
 
 TrainerGruntF3:
 	trainer GRUNTF, GRUNTF_3, EVENT_BEAT_ROCKET_GRUNTF_3, GruntF3SeenText, GruntF3BeatenText, 0, .Script
@@ -578,7 +578,7 @@ UndergroundRivalLossText:
 	cont "under my heels."
 	done
 
-GruntM11SeenText:
+GruntM10SeenText:
 	text "Open one shutter,"
 	line "another closes."
 
@@ -586,19 +586,19 @@ GruntM11SeenText:
 	line "where you want!"
 	done
 
-GruntM11BeatenText:
+GruntM10BeatenText:
 	text "Drat! I was sunk"
 	line "by indecision!"
 	done
 
-GruntM11AfterBattleText:
+GruntM10AfterBattleText:
 	text "I'm confused too…"
 	line "The switch on the"
 	cont "end is the one to"
 	cont "press first, but…"
 	done
 
-GruntM25SeenText:
+GruntM19SeenText:
 	text "Kwahaha!"
 
 	para "Confounded by the"
@@ -609,12 +609,12 @@ GruntM25SeenText:
 	cont "can beat me!"
 	done
 
-GruntM25BeatenText:
+GruntM19BeatenText:
 	text "Uwww…"
 	line "I blew it."
 	done
 
-GruntM25AfterBattleText:
+GruntM19AfterBattleText:
 	text "All right. A hint!"
 
 	para "Change the order"
@@ -664,7 +664,7 @@ BurglarEddieAfterBattleText:
 	line "down there."
 	done
 
-GruntM13SeenText:
+GruntM11SeenText:
 	text "I don't care if"
 	line "you're lost."
 
@@ -673,12 +673,12 @@ GruntM13SeenText:
 	cont "a victim!"
 	done
 
-GruntM13BeatenText:
+GruntM11BeatenText:
 	text "Urk! Yeah, think"
 	line "you're cool, huh?"
 	done
 
-GruntM13AfterBattleText:
+GruntM11AfterBattleText:
 	text "You must have ice"
 	line "in your veins to"
 	cont "dis Team Rocket."
@@ -758,9 +758,9 @@ GoldenrodUndergroundSwitchRoom_MapEvents:
 	def_object_events
 	object_event 11, 10, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerBurglarDuncan, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  6,  6, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerBurglarEddie, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event 19,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM11, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event 13,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM13, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event  5,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM25, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event 19,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM10, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event 13,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM11, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  5,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM19, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 21, 10, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerGruntF3, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  3, 10, SPRITE_BALL_BOOK_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, GoldenrodUndergroundSwitchRoomSmokeBall, EVENT_GOLDENROD_UNDERGROUND_SWITCH_ROOM_SMOKE_BALL
 	object_event 16,  8, SPRITE_BALL_BOOK_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, GoldenrodUndergroundSwitchRoomFullHeal, EVENT_GOLDENROD_UNDERGROUND_SWITCH_ROOM_FULL_HEAL

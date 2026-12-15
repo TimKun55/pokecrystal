@@ -179,26 +179,26 @@ LanceHealsCommon:
 	disappear TEAMROCKETBASEB2F_LANCE
 	end
 
+TrainerGruntM15:
+	trainer GRUNTM, GRUNTM_15, EVENT_BEAT_ROCKET_GRUNTM_15, GruntM15SeenText, GruntM15BeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	jumptext GruntM15AfterBattleText
+
+TrainerGruntM16:
+	trainer GRUNTM, GRUNTM_16, EVENT_BEAT_ROCKET_GRUNTM_16, GruntM16SeenText, GruntM16BeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	jumptext GruntM16AfterBattleText
+
 TrainerGruntM17:
 	trainer GRUNTM, GRUNTM_17, EVENT_BEAT_ROCKET_GRUNTM_17, GruntM17SeenText, GruntM17BeatenText, 0, .Script
 
 .Script:
 	endifjustbattled
 	jumptext GruntM17AfterBattleText
-
-TrainerGruntM18:
-	trainer GRUNTM, GRUNTM_18, EVENT_BEAT_ROCKET_GRUNTM_18, GruntM18SeenText, GruntM18BeatenText, 0, .Script
-
-.Script:
-	endifjustbattled
-	jumptext GruntM18AfterBattleText
-
-TrainerGruntM19:
-	trainer GRUNTM, GRUNTM_19, EVENT_BEAT_ROCKET_GRUNTM_19, GruntM19SeenText, GruntM19BeatenText, 0, .Script
-
-.Script:
-	endifjustbattled
-	jumptext GruntM19AfterBattleText
 
 RocketElectrode1:
 	showemote EMOTE_BOLT, TEAMROCKETBASEB2F_ELECTRODE1, 15
@@ -722,7 +722,7 @@ LanceHealsText2:
 	cont "for #mon."
 	done
 
-GruntM17SeenText:
+GruntM15SeenText:
 	text "The door won't"
 	line "open?"
 
@@ -732,11 +732,11 @@ GruntM17SeenText:
 	cont "Team Rocket knows."
 	done
 
-GruntM17BeatenText:
+GruntM15BeatenText:
 	text "What? I lost?"
 	done
 
-GruntM17AfterBattleText:
+GruntM15AfterBattleText:
 	text "Heh, I'm just a"
 	line "Grunt."
 
@@ -745,18 +745,18 @@ GruntM17AfterBattleText:
 	cont "for you."
 	done
 
-GruntM18SeenText:
+GruntM16SeenText:
 	text "Oh, a kid? I don't"
 	line "really like this,"
 	cont "but eliminate you"
 	cont "I must."
 	done
 
-GruntM18BeatenText:
+GruntM16BeatenText:
 	text "I knew I'd lose…"
 	done
 
-GruntM18AfterBattleText:
+GruntM16AfterBattleText:
 	text "I got wiped out on"
 	line "the last mission"
 	cont "by a kid too."
@@ -769,16 +769,16 @@ GruntM18AfterBattleText:
 	cont "creamed me…"
 	done
 
-GruntM19SeenText:
+GruntM17SeenText:
 	text "You rotten little"
 	line "pest!"
 	done
 
-GruntM19BeatenText:
+GruntM17BeatenText:
 	text "Grrrr…"
 	done
 
-GruntM19AfterBattleText:
+GruntM17AfterBattleText:
 	text "Heh, only the boss"
 	line "knows the password"
 	cont "for that door."
@@ -877,7 +877,7 @@ TeamRocketBaseB2F_MapEvents:
 	object_event 22,  5, SPRITE_ELECTRODE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_B2F_ELECTRODE_1
 	object_event 22,  7, SPRITE_ELECTRODE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_B2F_ELECTRODE_2
 	object_event 22,  9, SPRITE_ELECTRODE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_B2F_ELECTRODE_3
-	object_event 25, 13, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM17, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event  4,  1, SPRITE_ROCKET, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerGruntM18, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event 21, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, TrainerGruntM19, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event 25, 13, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM15, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event  4,  1, SPRITE_ROCKET, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerGruntM16, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event 21, 14, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, TrainerGruntM17, EVENT_TEAM_ROCKET_BASE_POPULATION
 	object_event  3, 10, SPRITE_BALL_BOOK_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_TM_BALL, OBJECTTYPE_ITEMBALL, 0, TeamRocketBaseB2FTMThief, EVENT_TEAM_ROCKET_BASE_B2F_TM_THIEF

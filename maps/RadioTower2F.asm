@@ -40,6 +40,13 @@ RadioTower2FBlackBelt1Script:
 RadioTower2FBlackBelt2Script:
 	jumptextfaceplayer RadioTower2FBlackBelt2Text
 
+TrainerGruntM3:
+	trainer GRUNTM, GRUNTM_3, EVENT_BEAT_ROCKET_GRUNTM_3, GruntM3SeenText, GruntM3BeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	jumptext GruntM3AfterBattleText
+
 TrainerGruntM4:
 	trainer GRUNTM, GRUNTM_4, EVENT_BEAT_ROCKET_GRUNTM_4, GruntM4SeenText, GruntM4BeatenText, 0, .Script
 
@@ -53,13 +60,6 @@ TrainerGruntM5:
 .Script:
 	endifjustbattled
 	jumptext GruntM5AfterBattleText
-
-TrainerGruntM6:
-	trainer GRUNTM, GRUNTM_6, EVENT_BEAT_ROCKET_GRUNTM_6, GruntM6SeenText, GruntM6BeatenText, 0, .Script
-
-.Script:
-	endifjustbattled
-	jumptext GruntM6AfterBattleText
 
 TrainerGruntF2:
 	trainer GRUNTF, GRUNTF_2, EVENT_BEAT_ROCKET_GRUNTF_2, GruntF2SeenText, GruntF2BeatenText, 0, .Script
@@ -379,7 +379,7 @@ RadioTower2FBlackBelt2Text:
 	cont "as he was before."
 	done
 
-GruntM4SeenText:
+GruntM3SeenText:
 	text "Three years ago,"
 	line "Team Rocket was"
 	cont "forced to disband."
@@ -388,18 +388,18 @@ GruntM4SeenText:
 	line "comeback here!"
 	done
 
-GruntM4BeatenText:
+GruntM3BeatenText:
 	text "Gwah! Don't get"
 	line "cute!"
 	done
 
-GruntM4AfterBattleText:
+GruntM3AfterBattleText:
 	text "We won't let you"
 	line "ruin our plans"
 	cont "for our comeback!"
 	done
 
-GruntM5SeenText:
+GruntM4SeenText:
 	text "We're Team Rocket,"
 	line "the exploiters of"
 	cont "#mon!"
@@ -408,27 +408,27 @@ GruntM5SeenText:
 	line "evil! Scared?"
 	done
 
-GruntM5BeatenText:
+GruntM4BeatenText:
 	text "You think you're a"
 	line "hero?"
 	done
 
-GruntM5AfterBattleText:
+GruntM4AfterBattleText:
 	text "We're not always"
 	line "evil. We just do"
 	cont "whatever we like."
 	done
 
-GruntM6SeenText:
+GruntM5SeenText:
 	text "Hey, hey! Keep out"
 	line "of our way!"
 	done
 
-GruntM6BeatenText:
+GruntM5BeatenText:
 	text "Arggh. I give up."
 	done
 
-GruntM6AfterBattleText:
+GruntM5AfterBattleText:
 	text "Our Executives are"
 	line "trying to take"
 	cont "this place over."
@@ -742,9 +742,9 @@ RadioTower2F_MapEvents:
 	def_object_events
 	object_event  6,  6, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RadioTower2FSuperNerdScript, EVENT_GOLDENROD_CITY_CIVILIANS
 	object_event 17,  2, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower2FTeacherScript, -1
-	object_event  1,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM4, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event  8,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM5, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event  4,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM6, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  1,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM3, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  8,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerGruntM4, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event  4,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGruntM5, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event 10,  5, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerGruntF2, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 	object_event  0,  1, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower2FBlackBelt1Script, EVENT_RADIO_TOWER_BLACKBELT_BLOCKS_STAIRS
 	object_event  1,  1, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower2FBlackBelt2Script, EVENT_RADIO_TOWER_CIVILIANS_AFTER
