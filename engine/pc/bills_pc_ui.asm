@@ -46,22 +46,18 @@ _BillsPC:
 	push af
 	xor a
 	ldh [hMapAnims], a
+	; Like FadeToMenu, but without DisableSpriteUpdates: Bill's PC needs
+	; wSpriteUpdatesEnabled left on, or BillsPC_ApplyTilemap skips the attrmap.
+	newfarcall PrepareWeatherForFullScreen
+	xor a
+	ldh [hBGMapMode], a
+	call LoadStandardMenuHeader
+	farcall FadeOutPalettes
 	ld a, 71
 	ldh [rLYC], a
-	call LoadStandardMenuHeader
+	; UseBillsPC disables the hblank palette writes before returning,
+	; since blockdata and hblank pals overlap.
 	call UseBillsPC
-
-	; Disable hblank before restoring blockdata, since blockdata and hblank pals
-	; overlap.
-	ld hl, rIE
-	res B_IE_STAT, [hl]
-	ld a, RETI_INSTRUCTION
-	ld [hFunctionInstruction], a
-	ld a, LOW(LCDGeneric)
-	ldh [hFunctionTargetLo], a
-	ld a, HIGH(LCDGeneric)
-	ldh [hFunctionTargetHi], a
-	set B_IE_STAT, [hl]
 
 ;	; Restore regular speed.
 ;	ldh a, [rIE]
@@ -332,9 +328,26 @@ UseBillsPC:
 	; Begin storage system interaction
 	call ManageBoxes
 
-	; Finished with storage system. Cleanup
-	call ClearTilemap
-	jp ClearPalettes
+	; Finished with storage system. Fade the whole screen to white, keeping
+	; the hblank palette writes running so the mon rows fade with the rest.
+	call BillsPC_FadeToWhite
+
+	; Everything is white now, so the hblank writes can stop without the
+	; rows they colour showing the wrong palettes.
+	ld hl, rIE
+	res B_IE_STAT, [hl]
+	ld a, RETI_INSTRUCTION
+	ld [hFunctionInstruction], a
+	ld a, LOW(LCDGeneric)
+	ldh [hFunctionTargetLo], a
+	ld a, HIGH(LCDGeneric)
+	ldh [hFunctionTargetHi], a
+	set B_IE_STAT, [hl]
+
+	call ClearSprites
+	call ClearPalettes
+	call DelayFrame
+	jmp ClearTilemap
 
 .Box:
 ; Draws a box with tiles and attributes
@@ -469,6 +482,105 @@ BillsPC_BlankTiles:
 	add hl, bc
 	dec a
 	jr nz, .loop
+	ret
+
+DEF BILLSPC_FADE_STEP EQU 4 ; per colour channel per frame; 8 frames to white
+
+BillsPC_FadeToWhite:
+; Brightens every palette the screen uses, including the hblank mon row
+; palettes, one step per frame until all are white.
+	ld b, (31 + BILLSPC_FADE_STEP - 1) / BILLSPC_FADE_STEP
+.loop
+	push bc
+	ld hl, wBillsPC_CurPals
+	ld c, (wBillsPC_PartyList - wBillsPC_CurPals) / 2
+	call .Brighten
+	call .BrightenGBCPals
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	call DelayFrame
+	pop bc
+	dec b
+	jr nz, .loop
+	ret
+
+.BrightenGBCPals:
+	ld a, BANK(wBGPals1)
+	call StackCallInWRAMBankA
+.Function:
+	; wBGPals1 is also read by the hblank code, so brighten both sets.
+	ld hl, wBGPals1
+	ld c, (wOBPals2 + 8 palettes - wBGPals1) / 2
+	; fallthrough
+
+.Brighten:
+; Brightens c RGB555 colours at hl by BILLSPC_FADE_STEP per channel.
+	push bc
+	ld a, [hli]
+	ld e, a
+	ld a, [hld]
+	ld d, a
+
+	; red = e & %11111
+	ld a, e
+	and %11111
+	call .AddStep
+	ld b, a
+
+	; green = (d & %11) << 3 | e >> 5
+	ld a, d
+	and %11
+	add a
+	add a
+	add a
+	ld c, a
+	ld a, e
+	and %11100000
+	rlca
+	rlca
+	rlca
+	or c
+	call .AddStep
+	ld c, a
+
+	; blue = (d >> 2) & %11111
+	ld a, d
+	rrca
+	rrca
+	and %11111
+	call .AddStep
+
+	; d = blue << 2 | green >> 3, e = (green & %111) << 5 | red
+	add a
+	add a
+	ld d, a
+	ld a, c
+	rrca
+	rrca
+	rrca
+	ld c, a
+	and %11
+	or d
+	ld d, a
+	ld a, c
+	and %11100000
+	or b
+	; Write both bytes together, so the hblank code never reads half a colour.
+	di
+	ld [hli], a
+	ld [hl], d
+	ei
+	inc hl
+	pop bc
+	dec c
+	jr nz, .Brighten
+	ret
+
+.AddStep:
+	add BILLSPC_FADE_STEP
+	cp 31 + 1
+	ret c
+	ld a, 31
 	ret
 
 BillsPC_SetCursorMode:
@@ -1371,11 +1483,11 @@ ManageBoxes:
 	ld hl, .ContinueBoxUse
 	call MenuTextbox
 	call YesNoBox
-	push af
+	; Leaving: drop the prompt's window without redrawing the screen or the
+	; cursor, since UseBillsPC blanks the whole screen next.
+	jmp c, ExitMenu
 	call BillsPC_UpdateCursorLocation
 	call CloseWindow
-	pop af
-	ret c
 	jp .loop
 
 .pressed_select

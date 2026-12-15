@@ -393,7 +393,7 @@ PlayersPCAskWhatDoText:
 	text_end
 
 PlayerWithdrawItemMenu:
-	call LoadStandardMenuHeader
+	call FadeToMenu
 	farcall ClearPCItemScreen
 .loop
 	call PCItemsJoypad
@@ -470,7 +470,7 @@ PlayerWithdrawItemMenu:
 	text_end
 
 PlayerTossItemMenu:
-	call LoadStandardMenuHeader
+	call FadeToMenu
 	farcall ClearPCItemScreen
 .loop
 	call PCItemsJoypad
@@ -503,8 +503,7 @@ PlayerLogOffMenu:
 PlayerDepositItemMenu:
 	call .CheckItemsInBag
 	jr c, .nope
-	call DisableSpriteUpdates
-	call LoadStandardMenuHeader
+	call FadeToMenu ; also disables sprite updates
 	farcall DepositSellInitPackBuffers
 .loop
 	farcall DepositSellPack
