@@ -223,16 +223,25 @@ BattleTower2FClerk6:
 	special PlaceBPTopRight
 	writetext ExchangeThankYouText
 	promptbutton
+.GiveItems:
 	giveitem HP_UP, 3
-	giveitem PROTEIN, 3
-	giveitem IRON, 3
 	iffalse .NoRoom
+	giveitem PROTEIN, 3
+	iffalse .TakeBackHPUp
+	giveitem IRON, 3
+	iffalse .TakeBackBoth
+	clearevent EVENT_BATTLE_TOWER_2F_CLERK_6_HAS_ITEM
 	playsound SFX_ITEM
-	waitsfx	
+	waitsfx
 	writetext PlayerReceivedVitaminPack1
 	promptbutton
 	sjump BattleTower2FClerk1.ComeAgain
 
+; The pack is all or nothing: return what was given if the rest doesn't fit.
+.TakeBackBoth:
+	takeitem PROTEIN, 3
+.TakeBackHPUp:
+	takeitem HP_UP, 3
 .NoRoom:
 	setevent EVENT_BATTLE_TOWER_2F_CLERK_6_HAS_ITEM
 	writetextend NotEnoughtRoomText
@@ -240,16 +249,7 @@ BattleTower2FClerk6:
 .TryGiveItem:
 	writetext TryGiveItemText
 	promptbutton
-	giveitem HP_UP, 3
-	giveitem PROTEIN, 3
-	giveitem IRON, 3
-	iffalse .NoRoom
-	playsound SFX_ITEM
-	waitsfx	
-	writetext PlayerReceivedVitaminPack1
-	promptbutton
-	clearevent EVENT_BATTLE_TOWER_2F_CLERK_6_HAS_ITEM
-	sjump BattleTower2FClerk1.ComeAgain
+	sjump .GiveItems
 
 BattleTower2FClerk7:
 	faceplayer
@@ -309,33 +309,33 @@ BattleTower2FClerk8:
 	special PlaceBPTopRight
 	writetext ExchangeThankYouText
 	promptbutton
+.GiveItems:
 	giveitem CALCIUM, 3
-	giveitem ZINC, 3
-	giveitem CARBOS, 3
 	iffalse .NoRoom
+	giveitem ZINC, 3
+	iffalse .TakeBackCalcium
+	giveitem CARBOS, 3
+	iffalse .TakeBackBoth
+	clearevent EVENT_BATTLE_TOWER_2F_CLERK_8_HAS_ITEM
 	playsound SFX_ITEM
 	waitsfx
 	writetext PlayerReceivedVitaminPack2
 	promptbutton
 	sjump BattleTower2FClerk1.ComeAgain
 
+; The pack is all or nothing: return what was given if the rest doesn't fit.
+.TakeBackBoth:
+	takeitem ZINC, 3
+.TakeBackCalcium:
+	takeitem CALCIUM, 3
 .NoRoom:
-	setevent EVENT_BATTLE_TOWER_2F_CLERK_6_HAS_ITEM
+	setevent EVENT_BATTLE_TOWER_2F_CLERK_8_HAS_ITEM
 	writetextend NotEnoughtRoomText
 
 .TryGiveItem:
 	writetext TryGiveItemText
 	promptbutton
-	giveitem CALCIUM, 3
-	giveitem ZINC, 3
-	giveitem CARBOS, 3
-	iffalse .NoRoom
-	playsound SFX_ITEM
-	waitsfx	
-	writetext PlayerReceivedVitaminPack2
-	promptbutton
-	clearevent EVENT_BATTLE_TOWER_2F_CLERK_6_HAS_ITEM
-	sjump BattleTower2FClerk1.ComeAgain
+	sjump .GiveItems
 
 WelcomeBPExchangeText:
 	text "Welcome to Battle"
