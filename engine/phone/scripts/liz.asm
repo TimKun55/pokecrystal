@@ -23,14 +23,12 @@ LizPhoneCallerScript:
 	farscall PhoneScript_Random4
 	ifequal 0, LizWrongNumber
 	farscall PhoneScript_GreetPhone_Female
-	checkflag ENGINE_LIZ_READY_FOR_REMATCH
-	iftrue .next
-	checkflag ENGINE_LIZ_THURSDAY_AFTERNOON
-	iftrue .next
-
-.next:
 	farscall PhoneScript_Random2
 	ifequal 0, LizGossip
+	checkflag ENGINE_LIZ_READY_FOR_REMATCH
+	iftrue .Generic
+	checkflag ENGINE_LIZ_THURSDAY_AFTERNOON
+	iftrue .Generic
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalse .Generic
 	farscall PhoneScript_Random2

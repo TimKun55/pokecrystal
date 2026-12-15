@@ -3,8 +3,14 @@ AnthonyPhoneCalleeScript:
 	checkflag ENGINE_ANTHONY_READY_FOR_REMATCH
 	iftrue .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
+	checkflag ENGINE_ANTHONY_FRIDAY_NIGHT
+	iftrue .NotFriday
+	readvar VAR_WEEKDAY
+	ifnotequal FRIDAY, .NotFriday
 	checktime NITE
 	iftrue AnthonyFridayNight
+
+.NotFriday:
 	farsjump AnthonyHangUpScript
 
 .WantsBattle:
@@ -14,8 +20,16 @@ AnthonyPhoneCalleeScript:
 AnthonyPhoneCallerScript:
 	gettrainername STRING_BUFFER_3, HIKER, ANTHONY2
 	farscall PhoneScript_GreetPhone_Male
+	checkflag ENGINE_FLYPOINT_GOLDENROD
+	iffalse .Generic
+	checkflag ENGINE_ANTHONY_READY_FOR_REMATCH
+	iftrue .Generic
+	checkflag ENGINE_ANTHONY_FRIDAY_NIGHT
+	iftrue .Generic
 	farscall PhoneScript_Random2
 	ifequal 0, AnthonyWantsBattle
+
+.Generic:
 	farsjump Phone_GenericCall_Male
 
 AnthonyFridayNight:

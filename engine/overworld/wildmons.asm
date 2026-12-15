@@ -766,12 +766,12 @@ RandomUnseenWildMon:
 	jr nc, .done
 
 .GetGrassmon:
-	push hl
 	ld bc, 5 + 4 * 4 ; offset of the 5th wild Pokemon slot (0-based slot 4) in this map
 	add hl, bc
 	call GetTimeOfDayNotEve
 	ld bc, NUM_GRASSMON * 4
 	call AddNTimes
+	push hl
 ; hl is at slot 4, the first of the rare slots. Pick one of the NUM_GRASSMON - 4
 ; slots from there; a plain "and %11" would run off the end of the group.
 .randloop1
@@ -788,16 +788,16 @@ RandomUnseenWildMon:
 	inc hl ; skip the rate byte
 	ld c, [hl] ; Contains the species index of this rare Pokemon
 	pop hl
-	ld de, 5 + 0 * 4
-	add hl, de
-	inc hl ; Species index of the most common Pokemon on that route
+	ld de, 1 - 4 * 4 ; from slot 4 back to slot 0, skipping its rate byte
+	add hl, de ; Species index of the most common Pokemon on that route at this time of day
 	ld b, 4
 .loop2
 	ld a, [hli]
 	cp c ; Compare this most common Pokemon with the rare one stored in c.
 	jr z, .done
 	inc hl
-	inc hl ; skip min_lv and max_lv, not just min_lv
+	inc hl
+	inc hl ; skip min_lv, max_lv and the next slot's rate
 	dec b
 	jr nz, .loop2
 ; This Pokemon truly is rare.
