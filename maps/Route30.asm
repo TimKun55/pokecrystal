@@ -23,7 +23,7 @@ Route30Noop1Scene:
 Route30Noop2Scene:
 	end
 
-Route30EnteiScript:
+Route30EnteiLeftScript:
 	turnobject PLAYER, RIGHT
 	showemote EMOTE_SHOCK, PLAYER, 15
 	pause 15
@@ -40,6 +40,26 @@ Route30EnteiScript:
 	applymovement ROUTE30_ENTEI, Route30EnteiMovement
 	disappear ROUTE30_ENTEI
 	pause 10
+	sjump Route30EnteiRightScript.FinishEntei
+
+Route30EnteiRightScript:
+	turnobject PLAYER, LEFT
+	showemote EMOTE_SHOCK, PLAYER, 15
+	pause 15
+	showemote EMOTE_SHOCK, ROUTE30_ENTEI, 15
+	pause 15
+	turnobject ROUTE30_ENTEI, RIGHT
+	pause 15
+	showemote EMOTE_SHOCK, PLAYER, 15
+	pause 15
+	cry ENTEI
+	waitsfx
+	playsound SFX_WARP_FROM
+	applymovement ROUTE30_ENTEI, Route30EnteiShortMovement
+	disappear ROUTE30_ENTEI
+	pause 10
+; fallthrough
+.FinishEntei
 	setscene SCENE_ROUTE30_NOOP
 	clearevent EVENT_SAW_ENTEI_ON_ROUTE_37
 	checkevent EVENT_FOUGHT_SUICUNE
@@ -227,8 +247,20 @@ Route30_MikeysRattataAttacksMovement:
 	step_end
 
 Route30PlayerMovement:
-	big_step DOWN
+	fix_facing
+	big_step LEFT
+	remove_fixed_facing
 	turn_head UP
+	fix_facing
+	big_step DOWN
+	remove_fixed_facing
+	step_end
+
+Route30EnteiShortMovement:
+	set_sliding
+	fast_jump_step LEFT
+	fast_jump_step LEFT
+	remove_sliding
 	step_end
 
 Route30EnteiMovement:
@@ -398,14 +430,15 @@ Route30_MapEvents:
 	warp_event 17,  5, MR_POKEMONS_HOUSE, 1
 
 	def_coord_events
-	coord_event 11,  2, SCENE_ROUTE30_ENTEI, Route30EnteiScript
+	coord_event  6,  6, SCENE_ROUTE30_ENTEI, Route30EnteiLeftScript
+	coord_event 10,  7, SCENE_ROUTE30_ENTEI, Route30EnteiRightScript
 
 	def_bg_events
 	bg_event  9, 43, BGEVENT_READ, Route30Sign
 	bg_event 13, 29, BGEVENT_READ, MrPokemonsHouseDirectionsSign
 	bg_event 15,  5, BGEVENT_READ, MrPokemonsHouseSign
 	bg_event  3, 23, BGEVENT_READ, Route30TrainerTips
-	bg_event 11,  9, BGEVENT_ITEM, Route30HiddenPotion
+	bg_event 13,  9, BGEVENT_ITEM, Route30HiddenPotion
 
 	def_object_events
 	object_event  5, 26, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, YoungsterJoey_ImportantBattleScript, EVENT_ROUTE_30_BATTLE
@@ -416,7 +449,7 @@ Route30_MapEvents:
 	object_event  5, 24, SPRITE_RATTATA, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ROUTE_30_BATTLE
 	object_event  5, 25, SPRITE_RATTATA_BACK, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ROUTE_30_BATTLE
 	fruittree_event 5, 39, FRUITTREE_ROUTE_30_ORAN, PAL_NPC_BLUE, Route30OranTree
-	fruittree_event 14, 7, FRUITTREE_ROUTE_30_PECHA, PAL_NPC_PINK, Route30PechaTree
+	fruittree_event 15,  9, FRUITTREE_ROUTE_30_PECHA, PAL_NPC_PINK, Route30PechaTree
 	object_event  2, 13, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route30CooltrainerFScript, -1
 	object_event  8, 35, SPRITE_BALL_BOOK_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route30Antidote, EVENT_ROUTE_30_ANTIDOTE
-	object_event 13,  2, SPRITE_ENTEI, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_SAW_ENTEI_ON_ROUTE_30
+	object_event  8,  6, SPRITE_ENTEI, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_SAW_ENTEI_ON_ROUTE_30

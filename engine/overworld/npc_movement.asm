@@ -150,8 +150,6 @@ GetSideWallDirectionMask:
 	and $f0
 	cp HI_NYBBLE_SIDE_WALLS
 	jr z, .continue
-	cp HI_NYBBLE_SIDE_BUOYS
-	jr z, .continue
 	xor a
 	ret
 
@@ -167,14 +165,14 @@ GetSideWallDirectionMask:
 	ret
 
 .side_wall_masks
-	db RIGHT_MASK             ; COLL_RIGHT_WALL/BUOY
-	db LEFT_MASK              ; COLL_LEFT_WALL/BUOY
-	db DOWN_MASK              ; COLL_UP_WALL/BUOY
-	db UP_MASK                ; COLL_DOWN_WALL/BUOY
-	db UP_MASK | RIGHT_MASK   ; COLL_DOWN_RIGHT_WALL/BUOY
-	db UP_MASK | LEFT_MASK    ; COLL_DOWN_LEFT_WALL/BUOY
-	db DOWN_MASK | RIGHT_MASK ; COLL_UP_RIGHT_WALL/BUOY
-	db DOWN_MASK | LEFT_MASK  ; COLL_UP_LEFT_WALL/BUOY
+	db RIGHT_MASK             ; COLL_RIGHT_WALL
+	db LEFT_MASK              ; COLL_LEFT_WALL
+	db DOWN_MASK              ; COLL_UP_WALL
+	db UP_MASK                ; COLL_DOWN_WALL
+	db UP_MASK | RIGHT_MASK   ; COLL_DOWN_RIGHT_WALL
+	db UP_MASK | LEFT_MASK    ; COLL_DOWN_LEFT_WALL
+	db DOWN_MASK | RIGHT_MASK ; COLL_UP_RIGHT_WALL
+	db DOWN_MASK | LEFT_MASK  ; COLL_UP_LEFT_WALL
 
 WillObjectRemainOnWater:
 	ld hl, OBJECT_WALKING

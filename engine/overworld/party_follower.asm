@@ -330,6 +330,9 @@ StepPartyFollower::
 	ld [wFollowerProgress], a
 	ld a, [wPlayerStepDirection]
 	ld [wFollowerDirection], a
+	ld a, [wPlayerStepFlags]
+	call SetFollowerStairs
+	jr nz, .normal ; stairs are not a ledge jump
 	ld hl, wFollowerJump
 	ld a, [hl]
 	and a
@@ -350,8 +353,10 @@ StepPartyFollower::
 	ld [wFollowerDistance], a
 	jr .check_npc
 
-; Move b pixels in the follower's direction.
+; Move b pixels in the follower's direction, which wFollowerProgress
+; already includes.
 .move_axis
+	ld e, b
 	ld a, [wFollowerDirection]
 	ld hl, wFollowerOffsetY
 	cp LEFT
@@ -369,6 +374,25 @@ StepPartyFollower::
 .apply
 	ld a, [hl]
 	add b
+	ld [hl], a
+	ld a, [wFollowerStairs]
+	and a
+	ret z
+; On stairs, also move a pixel up or down for every two across.
+	ld c, a
+	ld a, [wFollowerProgress]
+	ld b, a
+	sub e
+	srl a
+	srl b
+	sub b ; -pixels
+	bit 7, c
+	jr nz, .up
+	cpl
+	inc a
+.up
+	ld hl, wFollowerOffsetY
+	add [hl]
 	ld [hl], a
 	ret
 
@@ -539,7 +563,11 @@ StepFollowerTrail:
 	ld a, [wPlayerStepFlags]
 	bit PLAYERSTEP_STOP_F, a
 	jr z, .scroll
-	bit PLAYERSTEP_MIDAIR_F, a
+	ld b, a
+	and PLAYERSTEP_STAIRS_MASK
+	ld a, FOLLOWER_BEHIND
+	jr nz, .pending ; stairs are not a ledge jump
+	bit PLAYERSTEP_MIDAIR_F, b
 	jr z, .player_landed
 	ld a, 1
 	ld [wFollowerJump], a
@@ -553,7 +581,12 @@ StepFollowerTrail:
 	inc a ; FOLLOWER_BEHIND or FOLLOWER_JUMPING
 .pending
 	ld [wFollowerPendingDistance], a
-	ld a, [wPlayerStepDirection]
+	ld a, [wPlayerStepFlags]
+	and PLAYERSTEP_STAIRS_MASK
+	add a
+	add a
+	ld hl, wPlayerStepDirection
+	or [hl]
 	ld [wFollowerPendingDirection], a
 .scroll
 	call HoldFollowerPosition
@@ -574,8 +607,7 @@ StepFollowerTrail:
 	ld hl, wFollowerTrail
 	add hl, bc
 	ld a, [hl]
-	and 3
-	ld [wFollowerDirection], a
+	call SetFollowerTrailDirection
 	bit 2, [hl]
 	ld a, 16
 	ld b, FOLLOWER_CATCHING_UP ; not ready for interaction
@@ -642,12 +674,35 @@ StepFollowerTrail:
 	ret z
 	ld [wFollowerDistance], a
 	ld a, [wFollowerPendingDirection]
-	ld [wFollowerDirection], a
+	call SetFollowerTrailDirection
 	xor a
 	ld hl, wFollowerTrailActive
 	ld bc, wPartyFollowerEnd - wFollowerTrailActive
 	call ByteFill
 	jp StepPartyFollower.check_npc
+
+; Set the direction and stairs from a wFollowerTrail entry in a.
+; Preserves hl.
+SetFollowerTrailDirection:
+	ld c, a
+	and 3
+	ld [wFollowerDirection], a
+	ld a, c
+	srl a
+	srl a
+	; fallthrough
+
+; Set the stairs from the wPlayerStepFlags bits in a. Return nz if there
+; are any. Preserves hl.
+SetFollowerStairs:
+	and PLAYERSTEP_STAIRS_MASK
+	jr z, .done
+	assert PLAYERSTEP_STAIRS_UP == 2 && PLAYERSTEP_STAIRS_DOWN == 4
+	sub 3 ; -1 or 1
+.done
+	ld [wFollowerStairs], a
+	and a
+	ret
 
 ; Keep the follower on its map position while the player steps.
 HoldFollowerPosition:

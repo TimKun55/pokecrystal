@@ -273,6 +273,7 @@ wFollowerOffsetX:: db
 wFollowerOffsetY:: db
 wFollowerDistance:: db
 wFollowerProgress:: db
+wFollowerStairs:: db ; -1 while climbing stairs, 1 while descending, 0 otherwise
 wFollowerGrass:: db
 wFollowerJump:: db
 wFollowerHopHeight:: db
@@ -284,7 +285,7 @@ wFollowerPendingDistance:: db
 wFollowerPendingDirection:: db
 wFollowerTrailRead:: db
 wFollowerTrailCount:: db
-wFollowerTrail:: ds FOLLOWER_TRAIL_SIZE ; direction, with bit 2 set for a ledge jump
+wFollowerTrail:: ds FOLLOWER_TRAIL_SIZE ; direction, bit 2 for a ledge jump, bit 3 or 4 for stairs up or down
 wFollowerJumpSpeed:: db
 wPartyFollowerEnd::
 

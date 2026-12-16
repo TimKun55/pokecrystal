@@ -518,18 +518,6 @@ ObjectStep_AnonJumptable:
 	rst JumpTable
 	ret
 
-ObjectStep_GetAnonJumptableIndex: ; unreferenced
-	ld hl, OBJECT_STEP_INDEX
-	add hl, bc
-	ld a, [hl]
-	ret
-
-ObjectStep_SetAnonJumptableIndex: ; unreferenced
-	ld hl, OBJECT_STEP_INDEX
-	add hl, bc
-	ld [hl], a
-	ret
-
 StepFunction_Reset:
 	ld hl, OBJECT_MAP_X
 	add hl, bc
@@ -1196,8 +1184,8 @@ StepTypesJumptable:
 	dw StepFunction_TrackingObject  ; 13
 	dw StepFunction_14              ; 14
 	dw StepFunction_ScreenShake     ; 15
-	dw StepFunction_16              ; 16
-	dw StepFunction_17              ; 17
+	dw StepFunction_NPCStairs       ; 16
+	dw StepFunction_PlayerStairs    ; 17
 	dw StepFunction_Delete          ; 18
 	dw StepFunction_SkyfallTop      ; 19
 	assert_table_length NUM_STEP_TYPES
@@ -1620,14 +1608,12 @@ StepFunction_Restore:
 	; fallthrough
 
 StepFunction_Standing:
-	call Stubbed_UpdateYOffset
 	ld hl, OBJECT_WALKING
 	add hl, bc
 	ld [hl], STANDING
 	ret
 
 StepFunction_NPCWalk:
-	call Stubbed_UpdateYOffset
 	call AddStepVector
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
@@ -1843,17 +1829,146 @@ StepFunction_ScreenShake:
 	inc a
 	ret
 
-StepFunction_16:
-	call ObjectStep_AnonJumptable
-	; jumptable was dummied out here
-
-StepFunction_17:
+StepFunction_NPCStairs:
 	call ObjectStep_AnonJumptable
 .anon_dw
-	dw .null
-	dw .null
-	dw .null
-.null
+	dw .Step1
+	dw .Init2
+	dw .Step2
+
+.Step1:
+	call .Step
+	ret nz
+	jr FinishStairsTile
+
+.Init2:
+	call GetStairsLandingTile
+	call ObjectStep_IncAnonJumptableIndex
+.Step2:
+	call .Step
+	ret nz
+	jr FinishStairs
+
+.Step:
+	call AddStepVector
+	call AddStairsYStep
+	; fallthrough
+
+UpdateStairsDuration:
+; Return z when this tile of the stairs is finished.
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	dec [hl]
+	ret nz
+	call CopyCoordsTileToLastCoordsTile
+	xor a
+	ret
+
+FinishStairsTile:
+; Followers wait halfway until the leader moves on.
+	ld hl, wObjectFollow_Follower
+	ldh a, [hMapObjectIndex]
+	cp [hl]
+	jmp nz, ObjectStep_IncAnonJumptableIndex
+	; fallthrough
+
+FinishStairs:
+	ld hl, OBJECT_WALKING
+	add hl, bc
+	ld [hl], STANDING
+	ld hl, OBJECT_STEP_TYPE
+	add hl, bc
+	ld [hl], STEP_TYPE_FROM_MOVEMENT
+	ret
+
+StepFunction_PlayerStairs:
+; Walk two tiles across and one up or down. _HandlePlayerStep loads the
+; extra map row for the camera to follow diagonally.
+	call ObjectStep_AnonJumptable
+.anon_dw
+	dw .Init1
+	dw .Step1
+	dw .Init2
+	dw .Step2
+
+.Init1:
+	call .Start
+.Step1:
+	call .Step
+	ret nz
+	ld hl, wPlayerStepFlags
+	set PLAYERSTEP_STOP_F, [hl]
+	set PLAYERSTEP_MIDAIR_F, [hl]
+	jr FinishStairsTile
+
+.Init2:
+	call GetStairsLandingTile
+	call .Start
+.Step2:
+	ld hl, wPlayerStepFlags
+	set PLAYERSTEP_STAIRS_END_F, [hl]
+	call .Step
+	ret nz
+	ld hl, wPlayerStepFlags
+	set PLAYERSTEP_STOP_F, [hl]
+	jr FinishStairs
+
+.Start:
+	ld hl, wPlayerStepFlags
+	set PLAYERSTEP_START_F, [hl]
+	jmp ObjectStep_IncAnonJumptableIndex
+
+.Step:
+	call UpdatePlayerStep
+	call AddStairsYStep
+	ld hl, wPlayerStepVectorY
+	add [hl]
+	ld [hl], a
+	ld hl, OBJECT_1D
+	add hl, bc
+	bit 7, [hl]
+	ld hl, wPlayerStepFlags
+	set PLAYERSTEP_STAIRS_UP_F, [hl]
+	jr nz, UpdateStairsDuration
+	res PLAYERSTEP_STAIRS_UP_F, [hl]
+	set PLAYERSTEP_STAIRS_DOWN_F, [hl]
+	jr UpdateStairsDuration
+
+GetStairsLandingTile:
+; Start the second tile of the stairs, which is also one up or down, and
+; queue another movement if this object is leading another.
+	ld hl, OBJECT_WALKING
+	add hl, bc
+	ld a, [hl]
+	and %11
+	add movement_stairs_step
+	call ApplyMovementToFollower
+	ld hl, OBJECT_1D
+	add hl, bc
+	ld a, [hl]
+	ld hl, OBJECT_LAST_MAP_Y
+	add hl, bc
+	add [hl]
+	ld [hl], a
+	jmp GetNextTile
+
+AddStairsYStep:
+; Move by OBJECT_1D vertically every other frame. Return the movement in a.
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	bit 0, [hl]
+	ld a, 0
+	ret z
+	ld hl, OBJECT_1D
+	add hl, bc
+	ld a, [hl]
+	ld e, a
+	ld hl, OBJECT_SPRITE_Y
+	add hl, bc
+	add [hl]
+	ld [hl], a
+	ld a, e
+	ret
 
 StepFunction_SkyfallTop:
 	call ObjectStep_AnonJumptable
@@ -1885,29 +2000,6 @@ StepFunction_SkyfallTop:
 	add hl, bc
 	ld [hl], STEP_TYPE_FROM_MOVEMENT
 	ret
-
-Stubbed_UpdateYOffset:
-; dummied out
-	ret
-	ld hl, OBJECT_1D
-	add hl, bc
-	inc [hl]
-	ld a, [hl]
-	srl a
-	srl a
-	and %00000111
-	ld l, a
-	ld h, 0
-	ld de, .y_offsets
-	add hl, de
-	ld a, [hl]
-	ld hl, OBJECT_SPRITE_Y_OFFSET
-	add hl, bc
-	ld [hl], a
-	ret
-
-.y_offsets:
-	db 0, -1, -2, -3, -4, -3, -2, -1
 
 UpdateJumpPosition:
 	call GetStepVector
@@ -2020,8 +2112,18 @@ DoMovementFunction:
 	call ApplyMovementToFollower
 	pop af
 	ld hl, MovementPointers
-	rst JumpTable
-	ret
+	ld e, a
+	ld d, 0
+	add hl, de
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld d, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, d
+	jp hl
 
 INCLUDE "engine/overworld/movement.asm"
 

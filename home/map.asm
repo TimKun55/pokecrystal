@@ -1349,8 +1349,6 @@ LoadTilesetGFX::
 
 ; These tilesets support dynamic per-mapgroup roof tiles.
 	ld a, [wMapTileset]
-	cp TILESET_JOHTO
-	jr z, .load_roof
 	cp TILESET_JOHTO_2
 	jr z, .load_roof
 	cp TILESET_JOHTO_3
@@ -1563,11 +1561,11 @@ GetMovementPermissions::
 	ret nz
 	ld a, [wTileDown]
 	and %111
-	cp COLL_UP_WALL & %111 ; COLL_UP_BUOY & %111
+	cp COLL_UP_WALL & %111
 	jr z, .ok_down
-	cp COLL_UP_RIGHT_WALL & %111 ; COLL_UP_RIGHT_BUOY & %111
+	cp COLL_UP_RIGHT_WALL & %111
 	jr z, .ok_down
-	cp COLL_UP_LEFT_WALL & %111 ; COLL_UP_LEFT_BUOY & %111
+	cp COLL_UP_LEFT_WALL & %111
 	ret nz
 
 .ok_down
@@ -1581,11 +1579,11 @@ GetMovementPermissions::
 	ret nz
 	ld a, [wTileUp]
 	and %111
-	cp COLL_DOWN_WALL & %111 ; COLL_DOWN_BUOY & %111
+	cp COLL_DOWN_WALL & %111
 	jr z, .ok_up
-	cp COLL_DOWN_RIGHT_WALL & %111 ; COLL_DOWN_RIGHT_BUOY & %111
+	cp COLL_DOWN_RIGHT_WALL & %111
 	jr z, .ok_up
-	cp COLL_DOWN_LEFT_WALL & %111 ; COLL_DOWN_LEFT_BUOY & %111
+	cp COLL_DOWN_LEFT_WALL & %111
 	ret nz
 
 .ok_up
@@ -1599,11 +1597,11 @@ GetMovementPermissions::
 	ret nz
 	ld a, [wTileRight]
 	and %111
-	cp COLL_LEFT_WALL & %111 ; COLL_LEFT_BUOY & %111
+	cp COLL_LEFT_WALL & %111
 	jr z, .ok_right
-	cp COLL_DOWN_LEFT_WALL & %111 ; COLL_DOWN_LEFT_BUOY & %111
+	cp COLL_DOWN_LEFT_WALL & %111
 	jr z, .ok_right
-	cp COLL_UP_LEFT_WALL & %111 ; COLL_UP_LEFT_BUOY & %111
+	cp COLL_UP_LEFT_WALL & %111
 	ret nz
 
 .ok_right
@@ -1617,11 +1615,11 @@ GetMovementPermissions::
 	ret nz
 	ld a, [wTileLeft]
 	and %111
-	cp COLL_RIGHT_WALL & %111 ; COLL_RIGHT_BUOY & %111
+	cp COLL_RIGHT_WALL & %111
 	jr z, .ok_left
-	cp COLL_DOWN_RIGHT_WALL & %111 ; COLL_DOWN_RIGHT_BUOY & %111
+	cp COLL_DOWN_RIGHT_WALL & %111
 	jr z, .ok_left
-	cp COLL_UP_RIGHT_WALL & %111 ; COLL_UP_RIGHT_BUOY & %111
+	cp COLL_UP_RIGHT_WALL & %111
 	ret nz
 
 .ok_left
@@ -1633,8 +1631,6 @@ GetMovementPermissions::
 .CheckHiNybble:
 	and $f0
 	cp HI_NYBBLE_SIDE_WALLS
-	ret z
-	cp HI_NYBBLE_SIDE_BUOYS
 	ret
 
 GetFacingTileCoord::

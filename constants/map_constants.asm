@@ -48,7 +48,7 @@ ENDM
 	map_const ROUTE_39_FARMHOUSE,                           4,  4 ; 10
 	map_const ROUTE_38,                                    19, 10 ; 11
 	map_const ROUTE_39,                                    11, 19 ; 12
-	map_const OLIVINE_CITY,                                20, 18 ; 13
+	map_const OLIVINE_CITY,                                21, 18 ; 13
 	map_const OLIVINE_MOVE_TUTOR_HOUSE,                     4,  4 ; 14
 	endgroup
 
@@ -264,7 +264,7 @@ ENDM
 	endgroup
 
 	newgroup VIOLET                                               ; 10
-	map_const ROUTE_32,                                    10, 45 ;  1
+	map_const ROUTE_32,                                    12, 45 ;  1
 	map_const VIOLET_CITY,                                 20, 21 ;  2
 	map_const VIOLET_MART,                                  6,  4 ;  3
 	map_const VIOLET_GYM,                                   7,  9 ;  4

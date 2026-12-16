@@ -202,7 +202,21 @@
 	tilecoll FLOOR, WALL, FLOOR, WALL ; c9
 	tilecoll TALL_GRASS, TALL_GRASS, WALL, WALL ; ca
 	tilecoll WALL, WALL, WALL, WALL ; cb
-	tilecoll WALL, WALL, WALL, WALL ; cc
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; cc
 	tilecoll TALL_GRASS, WALL, WALL, WALL ; cd
 	tilecoll WALL, WALL, WALL, WALL ; ce
 	tilecoll WALL, WALL, WALL, WALL ; cf
+	tilecoll WALL, WALL, WALL, TALL_GRASS ; d0
+	tilecoll WALL, WALL, TALL_GRASS, TALL_GRASS ; d1
+	tilecoll WALL, WALL, WATER, WATER ; d2
+	tilecoll WALL, WALL, WATER, WATER ; d3
+	tilecoll WALL, STAIRS_LEFT_UP, WALL, WATER ; d4
+	tilecoll TALL_GRASS, TALL_GRASS, WATER, WATER ; d5
+	tilecoll WATER, WATER, WATER, WATER ; d6
+	tilecoll TALL_GRASS, TALL_GRASS, FLOOR, FLOOR ; d7
+	tilecoll WALL, WATER, WALL, WATER ; d8
+	tilecoll WALL, FLOOR, WALL, WALL ; d9
+	tilecoll WALL, WATER, WALL, UP_WALL ; da
+	tilecoll WATER, WATER, UP_WALL, WALL ; db
+	tilecoll FLOOR, FLOOR, FLOOR, STAIRS_RIGHT_DOWN ; dc
+	tilecoll WALL, WALL, BUOY, WATER ; dd

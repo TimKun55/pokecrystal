@@ -122,7 +122,7 @@
 	tilecoll WALL, WALL, DOOR, WALL ; 79
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 7a
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 7b
-	tilecoll WALL, WALL, WALL, FLOOR ; 7c
+	tilecoll WALL, FLOOR, WALL, FLOOR ; 7c
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 7d
 	tilecoll WALL, WALL, FLOOR, WALL ; 7e
 	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 7f
@@ -159,11 +159,11 @@
 	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 9e
 	tilecoll WALL, FLOOR, WALL, FLOOR ; 9f
 	tilecoll FLOOR, FLOOR, UP_WALL, UP_WALL ; a0
-	tilecoll FLOOR, FLOOR, UP_WALL, FLOOR ; a1
+	tilecoll FLOOR, FLOOR, UP_WALL, UP_WALL ; a1
 	tilecoll FLOOR, FLOOR, WALL, WARP_CARPET_DOWN ; a2
 	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, WALL ; a3
-	tilecoll WALL, FLOOR, WALL, WALL ; a4
-	tilecoll FLOOR, FLOOR, WALL, WALL ; a5
+	tilecoll FLOOR, STAIRS_RIGHT_UP, FLOOR, STAIRS_RIGHT_UP ; a4
+	tilecoll WALL, STAIRS_MIDDLE_RIGHT_UP, WALL, WALL ; a5
 	tilecoll FLOOR, WALL, FLOOR, WALL ; a6
 	tilecoll WALL, FLOOR, WALL, FLOOR ; a7
 	tilecoll FLOOR, FLOOR, WALL, WALL ; a8
@@ -218,8 +218,8 @@
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; d9
 	tilecoll WALL, WALL, WALL, WALL ; da
 	tilecoll WALL, WALL, WALL, WALL ; db
-	tilecoll WALL, WALL, WALL, WALL ; dc
-	tilecoll WALL, WALL, WALL, WALL ; dd
+	tilecoll WALL, WALL, WALL, STAIRS_MIDDLE_RIGHT_UP ; dc
+	tilecoll FLOOR, FLOOR, FLOOR, WALL ; dd
 	tilecoll WALL, WALL, WALL, DOOR ; de
 	tilecoll WALL, WALL, DOOR, WALL ; df
 	tilecoll WALL, WALL, WALL, FLOOR ; e0
@@ -243,3 +243,5 @@
 	tilecoll WALL, WALL, CAVE, WALL ; f2
 	tilecoll WALL, WALL, WALL, WALL ; f3
 	tilecoll WALL, WALL, WALL, WALL ; f4
+	tilecoll WALL, FLOOR, WALL, FLOOR ; f5
+	tilecoll WALL, STAIRS_LEFT_DOWN, WALL, STAIRS_LEFT_DOWN ; f6

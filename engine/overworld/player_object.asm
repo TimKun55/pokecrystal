@@ -286,8 +286,17 @@ InitializeVisibleSprites:
 	ret
 
 CheckObjectEnteringVisibleRange::
-	nop
+	ld a, [wPlayerStepFlags]
+	bit PLAYERSTEP_STAIRS_END_F, a
+	jr z, .horizontal_or_vertical
+; Stairs bring both a column and a row into view.
+	and PLAYERSTEP_STAIRS_UP
+	assert PLAYERSTEP_STAIRS_UP == UP << 1 && DOWN == 0
+	rrca
+	call .check_direction
+.horizontal_or_vertical
 	ld a, [wPlayerStepDirection]
+.check_direction
 	cp STANDING
 	ret z
 	ld hl, .dw
@@ -487,6 +496,20 @@ CopyTempObjectToObjectStruct:
 	swap a
 	ld hl, wPlayerBGMapOffsetY
 	sub [hl]
+; Halfway along stairs, the camera is half a tile above or below wYCoord.
+	ld l, a
+	ld a, [wPlayerStepFlags]
+	and PLAYERSTEP_STAIRS_MASK | 1 << PLAYERSTEP_STAIRS_END_F
+	cp PLAYERSTEP_STAIRS_UP
+	ld h, 8
+	jr z, .got_offset
+	cp PLAYERSTEP_STAIRS_DOWN
+	ld h, -8
+	jr z, .got_offset
+	ld h, 0
+.got_offset
+	ld a, l
+	add h
 	ld hl, OBJECT_SPRITE_Y
 	add hl, de
 	ld [hl], a

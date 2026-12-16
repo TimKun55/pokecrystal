@@ -19,7 +19,7 @@ CutTreeBlockPointers:
 .johto:
 ; facing block, replacement block, animation
 	db $03, $02, 1 ; grass
-	db $c0, $bf, 0 ; tree
+	db $c0, $d9, 0 ; tree
 	db -1 ; end
 
 .johto_2

@@ -29,7 +29,6 @@ INCLUDE "engine/math/print_num.asm"
 INCLUDE "engine/pokemon/health.asm"
 INCLUDE "engine/events/overworld.asm"
 INCLUDE "engine/items/items.asm"
-INCLUDE "engine/overworld/player_step.asm"
 INCLUDE "engine/battle/anim_hp_bar.asm"
 INCLUDE "engine/pokemon/move_mon.asm"
 INCLUDE "engine/pokemon/breedmon_level_growth.asm"
@@ -807,3 +806,8 @@ SECTION "Follower Interactions", ROMX
 INCLUDE "engine/events/follower.asm"
 
 INCLUDE "gfx/followers.asm"
+
+
+SECTION "Player Step", ROMX
+
+INCLUDE "engine/overworld/player_step.asm"

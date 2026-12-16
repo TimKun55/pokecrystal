@@ -193,14 +193,14 @@ CollisionPermissionTable::
 	db LAND_TILE         ; bd
 	db LAND_TILE         ; be
 	db LAND_TILE         ; bf
-	db WATER_TILE        ; COLL_RIGHT_BUOY
-	db WATER_TILE        ; COLL_LEFT_BUOY
-	db WATER_TILE        ; COLL_UP_BUOY
-	db WATER_TILE        ; COLL_DOWN_BUOY
-	db WATER_TILE        ; COLL_DOWN_RIGHT_BUOY
-	db WATER_TILE        ; COLL_DOWN_LEFT_BUOY
-	db WATER_TILE        ; COLL_UP_RIGHT_BUOY
-	db WATER_TILE        ; COLL_UP_LEFT_BUOY
+	db LAND_TILE         ; COLL_STAIRS_RIGHT_DOWN
+	db LAND_TILE         ; COLL_STAIRS_LEFT_DOWN
+	db LAND_TILE         ; COLL_STAIRS_RIGHT_UP
+	db LAND_TILE         ; COLL_STAIRS_LEFT_UP
+	db LAND_TILE         ; COLL_STAIRS_MIDDLE_RIGHT_DOWN
+	db WATER_TILE        ; c5
+	db LAND_TILE         ; COLL_STAIRS_MIDDLE_RIGHT_UP
+	db WATER_TILE        ; c7
 	db WATER_TILE        ; c8
 	db WATER_TILE        ; c9
 	db WATER_TILE        ; ca

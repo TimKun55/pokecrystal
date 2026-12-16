@@ -1,100 +1,110 @@
+MACRO movement
+; handler, parameter passed to it in a
+	db \2
+	dw \1
+ENDM
+
 MovementPointers:
 ; entries correspond to movement_* constants (see macros/scripts/movement.asm)
-	table_width 2
-	dw Movement_turn_head_down        ; 00
-	dw Movement_turn_head_up          ; 01
-	dw Movement_turn_head_left        ; 02
-	dw Movement_turn_head_right       ; 03
-	dw Movement_turn_step_down        ; 04
-	dw Movement_turn_step_up          ; 05
-	dw Movement_turn_step_left        ; 06
-	dw Movement_turn_step_right       ; 07
-	dw Movement_slow_step_down        ; 08
-	dw Movement_slow_step_up          ; 09
-	dw Movement_slow_step_left        ; 0a
-	dw Movement_slow_step_right       ; 0b
-	dw Movement_step_down             ; 0c
-	dw Movement_step_up               ; 0d
-	dw Movement_step_left             ; 0e
-	dw Movement_step_right            ; 0f
-	dw Movement_big_step_down         ; 10
-	dw Movement_big_step_up           ; 11
-	dw Movement_big_step_left         ; 12
-	dw Movement_big_step_right        ; 13
-	dw Movement_slow_slide_step_down  ; 14
-	dw Movement_slow_slide_step_up    ; 15
-	dw Movement_slow_slide_step_left  ; 16
-	dw Movement_slow_slide_step_right ; 17
-	dw Movement_slide_step_down       ; 18
-	dw Movement_slide_step_up         ; 19
-	dw Movement_slide_step_left       ; 1a
-	dw Movement_slide_step_right      ; 1b
-	dw Movement_fast_slide_step_down  ; 1c
-	dw Movement_fast_slide_step_up    ; 1d
-	dw Movement_fast_slide_step_left  ; 1e
-	dw Movement_fast_slide_step_right ; 1f
-	dw Movement_turn_away_down        ; 20
-	dw Movement_turn_away_up          ; 21
-	dw Movement_turn_away_left        ; 22
-	dw Movement_turn_away_right       ; 23
-	dw Movement_turn_in_down          ; 24
-	dw Movement_turn_in_up            ; 25
-	dw Movement_turn_in_left          ; 26
-	dw Movement_turn_in_right         ; 27
-	dw Movement_turn_waterfall_down   ; 28
-	dw Movement_turn_waterfall_up     ; 29
-	dw Movement_turn_waterfall_left   ; 2a
-	dw Movement_turn_waterfall_right  ; 2b
-	dw Movement_slow_jump_step_down   ; 2c
-	dw Movement_slow_jump_step_up     ; 2d
-	dw Movement_slow_jump_step_left   ; 2e
-	dw Movement_slow_jump_step_right  ; 2f
-	dw Movement_jump_step_down        ; 30
-	dw Movement_jump_step_up          ; 31
-	dw Movement_jump_step_left        ; 32
-	dw Movement_jump_step_right       ; 33
-	dw Movement_fast_jump_step_down   ; 34
-	dw Movement_fast_jump_step_up     ; 35
-	dw Movement_fast_jump_step_left   ; 36
-	dw Movement_fast_jump_step_right  ; 37
-	dw Movement_remove_sliding        ; 38
-	dw Movement_set_sliding           ; 39
-	dw Movement_remove_fixed_facing   ; 3a
-	dw Movement_fix_facing            ; 3b
-	dw Movement_show_object           ; 3c
-	dw Movement_hide_object           ; 3d
-	dw Movement_step_sleep_1          ; 3e
-	dw Movement_step_sleep_2          ; 3f
-	dw Movement_step_sleep_3          ; 40
-	dw Movement_step_sleep_4          ; 41
-	dw Movement_step_sleep_5          ; 42
-	dw Movement_step_sleep_6          ; 43
-	dw Movement_step_sleep_7          ; 44
-	dw Movement_step_sleep_8          ; 45
-	dw Movement_step_sleep            ; 46
-	dw Movement_step_end              ; 47
-	dw Movement_step_wait_end         ; 48
-	dw Movement_remove_object         ; 49
-	dw Movement_step_loop             ; 4a
-	dw Movement_stop                  ; 4b
-	dw Movement_teleport_from         ; 4c
-	dw Movement_teleport_to           ; 4d
-	dw Movement_skyfall               ; 4e
-	dw Movement_step_dig              ; 4f
-	dw Movement_step_bump             ; 50
-	dw Movement_fish_got_bite         ; 51
-	dw Movement_fish_cast_rod         ; 52
-	dw Movement_hide_emote            ; 53
-	dw Movement_show_emote            ; 54
-	dw Movement_step_shake            ; 55
-	dw Movement_tree_shake            ; 56
-	dw Movement_rock_smash            ; 57
-	dw Movement_return_dig            ; 58
-	dw Movement_skyfall_top           ; 59
-	dw Movement_bike_step_down        ; 5a
-	dw Movement_bike_step_up          ; 5b
-	dw Movement_bike_step_left        ; 5c
-	dw Movement_bike_step_right       ; 5d
+	table_width 3
+	movement TurnHead,                       OW_DOWN                 ; 00
+	movement TurnHead,                       OW_UP                   ; 01
+	movement TurnHead,                       OW_LEFT                 ; 02
+	movement TurnHead,                       OW_RIGHT                ; 03
+	movement TurnStep,                       OW_DOWN                 ; 04
+	movement TurnStep,                       OW_UP                   ; 05
+	movement TurnStep,                       OW_LEFT                 ; 06
+	movement TurnStep,                       OW_RIGHT                ; 07
+	movement WalkStep,                       STEP_SLOW << 2 | DOWN   ; 08
+	movement WalkStep,                       STEP_SLOW << 2 | UP     ; 09
+	movement WalkStep,                       STEP_SLOW << 2 | LEFT   ; 0a
+	movement WalkStep,                       STEP_SLOW << 2 | RIGHT  ; 0b
+	movement WalkStep,                       STEP_WALK << 2 | DOWN   ; 0c
+	movement WalkStep,                       STEP_WALK << 2 | UP     ; 0d
+	movement WalkStep,                       STEP_WALK << 2 | LEFT   ; 0e
+	movement WalkStep,                       STEP_WALK << 2 | RIGHT  ; 0f
+	movement RunStep,                        STEP_RUN << 2 | DOWN    ; 10
+	movement RunStep,                        STEP_RUN << 2 | UP      ; 11
+	movement RunStep,                        STEP_RUN << 2 | LEFT    ; 12
+	movement RunStep,                        STEP_RUN << 2 | RIGHT   ; 13
+	movement SlideStep,                      STEP_SLOW << 2 | DOWN   ; 14
+	movement SlideStep,                      STEP_SLOW << 2 | UP     ; 15
+	movement SlideStep,                      STEP_SLOW << 2 | LEFT   ; 16
+	movement SlideStep,                      STEP_SLOW << 2 | RIGHT  ; 17
+	movement SlideStep,                      STEP_WALK << 2 | DOWN   ; 18
+	movement SlideStep,                      STEP_WALK << 2 | UP     ; 19
+	movement SlideStep,                      STEP_WALK << 2 | LEFT   ; 1a
+	movement SlideStep,                      STEP_WALK << 2 | RIGHT  ; 1b
+	movement SlideStep,                      STEP_RUN << 2 | DOWN    ; 1c
+	movement SlideStep,                      STEP_RUN << 2 | UP      ; 1d
+	movement SlideStep,                      STEP_RUN << 2 | LEFT    ; 1e
+	movement SlideStep,                      STEP_RUN << 2 | RIGHT   ; 1f
+	movement TurningStep,                    STEP_SLOW << 2 | DOWN   ; 20
+	movement TurningStep,                    STEP_SLOW << 2 | UP     ; 21
+	movement TurningStep,                    STEP_SLOW << 2 | LEFT   ; 22
+	movement TurningStep,                    STEP_SLOW << 2 | RIGHT  ; 23
+	movement TurningStep,                    STEP_WALK << 2 | DOWN   ; 24
+	movement TurningStep,                    STEP_WALK << 2 | UP     ; 25
+	movement TurningStep,                    STEP_WALK << 2 | LEFT   ; 26
+	movement TurningStep,                    STEP_WALK << 2 | RIGHT  ; 27
+	movement SlideStep,                      STEP_RUN << 2 | DOWN    ; 28
+	movement SlideStep,                      STEP_RUN << 2 | UP      ; 29
+	movement SlideStep,                      STEP_RUN << 2 | LEFT    ; 2a
+	movement SlideStep,                      STEP_RUN << 2 | RIGHT   ; 2b
+	movement JumpStep,                       STEP_SLOW << 2 | DOWN   ; 2c
+	movement JumpStep,                       STEP_SLOW << 2 | UP     ; 2d
+	movement JumpStep,                       STEP_SLOW << 2 | LEFT   ; 2e
+	movement JumpStep,                       STEP_SLOW << 2 | RIGHT  ; 2f
+	movement JumpStep,                       STEP_WALK << 2 | DOWN   ; 30
+	movement JumpStep,                       STEP_WALK << 2 | UP     ; 31
+	movement JumpStep,                       STEP_WALK << 2 | LEFT   ; 32
+	movement JumpStep,                       STEP_WALK << 2 | RIGHT  ; 33
+	movement JumpStep,                       STEP_RUN << 2 | DOWN    ; 34
+	movement JumpStep,                       STEP_RUN << 2 | UP      ; 35
+	movement JumpStep,                       STEP_RUN << 2 | LEFT    ; 36
+	movement JumpStep,                       STEP_RUN << 2 | RIGHT   ; 37
+	movement Movement_remove_sliding,        0                       ; 38
+	movement Movement_set_sliding,           0                       ; 39
+	movement Movement_remove_fixed_facing,   0                       ; 3a
+	movement Movement_fix_facing,            0                       ; 3b
+	movement Movement_show_object,           0                       ; 3c
+	movement Movement_hide_object,           0                       ; 3d
+	movement Movement_step_sleep_common,     1                       ; 3e
+	movement Movement_step_sleep_common,     2                       ; 3f
+	movement Movement_step_sleep_common,     3                       ; 40
+	movement Movement_step_sleep_common,     4                       ; 41
+	movement Movement_step_sleep_common,     5                       ; 42
+	movement Movement_step_sleep_common,     6                       ; 43
+	movement Movement_step_sleep_common,     7                       ; 44
+	movement Movement_step_sleep_common,     8                       ; 45
+	movement Movement_step_sleep,            0                       ; 46
+	movement Movement_step_end,              0                       ; 47
+	movement Movement_step_wait_end,         0                       ; 48
+	movement Movement_remove_object,         0                       ; 49
+	movement Movement_step_loop,             0                       ; 4a
+	movement Movement_stop,                  0                       ; 4b
+	movement Movement_teleport_from,         0                       ; 4c
+	movement Movement_teleport_to,           0                       ; 4d
+	movement Movement_skyfall,               0                       ; 4e
+	movement Movement_step_dig,              0                       ; 4f
+	movement Movement_step_bump,             0                       ; 50
+	movement Movement_fish_got_bite,         0                       ; 51
+	movement Movement_fish_cast_rod,         0                       ; 52
+	movement Movement_hide_emote,            0                       ; 53
+	movement Movement_show_emote,            0                       ; 54
+	movement Movement_step_shake,            0                       ; 55
+	movement Movement_tree_shake,            0                       ; 56
+	movement Movement_rock_smash,            0                       ; 57
+	movement Movement_return_dig,            0                       ; 58
+	movement Movement_skyfall_top,           0                       ; 59
+	movement WalkStep,                       STEP_BIKE << 2 | DOWN   ; 5a
+	movement WalkStep,                       STEP_BIKE << 2 | UP     ; 5b
+	movement WalkStep,                       STEP_BIKE << 2 | LEFT   ; 5c
+	movement WalkStep,                       STEP_BIKE << 2 | RIGHT  ; 5d
+	movement StairsStep,                     STEP_WALK << 2 | DOWN   ; 5e
+	movement StairsStep,                     STEP_WALK << 2 | UP     ; 5f
+	movement StairsStep,                     STEP_WALK << 2 | LEFT   ; 60
+	movement StairsStep,                     STEP_WALK << 2 | RIGHT  ; 61
 	assert_table_length NUM_MOVEMENT_CMDS
 
 Movement_teleport_from:
@@ -266,45 +276,11 @@ Movement_stop:
 	res SCRIPTED_MOVEMENT_STATE_F, [hl]
 	ret
 
-Movement_step_sleep_1:
-	ld a, 1
-	jr Movement_step_sleep_common
-
-Movement_step_sleep_2:
-	ld a, 2
-	jr Movement_step_sleep_common
-
-Movement_step_sleep_3:
-	ld a, 3
-	jr Movement_step_sleep_common
-
-Movement_step_sleep_4:
-	ld a, 4
-	jr Movement_step_sleep_common
-
-Movement_step_sleep_5:
-	ld a, 5
-	jr Movement_step_sleep_common
-
-Movement_step_sleep_6:
-	ld a, 6
-	jr Movement_step_sleep_common
-
-Movement_step_sleep_7:
-	ld a, 7
-	jr Movement_step_sleep_common
-
-Movement_step_sleep_8:
-	ld a, 8
-	jr Movement_step_sleep_common
-
 Movement_step_sleep:
 ; parameters:
 ;	duration (DecimalParam)
 
 	call JumpMovementPointer
-	jr Movement_step_sleep_common
-
 Movement_step_sleep_common:
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
@@ -413,22 +389,6 @@ Movement_step_shake:
 	call ShakeScreen
 	jp ContinueReadingMovement
 
-Movement_turn_head_down:
-	ld a, OW_DOWN
-	jr TurnHead
-
-Movement_turn_head_up:
-	ld a, OW_UP
-	jr TurnHead
-
-Movement_turn_head_left:
-	ld a, OW_LEFT
-	jr TurnHead
-
-Movement_turn_head_right:
-	ld a, OW_RIGHT
-	jr TurnHead
-
 TurnHead:
 	ld hl, OBJECT_DIRECTION
 	add hl, bc
@@ -443,235 +403,6 @@ TurnHead:
 	ld [hl], STANDING
 	ret
 
-Movement_slow_step_down:
-	ld a, STEP_SLOW << 2 | DOWN
-	jp Movement_do_step
-
-Movement_slow_step_up:
-	ld a, STEP_SLOW << 2 | UP
-	jp Movement_do_step
-
-Movement_slow_step_left:
-	ld a, STEP_SLOW << 2 | LEFT
-	jp Movement_do_step
-
-Movement_slow_step_right:
-	ld a, STEP_SLOW << 2 | RIGHT
-	jp Movement_do_step
-
-Movement_bike_step_down:
-	ld a, STEP_BIKE << 2 | DOWN
-	jp Movement_do_step
-
-Movement_bike_step_up:
-	ld a, STEP_BIKE << 2 | UP
-	jp Movement_do_step
-
-Movement_bike_step_left:
-	ld a, STEP_BIKE << 2 | LEFT
-	jp Movement_do_step
-
-Movement_bike_step_right:
-	ld a, STEP_BIKE << 2 | RIGHT
-	jp Movement_do_step
-
-Movement_step_down:
-	ld a, STEP_WALK << 2 | DOWN
-	jp Movement_do_step
-
-Movement_step_up:
-	ld a, STEP_WALK << 2 | UP
-	jp Movement_do_step
-
-Movement_step_left:
-	ld a, STEP_WALK << 2 | LEFT
-	jp Movement_do_step
-
-Movement_step_right:
-	ld a, STEP_WALK << 2 | RIGHT
-Movement_do_step:
-	ld d, OBJECT_ACTION_STEP
-Movement_normal_step:
-	jp NormalStep
-
-Movement_big_step_down:
-	ld a, STEP_RUN << 2 | DOWN
-	jp Movement_do_run
-	
-Movement_big_step_up:
-	ld a, STEP_RUN << 2 | UP
-	jp Movement_do_run
-
-Movement_big_step_left:
-	ld a, STEP_RUN << 2 | LEFT
-	jp Movement_do_run
-
-Movement_big_step_right:
-	ld a, STEP_RUN << 2 | RIGHT
-Movement_do_run:
-	ld d, OBJECT_ACTION_RUN
-	jr Movement_normal_step
-
-Movement_turn_away_down:
-	ld a, STEP_SLOW << 2 | DOWN
-	jp TurningStep
-
-Movement_turn_away_up:
-	ld a, STEP_SLOW << 2 | UP
-	jp TurningStep
-
-Movement_turn_away_left:
-	ld a, STEP_SLOW << 2 | LEFT
-	jp TurningStep
-
-Movement_turn_away_right:
-	ld a, STEP_SLOW << 2 | RIGHT
-	jp TurningStep
-
-Movement_turn_in_down:
-	ld a, STEP_WALK << 2 | DOWN
-	jp TurningStep
-
-Movement_turn_in_up:
-	ld a, STEP_WALK << 2 | UP
-	jp TurningStep
-
-Movement_turn_in_left:
-	ld a, STEP_WALK << 2 | LEFT
-	jp TurningStep
-
-Movement_turn_in_right:
-	ld a, STEP_WALK << 2 | RIGHT
-	jp TurningStep
-
-Movement_turn_waterfall_down:
-	ld a, STEP_RUN << 2 | DOWN
-	jp SlideStep
-
-Movement_turn_waterfall_up:
-	ld a, STEP_RUN << 2 | UP
-	jp SlideStep
-
-Movement_turn_waterfall_left:
-	ld a, STEP_RUN << 2 | LEFT
-	jp SlideStep
-
-Movement_turn_waterfall_right:
-	ld a, STEP_RUN << 2 | RIGHT
-	jp SlideStep
-
-Movement_slow_slide_step_down:
-	ld a, STEP_SLOW << 2 | DOWN
-	jp SlideStep
-
-Movement_slow_slide_step_up:
-	ld a, STEP_SLOW << 2 | UP
-	jp SlideStep
-
-Movement_slow_slide_step_left:
-	ld a, STEP_SLOW << 2 | LEFT
-	jp SlideStep
-
-Movement_slow_slide_step_right:
-	ld a, STEP_SLOW << 2 | RIGHT
-	jp SlideStep
-
-Movement_slide_step_down:
-	ld a, STEP_WALK << 2 | DOWN
-	jp SlideStep
-
-Movement_slide_step_up:
-	ld a, STEP_WALK << 2 | UP
-	jp SlideStep
-
-Movement_slide_step_left:
-	ld a, STEP_WALK << 2 | LEFT
-	jp SlideStep
-
-Movement_slide_step_right:
-	ld a, STEP_WALK << 2 | RIGHT
-	jp SlideStep
-
-Movement_fast_slide_step_down:
-	ld a, STEP_RUN << 2 | DOWN
-	jp SlideStep
-
-Movement_fast_slide_step_up:
-	ld a, STEP_RUN << 2 | UP
-	jp SlideStep
-
-Movement_fast_slide_step_left:
-	ld a, STEP_RUN << 2 | LEFT
-	jp SlideStep
-
-Movement_fast_slide_step_right:
-	ld a, STEP_RUN << 2 | RIGHT
-	jp SlideStep
-
-Movement_slow_jump_step_down:
-	ld a, STEP_SLOW << 2 | DOWN
-	jp JumpStep
-
-Movement_slow_jump_step_up:
-	ld a, STEP_SLOW << 2 | UP
-	jp JumpStep
-
-Movement_slow_jump_step_left:
-	ld a, STEP_SLOW << 2 | LEFT
-	jp JumpStep
-
-Movement_slow_jump_step_right:
-	ld a, STEP_SLOW << 2 | RIGHT
-	jp JumpStep
-
-Movement_jump_step_down:
-	ld a, STEP_WALK << 2 | DOWN
-	jp JumpStep
-
-Movement_jump_step_up:
-	ld a, STEP_WALK << 2 | UP
-	jp JumpStep
-
-Movement_jump_step_left:
-	ld a, STEP_WALK << 2 | LEFT
-	jp JumpStep
-
-Movement_jump_step_right:
-	ld a, STEP_WALK << 2 | RIGHT
-	jp JumpStep
-
-Movement_fast_jump_step_down:
-	ld a, STEP_RUN << 2 | DOWN
-	jp JumpStep
-
-Movement_fast_jump_step_up:
-	ld a, STEP_RUN << 2 | UP
-	jp JumpStep
-
-Movement_fast_jump_step_left:
-	ld a, STEP_RUN << 2 | LEFT
-	jp JumpStep
-
-Movement_fast_jump_step_right:
-	ld a, STEP_RUN << 2 | RIGHT
-	jp JumpStep
-
-Movement_turn_step_down:
-	ld a, OW_DOWN
-	jr TurnStep
-
-Movement_turn_step_up:
-	ld a, OW_UP
-	jr TurnStep
-
-Movement_turn_step_left:
-	ld a, OW_LEFT
-	jr TurnStep
-
-Movement_turn_step_right:
-	ld a, OW_RIGHT
-	jr TurnStep
-
 TurnStep:
 	ld hl, OBJECT_1D ; new facing
 	add hl, bc
@@ -685,6 +416,14 @@ TurnStep:
 	add hl, bc
 	ld [hl], STEP_TYPE_TURN
 	ret
+
+RunStep:
+	ld d, OBJECT_ACTION_RUN
+	jr NormalStep
+
+WalkStep:
+	ld d, OBJECT_ACTION_STEP
+	; fallthrough
 
 NormalStep:
 	push de
@@ -813,4 +552,63 @@ JumpStep:
 	ld hl, OBJECT_STEP_TYPE
 	add hl, bc
 	ld [hl], STEP_TYPE_PLAYER_JUMP
+	ret
+
+StairsStep:
+; Climb two tiles, or one if this object is following another, as the
+; leader queues a movement for each tile.
+	call InitStep
+
+	ld hl, OBJECT_LAST_TILE
+	add hl, bc
+	ld a, [hl]
+	and $f0
+	cp HI_NYBBLE_STAIRS
+	ld e, 1
+	jr nz, .start ; already halfway
+; The tile being left tells whether the stairs go up or down.
+; Middle tiles go the other way when climbing left.
+	dec e
+	ld d, [hl]
+	bit STAIRS_MIDDLE_F, d
+	jr z, .got_tile
+	ld hl, OBJECT_WALKING
+	add hl, bc
+	assert LEFT & 1 == 0 && RIGHT & 1 == 1
+	bit 0, [hl]
+	jr nz, .got_tile
+	ld a, d
+	xor 1 << STAIRS_UP_F
+	ld d, a
+.got_tile
+	bit STAIRS_UP_F, d
+	ld a, 1
+	jr z, .got_y_step
+	ld a, -1
+.got_y_step
+	ld hl, OBJECT_1D
+	add hl, bc
+	ld [hl], a
+
+.start
+	ld hl, OBJECT_ACTION
+	add hl, bc
+	ld [hl], OBJECT_ACTION_STEP
+
+	ld hl, OBJECT_STEP_INDEX
+	add hl, bc
+	ld [hl], e ; .Step1 or .Init2
+
+	ld hl, wCenteredObject
+	ldh a, [hMapObjectIndex]
+	cp [hl]
+	ld hl, OBJECT_STEP_TYPE
+	add hl, bc
+	ld [hl], STEP_TYPE_NPC_STAIRS
+	ret nz
+	assert STEP_TYPE_NPC_STAIRS + 1 == STEP_TYPE_PLAYER_STAIRS
+	inc [hl]
+	ld hl, OBJECT_STEP_INDEX
+	add hl, bc
+	sla [hl] ; .Init1 or .Init2
 	ret

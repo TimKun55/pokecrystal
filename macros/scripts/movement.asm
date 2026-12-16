@@ -225,4 +225,13 @@ MACRO bike_step
 ENDM
 	const_skip 3
 
+; Start on a COLL_STAIRS_* tile, facing it. Moves two tiles across and one up or down.
+; When one object is following another, the leader must step off the landing before
+; stopfollow, or the follower is left halfway along the stairs.
+	const movement_stairs_step ; $5e
+MACRO stairs_step
+	db movement_stairs_step + \1
+ENDM
+	const_skip 3
+
 DEF NUM_MOVEMENT_CMDS EQU const_value

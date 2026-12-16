@@ -9,15 +9,24 @@ _HandlePlayerStep::
 	ret
 
 .update_overworld_map
-	ld a, 4
-	ld [wHandlePlayerStep], a
+	ld a, [wPlayerStepFlags]
+	ld b, 4
+	bit PLAYERSTEP_STAIRS_END_F, a
+	jr nz, .got_count ; already loaded by the first tile of the stairs
+	and PLAYERSTEP_STAIRS_MASK
+	jr z, .update_map
+	ld b, 9 ; also run the stairs updates in HandlePlayerStep
+.update_map
+	push bc
 	call UpdateOverworldMap
+	pop bc
+.got_count
+	ld a, b
+	ld [wHandlePlayerStep], a
 	jr .finish
 
 .update_player_coords
 	call UpdatePlayerCoords
-	jr .finish
-
 .finish
 	call HandlePlayerStep
 	ld a, [wPlayerStepVectorX]
@@ -51,90 +60,118 @@ HandlePlayerStep:
 	and a
 	ret z
 	dec [hl]
-	ld a, [hl]
-	ld hl, .Jumptable
-	rst JumpTable
+	jp z, GetMovementPermissions
+	sub 2
+	jp z, BufferScreen
+	sub 3
+	ret c
+	cp 4
+	ret z
+
+; The camera moves diagonally on stairs, over two columns and a row. The
+; first column was loaded when the step started. Load the row in two parts
+; and then the second column, one per frame. Each is loaded from a map
+; position where it spans the whole area that will be visible.
+	ld b, a
+	ldh a, [hBGMapUpdate]
+	and a
+	jr z, .ready
+	inc [hl] ; the last one has not been copied yet, so try again next frame
 	ret
+.ready
+	ld a, b
+	and a
+	jp z, LoadOverworldTilemap
+	dec a
+	jr z, .column
+	dec a
+	jr z, .second_row
+; One back across, and one up or down.
+	ld a, [wPlayerStepDirection]
+	xor 1 ; opposite direction
+	call ScrollOverworldMap
+	call GetStairsYDirection
+	call ScrollOverworldMap
+	jr .load_row
+.second_row
+; Two across, to the landing.
+	ld a, [wPlayerStepDirection]
+	call ScrollOverworldMap
+	ld a, [wPlayerStepDirection]
+	call ScrollOverworldMap
+.load_row
+	call LoadOverworldTilemap
+	call GetStairsYDirection
+	jr LoadMapEdge
+.column
+; Load it from the row that the stairs started on, then return.
+	call GetStairsYDirection
+	xor 1 ; opposite direction
+	call ScrollOverworldMap
+	call LoadOverworldTilemap
+	ld a, [wPlayerStepDirection]
+	call LoadMapEdge
+	call GetStairsYDirection
+	jr ScrollOverworldMap
 
-.Jumptable:
-	dw GetMovementPermissions
-	dw BufferScreen
-	dw .fail2
-; The rest are never used.  Ever.
-	dw .fail1
-	dw .fail1
-	dw .fail1
-	dw .fail1
-	dw .fail1
-	dw .fail1
-	dw .fail1
-
-.fail1
-	ret
-
-.fail2
+GetStairsYDirection:
+	ld a, [wPlayerStepFlags]
+	and PLAYERSTEP_STAIRS_UP
+	assert PLAYERSTEP_STAIRS_UP == UP << 1 && DOWN == 0
+	rrca
 	ret
 
 UpdatePlayerCoords:
+	ld hl, wPlayerStepFlags
+	bit PLAYERSTEP_STAIRS_END_F, [hl]
+	jr z, .one_direction
+	call GetStairsYDirection
+	call .update
+.one_direction
 	ld a, [wPlayerStepDirection]
-	and a
-	jr nz, .check_step_down
+.update
 	ld hl, wYCoord
-	inc [hl]
-	ret
-
-.check_step_down
-	cp UP
-	jr nz, .check_step_left
-	ld hl, wYCoord
-	dec [hl]
-	ret
-
-.check_step_left
 	cp LEFT
-	jr nz, .check_step_right
+	jr c, .got_coord
 	ld hl, wXCoord
+.got_coord
+	assert DOWN == 0 && UP == 1 && LEFT == 2 && RIGHT == 3
+	and a
+	jr z, .increase
+	cp RIGHT
+	jr z, .increase
 	dec [hl]
 	ret
-
-.check_step_right
-	cp RIGHT
-	ret nz
-	ld hl, wXCoord
+.increase
 	inc [hl]
 	ret
 
 UpdateOverworldMap:
 	ld a, [wPlayerStepDirection]
+	call ScrollOverworldMap
+	call LoadOverworldTilemap
+	ld a, [wPlayerStepDirection]
+	; fallthrough
+
+LoadMapEdge:
+; Load the edge of the map in direction a.
 	and a
-	jr z, .step_down
-	cp UP
-	jr z, .step_up
-	cp LEFT
-	jr z, .step_left
-	cp RIGHT
-	jr z, .step_right
-	ret
-
-.step_down
-	call .ScrollOverworldMapDown
-	call LoadOverworldTilemap
-	jmp ScrollMapDown
-
-.step_up
-	call .ScrollOverworldMapUp
-	call LoadOverworldTilemap
-	jmp ScrollMapUp
-
-.step_left
-	call .ScrollOverworldMapLeft
-	call LoadOverworldTilemap
-	jmp ScrollMapLeft
-
-.step_right
-	call .ScrollOverworldMapRight
-	call LoadOverworldTilemap
+	jp z, ScrollMapDown
+	dec a
+	jp z, ScrollMapUp
+	dec a
+	jp z, ScrollMapLeft
 	jmp ScrollMapRight
+
+ScrollOverworldMap:
+; Move the map position one tile in direction a.
+	and a
+	jr z, .ScrollOverworldMapDown
+	dec a
+	jr z, .ScrollOverworldMapUp
+	dec a
+	jr z, .ScrollOverworldMapLeft
+	jmp .ScrollOverworldMapRight
 
 .ScrollOverworldMapDown:
 	ld a, [wBGMapAnchor]

@@ -188,9 +188,9 @@
 	tilecoll FLOOR, WALL, FLOOR, FLOOR ; bb
 	tilecoll WALL, DOOR, HEADBUTT_TREE, FLOOR ; bc
 	tilecoll WALL, WALL, FLOOR, HEADBUTT_TREE ; bd
-	tilecoll FLOOR, FLOOR, WALL, WALL ; be
-	tilecoll FLOOR, FLOOR, WALL, FLOOR ; bf
-	tilecoll CUT_TREE, FLOOR, WALL, FLOOR ; c0
+	tilecoll UP_WALL, UP_WALL, WALL, WALL ; be
+	tilecoll UP_WALL, WALL, WALL, WALL ; bf
+	tilecoll WALL, WALL, CUT_TREE, FLOOR ; c0
 	tilecoll PUDDLE, FLOOR, PUDDLE, PUDDLE ; c1
 	tilecoll FLOOR, FLOOR, WALL, WALL ; c2
 	tilecoll FLOOR, FLOOR, WALL, WALL ; c3
@@ -238,3 +238,12 @@
 	tilecoll WATER, WATER, WALL, WATER ; ed
 	tilecoll WATER, WATER, WATER, WALL ; ee
 	tilecoll FLOOR, WALL, FLOOR, FLOOR ; ef
+	tilecoll STAIRS_RIGHT_DOWN, WALL, WALL, WALL ; f0
+	tilecoll WALL, WALL, WALL, WALL ; f1
+	tilecoll WALL, WALL, WALL, WALL ; f2
+	tilecoll WALL, STAIRS_LEFT_DOWN, WALL, FLOOR ; f3
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; f4
+	tilecoll WALL, WALL, WALL, WALL ; f5
+	tilecoll FLOOR, FLOOR, FLOOR, STAIRS_RIGHT_UP ; f6
+	tilecoll WALL, WALL, STAIRS_LEFT_UP, FLOOR ; f7
+	tilecoll WALL, UP_WALL, WALL, WALL ; f8

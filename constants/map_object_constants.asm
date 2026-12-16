@@ -238,8 +238,8 @@ DEF NUM_SPRITEMOVEFN EQU const_value
 	const STEP_TYPE_TRACKING_OBJECT  ; 13
 	const STEP_TYPE_14               ; 14
 	const STEP_TYPE_SCREENSHAKE      ; 15
-	const STEP_TYPE_16               ; 16
-	const STEP_TYPE_17               ; 17
+	const STEP_TYPE_NPC_STAIRS       ; 16
+	const STEP_TYPE_PLAYER_STAIRS    ; 17
 	const STEP_TYPE_DELETE           ; 18
 	const STEP_TYPE_SKYFALL_TOP      ; 19
 DEF NUM_STEP_TYPES EQU const_value
@@ -327,4 +327,5 @@ DEF NUM_FACINGS EQU const_value
 	const STEP_BACK_LEDGE    ; 7
 	const STEP_WALK_IN_PLACE ; 8
 	const STEP_SPIN          ; 9
+	const STEP_STAIRS        ; a
 DEF NUM_STEPS EQU const_value

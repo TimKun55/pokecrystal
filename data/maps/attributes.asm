@@ -125,7 +125,7 @@ ENDM
 	connection east, Route29, ROUTE_29, 0
 
 	map_attributes VioletCity, VIOLET_CITY, $05
-	connection south, Route32, ROUTE_32, 0
+	connection south, Route32, ROUTE_32, -1
 	connection west, Route36, ROUTE_36, 3
 	connection east, Route31, ROUTE_31, 12
 
@@ -188,11 +188,11 @@ ENDM
 	connection west, VioletCity, VIOLET_CITY, -12
 
 	map_attributes Route32, ROUTE_32, $05
-	connection north, VioletCity, VIOLET_CITY, 0
-	connection south, Route33, ROUTE_33, 0
+	connection north, VioletCity, VIOLET_CITY, 1
+	connection south, Route33, ROUTE_33, 1
 
 	map_attributes Route33, ROUTE_33, $05
-	connection north, Route32, ROUTE_32, 0
+	connection north, Route32, ROUTE_32, -1
 	connection west, AzaleaTown, AZALEA_TOWN, 0
 
 	map_attributes Route34, ROUTE_34, $05

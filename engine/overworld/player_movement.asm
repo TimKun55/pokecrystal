@@ -73,6 +73,8 @@ endc
 	ret c
 	call .TryJump
 	ret c
+	call .TryStairs
+	ret c
 	call .CheckWarp
 	ret c
 	jr .NotMoving
@@ -98,6 +100,8 @@ endc
 	call .TryStep
 	ret c
 	call .TryJump
+	ret c
+	call .TryStairs
 	ret c
 	call .CheckWarp
 	ret c
@@ -465,6 +469,61 @@ endc
 	db FACE_UP | FACE_RIGHT   ; COLL_HOP_UP_RIGHT
 	db FACE_UP | FACE_LEFT    ; COLL_HOP_UP_LEFT
 
+.TryStairs:
+; Stairs move the player two tiles across and one up or down. Like a
+; ledge, the tile beside them must be blocked, or .TryStep walks onto it.
+	ld a, [wPlayerTileCollision]
+	ld e, a
+	and $f0
+	cp HI_NYBBLE_STAIRS
+	jr nz, .DontJump
+	ld a, [wPlayerStepType]
+	cp STEP_TYPE_TURN
+	jr z, .DontJump
+
+	bit STAIRS_MIDDLE_F, e
+	jr z, .got_stairs
+	ld a, [wFacingDirection]
+	and FACE_LEFT
+	jr z, .got_stairs
+	ld a, e
+	xor 1 << STAIRS_LEFT_F | 1 << STAIRS_UP_F
+	ld e, a
+.got_stairs
+	bit STAIRS_LEFT_F, e
+	ld a, FACE_RIGHT
+	jr z, .got_stairs_facing
+	ld a, FACE_LEFT
+.got_stairs_facing
+	ld hl, wFacingDirection
+	and [hl]
+	ret z
+
+; Bump if somebody is standing on the landing tile.
+	ld a, [wWalkingX]
+	add a
+	ld hl, wPlayerMapX
+	add [hl]
+	ld d, a
+	inc hl ; wPlayerMapY
+	ld a, [hl]
+	inc a
+	bit STAIRS_UP_F, e
+	jr z, .got_landing
+	sub 2
+.got_landing
+	ld e, a
+	xor a
+	ldh [hMapObjectIndex], a
+	farcall IsNPCAtCoord
+	jr c, .DontJump
+
+	ld a, STEP_STAIRS
+	call .DoStep
+	ld a, PLAYERMOVEMENT_JUMP
+	scf
+	ret
+
 .CheckWarp:
 
 	ld a, [wWalkingDirection]
@@ -548,6 +607,7 @@ endc
 	dw .BackJumpStep
 	dw .FinishFacing
 	dw .SpinStep
+	dw .StairsStep
 	assert_table_length NUM_STEPS
 
 .SlowStep:
@@ -600,6 +660,12 @@ endc
 	turn_in_up
 	turn_in_left
 	turn_in_right
+
+.StairsStep
+	stairs_step DOWN
+	stairs_step UP
+	stairs_step LEFT
+	stairs_step RIGHT
 
 .StandInPlace:
 	ld a, 0
@@ -821,9 +887,9 @@ ENDM
 
 .UpdateRunningSprite:
 ; On foot, switch to the running sprite for STEP_RUN and back to the
-; walking sprite when walking, sliding on ice or standing still (as in
-; Polished Crystal). Turns, ledge hops and other steps keep the current
-; sprite. Preserves all registers.
+; walking sprite when walking, climbing stairs, sliding on ice or standing
+; still (as in Polished Crystal). Turns, ledge hops and other steps keep
+; the current sprite. Preserves all registers.
 	push af
 	push bc
 	push de
@@ -839,6 +905,8 @@ ENDM
 	cp STEP_RUN
 	jr z, .start_running
 	cp STEP_WALK
+	jr z, .stop_running
+	cp STEP_STAIRS
 	jr z, .stop_running
 	cp STEP_ICE
 	jr nz, .running_done

@@ -33,8 +33,8 @@ OlivineCityLighthouseNite:
 	endcallback
 
 .LighthouseNite:
-	changeblock 30, 16, $be ; Lighthouse nite, left
-	changeblock 32, 16, $bf ; Lighthouse nite, right
+	changeblock 32, 16, $be ; Lighthouse nite, left
+	changeblock 34, 16, $bf ; Lighthouse nite, right
 	endcallback
 
 OlivineCityRivalSceneTop:
@@ -279,8 +279,8 @@ OlivineCity_MapEvents:
 	warp_event 11, 15, OLIVINE_PUNISHMENT_SPEECH_HOUSE, 1
 	warp_event 17, 15, OLIVINE_GOOD_ROD_HOUSE, 1
 	warp_event  7, 21, OLIVINE_CAFE, 1
-	warp_event 31, 21, OLIVINE_LIGHTHOUSE_1F, 1
-	warp_event 32, 21, OLIVINE_LIGHTHOUSE_1F, 2
+	warp_event 33, 21, OLIVINE_LIGHTHOUSE_1F, 1
+	warp_event 34, 21, OLIVINE_LIGHTHOUSE_1F, 2
 	warp_event 19, 31, OLIVINE_PORT_PASSAGE, 1
 	warp_event 20, 31, OLIVINE_PORT_PASSAGE, 2
 	warp_event 23, 21, OLIVINE_MOVE_TUTOR_HOUSE, 1
@@ -293,11 +293,11 @@ OlivineCity_MapEvents:
 	bg_event 16,  8, BGEVENT_READ, OlivineCitySign
 	bg_event 17, 25, BGEVENT_READ, OlivineCityPortSign
 	bg_event 12,  8, BGEVENT_READ, OlivineGymSign
-	bg_event 33, 26, BGEVENT_READ, OlivineLighthouseSign
+	bg_event 31, 23, BGEVENT_READ, OlivineLighthouseSign
 	bg_event  3, 24, BGEVENT_READ, OlivineCityBattleTowerSign
 
 	def_object_events
-	object_event 25, 25, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCitySailor1Script, -1
+	object_event 10, 25, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCitySailor1Script, -1
 	object_event 20, 15, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivineCityStandingYoungsterScript, -1
 	object_event 19, 26, SPRITE_SAILOR, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCitySailor2Script, -1
 	object_event 10,  9, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_OLIVINE_CITY
