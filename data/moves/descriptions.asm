@@ -287,6 +287,9 @@ AbsorbDescription:
 MegaDrainDescription:
 LeechLifeDescription:
 GigaDrainDescription:
+	db   "Steals 1/2 of the"
+	line "damage inflicted.@"
+
 DrainKissDescription:
 	db   "Steals 3/4 of the"
 	line "damage inflicted.@"
