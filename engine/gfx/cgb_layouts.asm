@@ -817,6 +817,21 @@ ENDC
 	ldh [hCGBPalUpdate], a
 	ret
 
+LoadMovedexPalettes:
+; Load the current dex color's palette into every BG palette, then the
+; first OBJ palette for the list's slider.
+	call CheckPokedexColor
+	call GetPredefPal
+	ld de, wBGPals1
+	ld b, 8 + 1
+.loop
+	push hl
+	call LoadHLPaletteIntoDE
+	pop hl
+	dec b
+	jr nz, .loop
+	ret
+
 CheckPokedexColor:
 	ld a, [wCurPokedexColor]
 	cp DEXCOLOR_BLUE

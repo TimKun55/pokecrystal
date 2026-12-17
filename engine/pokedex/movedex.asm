@@ -991,37 +991,9 @@ Movedex_ClearAttrmap:
 
 Movedex_LoadBasePalettes:
 ; The icons then replace the middle colors of palettes 2 and 4.
-	ld de, wBGPals1
-	ld c, 8
-.loop
-	push bc
-	ld hl, .Palette
-	ld bc, 1 palettes
-	ld a, BANK(wBGPals1)
-	call FarCopyWRAM
-	pop bc
-	dec c
-	jr nz, .loop
-
-; de is now wOBPals1
-	ld hl, .SliderPalette
-	ld bc, 1 palettes
-	ld a, BANK(wOBPals1)
-	call FarCopyWRAM
+	farcall LoadMovedexPalettes
 	ld a, %11100100
 	jmp DmgToCgbObjPal0
-
-.Palette:
-	RGB 31, 31, 31
-	RGB 20, 26, 31
-	RGB 17, 23, 10
-	RGB 00, 00, 00
-
-.SliderPalette:
-	RGB 31, 31, 31 ; transparent
-	RGB 20, 26, 31
-	RGB 17, 23, 10
-	RGB 00, 00, 00
 
 INCLUDE "engine/pokedex/movedex_status.asm"
 
