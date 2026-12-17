@@ -751,8 +751,10 @@ EnemyUsedXAccuracy:
 
 EnemyUsedGuardSpec:
 	call AIUsedItemSound
-	ld hl, wEnemySubStatus4
+	ld hl, wEnemyScreens
 	set SCREENS_MIST, [hl]
+	ld a, 5
+	ld [wEnemyMistCount], a
 	ld a, GUARD_SPEC
 	jp PrintText_UsedItemOn_AND_AIUpdateHUD
 

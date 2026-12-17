@@ -420,8 +420,8 @@ MaxReviveDesc:
 	next "fainted #mon.@"
 
 GuardSpecDesc:
-	db   "Prevents stats"
-	next "reduction. (1 Btl)@"
+	db   "Prevents stat"
+	next "drops for 5 turns.@"
 
 SuperRepelDesc:
 	db   "Repels weak #-"

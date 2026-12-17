@@ -2202,10 +2202,12 @@ PokeDollEffect:
 	ret
 
 GuardSpecEffect:
-	ld hl, wPlayerSubStatus4
+	ld hl, wPlayerScreens
 	bit SCREENS_MIST, [hl]
 	jp nz, WontHaveAnyEffect_NotUsedMessage
 	set SCREENS_MIST, [hl]
+	ld a, 5
+	ld [wPlayerMistCount], a
 	jp UseItemText
 
 DireHitEffect:
