@@ -348,18 +348,17 @@ CheckPokemonAlreadyKnowsMove:
 ChooseMoveToLearn:
 	farcall FadeOutToWhite
 	farcall BlankScreen
+	; BlankScreen restores the map's palettes. Keep the screen
+	; white until the menu loads its own with CGB_MOVE_LIST.
+	call ClearPalettes
 	ld hl, .MenuHeader
 	call CopyMenuHeader
 	xor a
 	ld [wMenuCursorPosition], a
 	ld [wMenuScrollPosition], a
 
-	; This creates a border around the move list.
-	; "hlcoord" configures the position.
-	; "lb bc" configures the size.
-	hlcoord 0, -1
-	lb bc, 1, 18
-	call TextboxBorder
+	; This creates a border above the move list.
+	farcall PlaceHeaderBox
 
 	; Adds a gap in the move list's text box border
 	; that prevents clipping with the MONICON.
