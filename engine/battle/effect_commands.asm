@@ -2638,20 +2638,15 @@ UnevolvedEviolite:
 	ret nz
 
 ; boost the relevant defense stat in bc by 50%
-	ld a, c
-	srl a
-	add c
-	ld c, a
-	ret nc
-
+; no cap here: Reflect or Light Screen may already have doubled it past
+; MAX_STAT_VALUE, and TruncateHL_BC scales it down afterwards
+	ld h, b
+	ld l, c
 	srl b
-	ld a, b
-	and a
-	jr nz, .done
-	inc b
-.done
-	scf
 	rr c
+	add hl, bc
+	ld b, h
+	ld c, l
 	ret
 
 BattleCommand_DamageStats:
