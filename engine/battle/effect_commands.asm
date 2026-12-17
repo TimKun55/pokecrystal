@@ -5014,6 +5014,8 @@ CalcPlayerStats:
 	ld hl, ApplyPrzEffectOnSpeed
 	call CallBattleCore
 
+	call MachoBraceEffectOnSpeed
+
 	ld hl, ApplyBrnEffectOnAttack
 	call CallBattleCore
 	
@@ -5034,6 +5036,8 @@ CalcEnemyStats:
 
 	ld hl, ApplyPrzEffectOnSpeed
 	call CallBattleCore
+
+	call MachoBraceEffectOnSpeed
 
 	ld hl, ApplyBrnEffectOnAttack
 	call CallBattleCore
@@ -6938,44 +6942,26 @@ HailDefBoost::
     ret
 
 MachoBraceEffectOnSpeed::
+; Halve the Speed of the opponent if it holds a Macho Brace.
 	call GetOpponentItem
 	ld a, b
 	cp HELD_MACHO_BRACE
 	ret nz
+	ld hl, wBattleMonSpeed + 1
 	ldh a, [hBattleTurn]
 	and a
-	jr z, .enemy
-	ld hl, wBattleMonSpeed + 1
-	ld a, [hld]
-	ld b, a
-	ld a, [hl]
-	srl a
-	rr b
-	srl a
-	rr b
-	ld [hli], a
-	or b
-	jr nz, .player_ok
-	ld b, $1 ; min speed
-
-.player_ok
-	ld [hl], b
-	ret
-
-.enemy
+	jr nz, .got_speed
 	ld hl, wEnemyMonSpeed + 1
+.got_speed
 	ld a, [hld]
 	ld b, a
 	ld a, [hl]
 	srl a
 	rr b
-	srl a
-	rr b
 	ld [hli], a
 	or b
-	jr nz, .enemy_ok
+	jr nz, .ok
 	ld b, $1 ; min speed
-
-.enemy_ok
+.ok
 	ld [hl], b
 	ret
