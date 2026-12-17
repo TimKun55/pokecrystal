@@ -3624,7 +3624,13 @@ endc
 	push bc
 	farcall GetMaxHP
 	pop bc
-	farcall SubtractHPFromUser
+	farcall SubtractHP
+; bc is now the HP actually lost. Recoil and HP-draining moves use this.
+	ld hl, wCurDamage
+	ld a, b
+	ld [hli], a
+	ld [hl], c
+	farcall UpdateHPBarBattleHuds
 .did_no_damage
 	jp RefreshBattleHuds
 
