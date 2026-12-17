@@ -329,6 +329,10 @@ Do2DMenuRTCJoypad:
 	ld a, [w2DMenuFlags1]
 	bit 7, a
 	jr z, .loopRTC
+	; Returning would replay the 4-frame wait in .BGMap_OAM and miss
+	; quick taps, so keep polling every frame if sprites are animated.
+	bit 6, a
+	jr nz, .loopRTC
 	and a
 	ret
 
