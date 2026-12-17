@@ -55,10 +55,9 @@ OverworldBGMap:
 	farcall FadeOutPalettes
 	call ClearTilemap
 	call ClearSprites
-	ld a, CGB_PLAIN
+	ld b, CGB_PLAIN
 	call GetCGBLayout
-	jp SetDefaultBGPAndOBP
-	ret
+	jmp SetDefaultBGPAndOBP
 
 BattleBGMap:
 	ld b, CGB_BATTLE_GRAYSCALE
