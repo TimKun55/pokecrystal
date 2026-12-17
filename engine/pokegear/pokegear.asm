@@ -1071,9 +1071,16 @@ PokegearPhone_MakePhoneCall:
 	ld hl, .GearEllipseText
 	call PrintText
 	call WaitSFX
+; Let ApplyTilemap copy the attrmap too, for the colors of yes/no boxes.
+	ld hl, wSpriteUpdatesEnabled
+	ld a, [hl]
+	push af
+	ld [hl], TRUE
 	ld a, [wPokegearPhoneSelectedPerson]
 	ld b, a
 	call MakePhoneCallFromPokegear
+	pop af
+	ld [wSpriteUpdatesEnabled], a
 	ld c, 10
 	call DelayFrames
 	ld hl, wOptions
