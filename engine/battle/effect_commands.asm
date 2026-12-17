@@ -4120,6 +4120,11 @@ Defrost:
 	ld [hl], a
 	call UpdateOpponentInParty
 
+; Restore the Sp. Atk that frostbite halved.
+	call BattleCommand_SwitchTurn
+	call CalcUserStats
+	call BattleCommand_SwitchTurn
+
 	ld hl, DefrostedOpponentText
 	jp StdBattleTextbox
 
@@ -4989,6 +4994,12 @@ BattleCommand_LowerSubNoAnim:
 	ldh [hBGMapMode], a
 	call CallBattleCore
 	jp WaitBGMap
+
+CalcUserStats:
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, CalcEnemyStats
+	; fallthrough
 
 CalcPlayerStats:
 	ld hl, wPlayerAtkLevel
@@ -6433,6 +6444,8 @@ BattleCommand_Defrost:
 	res FRZ, [hl]
 
 .done
+; Restore the Sp. Atk that frostbite halved.
+	call CalcUserStats
 	ld b, CGB_BATTLE_COLORS
 	call GetCGBLayout
 	call SetDefaultBGPAndOBP
