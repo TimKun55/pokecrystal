@@ -156,7 +156,10 @@ endc
 	xor a
 	ldh [hBGMapMode], a
 	call ClearSprites
-	jmp ClearPalettes
+	call ClearPalettes
+; Let VBlank apply the white palettes before the dex turns the LCD off to
+; reload its tiles, or the old colors show for a frame when it's back on.
+	jmp DelayFrame
 
 Movedex_InitList:
 ; Build the list for the current order in wPokedexOrder.
