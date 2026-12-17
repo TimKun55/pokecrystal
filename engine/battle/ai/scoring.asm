@@ -1169,6 +1169,7 @@ AI_Smart_SpDefenseUp2:
 	push hl
 ; Get the pointer for the player's Pokémon's base Attack
 	ld a, [wBattleMonSpecies]
+	dec a
 	ld hl, BaseData + BASE_ATK
 	ld bc, BASE_DATA_SIZE
 	call AddNTimes
