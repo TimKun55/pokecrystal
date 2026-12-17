@@ -1091,26 +1091,16 @@ FieldInfoBoxPlaceElement: ; input: bc -> coords, hl -> Field text, de -> Count
 	call CoordsBCtoHL
 	pop de
 	push de
-	ld a, [de]
-	ld de, wStringBuffer5
-	add '0'
-	ld [de], a
-	ld a, TX_END
-	inc de
-	ld [de], a
-	dec de
-	push bc
-	call PlaceString
-	pop bc
+; two digits, as the Toxic count can go past 9
+	lb bc, PRINTNUM_LEFTALIGN | 1, 2
+	call PrintNum ; hl = just after the number
 	pop de
 	ld a, [de]
-	cp 1
+	dec a
 	ld de, FieldTexts.turns
 	jr nz, .not_1_turn
 	ld de, FieldTexts.turn
 .not_1_turn
-	inc b
-	call CoordsBCtoHL
 	jp PlaceString
 
 MainText:
