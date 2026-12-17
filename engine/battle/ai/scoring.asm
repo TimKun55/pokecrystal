@@ -64,11 +64,6 @@ AI_Basic:
 	bit SCREENS_SAFEGUARD, a
 	jr z, .checkmove
 
-; Dismiss Mist if it's already active.
-	ld a, [wPlayerScreens]
-	bit SCREENS_MIST, a
-	jp z, .checkmove
-
 .discourage
 	call AIDiscourageMove
 	jr .checkmove
