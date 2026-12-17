@@ -1549,6 +1549,10 @@ HealStatus:
 	ld hl, wPlayerSubStatus3
 	res SUBSTATUS_CONFUSED, [hl]
 .not_full_heal
+; CalcPlayerStats uses hBattleTurn to apply status penalties. On the enemy's
+; turn, it would cut the enemy's stats again.
+	xor a ; player's turn
+	ldh [hBattleTurn], a
 	push bc
 	farcall CalcPlayerStats
 	pop bc
