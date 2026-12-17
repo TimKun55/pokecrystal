@@ -1356,9 +1356,7 @@ DecreasePage:
 ; ========================
 UpdatePageText:
 	farcall TrainerInfo_HideMinis
-	hlcoord 0, -1
-	lb bc, 1, 18
-	call Textbox
+	call PlaceHeaderBox
 
 	hlcoord 4, 1
 	ld a, [wTrainerInfoPage]
@@ -1395,6 +1393,29 @@ UpdatePageText:
 .done
 	hlcoord 3, 0
 	jp PlaceString
+
+PlaceHeaderBox::
+; Draw a full-width text box on rows 0-1, without its top border.
+; Don't use Textbox at row -1 for this: the hidden row would overwrite
+; wDefaultCGBLayout and the HP palettes, just before wAttrmap.
+	hlcoord 0, 0
+	ld a, '│'
+	ld [hli], a
+	ld a, ' '
+	ld bc, SCREEN_WIDTH - 2
+	call ByteFill
+	ld a, '│'
+	ld [hli], a
+	ld a, '└'
+	ld [hli], a
+	ld a, '─'
+	ld bc, SCREEN_WIDTH - 2
+	call ByteFill
+	ld [hl], '┘'
+	hlcoord 0, 0, wAttrmap
+	ld bc, 2 * SCREEN_WIDTH
+	ld a, PAL_BG_TEXT
+	jmp ByteFill
 
 CoordsBCtoHL:
 	ld hl, wTilemap

@@ -1250,10 +1250,7 @@ SetUpMoveScreenBG:
 	ld [wTempIconSpecies], a
 	ld e, MONICON_MOVES
 	farcall LoadMenuMonIcon
-	hlcoord 0, -1
-	ld b, 1
-	ld c, 18
-	call Textbox
+	farcall PlaceHeaderBox
 	hlcoord 0, 11
 	ld b, 5
 	ld c, 18
