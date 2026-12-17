@@ -1460,6 +1460,59 @@ GetEighthMaxHP:
 .end
 	ret
 
+GetTenthMaxHP:
+; output: bc
+	call GetMaxHP
+	xor a
+	ldh [hDividend + 0], a
+	ldh [hDividend + 1], a
+	ld a, b
+	ldh [hDividend + 2], a
+	ld a, c
+	ldh [hDividend + 3], a
+	ld a, 10
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+; assumes nothing can have 2560 or more hp
+	ld b, 0
+	ldh a, [hQuotient + 3]
+	ld c, a
+; at least 1
+	and a
+	ret nz
+	inc c
+	ret
+
+LifeOrbRecoil:
+; Life Orb costs its holder 1/10 of its max HP, once per move that hits.
+	ld a, [wAttackMissed]
+	and a
+	ret nz
+
+; Beat Up fails if nobody in the party could attack.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_BEAT_UP
+	jr nz, .hit
+	ld a, [wBeatUpHitAtLeastOnce]
+	and a
+	ret z
+
+.hit
+	callfar GetUserItem
+	ld a, b
+	cp HELD_LIFE_ORB
+	ret nz
+
+	call HasUserFainted
+	ret z
+
+	call GetTenthMaxHP
+	call SubtractHPFromUser
+	ld hl, BattleText_UserLostSomeOfItsHP
+	jmp StdBattleTextbox
+
 GetQuarterMaxHP:
 ; output: bc
 	call GetMaxHP

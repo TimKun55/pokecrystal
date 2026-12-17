@@ -2349,19 +2349,6 @@ BattleCommand_SuperEffectiveText:
 	jp StdBattleTextbox
 
 BattleCommand_CheckFaint:
-; DevNote - right here we first apply life orb recoil
-    push hl
-	call GetUserItem
-	ld a, b
-	cp HELD_LIFE_ORB
-	pop hl
-	jr nz, .noLifeOrb
-	farcall GetEighthMaxHP
-	farcall SubtractHPFromUser
-	ld hl, BattleText_UserLostSomeOfItsHP
-	call StdBattleTextbox
-
-.noLifeOrb
 ; Faint the opponent if its HP reached zero 
 ; and faint the user along with it if it used Destiny Bond.
 ; Ends the move effect if the opponent faints.
@@ -2375,7 +2362,15 @@ BattleCommand_CheckFaint:
 .got_hp
 	ld a, [hli]
 	or [hl]
-	ret nz
+	jr z, .fainted
+
+; Multi-hit moves take Life Orb recoil in EndLoop instead.
+	call CheckMultiHitMove
+	ret z
+	farjp LifeOrbRecoil
+
+.fainted
+	farcall LifeOrbRecoil
 
 	ld a, BATTLE_VARS_SUBSTATUS5_OPP
 	call GetBattleVar
@@ -2429,22 +2424,24 @@ BattleCommand_CheckFaint:
 	jr .finish
 
 .no_dbond
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_MULTI_HIT
-	jr z, .multiple_hit_raise_sub
-	cp EFFECT_DOUBLE_HIT
-	jr z, .multiple_hit_raise_sub
-	cp EFFECT_TRIPLE_KICK
-	jr z, .multiple_hit_raise_sub
-	cp EFFECT_BEAT_UP
-	jr nz, .finish
-
-.multiple_hit_raise_sub
-	call BattleCommand_RaiseSub
+	call CheckMultiHitMove
+	call z, BattleCommand_RaiseSub
 
 .finish
 	jp EndMoveEffect
+
+CheckMultiHitMove:
+; Return z if the user's move can hit more than once.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_MULTI_HIT
+	ret z
+	cp EFFECT_DOUBLE_HIT
+	ret z
+	cp EFFECT_TRIPLE_KICK
+	ret z
+	cp EFFECT_BEAT_UP
+	ret
 
 BattleCommand_BuildOpponentRage:
 	jp .start
@@ -5501,7 +5498,7 @@ BattleCommand_EndLoop:
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
 	res SUBSTATUS_IN_LOOP, [hl]
-	ret
+	jr .life_orb
 
 .not_triple_kick
 	call BattleRandom
@@ -5546,7 +5543,8 @@ BattleCommand_EndLoop:
 	pop bc
 	xor a
 	ld [bc], a
-	ret
+.life_orb
+	farjp LifeOrbRecoil
 
 .loop_back_to_critical
 	ld a, [wBattleScriptBufferAddress + 1]
