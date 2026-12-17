@@ -27,7 +27,7 @@ INCBIN "gfx/movedex/prev_next.2bpp"
 MovedexFrameGFX:
 INCBIN "gfx/movedex/frame.2bpp"
 
-; track, slider (sprite)
+; track, slider (sprite), up arrow, down arrow
 MovedexScrollBarGFX:
 INCBIN "gfx/movedex/scroll_bar.2bpp"
 

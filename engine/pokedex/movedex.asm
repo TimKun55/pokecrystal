@@ -20,6 +20,8 @@ DEF MOVEDEX_A_TO_Z_TILE   EQU $27 ; 4 tiles
 DEF MOVEDEX_STATUS_TILE   EQU $2b ; 7 tiles
 DEF MOVEDEX_LABEL_TILE    EQU $32 ; 16 tiles, 2 for each status index
 DEF MOVEDEX_SORT_MODE_TILE EQU $42 ; 6 tiles
+DEF MOVEDEX_UP_TILE       EQU $48
+DEF MOVEDEX_DOWN_TILE     EQU $49
 DEF MOVEDEX_SLIDER_TILE   EQU $3f ; in vTiles0; the dex's slider also uses it
 
 DEF MOVEDEX_TRACK_HEIGHT  EQU 11 ; tiles, between the arrows
@@ -480,35 +482,24 @@ Movedex_PrintList:
 	cp MOVEDEX_LIST_HEIGHT
 	jr nz, .loop
 
-	ld a, [wMovedexScrollOffset]
-	and a
-	jr z, .no_up_arrow
-	hlcoord 18, 3
-	ld [hl], '▲'
-.no_up_arrow
-	ld a, [wMovedexScrollOffset]
-	add MOVEDEX_LIST_HEIGHT
-	ld hl, wMovedexListingEnd
-	cp [hl]
-	jr nc, .no_down_arrow
-	hlcoord 18, 15
-	ld [hl], '▼'
-.no_down_arrow
 	ld a, '▶'
 	call Movedex_PlaceCursorTile
 
-; Draw the slider's track, if the list can scroll.
+; Draw the slider's track and arrows, if the list can scroll.
 	ld a, [wMovedexListingEnd]
 	cp MOVEDEX_LIST_HEIGHT + 1
 	ret c
-	hlcoord 18, 4
+	hlcoord 18, 3
+	ld [hl], MOVEDEX_UP_TILE
 	ld de, SCREEN_WIDTH
+	add hl, de
 	ld b, MOVEDEX_TRACK_HEIGHT
 .track
 	ld [hl], MOVEDEX_TRACK_TILE
 	add hl, de
 	dec b
 	jr nz, .track
+	ld [hl], MOVEDEX_DOWN_TILE
 	ret
 
 .PrintEntry:
@@ -629,6 +620,10 @@ Movedex_LoadGFX:
 	ld de, MovedexSortModeGFX
 	ld hl, vTiles2 tile MOVEDEX_SORT_MODE_TILE
 	lb bc, BANK(MovedexSortModeGFX), 6
+	call Request2bpp
+	ld de, MovedexScrollBarGFX + 2 tiles
+	ld hl, vTiles2 tile MOVEDEX_UP_TILE
+	lb bc, BANK(MovedexScrollBarGFX), 2
 	call Request2bpp
 	ld de, MovedexScrollBarGFX + 1 tiles
 	ld hl, vTiles0 tile MOVEDEX_SLIDER_TILE

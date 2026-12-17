@@ -41,7 +41,7 @@ Movedex_PrintDescription::
 	and a
 	jr z, .last_page
 	inc [hl]
-	ld a, '▼'
+	ld a, MOVEDEX_DOWN_TILE
 	ldcoord_a 18, 16
 	ret
 
@@ -50,7 +50,7 @@ Movedex_PrintDescription::
 	and a
 	ret z ; only page
 	ld [hl], 0
-	ld a, '▲'
+	ld a, MOVEDEX_UP_TILE
 	ldcoord_a 18, 16
 	ret
 
