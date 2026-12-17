@@ -632,6 +632,11 @@ SECTION "New Phone Scripts", ROMX
 INCLUDE "engine/phone/scripts/lyra_callee.asm"
 
 
+SECTION "Elm Movedex Check", ROMX
+
+INCLUDE "engine/phone/scripts/elm_movedex.asm"
+
+
 SECTION "Temp", ROMX
 
 INCLUDE "engine/events/magikarp.asm"
