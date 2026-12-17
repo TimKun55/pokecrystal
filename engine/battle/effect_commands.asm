@@ -901,6 +901,7 @@ IgnoreSleepOnly:
 	ret
 
 BattleCommand_UsedMoveText:
+	farcall Movedex_SetSeenCurrentMove
 	farjp DisplayUsedMoveText
 
 CheckUserIsCharging:

@@ -344,12 +344,14 @@ LoadSummaryScreenStatusIconPalette:
 	; index is in 'd'
 LoadPlayerStatusIconPalette:
 	; given: Status condition index in 'd'
-	ld hl, StatusIconPals
 	ld c, d
+	ld de, wBGPals1 palette 6 + 2 ; slot 2 of pal 6
+LoadStatusIconPalette:
+	; given: Status condition index in 'c', destination in 'de'
+	ld hl, StatusIconPals
 	ld b, 0
 	add hl, bc ; pointers are 2 bytes long, so double the index to point at the right color
 	add hl, bc
-	ld de, wBGPals1 palette 6 + 2 ; slot 2 of pal 6
 	ld bc, 2 ; number of bytes of the color, 2 bytes per slot
 	jp FarCopyColorWRAM
 

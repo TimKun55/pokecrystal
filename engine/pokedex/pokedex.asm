@@ -1129,25 +1129,28 @@ Pokedex_UpdateOptionScreen:
 	ret
 
 .NoUnownModeArrowCursorData:
-	db PAD_UP | PAD_DOWN, 4
-	dwcoord 2,  5 ; COLOR
-	dwcoord 2,  6 ; ABC
-	dwcoord 2,  7 ; JOHTO
-	dwcoord 2,  8 ; NATIONAL
-
-.ArrowCursorData:
 	db PAD_UP | PAD_DOWN, 5
 	dwcoord 2,  5 ; COLOR
 	dwcoord 2,  6 ; ABC
 	dwcoord 2,  7 ; JOHTO
 	dwcoord 2,  8 ; NATIONAL
-	dwcoord 2,  9 ; UNOWN
+	dwcoord 2,  9 ; MOVEDEX
+
+.ArrowCursorData:
+	db PAD_UP | PAD_DOWN, 6
+	dwcoord 2,  5 ; COLOR
+	dwcoord 2,  6 ; ABC
+	dwcoord 2,  7 ; JOHTO
+	dwcoord 2,  8 ; NATIONAL
+	dwcoord 2,  9 ; MOVEDEX
+	dwcoord 2, 10 ; UNOWN
 
 .MenuActionJumptable:
 	dw .MenuAction_ColorOption
 	dw .MenuAction_ABCMode
 	dw .MenuAction_JohtoMode
 	dw .MenuAction_NationalMode
+	dw .MenuAction_Movedex
 	dw .MenuAction_UnownMode
 
 .MenuAction_JohtoMode:
@@ -1184,6 +1187,16 @@ Pokedex_UpdateOptionScreen:
 .MenuAction_ColorOption
 	call Pokedex_BlackOutBG
 	ld a, DEXSTATE_COLOR_OPTION
+	ld [wJumptableIndex], a
+	ret
+
+.MenuAction_Movedex:
+	call Pokedex_BlackOutBG
+	farcall Movedex
+; The Movedex replaces the dex tiles and borrows wPokedexOrder for its list.
+	call Pokedex_LoadAllGFX
+	call Pokedex_OrderMonsByMode
+	ld a, DEXSTATE_OPTION_SCR
 	ld [wJumptableIndex], a
 	ret
 
@@ -1917,10 +1930,13 @@ Pokedex_DrawOptionScreenBG:
 	hlcoord 3, 8
 	ld de, .NationalMode
 	call PlaceString
+	hlcoord 3, 9
+	ld de, .Movedex
+	call PlaceString
 	ld a, [wUnlockedUnownMode]
 	and a
 	ret z
-	hlcoord 3, 9
+	hlcoord 3, 10
 	ld de, .UnownMode
 	jmp PlaceString
 
@@ -1938,6 +1954,9 @@ Pokedex_DrawOptionScreenBG:
 	
 .Color:
 	db "#dex Colour@"
+
+.Movedex:
+	db "Movedex@"
 
 .UnownMode:
 	db "Unown Mode@"
@@ -2604,7 +2623,12 @@ Pokedex_ABCMode:
 	ld c, NUM_POKEMON
 .loop1abc
 	push bc
-	ld a, [de]
+	push hl
+	ld h, d
+	ld l, e
+	ld a, BANK(AlphabeticalPokedexOrder)
+	call GetFarByte
+	pop hl
 	ld [wTempSpecies], a
 	call Pokedex_CheckSeen
 	jr z, .skipabc
@@ -2632,8 +2656,6 @@ Pokedex_ABCMode:
 .doneabc
 	ret
 
-INCLUDE "data/pokemon/dex_order_alpha.asm"
-
 INCLUDE "data/pokemon/dex_order_johto.asm"
 
 INCLUDE "data/pokemon/dex_order_national.asm"
@@ -2660,6 +2682,7 @@ Pokedex_DisplayModeDescription:
 	dw .ABCMode
 	dw .JohtoMode
 	dw .NationalMode
+	dw .Movedex
 	dw .UnownMode
 
 .JohtoMode:
@@ -2677,6 +2700,10 @@ Pokedex_DisplayModeDescription:
 .Color
 	db   "Change the color"
 	next "of the border.@"
+
+.Movedex:
+	db   "View the moves"
+	next "you have seen.@"
 
 .UnownMode:
 	db   "Unown are listed"

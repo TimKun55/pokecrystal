@@ -683,11 +683,16 @@ wDexListingCursor:: db ; Dex cursor
 wDexListingEnd:: db ; Last mon to display
 wDexListingHeight:: db ; number of entries displayed at once in the dex listing
 wCurDexMode:: db ; Pokedex Mode
+wMovedexScrollOffset:: ; shared with the search screen, which sets these up itself
 wDexSearchMonType1:: db ; first type to search
+wMovedexCursor::
 wDexSearchMonType2:: db ; second type to search
+wMovedexListingEnd::
 wDexSearchResultCount:: db
 wDexArrowCursorPosIndex:: db
+wMovedexDescPage:: ; set up again by Pokedex_InitArrowCursor
 wDexArrowCursorDelayCounter:: db
+wMovedexListingStatuses:: ; also set up by Pokedex_InitArrowCursor
 wDexArrowCursorBlinkCounter:: db
 wDexSearchSlowpokeFrame:: db
 wUnlockedUnownMode:: db
@@ -3308,7 +3313,15 @@ wSelectedFollower:: db
 ; Steps until talking to the follower can roll for an item; 0 = ready.
 wFollowerPickupSteps:: db
 
-	ds 124 ; unused (was 126 bytes of party follower state)
+	ds 89 ; unused (was party follower state)
+
+; These bytes held party follower state in older saves, so the Movedex data
+; is only valid once wMovedexMagic is set (see Movedex_InitSaveData).
+wMovedexSeen:: flag_array NUM_ATTACKS
+wMovedexSeenEnd::
+; 0: by number, 1: A to Z
+wMovedexSortMode:: db
+wMovedexMagic:: dw
 
 wPlayerCaught:: db
 wPlayerCaught2:: db

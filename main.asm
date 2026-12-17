@@ -673,6 +673,8 @@ if DEF(_DEBUG)
 INCLUDE "engine/debug/debug_room.asm"
 SECTION "Debug Room Setup", ROMX
 INCLUDE "engine/debug/room_setup.asm"
+SECTION "Movedex Debug", ROMX
+INCLUDE "engine/debug/movedex_debug.asm"
 endc
 
 
@@ -799,6 +801,23 @@ SECTION "Party Follower", ROMX
 
 INCLUDE "engine/overworld/party_follower.asm"
 INCLUDE "data/pokemon/followers.asm"
+
+
+SECTION "Movedex", ROMX
+
+INCLUDE "engine/pokedex/movedex.asm"
+
+
+SECTION "Movedex Descriptions", ROMX
+
+INCLUDE "engine/pokedex/movedex_description.asm"
+
+
+SECTION "Movedex GFX", ROMX
+
+INCLUDE "gfx/movedex.asm"
+
+INCLUDE "data/pokemon/dex_order_alpha.asm"
 
 
 SECTION "Follower Interactions", ROMX

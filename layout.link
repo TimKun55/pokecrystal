@@ -317,6 +317,9 @@ ROMX $7e
 	"Crystal Events"
 ROMX $7f
 	"Voltorb Flip"
+ROMX $8f
+	"Movedex"
+	"Movedex Descriptions"
 WRAM0
 	"Stack"
 	"Audio RAM"
