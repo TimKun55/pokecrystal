@@ -84,8 +84,6 @@ BattleCommand_Curse:
 
 ; Can't raise either stat.
 
-	ld b, ABILITY + 1
-	call GetStatName
 	call AnimateFailedMove
-	ld hl, WontRiseAnymoreText
+	ld hl, StatsCantRiseAnymoreText
 	jp StdBattleTextbox

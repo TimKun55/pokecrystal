@@ -1,9 +1,9 @@
 BattleCommand_CalmMind:
-	ld bc, wPlayerStatLevels
+	ld bc, wPlayerSAtkLevel
 	ld a, [hBattleTurn]
 	and a
 	jr z, .tryraise
-	ld bc, wEnemyStatLevels
+	ld bc, wEnemySAtkLevel
 
 .tryraise
 ; If no stats can be increased, don't.
@@ -13,9 +13,6 @@ BattleCommand_CalmMind:
 	jr c, .raise
 
 ; Special Defense
-	inc bc
-	inc bc
-	inc bc
 	inc bc
 	ld a, [bc]
 	cp MAX_STAT_LEVEL
@@ -35,8 +32,6 @@ BattleCommand_CalmMind:
 
 .cantraise
 ; Can't raise either stat.
-	ld b, ABILITY + 1
-	call GetStatName
 	call AnimateFailedMove
-	ld hl, WontRiseAnymoreText
+	ld hl, StatsCantRiseAnymoreText
 	jp StdBattleTextbox

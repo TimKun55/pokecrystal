@@ -775,6 +775,12 @@ WontRiseAnymoreText:
 	cont "rise anymore!"
 	prompt
 
+StatsCantRiseAnymoreText:
+	text "<USER>'s"
+	line "stats can't rise"
+	cont "anymore!"
+	prompt
+
 WontDropAnymoreText:
 	text "<TARGET>'s"
 	line "@"

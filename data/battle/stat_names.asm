@@ -8,5 +8,5 @@ StatNames:
 	li "Spcl.Def"
 	li "Accuracy"
 	li "Evasion"
-	li "Ability" ; used for BattleCommand_Curse
+	li "Ability" ; unused
 	assert_list_length NUM_LEVEL_STATS
