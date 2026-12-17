@@ -170,7 +170,6 @@ INCLUDE "maps/Route34.asm"
 INCLUDE "maps/ElmsLab.asm"
 INCLUDE "maps/PlayersHouse1F.asm"
 INCLUDE "maps/PlayersHouse2F.asm"
-INCLUDE "maps/ElmsHouse.asm"
 INCLUDE "maps/Route26HealHouse.asm"
 
 
@@ -574,6 +573,7 @@ INCLUDE "maps/OlivineMoveTutorHouse.asm"
 INCLUDE "maps/Route31VioletGate.asm"
 INCLUDE "maps/EusinesHouse.asm"
 INCLUDE "maps/OaksLab.asm"
+INCLUDE "maps/ElmsHouse.asm"
 
 
 SECTION "Map Scripts 31", ROMX

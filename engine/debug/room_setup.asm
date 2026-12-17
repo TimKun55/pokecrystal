@@ -46,6 +46,7 @@ DebugRadioSetup::
 	setflag ENGINE_RADIO_CARD
 	setflag ENGINE_EXPN_CARD
 	setflag ENGINE_POKEDEX
+	setflag ENGINE_MOVEDEX
 
 	givemoney YOUR_MONEY, MAX_MONEY
 	giveitem TYPE_CHART

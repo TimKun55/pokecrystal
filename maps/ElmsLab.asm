@@ -404,7 +404,70 @@ ElmAfterTheftScript:
 	setmapscene ROUTE_29, SCENE_ROUTE29_CATCH_TUTORIAL
 	clearevent EVENT_ROUTE_30_YOUNGSTER_JOEY
 	setevent EVENT_ROUTE_30_BATTLE
-	writetextend ElmAfterTheftText6
+	writetext ElmAfterTheftText6
+	waitbutton
+	closetext
+	scall ElmUpgradesPokedexScript
+	opentext
+	writetext ElmHereYouGoText
+	promptbutton
+	writetext ElmsLab_GetMovedexText
+	playsound SFX_ITEM
+	waitsfx
+	setflag ENGINE_MOVEDEX
+	promptbutton
+	writetextend ElmMovedexText
+
+ElmUpgradesPokedexScript:
+; Elm takes the Pokedex to his desk, walking around the player, and back.
+	readvar VAR_FACING
+	ifequal RIGHT, .PlayerOnLeft
+	ifequal LEFT, .PlayerOnRight
+	ifequal DOWN, .PlayerAbove
+	applymovement ELMSLAB_ELM, ElmsLab_ElmToDeskMovement1
+	turnobject PLAYER, LEFT
+	scall .UseDesk
+	applymovement ELMSLAB_ELM, ElmsLab_ElmFromDeskMovement1
+	turnobject PLAYER, UP
+	turnobject ELMSLAB_ELM, DOWN
+	end
+
+.PlayerOnLeft:
+	applymovement ELMSLAB_ELM, ElmsLab_ElmToDeskMovement2
+	turnobject PLAYER, DOWN
+	scall .UseDesk
+	applymovement ELMSLAB_ELM, ElmsLab_ElmFromDeskMovement2
+	turnobject PLAYER, RIGHT
+	turnobject ELMSLAB_ELM, LEFT
+	end
+
+.PlayerAbove:
+	applymovement ELMSLAB_ELM, ElmsLab_ElmToDeskMovement1
+	turnobject PLAYER, LEFT
+	scall .UseDesk
+	applymovement ELMSLAB_ELM, ElmsLab_ElmFromDeskMovement1
+	turnobject PLAYER, DOWN
+	turnobject ELMSLAB_ELM, UP
+	end
+
+.PlayerOnRight:
+	applymovement ELMSLAB_ELM, ElmsLab_ElmToDeskMovement1
+	scall .UseDesk
+	applymovement ELMSLAB_ELM, ElmsLab_ElmFromDeskMovement1
+	end ; already facing right
+
+.UseDesk:
+	pause 15
+	playsound SFX_TWO_PC_BEEPS
+	waitsfx
+	pause 15
+	playsound SFX_2_BOOPS
+	waitsfx
+	pause 15
+	playsound SFX_CHOOSE_PC_OPTION
+	waitsfx
+	pause 15
+	end
 
 ElmStudyingEggScript:
 	writetextend ElmStudyingEggText
@@ -925,6 +988,35 @@ ElmsLab_ElmToDefaultPositionMovement2:
 	turn_head DOWN
 	step_end
 
+ElmsLab_ElmToDeskMovement1:
+	step LEFT
+	step DOWN
+	step DOWN
+	step LEFT
+	turn_head DOWN
+	step_end
+
+ElmsLab_ElmToDeskMovement2:
+	step DOWN
+	step DOWN
+	step LEFT
+	step LEFT
+	turn_head DOWN
+	step_end
+
+ElmsLab_ElmFromDeskMovement1:
+	step RIGHT
+	step UP
+	step UP
+	step RIGHT
+	step_end
+
+ElmsLab_ElmFromDeskMovement2:
+	step RIGHT
+	step RIGHT
+	step UP
+	step UP
+	step_end
 AfterCyndaquilMovement:
 	step LEFT
 	step UP
@@ -1272,6 +1364,40 @@ ElmAfterTheftText6:
 	line "road to the"
 	cont "championship will"
 	cont "be a long one."
+
+	para "Maybe this could"
+	line "help? I've been"
+	cont "developing it with"
+	cont "Lyra."
+
+	para "Maybe you could"
+	line "help us complete"
+	cont "it, too?"
+
+	para "Can I see your"
+	line "#dex?"
+	done
+
+ElmHereYouGoText:
+	ntag " Elm "
+	text "Here you go!"
+	done
+
+ElmsLab_GetMovedexText:
+	text "The #dex was"
+	line "upgraded with the"
+	cont "Movedex!"
+	done
+
+ElmMovedexText:
+	ntag " Elm "
+	text "The Movedex keeps"
+	line "track of the moves"
+	cont "you see in battle."
+
+	para "You'll find it"
+	line "under Option in"
+	cont "your #dex."
 
 	para "Before you leave,"
 	line "make sure that you"

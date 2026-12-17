@@ -1097,14 +1097,16 @@ Pokedex_InitOptionScreen:
 	jmp Pokedex_IncrementDexPointer
 
 Pokedex_UpdateOptionScreen:
+	ld de, .ArrowCursorData
 	ld a, [wUnlockedUnownMode]
 	and a
 	jr nz, .okay
 	ld de, .NoUnownModeArrowCursorData
-	jr .okay2
+	ld a, [wStatusFlags]
+	bit STATUSFLAGS_MOVEDEX_F, a
+	jr nz, .okay
+	ld de, .NoMovedexArrowCursorData
 .okay
-	ld de, .ArrowCursorData
-.okay2
 	call Pokedex_MoveArrowCursor
 	call c, Pokedex_DisplayModeDescription
 	ld hl, hJoyPressed
@@ -1127,6 +1129,13 @@ Pokedex_UpdateOptionScreen:
 	ld a, DEXSTATE_MAIN_SCR
 	ld [wJumptableIndex], a
 	ret
+
+.NoMovedexArrowCursorData:
+	db PAD_UP | PAD_DOWN, 4
+	dwcoord 2,  5 ; COLOR
+	dwcoord 2,  6 ; ABC
+	dwcoord 2,  7 ; JOHTO
+	dwcoord 2,  8 ; NATIONAL
 
 .NoUnownModeArrowCursorData:
 	db PAD_UP | PAD_DOWN, 5
@@ -1930,6 +1939,10 @@ Pokedex_DrawOptionScreenBG:
 	hlcoord 3, 8
 	ld de, .NationalMode
 	call PlaceString
+; Unown Mode is listed below the Movedex, so it shows the Movedex too.
+	ld a, [wStatusFlags]
+	and 1 << STATUSFLAGS_MOVEDEX_F | 1 << STATUSFLAGS_UNOWN_DEX_F
+	ret z
 	hlcoord 3, 9
 	ld de, .Movedex
 	call PlaceString

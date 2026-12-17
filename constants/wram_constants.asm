@@ -232,6 +232,7 @@ DEF SPAWN_RED   EQU 2
 	const STATUSFLAGS_ROCKET_SIGNAL_F            ; 4
 	const STATUSFLAGS_NO_WILD_ENCOUNTERS_F       ; 5
 	const STATUSFLAGS_HALL_OF_FAME_F             ; 6
+	const STATUSFLAGS_MOVEDEX_F                  ; 7
 
 ; wStatusFlags2::
 	const_def
