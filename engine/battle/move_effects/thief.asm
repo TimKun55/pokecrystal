@@ -103,15 +103,12 @@ BattleCommand_Thief:
 ; Player stole enemy's Choice item
 	ld hl, wEnemySubStatus5
 	res SUBSTATUS_ENCORED, [hl]
-	call SetEnemyTurn
-	jr .continue
+	jr .not_choice_item
 
 .enemy_stole_player_choice_item
 	ld hl, wPlayerSubStatus5
 	res SUBSTATUS_ENCORED, [hl]
-	call SetPlayerTurn
 
-.continue
 .not_choice_item
 	call GetItemName
 	ld hl, StoleText
