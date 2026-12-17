@@ -494,7 +494,7 @@ DisableDescription:
 
 AcidDescription:
 	db   "Sprays harsh acid."
-	line "Def ▼1.@"
+	line "SpDef ▼1.@"
 
 EmberDescription:
 FlamethrowerDescription:
@@ -1046,7 +1046,7 @@ HealinglightDescription:
 	line "mystical light.@"
 
 RockTombDescription:
-	db   "Hurles boulders to"
+	db   "Hurls boulders to"
 	line "trap. Spd ▼1.@"
 
 HiddenPowerDescription:

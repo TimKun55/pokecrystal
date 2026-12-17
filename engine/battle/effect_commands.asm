@@ -1200,7 +1200,6 @@ BattleCommand_Stab:
 ; STAB = Same Type Attack Bonus
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	and TYPE_MASK
 	cp STRUGGLE
 	ret z
 
@@ -3036,7 +3035,6 @@ BattleCommand_DamageCalc:
 ; Return a damage value for move power d, player level e, enemy defense c and player attack b.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	and TYPE_MASK
 
 ; Explosion halve defense.
 	cp EFFECT_EXPLOSION
