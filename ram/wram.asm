@@ -1045,11 +1045,6 @@ wLinkDataEnd::
 
 SECTION UNION "Overworld Map", WRAM0
 
-ds 553 ; unused (TimeCapsule related)
-
-
-SECTION UNION "Overworld Map", WRAM0
-
 ; after the initial link session (Gen 2), the other player's party data
 ; is temporarily stored here before applying patch data
 wLinkPlayerPartyData::
@@ -1082,16 +1077,6 @@ wLinkPlayerPartyMon{d:n}Nickname:: ds MON_NAME_LENGTH
 endr
 
 wLinkPlayerPartyDataEnd::
-
-
-SECTION UNION "Overworld Map", WRAM0
-
-ds 418 ; unused (TimeCapsule related)
-
-
-SECTION UNION "Overworld Map", WRAM0
-
-ds 1014 ; unused (TimeCapsule related)
 
 
 SECTION UNION "Overworld Map", WRAM0
@@ -2843,22 +2828,12 @@ UNION
 ; the actual data is contained between SERIAL_PREAMBLE_LENGTH and SERIAL_PADDING_LENGTH,
 ; allowing possible data shift due to hardware behavior
 wLinkReceivedPartyData::
-UNION
-	; Gen 2 link format
-	ds SERIAL_PREAMBLE_LENGTH 
-	ds NAME_LENGTH 
+	ds SERIAL_PREAMBLE_LENGTH
+	ds NAME_LENGTH
 	ds 1 + PARTY_LENGTH + 1
 	ds 2
 	ds (PARTYMON_STRUCT_LENGTH + NAME_LENGTH * 2) * PARTY_LENGTH
 	ds SERIAL_PADDING_LENGTH
-NEXTU
-	; Gen 1 link format
-	ds SERIAL_PREAMBLE_LENGTH
-	ds NAME_LENGTH
-	ds 1 + PARTY_LENGTH + 1
-	ds (REDMON_STRUCT_LENGTH + NAME_LENGTH * 2) * PARTY_LENGTH
-	ds SERIAL_PADDING_LENGTH
-ENDU
 wLinkReceivedPartyEnd:: db
 
 NEXTU

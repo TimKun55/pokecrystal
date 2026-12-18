@@ -352,7 +352,6 @@ ENDM
 	dict '<POKE>',    PlacePOKE
 	dict '<WBR>',     NextChar
 	dict '<BSP>',     ' '
-	dict '<DEXEND>',  PlaceDexEnd
 	dict '<TARGET>',  PlaceMoveTargetsName
 	dict '<USER>',    PlaceMoveUsersName
 	dict '<ENEMY>',   PlaceEnemysName
@@ -609,13 +608,6 @@ ContText::
 	jp NextChar
 
 .cont: db "<_CONT>@"
-
-PlaceDexEnd::
-; Ends a Pokédex entry in Gen 1.
-; Dex entries are now regular strings.
-	ld [hl], '.'
-	pop hl
-	ret
 
 PromptText::
 	ldh a, [hLinkMode]

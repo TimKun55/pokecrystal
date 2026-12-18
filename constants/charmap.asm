@@ -33,7 +33,6 @@
 	charmap "<TM>",      $5c ; "TM"
 	charmap "<TRAINER>", $5d ; "TRAINER"
 	charmap "<ROCKET>",  $5e ; "ROCKET"
-	charmap "<DEXEND>",  $5f
 
 ; Actual characters (from gfx/font/font_battle_extra.png)
 
