@@ -169,13 +169,21 @@ MACRO itemball
 	if _NARG == 1
 		itemball \1, 1
 	else
+		assert_not_tmhm \1
 		db \1, \2
 	endc
+ENDM
+
+MACRO tmhmball
+;\1: TM/HM: a TM_* or HM_* constant from constants/tmhm_constants.asm
+; NO_ITEM in the item slot tells FindItemInBallScript this is a TM/HM.
+	db NO_ITEM, \1
 ENDM
 
 MACRO hiddenitem
 ;\1: item: from constants/item_constants.asm
 ;\2: flag: an EVENT_* constant
+	assert_not_tmhm \1
 	dwb \2, \1
 ENDM
 

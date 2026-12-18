@@ -185,20 +185,6 @@ _TMHMNotCompatibleText::
 	text "."
 	prompt
 
-_NoRoomTMHMText::
-	text "You have no room"
-	line "for any more"
-	cont "@"
-	text_ram wStringBuffer1
-	text "S."
-	prompt
-
-_ReceivedTMHMText::
-	text "You received"
-	line "@"
-	text_ram wStringBuffer1
-	text "!"
-	prompt
 
 _YourFriendIsNotReadyText::
 	text "Your friend isn't"
@@ -1433,7 +1419,3 @@ _OakText5::
 	line "#mon every day."
 	prompt
 	
-_CantDepositText::
-	text "Can't deposit"
-	line "this item."
-	prompt

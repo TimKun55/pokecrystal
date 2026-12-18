@@ -79,3 +79,11 @@ MACRO jmp
 	jp \#
 	assert warn, (\<_NARG>) - @ > 127 || (\<_NARG>) - @ < -129, "jmp can be jr"
 ENDM
+
+MACRO assert_not_tmhm
+; TMs and HMs are not items: TM_* and HM_* are TM/HM numbers.
+; Use givetmhm, checktmhm, verbosegivetmhm, gettmhmname or tmhmball instead.
+	if STRFIND("\1", "TM_") == 0 || STRFIND("\1", "HM_") == 0
+		fail "\1 is a TM/HM number, not an item"
+	endc
+ENDM

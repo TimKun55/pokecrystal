@@ -126,7 +126,7 @@ EcruteakGymMortyScript:
 	setevent EVENT_BEAT_HEX_MANIAC_GRACE
 	writetext MortyText_FogBadgeSpeech
 	promptbutton
-	verbosegiveitem TM_SHADOW_BALL
+	verbosegivetmhm TM_SHADOW_BALL
 	setevent EVENT_GOT_TM30_SHADOW_BALL
 	writetextend MortyText_ShadowBallSpeech
 

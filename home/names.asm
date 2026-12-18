@@ -175,25 +175,17 @@ GetItemName::
 	push hl
 	push bc
 	ld a, [wNamedObjectIndex]
-
-	cp TM01
-	jr nc, .TM
-
 	ldh [hCurSpecies], a
 	ld a, ITEM_NAME
 	ld [wNamedObjectType], a
 	call GetName
-	jr .Copied
-.TM:
-	call GetTMHMName
-.Copied:
 	ld de, wStringBuffer1
 	pop bc
 	pop hl
 	ret
 
 GetTMHMName::
-; Get TM/HM name for item wNamedObjectIndex.
+; Get the name ("TM##" or "HM##") of TM/HM number wNamedObjectIndex.
 
 	push hl
 	push de
@@ -218,16 +210,9 @@ GetTMHMName::
 	ld de, wStringBuffer1
 	call CopyBytes
 
-; TM/HM number
-	push de
-	ld a, [wNamedObjectIndex]
-	ld c, a
-	callfar GetTMHMNumber
-	pop de
-
-; HM numbers start from 51, not 1
+; HM numbers start after the TMs
 	pop af
-	ld a, c
+	ld a, [wNamedObjectIndex]
 	jr c, .not_hm
 	sub NUM_TMS
 .not_hm

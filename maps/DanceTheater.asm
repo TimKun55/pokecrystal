@@ -145,7 +145,7 @@ DanceTheaterSurfGuy:
 .GetSurf:
 	writetext SurfGuyLikeADanceText
 	promptbutton
-	verbosegiveitem HM_SURF
+	verbosegivetmhm HM_SURF
 	setevent EVENT_GOT_HM03_SURF
 	writetextend SurfGuySurfExplanationText
 

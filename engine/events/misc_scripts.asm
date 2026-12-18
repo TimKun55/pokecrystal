@@ -6,6 +6,8 @@ Script_AbortBugContest:
 .finish
 	end
 
+DEF TMHM_BALL EQU 2 ; hScriptVar from .TryReceiveItem for a TM/HM ball
+
 FindItemInBallScript::
 	callasm .TryReceiveItem
 	iffalse .no_room
@@ -14,7 +16,13 @@ FindItemInBallScript::
 	writetext .FoundItemText
 	playsound SFX_ITEM
 	pause 60
+	ifequal TMHM_BALL, .tmhm
 	itemnotify
+	closetext
+	end
+
+.tmhm
+	callasm TMHMNotify
 	closetext
 	end
 
@@ -39,12 +47,12 @@ FindItemInBallScript::
 	xor a
 	ldh [hScriptVar], a
 	ld a, [wItemBallItemID]
+	and a ; NO_ITEM: TM/HM number in the quantity byte (see tmhmball)
+	jr z, .tmhm_ball
 	ld [wNamedObjectIndex], a
 	call GetItemName
 	ld hl, wStringBuffer3
 	call CopyName2
-	ld de, wStringBuffer3 + STRLEN("TM##")
-	farcall AppendTMHMMoveName
 	ld a, [wItemBallItemID]
 	ldh [hCurItem], a
 	ld a, [wItemBallQuantity]
@@ -53,5 +61,16 @@ FindItemInBallScript::
 	call ReceiveItem
 	ret nc
 	ld a, $1
+	ldh [hScriptVar], a
+	ret
+
+.tmhm_ball
+	ld a, [wItemBallQuantity]
+	ldh [hCurItem], a ; for TMHMNotify
+	ld [wNamedObjectIndex], a
+	call ReceiveTMHM
+	ld e, STRING_BUFFER_3
+	farcall SetTMHMNameAndMove
+	ld a, TMHM_BALL
 	ldh [hScriptVar], a
 	ret

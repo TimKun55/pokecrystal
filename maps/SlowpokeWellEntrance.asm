@@ -11,7 +11,7 @@ SlowpokeWellEntranceKurtScript:
 	jumptextfaceplayer SlowpokeWellEntranceKurtText
 
 SlowpokeWellEntranceTMMegaDrain:
-	itemball TM_MEGA_DRAIN
+	tmhmball TM_MEGA_DRAIN
 
 SlowpokeWellEntranceKurtText:
 	ntag " Kurt "

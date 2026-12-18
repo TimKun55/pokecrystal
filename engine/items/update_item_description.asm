@@ -24,7 +24,6 @@ _MartPlaceInBagQuantity:
 	jr z, .get_medicine_pocket
 	cp BERRIES
 	jr z, .get_berry_pocket
-;	cp TM01
 	ret
 
 .get_item_pocket

@@ -236,6 +236,10 @@ ScriptCommandTable:
 	dw Script_paintingpic                ; ac
 	dw Script_closepaintingpic           ; ad
 	dw Script_pluralise                  ; ae
+	dw Script_givetmhm                   ; af
+	dw Script_checktmhm                  ; b0
+	dw Script_verbosegivetmhm            ; b1
+	dw Script_gettmhmname                ; b2
 	assert_table_length NUM_EVENT_COMMANDS
 
 StartScript:
@@ -509,8 +513,6 @@ Script_verbosegiveitem:
 	ld de, wStringBuffer1
 	ld a, STRING_BUFFER_4
 	call CopyConvertedText
-	ld de, wStringBuffer4 + STRLEN("TM##")
-	call AppendTMHMMoveName
 	ld b, BANK(GiveItemScript)
 	ld de, GiveItemScript
 	jp ScriptCall
@@ -596,8 +598,6 @@ Script_verbosegiveitemvar:
 	ld de, wStringBuffer1
 	ld a, STRING_BUFFER_4
 	call CopyConvertedText
-	ld de, wStringBuffer4 + STRLEN("TM##")
-	call AppendTMHMMoveName
 	ld b, BANK(GiveItemScript)
 	ld de, GiveItemScript
 	jp ScriptCall
@@ -617,19 +617,28 @@ Script_pocketisfull:
 	jmp MapTextbox
 
 Script_specialsound:
-	farcall CheckItemPocket
-	ld a, [wItemAttributeValue]
-	cp TM_HM
-	ld de, SFX_GET_TM
-	jr z, .play
 	ld de, SFX_ITEM
-.play
 	call PlaySFX
 	jmp WaitSFX
+
+TMHMNotify::
+; "<PLAYER> put the TM## in the TM pocket." for TM/HM number hCurItem
+	ld a, 1 ; not plural
+	ld [wItemQuantityChange], a
+	ld a, TM_HM
+	call GetPocketName_a
+	ldh a, [hCurItem]
+	ld [wNamedObjectIndex], a
+	call GetTMHMName
+	ld b, BANK(PutItemInPocketText)
+	ld hl, PutItemInPocketText
+	jmp MapTextbox
 
 GetPocketName:
 	farcall CheckItemPocket
 	ld a, [wItemAttributeValue]
+GetPocketName_a:
+; a = item type (ITEM, KEY_ITEM, BALL, TM_HM, ...)
 	dec a
 	ld hl, ItemPocketNames
 	maskbits NUM_POCKETS
@@ -2386,31 +2395,74 @@ Script_trainerpic:
 	ld [wTrainerClass], a
 	farjp Trainerpic
 	
-AppendTMHMMoveName::
-; a = item ID
+SetTMHMNameAndMove::
+; String buffer e (STRING_BUFFER_*) = "TM## <move>" for TM/HM number [wNamedObjectIndex]
+	ld a, e
+	push af
+	call GetTMHMName
+	ld de, wStringBuffer1
+	pop af
+	push af
+	call CopyConvertedText
+	pop af
+; hl = end of "TM##" in that buffer
+	ld hl, wStringBuffer3 + STRLEN("TM##")
+	ld bc, STRING_BUFFER_LENGTH
+	call AddNTimes
+	push hl
+; wStringBuffer1 = move name
 	ld a, [wNamedObjectIndex]
-	cp TM01
-	ret c
-; save item name buffer
-	push de
-; a = TM/HM number
-	ld c, a
-	farcall GetTMHMNumber
-	ld a, c
-; a = move ID
 	ld [wTempTMHM], a
 	predef GetTMHMMove
 	ld a, [wTempTMHM]
-; wStringBuffer1 = move name
 	ld [wNamedObjectIndex], a
-	call GetMoveName
-; hl = item name buffer
+	call GetMoveName ; de = wStringBuffer1
 	pop hl
-; append wStringBuffer1 to item name buffer
+; append " <move name>"
 	ld [hl], ' '
 	inc hl
+	jmp CopyName2
+
+Script_givetmhm:
+	call GetScriptByte
+	jmp ReceiveTMHM
+
+Script_checktmhm:
+	call GetScriptByte
+	call CheckTMHM ; a = FALSE or TRUE
+	ldh [hScriptVar], a
+	ret
+
+Script_verbosegivetmhm:
+	call GetScriptByte
+	ldh [hCurItem], a ; for TMHMNotify
+	ld [wNamedObjectIndex], a
+	call ReceiveTMHM
+	ld e, STRING_BUFFER_4
+	call SetTMHMNameAndMove
+	ld b, BANK(GiveTMHMScript)
+	ld de, GiveTMHMScript
+	jp ScriptCall
+
+GiveTMHMScript:
+	writetext .GainedTMHMText
+	waitsfx
+	playsound SFX_GET_TM
+	waitsfx
+	waitbutton
+	callasm TMHMNotify
+	end
+
+.GainedTMHMText:
+	text_far _GainedItemText
+	text_end
+
+Script_gettmhmname:
+	call GetScriptByte
+	ld [wNamedObjectIndex], a
+	call GetTMHMName
 	ld de, wStringBuffer1
-	jp CopyName2
+	jp GetStringBuffer
 
 Script_paintingpic:
 	call GetScriptByte

@@ -74,7 +74,7 @@ SageLiScript:
 	opentext
 	writetext SageLiTakeThisFlashText
 	promptbutton
-	verbosegiveitem HM_FLASH
+	verbosegivetmhm HM_FLASH
 	setevent EVENT_GOT_HM05_FLASH
 	writetextend SageLiFlashExplanationText
 

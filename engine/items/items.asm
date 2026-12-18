@@ -15,7 +15,7 @@ _ReceiveItem::
 	dw .Item
 	dw .KeyItem
 	dw .Ball
-	dw .TMHM
+	dw .Item ; TM_HM: TMs and HMs are not items
 	dw .Berry
 	dw .Medicine
 
@@ -41,14 +41,6 @@ _ReceiveItem::
 	ld hl, wNumMedicines
 	jp PutItemInPocket
 
-.TMHM:
-	ld h, d
-	ld l, e
-	ldh a, [hCurItem]
-	ld c, a
-	call GetTMHMNumber
-	jp ReceiveTMHM
-
 _TossItem::
 	call DoesHLEqualNumItems
 	jr nz, .remove
@@ -66,7 +58,7 @@ _TossItem::
 	dw .Item
 	dw .KeyItem
 	dw .Ball
-	dw .TMHM
+	dw .Item ; TM_HM: TMs and HMs are not items
 	dw .Berry
 	dw .Medicine
 
@@ -81,14 +73,6 @@ _TossItem::
 .Medicine:
 	ld hl, wNumMedicines
 	jp RemoveItemFromPocket
-
-.TMHM:
-	ld h, d
-	ld l, e
-	ldh a, [hCurItem]
-	ld c, a
-	call GetTMHMNumber
-	jp TossTMHM
 
 .KeyItem:
 	ld h, d
@@ -119,7 +103,7 @@ _CheckItem::
 	dw .Item
 	dw .KeyItem
 	dw .Ball
-	dw .TMHM
+	dw .Item ; TM_HM: TMs and HMs are not items
 	dw .Berry
 	dw .Medicine
 
@@ -134,14 +118,6 @@ _CheckItem::
 .Medicine:
 	ld hl, wNumMedicines
 	jp CheckTheItem
-
-.TMHM:
-	ld h, d
-	ld l, e
-	ldh a, [hCurItem]
-	ld c, a
-	call GetTMHMNumber
-	jp CheckTMHM
 
 .KeyItem:
 	ld h, d
@@ -449,77 +425,6 @@ CheckKeyItems:
 	scf
 	ret
 
-ReceiveTMHM:
-	dec c
-	ld b, 0
-	ld hl, wTMsHMs
-	add hl, bc
-	ld a, [wItemQuantityChange]
-	add [hl]
-	cp MAX_ITEM_STACK + 1
-	jr nc, .toomany
-	ld [hl], a
-	scf
-	ret
-
-.toomany
-	and a
-	ret
-
-TossTMHM:
-	dec c
-	ld b, 0
-	ld hl, wTMsHMs
-	add hl, bc
-	ld a, [wItemQuantityChange]
-	ld b, a
-	ld a, [hl]
-	sub b
-	jr c, .nope
-	ld [hl], a
-	ld [wItemQuantity], a
-	jr nz, .yup
-	ld a, [wTMHMPocketScrollPosition]
-	and a
-	jr z, .yup
-	dec a
-	ld [wTMHMPocketScrollPosition], a
-
-.yup
-	scf
-	ret
-
-.nope
-	and a
-	ret
-
-CheckTMHM:
-	dec c
-	ld b, $0
-	ld hl, wTMsHMs
-	add hl, bc
-	ld a, [hl]
-	and a
-	ret z
-	scf
-	ret
-
-GetTMHMNumber::
-; Return the number of a TM/HM by item id c.
-	ld a, c
-	sub TM01
-	inc a
-	ld c, a
-	ret
-
-GetNumberedTMHM:
-; Return the item id of a TM/HM by number c.
-	ld a, c
-	add TM01
-	dec a
-	ld c, a
-	ret
-
 _CheckTossableItem::
 ; Return 1 in wItemAttributeValue and carry if hCurItem can't be removed from the bag.
 	ld a, ITEMATTR_PERMISSIONS
@@ -579,6 +484,10 @@ GetItemAttr:
 
 	ldh a, [hCurItem]
 	dec a
+	cp NUM_ITEMS
+	jr c, .valid
+	ld a, NUM_ITEMS ; NO_ITEM, ITEM_FROM_MEM or past the last item: use the invalid id row
+.valid
 	ld c, a
 	ld a, ITEMATTR_STRUCT_LENGTH
 	call AddNTimes

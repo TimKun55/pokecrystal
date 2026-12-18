@@ -100,7 +100,7 @@ VictoryRoad3FBigNugget:
 	itemball BIG_NUGGET
 
 VictoryRoad3FTMEarthquake:
-	itemball TM_EARTHQUAKE
+	tmhmball TM_EARTHQUAKE
 
 VictoryRoad3FHiddenHyperPotion:
 	hiddenitem HYPER_POTION, EVENT_VICTORY_ROAD_3F_HYPER_POTION

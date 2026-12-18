@@ -7,7 +7,7 @@ WhirlIslandSE_MapScripts:
 	def_callbacks
 
 WhirlIslandSETMScald:
-	itemball TM_SCALD
+	tmhmball TM_SCALD
 
 WhirlIslandSE_MapEvents:
 

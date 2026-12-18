@@ -364,7 +364,7 @@ IlexForestCharcoalMasterScript:
 	iftrue .AlreadyGotCut
 	writetext Text_CharcoalMasterIntro
 	promptbutton
-	verbosegiveitem HM_CUT
+	verbosegivetmhm HM_CUT
 	setevent EVENT_GOT_HM01_CUT
 	setevent EVENT_ILEX_FOREST_FARFETCHD
 	setevent EVENT_ILEX_FOREST_APPRENTICE
@@ -384,7 +384,7 @@ IlexForestHeadbuttGuyScript:
 	iftrue .AlreadyGotHeadbutt
 	writetext Text_HeadbuttIntro
 	promptbutton
-	verbosegiveitem TM_HEADBUTT
+	verbosegivetmhm TM_HEADBUTT
 	setevent EVENT_GOT_TM02_HEADBUTT
 .AlreadyGotHeadbutt:
 	writetextend Text_HeadbuttOutro
@@ -420,7 +420,7 @@ IlexForestRevive:
 	itemball REVIVE
 
 IlexForestTMChargeBeam:
-	itemball TM_CHARGE_BEAM
+	tmhmball TM_CHARGE_BEAM
 
 IlexForestAntidote:
 	itemball ANTIDOTE

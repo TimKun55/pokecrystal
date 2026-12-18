@@ -100,7 +100,7 @@ AzaleaGymBugsyScript:
 	setevent EVENT_BEAT_BUG_CATCHER_JOSH
 	writetext BugsyText_HiveBadgeSpeech
 	promptbutton
-	verbosegiveitem TM_FURY_CUTTER
+	verbosegivetmhm TM_FURY_CUTTER
 	setevent EVENT_GOT_TM49_FURY_CUTTER
 	writetextend BugsyText_FuryCutterSpeech
 

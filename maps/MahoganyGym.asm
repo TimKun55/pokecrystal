@@ -48,7 +48,7 @@ MahoganyGymPryceScript:
 	setevent EVENT_BEAT_BOARDER_DOUGLAS
 	writetext PryceText_GlacierBadgeSpeech
 	promptbutton
-	verbosegiveitem TM_ICY_WIND
+	verbosegivetmhm TM_ICY_WIND
 	setevent EVENT_GOT_TM16_ICY_WIND
 	writetextend PryceText_IcyWindSpeech
 

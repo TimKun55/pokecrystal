@@ -3,8 +3,10 @@ Field_Moves_List:
 		HEADBUTT, ROCK_SMASH, SWEET_SCENT, DIG,\
 		CUT, FLY, SURF, STRENGTH, FLASH, WATERFALL, WHIRLPOOL
 Field_Moves_Method_List:
-	db 0, 0, TM01 + 1, TM01 + 7, TM01 + 11, TM01 + 27, \
-	HM01, HM01 + 1, HM01 + 2, HM01 + 3, HM01 + 4, HM01 + 5, HM01 + 6
+; TM/HM numbers, or 0 if not taught by a TM/HM
+	db 0, 0, \
+		TM_HEADBUTT, TM_ROCK_SMASH, TM_SWEET_SCENT, TM_DIG, \
+		HM_CUT, HM_FLY, HM_SURF, HM_STRENGTH, HM_FLASH, HM_WATERFALL, HM_WHIRLPOOL
 
 
 ; started as 5 before UI overhaul, now is 7
@@ -571,7 +573,8 @@ Pokedex_PrintTMs:
 	ld a, TM01
 	add b ; machine moves index
 	ld [wNamedObjectIndex], a
-	call GetItemName
+	call GetTMHMName
+	ld de, wStringBuffer1
 	push bc
 	hlcoord 2, 9
 	call DexEntry_adjusthlcoord

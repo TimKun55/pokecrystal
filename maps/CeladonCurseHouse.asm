@@ -20,7 +20,7 @@ CeladonCurseHousePharmacistScript:
 .Night:
 	writetext CeladonCurseHousePharmacistStoryText
 	promptbutton
-	verbosegiveitem TM_CURSE
+	verbosegivetmhm TM_CURSE
 	setevent EVENT_GOT_TM03_CURSE
 .GotCurse:
 	writetextend CeladonCurseHousePharmacistCurseText

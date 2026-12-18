@@ -25,7 +25,7 @@ SoulHouseGrannyScript:
 	iftrue .GotTM11
 	writetext SoulHouseGrannyOldTrainerText
 	promptbutton
-	verbosegiveitem TM_HEX
+	verbosegivetmhm TM_HEX
 	setevent EVENT_GOT_TM_HEX
 	writetextend SoulHouseGrannyOldHexText
 

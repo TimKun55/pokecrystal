@@ -14,7 +14,7 @@ MountMortar1FOutsideRevive:
 	itemball REVIVE
 	
 MountMortar1FOutsideTMRockTomb:
-	itemball TM_ROCK_TOMB
+	tmhmball TM_ROCK_TOMB
 
 MountMortar1FOutsideHiddenHyperPotion:
 	hiddenitem HYPER_POTION, EVENT_MOUNT_MORTAR_1F_OUTSIDE_HIDDEN_HYPER_POTION

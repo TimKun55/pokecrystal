@@ -1,4 +1,5 @@
 TMHMPocket:
+; Returns carry and the chosen TM/HM number in hCurItem (not an item id).
 	ld a, $1
 	ldh [hInMenu], a
 	call TMHM_PocketLoop
@@ -16,30 +17,14 @@ TMHMPocket:
 	add hl, bc
 	ld a, [hl]
 	ld [wItemQuantity], a
-	call .ConvertItemToTMHMNumber
 	scf
 	ret
 
-.ConvertItemToTMHMNumber:
-	ldh a, [hCurItem]
-	ld c, a
-	callfar GetNumberedTMHM
-	ld a, c
-	ldh [hCurItem], a
-	ret
-
-ConvertCurItemIntoCurTMHM:
-	ldh a, [hCurItem]
-	ld c, a
-	callfar GetTMHMNumber
-	ld a, c
-	ld [wTempTMHM], a
-	ret
-
 GetTMHMItemMove:
-	call ConvertCurItemIntoCurTMHM
-	predef GetTMHMMove
-	ret
+; wTempTMHM = move taught by TM/HM/tutor number hCurItem
+	ldh a, [hCurItem]
+	ld [wTempTMHM], a
+	predef_jump GetTMHMMove
 
 AskTeachTMHM:
 	ld de, SFX_CHOOSE_PC_OPTION
@@ -48,9 +33,6 @@ AskTeachTMHM:
 	ld a, [hl]
 	push af
 	res NO_TEXT_SCROLL, [hl]
-	ldh a, [hCurItem]
-	cp TM01
-	jr c, .NotTMHM
 	call GetTMHMItemMove
 	ld a, [wTempTMHM]
 	ld [wPutativeTMHMMove], a
@@ -66,7 +48,6 @@ AskTeachTMHM:
 	ld hl, ContainedMoveText
 	call PrintText
 	call YesNoBox
-.NotTMHM:
 	pop bc
 	ld a, b
 	ld [wOptions], a
@@ -597,37 +578,6 @@ TMHM_PlaySFX_ReadText2:
 	ld de, SFX_READ_TEXT_2
 	call PlaySFX
 	pop de
-	ret
-
-VerboseReceiveTMHM: ; unreferenced
-	call ConvertCurItemIntoCurTMHM
-	call .CheckHaveRoomForTMHM
-	ld hl, .NoRoomTMHMText
-	jr nc, .print
-	ld hl, .ReceivedTMHMText
-.print
-	jp PrintText
-
-.NoRoomTMHMText:
-	text_far _NoRoomTMHMText
-	text_end
-
-.ReceivedTMHMText:
-	text_far _ReceivedTMHMText
-	text_end
-
-.CheckHaveRoomForTMHM:
-	ld a, [wTempTMHM]
-	dec a
-	ld hl, wTMsHMs
-	ld b, 0
-	ld c, a
-	add hl, bc
-	ld a, [hl]
-	inc a
-	cp MAX_ITEM_STACK + 1
-	ret nc
-	ld [hl], a
 	ret
 
 CountTMsHMs:

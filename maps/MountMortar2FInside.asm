@@ -26,7 +26,7 @@ MountMortar2FInsideRareCandy:
 	itemball RARE_CANDY
 
 MountMortar2FInsideTMDefenseCurl:
-	itemball TM_DEFENSE_CURL
+	tmhmball TM_DEFENSE_CURL
 
 MountMortar2FInsideDragonScale:
 	itemball DRAGON_SCALE

@@ -40,7 +40,7 @@ Route24RocketScript:
 	end
 
 Route24TMProtect:
-	itemball TM_PROTECT
+	tmhmball TM_PROTECT
 
 RocketExitMove1:
 	step DOWN

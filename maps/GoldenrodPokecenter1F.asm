@@ -130,41 +130,38 @@ GoldenrodPokecenter1FTMVendor_LoopScript:
 	sjump GoldenrodPokecenter1FTMVendor_CancelPurchaseScript
 
 .IcePunch:
-	checkitem TM_ICE_PUNCH
+	checktmhm TM_ICE_PUNCH
 	iftrue GoldenrodPokecenter1FTMVendor_AlreadyHaveTMScript
 	checkcoins GOLDENRODPOKECENTER1F_TM33_COINS
 	ifequal HAVE_LESS, GoldenrodPokecenter1FTMVendor_NotEnoughCoinsScript
 	writetext GoldenrodPokecenter1FTMVendorConfirmTM33Text
 	yesorno
 	iffalse GoldenrodPokecenter1FTMVendor_CancelPurchaseScript
-	giveitem TM_ICE_PUNCH
-	iffalse GoldenrodPokecenter1FTMMonVendor_NoRoomForTMScript
+	givetmhm TM_ICE_PUNCH
 	takecoins GOLDENRODPOKECENTER1F_TM33_COINS
 	sjump GoldenrodPokecenter1FTMVendor_FinishScript
 
 .ThunderPunch:
-	checkitem TM_THUNDERPUNCH
+	checktmhm TM_THUNDERPUNCH
 	iftrue GoldenrodPokecenter1FTMVendor_AlreadyHaveTMScript
 	checkcoins GOLDENRODPOKECENTER1F_TM41_COINS
 	ifequal HAVE_LESS, GoldenrodPokecenter1FTMVendor_NotEnoughCoinsScript
 	writetext GoldenrodPokecenter1FTMVendorConfirmTM41Text
 	yesorno
 	iffalse GoldenrodPokecenter1FTMVendor_CancelPurchaseScript
-	giveitem TM_THUNDERPUNCH
-	iffalse GoldenrodPokecenter1FTMMonVendor_NoRoomForTMScript
+	givetmhm TM_THUNDERPUNCH
 	takecoins GOLDENRODPOKECENTER1F_TM41_COINS
 	sjump GoldenrodPokecenter1FTMVendor_FinishScript
 
 .FirePunch:
-	checkitem TM_FIRE_PUNCH
+	checktmhm TM_FIRE_PUNCH
 	iftrue GoldenrodPokecenter1FTMVendor_AlreadyHaveTMScript
 	checkcoins GOLDENRODPOKECENTER1F_TM48_COINS
 	ifequal HAVE_LESS, GoldenrodPokecenter1FTMVendor_NotEnoughCoinsScript
 	writetext GoldenrodPokecenter1FTMVendorConfirmTM48Text
 	yesorno
 	iffalse GoldenrodPokecenter1FTMVendor_CancelPurchaseScript
-	giveitem TM_FIRE_PUNCH
-	iffalse GoldenrodPokecenter1FTMMonVendor_NoRoomForTMScript
+	givetmhm TM_FIRE_PUNCH
 	takecoins GOLDENRODPOKECENTER1F_TM48_COINS
 	sjump GoldenrodPokecenter1FTMVendor_FinishScript
 
@@ -182,9 +179,6 @@ GoldenrodPokecenter1FTMVendor_AlreadyHaveTMScript:
 
 GoldenrodPokecenter1FTMVendor_NotEnoughCoinsScript:
 	writetextend GoldenrodPokecenter1FTMVendorNeedMoreCoinsText
-
-GoldenrodPokecenter1FTMMonVendor_NoRoomForTMScript:
-	writetextend GoldenrodPokecenter1FTMVendorNoMoreRoomText
 
 GoldenrodPokecenter1FTMVendor_CancelPurchaseScript:
 	writetextend GoldenrodPokecenter1FTMVendorQuitText
@@ -397,12 +391,6 @@ GoldenrodPokecenter1FTMVendorNeedMoreCoinsText:
 	ntag " TM Vendor "
 	text "Hmm, you'll need"
 	line "more coins."
-	done
-
-GoldenrodPokecenter1FTMVendorNoMoreRoomText:
-	ntag " TM Vendor "
-	text "Sorry. You can't"
-	line "carry any more."
 	done
 
 GoldenrodPokecenter1FTMVendorQuitText:

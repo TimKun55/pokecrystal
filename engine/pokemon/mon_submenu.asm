@@ -386,9 +386,7 @@ CanUseFlash:
 
 ; Step 4: Check for TM/HM in bag
 	ld a, HM_FLASH
-	ldh [hCurItem], a
-	ld hl, wNumItems
-	call CheckItem
+	call CheckTMHM
 	ret nc ; hm isnt in bag
 
 ; Step 5: Check if Mon can learn move from TM/HM/Move Tutor
@@ -427,9 +425,7 @@ CanUseFly:
 
 ; Step 4: Check if HM is in bag
 	ld a, HM_FLY
-	ldh [hCurItem], a
-	ld hl, wNumItems
-	call CheckItem
+	call CheckTMHM
 	ret nc ; .fail, hm isnt in bag
 
 ; Step 5: Check if mon can learn move via HM/TM/Move Tutor
@@ -463,9 +459,7 @@ Can_Use_Sweet_Scent:
 
 ; Step 3: Check if TM is in bag
 	ld a, TM_SWEET_SCENT
-	ldh [hCurItem], a
-	ld hl, wNumItems
-	call CheckItem
+	call CheckTMHM
 	ret nc ; .fail, tm not in bag
 
 ; Step 4: Check if mon can learn Move via TM/HM/Move tutor
@@ -498,9 +492,7 @@ CanUseDig:
 
 ; Step 3: Check if TM/HM is in bag
 	ld a, TM_DIG
-	ldh [hCurItem], a
-	ld hl, wNumItems
-	call CheckItem
+	call CheckTMHM
 	ret nc ; .fail ; TM not in bag
 
 ; Step 4: Check if Mon can learn Dig via TM/HM/Move Tutor

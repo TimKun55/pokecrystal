@@ -20,7 +20,7 @@ AerialAceHouseWoman:
 .Loyal:
 	writetext AerialAceHouseWomanLoyalText
 	promptbutton
-	verbosegiveitem TM_AERIAL_ACE
+	verbosegivetmhm TM_AERIAL_ACE
 	setevent EVENT_GOT_TM37_AERIAL_ACE
 .AlreadyGotItem:
 	writetextend AerialAceHouseAerialAceDescription

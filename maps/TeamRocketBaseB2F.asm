@@ -322,7 +322,7 @@ TeamRocketBaseB2FTransmitterScript:
 	writetextend RocketBaseB2FDeactivateTransmitterText
 
 TeamRocketBaseB2FTMThief:
-	itemball TM_THIEF
+	tmhmball TM_THIEF
 
 TeamRocketBaseB2FHiddenFullHeal:
 	hiddenitem FULL_HEAL, EVENT_TEAM_ROCKET_BASE_B2F_HIDDEN_FULL_HEAL

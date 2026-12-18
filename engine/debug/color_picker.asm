@@ -745,9 +745,6 @@ DebugColor_PrintTMHMMove:
 	hlcoord 10, 12
 	call PlaceString
 
-	ld a, [wDebugColorCurTMHM]
-	call .GetNumberedTMHM
-	ldh [hCurItem], a
 	predef CanLearnTMHMMove
 	ld a, c
 	and a
@@ -763,16 +760,6 @@ DebugColor_PrintTMHMMove:
 
 .NotAbleText:
 	db "おぼえられない@" ; Not learnable
-
-.GetNumberedTMHM:
-	cp NUM_TMS
-	jr c, .tm
-; hm - skip two gap items
-	inc a
-	inc a
-.tm
-	add TM01
-	ret
 
 .ClearRow:
 	ld bc, 10

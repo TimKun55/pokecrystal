@@ -42,7 +42,7 @@ ViridianCityDreamEaterFatGuy:
 	iftrue .GotDreamEater
 	writetext ViridianCityDreamEaterFatGuyText
 	promptbutton
-	verbosegiveitem TM_DREAM_EATER
+	verbosegivetmhm TM_DREAM_EATER
 	setevent EVENT_GOT_TM42_DREAM_EATER
 .GotDreamEater:
 	writetextend ViridianCityDreamEaterFatGuyGotDreamEaterText

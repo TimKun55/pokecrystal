@@ -14,7 +14,7 @@ Celebrity:
 	iftrue .AlreadyGotItem
 	writetext CelebrityText1
 	promptbutton
-	verbosegiveitem TM_STEEL_WING
+	verbosegivetmhm TM_STEEL_WING
 	setevent EVENT_GOT_TM47_STEEL_WING
 .AlreadyGotItem:
 	writetextend CelebrityText2

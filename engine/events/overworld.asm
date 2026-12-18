@@ -651,9 +651,7 @@ TrySurfOW::
 
 ; Step 2
 	ld a, HM_SURF
-	ldh [hCurItem], a
-	ld hl, wNumItems
-	call CheckItem
+	call CheckTMHM
 	jr z, .quit
 
 ; Step 3
@@ -884,9 +882,7 @@ TryWaterfallOW::
 
 ; Step 2
 	ld a, HM_WATERFALL
-	ldh [hCurItem], a
-	ld hl, wNumItems
-	call CheckItem
+	call CheckTMHM
 	jr z, .failed
 
 ; Step 3
@@ -1251,9 +1247,7 @@ TryStrengthOW:
 	
 ; Step 2
 	ld a, HM_STRENGTH
-	ldh [hCurItem], a
-	ld hl, wNumItems
-	call CheckItem
+	call CheckTMHM
 	jr z, .nope
 
 ; Step 3
@@ -1434,9 +1428,7 @@ TryWhirlpoolOW::
 
 ; Step 2
 	ld a, HM_WHIRLPOOL
-	ldh [hCurItem], a
-	ld hl, wNumItems
-	call CheckItem
+	call CheckTMHM
 	jr z, .failed
 
 ; Step 3
@@ -1550,9 +1542,7 @@ AutoHeadbuttScript:
 TryHeadbuttOW::
 ; Step 1
 	ld a, TM_HEADBUTT
-	ldh [hCurItem], a
-	ld hl, wNumItems
-	call CheckItem
+	call CheckTMHM
 	jr z, .no
 
 ; Step 2
@@ -1711,9 +1701,7 @@ AskRockSmashText:
 HasRockSmash:
 ; Step 1
 	ld a, TM_ROCK_SMASH
-	ldh [hCurItem], a
-	ld hl, wNumItems
-	call CheckItem
+	call CheckTMHM
 	jr z, .no
 
 ; Step 2
@@ -2095,9 +2083,7 @@ TryCutOW::
 
 ; Step 2
 	ld a, HM_CUT
-	ldh [hCurItem], a
-	ld hl, wNumItems
-	call CheckItem
+	call CheckTMHM
 	jr z, .cant_cut
 
 ; Step 3

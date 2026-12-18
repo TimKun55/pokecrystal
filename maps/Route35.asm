@@ -176,7 +176,7 @@ Route35Sign:
 	jumptext Route35SignText
 
 Route35TMRollout:
-	itemball TM_ROLLOUT
+	tmhmball TM_ROLLOUT
 
 Route35LeppaTree:
 	fruittree FRUITTREE_ROUTE_35_LEPPA

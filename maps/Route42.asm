@@ -144,7 +144,7 @@ Route42LyraScript:
 	opentext
 	writetext Route42LyraPresentText
 	promptbutton
-	verbosegiveitem HM_WHIRLPOOL
+	verbosegivetmhm HM_WHIRLPOOL
 	setevent EVENT_GOT_HM06_WHIRLPOOL
 	writetext Route42LyraWhirlpoolText
 	waitbutton
@@ -264,7 +264,7 @@ Route42SuperPotion:
 	itemball SUPER_POTION
 
 Route42TMFeintAttack:
-	itemball TM_FEINT_ATTACK
+	tmhmball TM_FEINT_ATTACK
 
 Route42PnkApricornTree:
 	fruittree FRUITTREE_ROUTE_42_PNK_APRICORN

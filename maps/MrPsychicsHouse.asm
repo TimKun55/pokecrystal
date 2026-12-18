@@ -9,11 +9,11 @@ MrPsychicsHouse_MapScripts:
 MrPsychic:
 	faceplayer
 	opentext
-	checkitem TM_PSYCHIC_M
+	checktmhm TM_PSYCHIC_M
 	iftrue .AlreadyGotItem
 	writetext MrPsychicText1
 	promptbutton
-	verbosegiveitem TM_PSYCHIC_M
+	verbosegivetmhm TM_PSYCHIC_M
 .AlreadyGotItem:
 	writetextend MrPsychicText2
 

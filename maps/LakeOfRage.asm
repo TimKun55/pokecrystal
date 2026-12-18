@@ -214,7 +214,7 @@ LakeOfRageElixer:
 	itemball ELIXER
 
 LakeOfRageTMHeatWave:
-	itemball TM_HEAT_WAVE
+	tmhmball TM_HEAT_WAVE
 
 LakeOfRageHiddenFullRestore:
 	hiddenitem FULL_RESTORE, EVENT_LAKE_OF_RAGE_HIDDEN_FULL_RESTORE

@@ -1,26 +1,9 @@
 PlaceMenuItemName:
-	push de
-	ld a, [wMenuSelection]
-	ld [wNamedObjectIndex], a
-	call GetItemName
-	pop hl
-	jmp PlaceString
-	
 PlaceMartMenuItemName:
 	push de
 	ld a, [wMenuSelection]
 	ld [wNamedObjectIndex], a
 	call GetItemName
-	cp TM01
-	jr c, .place_string
-	ld hl, wStringBuffer1
-	ld de, wStringBuffer4
-	ld bc, STRING_BUFFER_LENGTH
-	call CopyBytes
-	ld de, wStringBuffer4 + STRLEN("TM##")
-	callfar AppendTMHMMoveName
-	ld de, wStringBuffer4
-.place_string:
 	pop hl
 	jmp PlaceString
 

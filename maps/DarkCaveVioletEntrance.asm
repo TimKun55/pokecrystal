@@ -29,7 +29,7 @@ DarkCaveVioletEntranceDireHit:
 	itemball DIRE_HIT
 
 DarkCaveVioletEntranceTMSlugde:
-	itemball TM_SLUDGE
+	tmhmball TM_SLUDGE
 
 DarkCaveVioletEntranceRock:
 	jumpstd SmashRockScript

@@ -223,7 +223,7 @@ NationalParkParlyzHeal:
 	itemball PARLYZ_HEAL
 
 NationalParkTMDig:
-	itemball TM_DIG
+	tmhmball TM_DIG
 
 NationalParkHiddenFullHeal:
 	hiddenitem FULL_HEAL, EVENT_NATIONAL_PARK_HIDDEN_FULL_HEAL

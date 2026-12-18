@@ -53,7 +53,7 @@ DragonsDenB1F_ClairScene:
 	opentext
 	writetext ClairText_GiveDragonbreathDragonDen
 	promptbutton
-	verbosegiveitem TM_DRAGONBREATH
+	verbosegivetmhm TM_DRAGONBREATH
 	setevent EVENT_GOT_TM24_DRAGONBREATH
 	writetext ClairText_DescribeDragonbreathDragonDen
 	promptbutton

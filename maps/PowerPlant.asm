@@ -175,7 +175,7 @@ PowerPlantManager:
 	iftrue .GotZapCannon
 	writetext PowerPlantManagerTakeThisTMText
 	promptbutton
-	verbosegiveitem TM_ZAP_CANNON
+	verbosegivetmhm TM_ZAP_CANNON
 	setevent EVENT_GOT_TM07_ZAP_CANNON
 	writetextend PowerPlantManagerTM07IsZapCannonText
 

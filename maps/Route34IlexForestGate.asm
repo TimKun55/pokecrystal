@@ -50,7 +50,7 @@ Route34IlexForestGateTeacherScript:
 	iftrue .GotSweetScent
 	writetext Route34IlexForestGateTeacherText
 	promptbutton
-	verbosegiveitem TM_SWEET_SCENT
+	verbosegivetmhm TM_SWEET_SCENT
 	setevent EVENT_GOT_TM12_SWEET_SCENT
 .GotSweetScent:
 	writetextend Route34IlexForestGateTeacher_GotSweetScent

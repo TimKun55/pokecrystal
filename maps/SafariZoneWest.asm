@@ -35,7 +35,7 @@ SafariZoneWestPPUp:
 	itemball PP_UP
 	
 SafariZoneWestTMBodySlam:
-	itemball TM_BODY_SLAM
+	tmhmball TM_BODY_SLAM
 
 SafariZoneWestGentlemanText:
 	text "I love this place!"

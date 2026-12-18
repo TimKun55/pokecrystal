@@ -7,7 +7,7 @@ UndergroundPath_MapScripts:
 	def_callbacks
 
 UndergroundPathTMCalmMind:
-	itemball TM_CALM_MIND
+	tmhmball TM_CALM_MIND
 
 UndergroundPathHiddenFullRestore:
 	hiddenitem FULL_RESTORE, EVENT_UNDERGROUND_PATH_HIDDEN_FULL_RESTORE

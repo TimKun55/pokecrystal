@@ -42,7 +42,7 @@ OlivineGymJasmineScript:
 	setevent EVENT_BEAT_BEAUTY_JACLYN
 	writetext Jasmine_BadgeSpeech
 	promptbutton
-	verbosegiveitem TM_IRON_TAIL
+	verbosegivetmhm TM_IRON_TAIL
 	setevent EVENT_GOT_TM23_IRON_TAIL
 	writetextend Jasmine_IronTailSpeech
 

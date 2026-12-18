@@ -202,6 +202,7 @@ MACRO giveitem
 	if _NARG == 1
 		giveitem \1, 1
 	else
+		assert_not_tmhm \1
 		db giveitem_command
 		db \1 ; item
 		db \2 ; quantity
@@ -213,6 +214,7 @@ MACRO takeitem
 	if _NARG == 1
 		takeitem \1, 1
 	else
+		assert_not_tmhm \1
 		db takeitem_command
 		db \1 ; item
 		db \2 ; quantity
@@ -221,6 +223,7 @@ ENDM
 
 	const checkitem_command ; $21
 MACRO checkitem
+	assert_not_tmhm \1
 	db checkitem_command
 	db \1 ; item
 ENDM
@@ -435,6 +438,7 @@ ENDM
 
 	const getitemname_command ; $41
 MACRO getitemname
+	assert_not_tmhm \2
 	db getitemname_command
 	db \2 ; item
 	db \1 ; string_buffer
@@ -987,6 +991,7 @@ MACRO verbosegiveitem
 	if _NARG == 1
 		verbosegiveitem \1, 1
 	else
+		assert_not_tmhm \1
 		db verbosegiveitem_command
 		db \1 ; item
 		db \2 ; quantity
@@ -995,6 +1000,7 @@ ENDM
 
 	const verbosegiveitemvar_command ; $9f
 MACRO verbosegiveitemvar
+	assert_not_tmhm \1
 	db verbosegiveitemvar_command
 	db \1 ; item
 	db \2 ; var
@@ -1091,6 +1097,31 @@ ENDM
 MACRO pluralise
 	db pluralise_command
 	dw \1 ; pointer
+ENDM
+
+	const givetmhm_command ; $af
+MACRO givetmhm
+	db givetmhm_command
+	db \1 ; tm/hm
+ENDM
+
+	const checktmhm_command ; $b0
+MACRO checktmhm
+	db checktmhm_command
+	db \1 ; tm/hm
+ENDM
+
+	const verbosegivetmhm_command ; $b1
+MACRO verbosegivetmhm
+	db verbosegivetmhm_command
+	db \1 ; tm/hm
+ENDM
+
+	const gettmhmname_command ; $b2
+MACRO gettmhmname
+	db gettmhmname_command
+	db \2 ; tm/hm
+	db \1 ; string_buffer
 ENDM
 
 DEF NUM_EVENT_COMMANDS EQU const_value

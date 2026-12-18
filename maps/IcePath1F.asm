@@ -34,7 +34,7 @@ IcePath1FLanceBottom:
 	opentext
 	writetext IcePathLanceCongratulationsText
 	promptbutton
-	verbosegiveitem HM_WATERFALL
+	verbosegivetmhm HM_WATERFALL
 	setevent EVENT_GOT_HM07_WATERFALL
 	writetext IcePathLanceWaterfallText
 	waitbutton

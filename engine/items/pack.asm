@@ -136,18 +136,8 @@ Pack:
 	ld c, PACKSTATE_INITITEMSPOCKET ; right
 	call Pack_InterpretJoypad
 	ret c
-	farcall _CheckTossableItem
-	ld a, [wItemAttributeValue]
-	and a
-	jr nz, .use_quit
-	ld hl, .MenuHeader2
-	ld de, .Jumptable2
-	jr .load_jump
-
-.use_quit
 	ld hl, .MenuHeader1
 	ld de, .Jumptable1
-.load_jump
 	push de
 	call LoadMenuHeader
 	call VerticalMenu
@@ -173,24 +163,6 @@ Pack:
 
 .Jumptable1:
 	dw .UseItem
-	dw QuitItemSubmenu
-
-.MenuHeader2:
-	db MENU_BACKUP_TILES ; flags
-	menu_coords 13, 5, SCREEN_WIDTH - 1, TEXTBOX_Y - 1
-	dw .MenuData_2
-	db 1 ; default option
-
-.MenuData_2:
-	db STATICMENU_CURSOR | STATICMENU_NO_TOP_SPACING ; flags
-	db 3 ; items
-	db "Use@"
-	db "Give@"
-	db "Quit@"
-
-.Jumptable2:
-	dw .UseItem
-	dw GiveItem
 	dw QuitItemSubmenu
 
 .UseItem:
@@ -1059,9 +1031,15 @@ DepositSellPack:
 	call InitPocket
 	call WaitBGMap_DrawPackGFX
 	farcall TMHMPocket
-	ldh a, [hCurItem]
-	ldh [hCurItem], a
-	ret
+	ret nc
+	; fallthrough
+.RefuseTMHM:
+; TMs and HMs are not items: they can't be deposited, sold or given.
+; Clear the joypad so the pocket is shown again.
+	xor a
+	ld [wMenuJoypad], a
+	ld de, SFX_WRONG
+	jmp PlaySFX
 
 .BallsPocket:
 	ld a, BALL_POCKET
@@ -1240,9 +1218,8 @@ TutorialPack:
 	call InitPocket
 	call WaitBGMap_DrawPackGFX
 	farcall TMHMPocket
-	ldh a, [hCurItem]
-	ldh [hCurItem], a
-	ret
+	ret nc
+	jmp DepositSellPack.RefuseTMHM
 
 .Balls:
 	ld a, BALL_POCKET

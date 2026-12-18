@@ -174,7 +174,7 @@ Route37BlkApricornTree:
 	fruittree FRUITTREE_ROUTE_37_BLK_APRICORN
 
 Route37TMBulldoze:
-	itemball TM_BULLDOZE
+	tmhmball TM_BULLDOZE
 
 Route37HiddenEther:
 	hiddenitem ETHER, EVENT_ROUTE_37_HIDDEN_ETHER
