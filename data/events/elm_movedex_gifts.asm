@@ -42,20 +42,16 @@ ElmMovedexGifts:
 	db RARE_CANDY, 20
 
 .Seen200:
-	db 2
+	db 3
 	db RARE_CANDY, 30
 	db PP_UP, 5
+	db BOTTLE_CAP, 10
 
 .SeenAll:
-	db 8
+	db 3
 	db RARE_CANDY, 30
-	db HP_UP, 10
-	db PROTEIN, 10
-	db IRON, 10
-	db CARBOS, 10
-	db CALCIUM, 10
-	db ZINC, 10
 	db PP_UP, 10
+	db GOLD_BOTTLE_CAP, 5
 
 .Normal:
 	db 2

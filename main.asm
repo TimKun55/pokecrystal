@@ -835,3 +835,10 @@ INCLUDE "gfx/followers.asm"
 SECTION "Player Step", ROMX
 
 INCLUDE "engine/overworld/player_step.asm"
+
+
+SECTION "Mon Stats Calc", ROMX
+
+INCLUDE "engine/pokemon/calc_stats.asm"
+INCLUDE "engine/events/hyper_training.asm"
+INCLUDE "engine/pokemon/summary_dvs.asm"

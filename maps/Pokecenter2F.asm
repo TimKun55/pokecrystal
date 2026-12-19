@@ -3,6 +3,7 @@
 	const POKECENTER2F_BATTLE_RECEPTIONIST
 	const POKECENTER2F_SUPER_NERD
 	const POKECENTER2F_FAT_GUY
+	const POKECENTER2F_MR_HYPER
 
 Pokecenter2F_MapScripts:
 	def_scene_scripts
@@ -33,6 +34,73 @@ MoveReminderScript:
 	faceplayer
 	opentext
 	special MoveReminder
+	waitbutton
+	closetext
+	end
+
+MrHyperScript:
+	faceplayer
+	opentext
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue .Ready
+	writetext MrHyperNotReadyText
+	waitbutton
+	closetext
+	end
+
+.Ready:
+	writetext MrHyperIntroText
+	yesorno
+	iffalse .ComeBack
+.CheckCaps:
+	checkitem GOLD_BOTTLE_CAP
+	iffalse .NoGoldCap
+	checkitem BOTTLE_CAP
+	iffalse .UseGoldCap
+	writetext MrHyperAskGoldCapText
+	yesorno
+	iftrue .UseGoldCap
+	sjump .UseBottleCap
+
+.NoGoldCap:
+	checkitem BOTTLE_CAP
+	iffalse .NoCaps
+.UseBottleCap:
+	writetext MrHyperTrainWhoText
+	waitbutton
+	setval FALSE
+	special HyperTrain
+	iffalse .ComeBack
+	takeitem BOTTLE_CAP
+	writetext MrHyperTrainedText
+	playsound SFX_LEVEL_UP
+	sjump .Trained
+
+.UseGoldCap:
+	writetext MrHyperTrainWhoText
+	waitbutton
+	setval TRUE
+	special HyperTrain
+	iffalse .ComeBack
+	takeitem GOLD_BOTTLE_CAP
+	writetext MrHyperTrainedText
+	playsound SFX_KEY_ITEM
+.Trained:
+	; play the jingle only once the text is done: a button press while
+	; it plays makes SFX_READ_TEXT_2, which would cut it off
+	waitsfx
+	waitbutton
+	writetext MrHyperTrainMoreText
+	yesorno
+	iftrue .CheckCaps
+.ComeBack:
+	writetext MrHyperComeBackText
+	waitbutton
+	closetext
+	end
+
+.NoCaps:
+	writetext MrHyperNoCapsText
 	waitbutton
 	closetext
 	end
@@ -360,6 +428,72 @@ Text_TradeRoomClosed:
 	cont "being adjusted."
 	done
 
+MrHyperNotReadyText:
+	text "I'm Mr. Hyper! I"
+	line "train #mon to"
+	cont "their very peak!"
+
+	para "But only for those"
+	line "who've entered the"
+	cont "Hall of Fame."
+
+	para "Come back once"
+	line "you've made it!"
+	done
+
+MrHyperIntroText:
+	text "I'm Mr. Hyper!"
+
+	para "Bring me Bottle"
+	line "Caps, and I'll"
+
+	para "Hyper Train your"
+	line "#mon's stats to"
+	cont "their very peak!"
+
+	para "Want to try my"
+	line "Hyper Training?"
+	done
+
+MrHyperAskGoldCapText:
+	text "Ooh, a Gold Cap!"
+	line "Should I use it to"
+	cont "train every stat?"
+	done
+
+MrHyperTrainWhoText:
+	text "Hyper Train which"
+	line "#mon?"
+	done
+
+MrHyperTrainedText:
+	text "All done! My Hyper"
+	line "Training improved"
+	cont "@"
+	text_ram wStringBuffer1
+	text "'s stats!"
+	done
+
+MrHyperTrainMoreText:
+	text "Hyper Train more"
+	line "#mon?"
+	done
+
+MrHyperComeBackText:
+	text "Come back anytime!"
+	line "Mr. Hyper will"
+	cont "always be hyped up"
+	cont "to see you!"
+	done
+
+MrHyperNoCapsText:
+	text "You don't have any"
+	line "Bottle Caps?"
+
+	para "Come back when you"
+	line "find some!"
+	done
+
 Text_BattleRoomClosed:
 	text "I'm sorry--the"
 	line "Battle Machine is"
@@ -382,4 +516,5 @@ Pokecenter2F_MapEvents:
 	object_event  9,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_Trade, -1
 	object_event 13,  2, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, LinkReceptionistScript_Battle, -1
 	object_event  4,  1, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MoveDeleter, -1
-	object_event  6,  1, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MoveReminderScript, -1	
+	object_event  6,  1, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MoveReminderScript, -1
+	object_event  2,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MrHyperScript, -1

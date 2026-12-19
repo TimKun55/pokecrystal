@@ -7,8 +7,22 @@ SafariZoneWestRestHouse2_MapScripts:
 	def_callbacks
 	
 SafariZoneWestRestHouse2FatGuy:
-	jumptextfaceplayer SafariZoneWestRestHouse2FatGuyText
-	
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_GOLD_CAPS_FROM_SAFARI_ZONE_GUY
+	iftrue .GotGoldCaps
+	writetext SafariZoneWestRestHouse2FatGuyText
+	promptbutton
+	verbosegiveitem GOLD_BOTTLE_CAP, 3
+	iffalse .NoRoom
+	setevent EVENT_GOT_GOLD_CAPS_FROM_SAFARI_ZONE_GUY
+.GotGoldCaps:
+	writetextend SafariZoneWestRestHouse2FatGuyAfterText
+
+.NoRoom:
+	closetext
+	end
+
 SafariZoneWestRestHouse2PokemonJournalScript:
 	jumpstd DifficultBookshelfScript
 	
@@ -25,9 +39,17 @@ SafariZoneWestRestHouse2FatGuyText:
 	para "Wait, you've"
 	line "already got one?"
 	
-	para "Ah, I'm sorry"
-	line "I can't give"
-	cont "you anything!"
+	para "Hmm… Then how"
+	line "about these"
+	cont "instead?"
+	done
+
+SafariZoneWestRestHouse2FatGuyAfterText:
+	text "Show those Gold"
+	line "Caps to Mr. Hyper"
+
+	para "upstairs in any"
+	line "#mon Center!"
 	done
 	
 SafariZoneWestRestHouse2_MapEvents:

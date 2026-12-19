@@ -66,6 +66,10 @@ DEF INFO_TILE_X     EQU 15
 DEF INFO_TILE_Y     EQU 2
 DEF INFO_TILE_FIRST EQU $6c ; 4 tiles at $6c-$6f, written by the green page
 DEF DV_STAR_TILE    EQU $4a ; sheet tile 25, already resident from the $31-$50 load
+; Sheet tile 27. The pink page's type icons overwrite $4c-$4f, so the blue page
+; reloads it there whenever a stat is Hyper Trained.
+DEF HYPER_TRAINED_TILE       EQU $4c
+DEF HYPER_TRAINED_SHEET_TILE EQU 27
 
 ; Nature arrows are sheet tiles 26 and 0. Both are already resident from the
 ; initial $31-$50 sheet load: up at $4B, down at $31. Sheet tile 0 was an unused
@@ -1234,7 +1238,7 @@ LoadBluePage:
 	ld hl, wSummaryScreenFlags
 	bit BLUE_EVS_BIT, [hl]
 	jr nz, .print_evs
-	jmp SummaryScreen_PrintDVs
+	farjp SummaryScreen_PrintDVs
 
 .print_evs
 	jmp SummaryScreen_PrintEVs
@@ -1488,88 +1492,6 @@ SummaryScreen_PrintEVs:
 	db "SpD:@"
 .EVSpestring:
 	db "Spe:@"	
-
-SummaryScreen_PrintDVs:
-; Show the six stored DVs directly. They are packed as
-; byte 0: HP/Atk, byte 1: Def/Spe, byte 2: Sp.Atk/Sp.Def.
-; Display them in the same order as the EV page:
-; row 14: HP, Spe
-; row 15: Atk, Def
-; row 16: SpA, SpD
-
-	hlcoord 2, 14
-	ld de, .DVHPstring
-	call PlaceString
-	hlcoord 11, 14
-	ld de, .DVSpestring
-	call PlaceString
-	hlcoord 2, 15
-	ld de, .DVAtkstring
-	call PlaceString
-	hlcoord 11, 15
-	ld de, .DVDefstring
-	call PlaceString
-	hlcoord 2, 16
-	ld de, .DVSpAstring
-	call PlaceString
-	hlcoord 11, 16
-	ld de, .DVSpDstring
-	call PlaceString
-
-	ld a, [wTempMonDVs]
-	swap a
-	hlcoord 6, 14
-	call .PrintDV
-	ld a, [wTempMonDVs + 1]
-	hlcoord 15, 14
-	call .PrintDV
-
-	ld a, [wTempMonDVs]
-	hlcoord 6, 15
-	call .PrintDV
-	ld a, [wTempMonDVs + 1]
-	swap a
-	hlcoord 15, 15
-	call .PrintDV
-
-	ld a, [wTempMonDVs + 2]
-	swap a
-	hlcoord 6, 16
-	call .PrintDV
-	ld a, [wTempMonDVs + 2]
-	hlcoord 15, 16
-	jr .PrintDV
-
-.PrintDV:
-; a = packed DV byte; hl = tilemap destination
-	and $f
-	ld [wPokedexStatus], a
-	ld de, wPokedexStatus
-	lb bc, PRINTNUM_LEADINGZEROS | 1, 2 ; bytes, digits
-	call PrintNum
-	; PrintNum leaves hl just past the two digits, where the star goes.
-	jr .MaybeDVStar
-
-.MaybeDVStar
-	ld a, [wPokedexStatus]
-	cp 15
-	ret nz
-	ld a, DV_STAR_TILE
-	ld [hl], a
-	ret
-
-.DVHPstring:
-	db "HP :@"
-.DVAtkstring:
-	db "Atk:@"
-.DVDefstring:
-	db "Def:@"
-.DVSpestring:
-	db "Spe:@"
-.DVSpAstring:
-	db "SpA:@"
-.DVSpDstring:
-	db "SpD:@"
 
 LoadOrangePage:
 	ld a, MET_LABEL

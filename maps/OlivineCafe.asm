@@ -147,6 +147,9 @@ OlivineCafeSailorText:
 	cont "stop eating!"
 	done
 
+OlivineCafeHiddenBottleCap:
+	hiddenitem BOTTLE_CAP, EVENT_OLIVINE_CAFE_HIDDEN_BOTTLE_CAP
+
 OlivineCafe_MapEvents:
 
 	def_warp_events
@@ -156,6 +159,7 @@ OlivineCafe_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event  7,  1, BGEVENT_ITEM, OlivineCafeHiddenBottleCap
 
 	def_object_events
 	object_event  6,  3, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeStrengthSailorScript, -1

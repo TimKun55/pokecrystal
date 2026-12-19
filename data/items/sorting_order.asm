@@ -95,6 +95,8 @@ ItemNameOrder:
 	db BIG_PEARL    ; 6f
 	db NUGGET       ; 24
 	db BIG_NUGGET   ; 19
+	db BOTTLE_CAP   ; be
+	db GOLD_BOTTLE_CAP ; bf
 	db SLOWPOKETAIL ; 67
 
 	; Mail
@@ -243,8 +245,6 @@ ItemNameOrder:
 
 	; Unused Items
 ;	db ITEM_B3      ; b3
-	db ITEM_BE      ; be
-	db ITEM_BF      ; bf
 
 	; 192 items total
 

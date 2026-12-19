@@ -195,8 +195,8 @@
 	const BLUESKY_MAIL ; bb
 	const MUSIC_MAIL   ; bc
 	const MIRAGE_MAIL  ; bd
-	const ITEM_BE      ; be
-	const ITEM_BF      ; bf
+	const BOTTLE_CAP   ; be
+	const GOLD_BOTTLE_CAP ; bf
 DEF NUM_ITEMS EQU const_value - 1
 
 DEF USE_SCRIPT_VAR EQU $00

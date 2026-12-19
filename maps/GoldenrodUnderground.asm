@@ -441,8 +441,8 @@ GoldenrodUndergroundHiddenParlyzHeal:
 GoldenrodUndergroundHiddenSuperPotion:
 	hiddenitem SUPER_POTION, EVENT_GOLDENROD_UNDERGROUND_HIDDEN_SUPER_POTION
 
-GoldenrodUndergroundHiddenAntidote:
-	hiddenitem ANTIDOTE, EVENT_GOLDENROD_UNDERGROUND_HIDDEN_ANTIDOTE
+GoldenrodUndergroundHiddenBottleCap:
+	hiddenitem BOTTLE_CAP, EVENT_GOLDENROD_UNDERGROUND_HIDDEN_BOTTLE_CAP
 
 SupernerdEricSeenText:
 	text "I got booted out"
@@ -725,7 +725,7 @@ GoldenrodUnderground_MapEvents:
 	bg_event 27, 27, BGEVENT_READ, GoldenrodUndergroundNoEntrySign
 	bg_event  3, 13, BGEVENT_ITEM, GoldenrodUndergroundHiddenParlyzHeal
 	bg_event 18, 18, BGEVENT_ITEM, GoldenrodUndergroundHiddenSuperPotion
-	bg_event 17,  8, BGEVENT_ITEM, GoldenrodUndergroundHiddenAntidote
+	bg_event 17,  8, BGEVENT_ITEM, GoldenrodUndergroundHiddenBottleCap
 
 	def_object_events
 	object_event  5, 30, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerSupernerdEric, -1

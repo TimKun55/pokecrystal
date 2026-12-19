@@ -209,6 +209,16 @@ DEF GENDER_MASK EQU %10000000
 DEF FORM_MASK   EQU %00011111
 DEF GENDER_F    EQU 7 ; bit index for GENDER_MASK
 
+; Hyper Training flags live in spare bits, so no struct grows:
+; nature byte bits 6-5 = HP, Atk; form byte bits 6-5 = Def, Spe;
+; CaughtTime bits 1-0 = Sp.Atk, Sp.Def. GetHyperTrainingFlags packs them
+; into one byte, bit 7 HP down to bit 2 Sp.Def (bit 8 - stat).
+DEF HYPER_TRAIN_PERSONALITY_MASK EQU %01100000
+DEF HYPER_TRAIN_CAUGHTTIME_MASK  EQU %00000011
+DEF HYPER_TRAIN_ALL_MASK         EQU %11111100
+assert HYPER_TRAIN_PERSONALITY_MASK & (SHINY_MASK | NATURE_MASK) == 0
+assert HYPER_TRAIN_PERSONALITY_MASK & (GENDER_MASK | FORM_MASK) == 0
+
 ; flags for GeneratePersonality
 DEF PERSONALITY_FORCE_SHINY  EQU 1
 DEF PERSONALITY_NEVER_SHINY  EQU 2
@@ -234,6 +244,7 @@ DEF MON_HATCHED       EQU %00110000 ; hatched from an egg
 ; Set once the mon has been in the party at a landmark other than where it
 ; was caught. Writers clear it by masking with CAUGHT_TIME_MASK.
 DEF CAUGHT_AWAY_F     EQU 3
+assert HYPER_TRAIN_CAUGHTTIME_MASK & (CAUGHT_TIME_MASK | CAUGHT_VERB_MASK | 1 << CAUGHT_AWAY_F) == 0
 
 DEF CAUGHT_BALL_DEFAULT EQU POKE_BALL
 

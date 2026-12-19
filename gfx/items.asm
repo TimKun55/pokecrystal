@@ -243,8 +243,8 @@ ItemIconPointers:
     dw BlueSkyMailIcon
     dw MusicMailIcon
     dw MirageMailIcon
-    dw ItemBeIcon
-    dw ItemBfIcon
+    dw BottleCapIcon
+    dw GoldBottleCapIcon
 	dw TMHMIcon
 
 SECTION "Item Icons 1", ROMX
@@ -437,9 +437,9 @@ BlueSkyMailIcon:	INCBIN "gfx/items/bluesky_mail.2bpp.lz"
 MusicMailIcon:		INCBIN "gfx/items/music_mail.2bpp.lz"
 MirageMailIcon:		INCBIN "gfx/items/mirage_mail.2bpp.lz"
 DestinyKnotIcon:	INCBIN "gfx/items/destiny_knot.2bpp.lz"
-ItemBeIcon:
-ItemBfIcon:
-NoItemIcon: 		INCBIN "gfx/items/no_item.2bpp.lz"
+BottleCapIcon:
+GoldBottleCapIcon:	INCBIN "gfx/items/bottle_cap.2bpp.lz"
+NoItemIcon:		INCBIN "gfx/items/no_item.2bpp.lz"
 TMHMIcon:			INCBIN "gfx/items/tm_hm.2bpp.lz"
 
 SECTION "Summary Ball GFX", ROMX

@@ -154,6 +154,7 @@ SpecialsPointers::
 	add_special DeleteSavedMusic
 	add_special PlaceBPTopRight
 	add_special FadeInPalettes_EnableDynNoApply
+	add_special HyperTrain
 
 if DEF(_DEBUG)
 	add_special FillPokedex

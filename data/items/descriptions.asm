@@ -190,8 +190,8 @@ ItemDescriptions:
 	dw BlueSkyMailDesc
 	dw MusicMailDesc
 	dw MirageMailDesc
-	dw TeruSama25Desc
-	dw TeruSama25Desc
+	dw BottleCapDesc
+	dw GoldBottleCapDesc
 	assert_table_length NUM_ITEMS
 	dw TeruSama26Desc
 	dw TeruSama26Desc
@@ -1006,6 +1006,14 @@ MusicMailDesc:
 MirageMailDesc:
 	db   "Mew-print Mail."
 	next "(Hold)@"
+
+BottleCapDesc:
+	db   "Mr. Hyper trains a"
+	next "stat to its peak.@"
+
+GoldBottleCapDesc:
+	db   "Mr. Hyper trains"
+	next "all stats to peak.@"
 
 TeruSama25Desc:
 	db   "?@"

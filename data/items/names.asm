@@ -189,6 +189,6 @@ ItemNames::
 	li "Bluesky Mail"
 	li "Music Mail"
 	li "Mirage Mail"
-	li "TERU-SAMA"
-	li "TERU-SAMA"
+	li "Bottle Cap"
+	li "Gold Cap"
 	assert_list_length NUM_ITEMS
