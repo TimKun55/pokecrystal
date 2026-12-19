@@ -321,6 +321,7 @@ _CGB_SummaryScreenHPPals:
 	call LoadPalette_White_Col1_Col2_Black ; gender palette, palette 3
 
 	ld a, [wTempMonCaughtBall]
+	newfarcall CaughtBallNumberToItem
 	ld b, a
 	call LoadSummaryScreenBallPalette
 	ld a, [wTempMonItem]

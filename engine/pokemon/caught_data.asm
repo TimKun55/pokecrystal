@@ -291,45 +291,6 @@ SetCaughtBall:
 ; Records hCurItem as the ball the mon was caught with, or CAUGHT_BALL_DEFAULT
 ; if hCurItem isn't a ball. hl points at the mon's CaughtBall byte.
 	ldh a, [hCurItem]
-	call NormalizeCaughtBall
+	newfarcall CaughtBallItemToNumber
 	ld [hl], a
-	ret
-
-GetCaughtBall:
-; hl points at a mon's CaughtBall byte.
-; Returns a in a, defaulting to CAUGHT_BALL_DEFAULT if it isn't a ball.
-	ld a, [hl]
-	jp NormalizeCaughtBall
-
-NormalizeCaughtBall:
-; Input: a = a candidate ball item id.
-; Output: a = a valid ball item id, or CAUGHT_BALL_DEFAULT if the candidate
-; isn't a ball. Also the tail of GetCaughtBall, so `a` must be the raw byte.
-; Clobbers b and c, and wItemAttributeValue. Preserves hCurItem.
-	ld b, a
-	ld c, a
-	and a
-	jr z, .default ; NO_ITEM
-	cp NUM_ITEMS + 1
-	jr nc, .default ; past the end of the item table
-	ldh a, [hCurItem]
-	push af ; hCurItem must survive: callers read it after this (FRIEND_BALL)
-	ld a, b
-	ldh [hCurItem], a
-	ld a, ITEMATTR_POCKET
-	newfarcall GetItemAttr ; returns the pocket in a; newfarcall preserves bc
-	cp BALL
-	jr nz, .not_ball
-	ld a, b
-	jr .result
-.not_ball
-	ld a, CAUGHT_BALL_DEFAULT
-.result
-	ld c, a
-	pop af
-	ldh [hCurItem], a
-	ld a, c
-	ret
-.default
-	ld a, CAUGHT_BALL_DEFAULT
 	ret

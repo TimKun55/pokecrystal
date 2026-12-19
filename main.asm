@@ -837,6 +837,11 @@ SECTION "Player Step", ROMX
 INCLUDE "engine/overworld/player_step.asm"
 
 
+SECTION "Caught Ball", ROMX
+
+INCLUDE "engine/pokemon/caught_ball.asm"
+
+
 SECTION "Mon Stats Calc", ROMX
 
 INCLUDE "engine/pokemon/calc_stats.asm"

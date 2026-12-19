@@ -920,8 +920,8 @@ LoadPinkPage:
 
 .PlaceCaughtBallIcon:
 	push hl
-	ld hl, wTempMonCaughtBall
-	call GetCaughtBall ; falls back to CAUGHT_BALL_DEFAULT
+	ld a, [wTempMonCaughtBall]
+	newfarcall CaughtBallNumberToItem ; POKE_BALL if it holds no valid ball
 	ld b, a
 	push bc ; AddNTimes and Request2bpp both use bc
 	call SummaryScreen_InitUpperHalf.GetBallTile
