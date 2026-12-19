@@ -186,15 +186,20 @@ CalcMonStatC:
 	; stat can never end up above MAX_STAT_VALUE.
 	xor a
 	ldh [hMultiplicand + 0], a
+	; A Mint only counts for real box and party structs, which pass b = TRUE.
+	; That b is the high byte of the bc pushed on entry, now on top of the stack.
 	push hl
-	push bc
-	ld bc, MON_NATURE - MON_DVS
-	add hl, bc ; hl points to the low personality byte (nature)
+	ld hl, sp + 3
 	ld a, [hl]
-	and NATURE_MASK
-	pop bc
-	call GetNatureStatMultiplier
 	pop hl
+	and a
+	jr z, .own_nature
+	call GetStatNature
+	jr .got_nature
+.own_nature
+	call GetOwnNature
+.got_nature
+	call GetNatureStatMultiplier
 	ldh [hMultiplier], a
 	call Multiply
 	ldh a, [hProduct + 1]
@@ -279,6 +284,101 @@ GetHyperTrainingFlags::
 	add a
 	or d
 	pop de
+	ret
+
+GetStatNature::
+; hl = DV block of a box or party struct.
+; Returns a = the nature its stats use: its Mint's, if it has one.
+; Preserves bc, de and hl.
+	call GetMintNature
+	and a
+	jr z, GetOwnNature
+	dec a
+	ret
+
+GetOwnNature::
+; hl = DV block. Returns a = the nature it was born with.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	ld de, MON_NATURE - MON_DVS
+	add hl, de
+	ld a, [hl]
+	and NATURE_MASK
+	pop de
+	pop hl
+	ret
+
+GetMintNature::
+; hl = DV block of a box or party struct.
+; Returns a = 0 if it has no Mint, else the Mint's nature + 1.
+; Preserves bc, de and hl.
+	push de
+	push hl
+	ld de, MON_CAUGHTTIME - MON_DVS
+	add hl, de
+	ld a, [hl]
+	and MINT_CAUGHTTIME_MASK ; bit 2 holds Mint bit 1
+	rrca
+	ld e, a
+	pop hl
+	push hl
+	dec hl
+	ld a, [hld] ; CaughtLevel: bit 7 holds Mint bit 0
+	rlca
+	and 1
+	or e
+	ld e, a
+	ld a, [hl] ; CaughtBall: bits 7-5 hold Mint bits 4-2
+	and MINT_CAUGHTBALL_MASK
+	rrca
+	rrca
+	rrca
+	or e
+	pop hl
+	pop de
+	ret
+
+SetMintNature::
+; hl = DV block of a box or party struct, a = 0 for no Mint, else nature + 1.
+; Preserves bc, de and hl.
+	push bc
+	push hl
+	ld b, a
+	dec hl
+	rrca ; Mint bit 0 to bit 7
+	and MINT_CAUGHTLEVEL_MASK
+	ld c, a
+	ld a, [hl]
+	and CAUGHT_LEVEL_MASK
+	or c
+	ld [hld], a
+	ld a, b
+	rlca ; Mint bits 4-2 to bits 7-5
+	rlca
+	rlca
+	and MINT_CAUGHTBALL_MASK
+	ld c, a
+	ld a, [hl]
+	and CAUGHT_BALL_MASK
+	or c
+	ld [hl], a
+	pop hl
+	push hl
+	push de
+	ld de, MON_CAUGHTTIME - MON_DVS
+	add hl, de
+	pop de
+	ld a, b
+	add a ; Mint bit 1 to bit 2
+	and MINT_CAUGHTTIME_MASK
+	ld c, a
+	ld a, [hl]
+	and LOW(~MINT_CAUGHTTIME_MASK)
+	or c
+	ld [hl], a
+	pop hl
+	pop bc
 	ret
 
 GetNatureStatMultiplier::

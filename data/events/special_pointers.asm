@@ -155,6 +155,7 @@ SpecialsPointers::
 	add_special PlaceBPTopRight
 	add_special FadeInPalettes_EnableDynNoApply
 	add_special HyperTrain
+	add_special MintNature
 
 if DEF(_DEBUG)
 	add_special FillPokedex

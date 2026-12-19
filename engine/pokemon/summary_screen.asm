@@ -70,6 +70,10 @@ DEF DV_STAR_TILE    EQU $4a ; sheet tile 25, already resident from the $31-$50 l
 ; reloads it there whenever a stat is Hyper Trained.
 DEF HYPER_TRAINED_TILE       EQU $4c
 DEF HYPER_TRAINED_SHEET_TILE EQU 27
+; Sheet tile 28, loaded by the orange page into the type icons' $4d for a
+; Minted mon.
+DEF MINT_TILE       EQU $4d
+DEF MINT_SHEET_TILE EQU 28
 
 ; Nature arrows are sheet tiles 26 and 0. Both are already resident from the
 ; initial $31-$50 sheet load: up at $4B, down at $31. Sheet tile 0 was an unused
@@ -1268,13 +1272,9 @@ LoadBluePage:
 .PlaceNatureArrows:
 ; Both arrows are already resident from the initial sheet load ($4B and $31).
 ; Place one beside each nature-affected stat; BG palette 3 supplies the
-; existing gender colors.
-	ld a, [wTempMonNature]
-	and NATURE_MASK
-	cp NUM_NATURES
-	jr c, .got_nature
-	ld a, NO_NATURE
-.got_nature
+; existing gender colors. A Mint's nature replaces the mon's own here.
+	ld hl, wTempMonDVs
+	newfarcall GetStatNature
 	newfarcall GetNatureArrowStats
 	; b = raised stat, c = lowered stat; both 0 for a neutral nature.
 
@@ -1549,6 +1549,21 @@ LoadOrangePage:
 	ld [hl], a
 	hlcoord 18, 6, wAttrmap
 	ld [hl], a
+
+	; A Minted mon gets a Mint Leaf outside each arrow.
+	ld hl, wTempMonDVs
+	newfarcall GetMintNature
+	and a
+	ret z
+	ld de, SummaryScreenPageTilesGFX + MINT_SHEET_TILE tiles
+	ld hl, vTiles2 tile MINT_TILE
+	lb bc, BANK(SummaryScreenPageTilesGFX), 1
+	call Request2bpp
+	hlcoord 8, 6
+	ld a, MINT_TILE
+	ld [hl], a
+	hlcoord 19, 6
+	ld [hl], a
 	ret
 
 .NatureLabel2:
@@ -1761,7 +1776,7 @@ SummaryScreen_placeCaughtTime:
 ; Print the time of day, "at" and the encounter level on row 14.
 ; "at" is anchored at the screen centre so it lines up with the verb row.
 	ld a, [wTempMonCaughtLevel]
-	and a
+	and CAUGHT_LEVEL_MASK
 	jr z, .unknown_time_string
 	ld a, [wTempMonCaughtTime]
 	and CAUGHT_TIME_MASK
@@ -1806,7 +1821,7 @@ SummaryScreen_placeCaughtTime:
 	ld b, 0
 	add hl, bc
 	ld a, [wTempMonCaughtLevel]
-	and a
+	and CAUGHT_LEVEL_MASK
 	jr z, .unknown_level
 	cp MAX_LEVEL + 1
 	jr nc, .unknown_level
@@ -1814,6 +1829,7 @@ SummaryScreen_placeCaughtTime:
 	jr nz, .print
 	ld a, EGG_LEVEL ; egg hatch level
 .print
+	ld [wTextDecimalByte], a
 	ld [hl], '<LV>'
 	inc hl
 	ld de, wTextDecimalByte

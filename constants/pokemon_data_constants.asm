@@ -249,6 +249,22 @@ assert HYPER_TRAIN_CAUGHTTIME_MASK & (CAUGHT_TIME_MASK | CAUGHT_VERB_MASK | 1 <<
 ; CaughtBall holds a caught ball number in bits 4-0, not an item id, so bits
 ; 7-5 are free (see engine/pokemon/caught_ball.asm).
 DEF CAUGHT_BALL_MASK EQU %00011111
+
+; A Mint Leaf's nature is 5 bits in the caught bytes' spare bits: 0 = none,
+; else nature + 1. Bits 4-2 are CaughtBall bits 7-5, bit 1 is CaughtTime bit 2
+; and bit 0 is CaughtLevel bit 7 (see GetMintNature and SetMintNature).
+DEF MINT_CAUGHTBALL_MASK  EQU %11100000
+DEF MINT_CAUGHTTIME_MASK  EQU %00000100
+DEF MINT_CAUGHTLEVEL_MASK EQU %10000000
+DEF CAUGHT_LEVEL_MASK     EQU %01111111
+assert MINT_CAUGHTBALL_MASK & CAUGHT_BALL_MASK == 0
+assert MINT_CAUGHTTIME_MASK & (CAUGHT_TIME_MASK | CAUGHT_VERB_MASK | 1 << CAUGHT_AWAY_F | HYPER_TRAIN_CAUGHTTIME_MASK) == 0
+assert MAX_LEVEL <= CAUGHT_LEVEL_MASK
+
+; MintNature special results (FALSE if cancelled)
+	const_def 1
+	const MINT_CHANGED  ; 1: the Mint's nature now sets its stats
+	const MINT_RESTORED ; 2: its own nature sets its stats again
 	const_def
 	const CAUGHT_BALL_NONE    ; 00
 	const CAUGHT_MASTER_BALL  ; 01

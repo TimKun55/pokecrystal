@@ -145,7 +145,7 @@ GetCaughtLevel:
 	ld a, MON_CAUGHTLEVEL
 	call GetPartyParamLocation
 	ld a, [hl]
-	and a
+	and CAUGHT_LEVEL_MASK
 	jr z, .unknown
 	cp MAX_LEVEL + 1
 	jr nc, .unknown

@@ -4,6 +4,7 @@
 	const POKECENTER2F_SUPER_NERD
 	const POKECENTER2F_FAT_GUY
 	const POKECENTER2F_MR_HYPER
+	const POKECENTER2F_MINT_LADY
 
 Pokecenter2F_MapScripts:
 	def_scene_scripts
@@ -101,6 +102,47 @@ MrHyperScript:
 
 .NoCaps:
 	writetext MrHyperNoCapsText
+	waitbutton
+	closetext
+	end
+
+MintLadyScript:
+	faceplayer
+	opentext
+	writetext MintLadyIntroText
+	yesorno
+	iffalse .ComeBack
+.CheckMint:
+	checkitem MINT_LEAF
+	iffalse .NoMint
+	writetext MintLadyWhoText
+	waitbutton
+	special MintNature
+	iffalse .ComeBack
+	; takeitem overwrites hScriptVar, so branch on it first
+	ifequal MINT_RESTORED, .Restored
+	takeitem MINT_LEAF
+	writetext MintLadyChangedText
+	sjump .Done
+
+.Restored:
+	takeitem MINT_LEAF
+	writetext MintLadyRestoredText
+.Done:
+	special PlayCurMonCry
+	waitsfx
+	waitbutton
+	writetext MintLadyMoreText
+	yesorno
+	iftrue .CheckMint
+.ComeBack:
+	writetext MintLadyComeBackText
+	waitbutton
+	closetext
+	end
+
+.NoMint:
+	writetext MintLadyNoMintText
 	waitbutton
 	closetext
 	end
@@ -494,6 +536,65 @@ MrHyperNoCapsText:
 	line "find some!"
 	done
 
+MintLadyIntroText:
+	text "Mint Leaves have a"
+	line "lasting effect on"
+	cont "#mon."
+
+	para "Any #mon that"
+	line "eats one grows as"
+	cont "if its nature had"
+	cont "changed!"
+
+	para "Shall I feed one"
+	line "to your #mon?"
+	done
+
+MintLadyWhoText:
+	text "Which #mon"
+	line "should eat it?"
+	done
+
+MintLadyChangedText:
+	text "@"
+	text_ram wStringBuffer1
+	text " ate the"
+	line "Mint Leaf!"
+
+	para "Its stats now grow"
+	line "like it's @"
+	text_ram wStringBuffer2
+	text "!"
+	done
+
+MintLadyRestoredText:
+	text "@"
+	text_ram wStringBuffer1
+	text " ate the"
+	line "Mint Leaf!"
+
+	para "It grows by its"
+	line "own nature again!"
+	done
+
+MintLadyMoreText:
+	text "Feed a Mint Leaf"
+	line "to another?"
+	done
+
+MintLadyComeBackText:
+	text "Come back with a"
+	line "Mint Leaf anytime!"
+	done
+
+MintLadyNoMintText:
+	text "Oh, you don't"
+	line "have a Mint Leaf."
+
+	para "Come back when you"
+	line "find one!"
+	done
+
 Text_BattleRoomClosed:
 	text "I'm sorry--the"
 	line "Battle Machine is"
@@ -518,3 +619,4 @@ Pokecenter2F_MapEvents:
 	object_event  4,  1, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MoveDeleter, -1
 	object_event  6,  1, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MoveReminderScript, -1
 	object_event  2,  1, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MrHyperScript, -1
+	object_event  3,  1, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, MintLadyScript, -1

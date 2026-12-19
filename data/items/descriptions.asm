@@ -192,8 +192,8 @@ ItemDescriptions:
 	dw MirageMailDesc
 	dw BottleCapDesc
 	dw GoldBottleCapDesc
+	dw MintLeafDesc
 	assert_table_length NUM_ITEMS
-	dw TeruSama26Desc
 	dw TeruSama26Desc
 	dw TeruSama26Desc
 	dw TeruSama26Desc
@@ -1014,6 +1014,10 @@ BottleCapDesc:
 GoldBottleCapDesc:
 	db   "A special shiny,"
 	next "rare bottle cap.@"
+
+MintLeafDesc:
+	db   "A fragrant sprig"
+	next "of mint.@"
 
 TeruSama25Desc:
 	db   "?@"

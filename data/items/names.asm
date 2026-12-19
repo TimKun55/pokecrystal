@@ -191,4 +191,5 @@ ItemNames::
 	li "Mirage Mail"
 	li "Bottle Cap"
 	li "Gold Cap"
+	li "Mint Leaf"
 	assert_list_length NUM_ITEMS

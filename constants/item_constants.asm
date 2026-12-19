@@ -197,6 +197,7 @@
 	const MIRAGE_MAIL  ; bd
 	const BOTTLE_CAP   ; be
 	const GOLD_BOTTLE_CAP ; bf
+	const MINT_LEAF    ; c0
 DEF NUM_ITEMS EQU const_value - 1
 
 DEF USE_SCRIPT_VAR EQU $00

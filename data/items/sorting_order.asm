@@ -97,6 +97,7 @@ ItemNameOrder:
 	db BIG_NUGGET   ; 19
 	db BOTTLE_CAP   ; be
 	db GOLD_BOTTLE_CAP ; bf
+	db MINT_LEAF    ; c0
 	db SLOWPOKETAIL ; 67
 
 	; Mail

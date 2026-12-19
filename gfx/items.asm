@@ -245,6 +245,7 @@ ItemIconPointers:
     dw MirageMailIcon
     dw BottleCapIcon
     dw GoldBottleCapIcon
+    dw MintLeafIcon
 	dw TMHMIcon
 
 SECTION "Item Icons 1", ROMX
@@ -439,6 +440,7 @@ MirageMailIcon:		INCBIN "gfx/items/mirage_mail.2bpp.lz"
 DestinyKnotIcon:	INCBIN "gfx/items/destiny_knot.2bpp.lz"
 BottleCapIcon:
 GoldBottleCapIcon:	INCBIN "gfx/items/bottle_cap.2bpp.lz"
+MintLeafIcon:		INCBIN "gfx/items/mint_leaf.2bpp.lz"
 NoItemIcon:		INCBIN "gfx/items/no_item.2bpp.lz"
 TMHMIcon:			INCBIN "gfx/items/tm_hm.2bpp.lz"
 

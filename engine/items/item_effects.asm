@@ -207,6 +207,7 @@ ItemEffects:
 ;	MIRAGE_MAIL
 ;	BOTTLE_CAP
 ;	GOLD_BOTTLE_CAP
+;	MINT_LEAF
 ; They all have the ITEMMENU_NOUSE attribute so they can't be used anyway.
 ; NoEffect would be appropriate, with the table then being NUM_ITEMS long.
 
