@@ -1008,12 +1008,12 @@ MirageMailDesc:
 	next "(Hold)@"
 
 BottleCapDesc:
-	db   "Mr. Hyper trains a"
-	next "stat to its peak.@"
+	db   "A shiny, rare"
+	next "bottle cap.@"
 
 GoldBottleCapDesc:
-	db   "Mr. Hyper trains"
-	next "all stats to peak.@"
+	db   "A special shiny,"
+	next "rare bottle cap.@"
 
 TeruSama25Desc:
 	db   "?@"
