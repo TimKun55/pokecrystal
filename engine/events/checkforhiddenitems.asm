@@ -82,8 +82,18 @@ CheckForHiddenItems:
 	inc hl
 	ret
 	
+TreeItemEncounter:
+	ld hl, TreeItems
+	jr ItemEncounter
+
 RockItemEncounter:
-	ld hl, .RockItems
+	ld hl, RockItems
+	; fallthrough
+
+ItemEncounter:
+; Pick an item from weighted table hl into hScriptVar (NO_ITEM if none).
+; Table entries are weight, item; the weights are out of 256.
+; A weight of 255 would read as the -1 end marker, so keep each below that.
 	call Random
 .loop
 	sub [hl]
@@ -101,7 +111,7 @@ RockItemEncounter:
 	ldh [hScriptVar], a
 	ret
 	
-.RockItems:
+RockItems:
 	db 2, MAX_REVIVE
 	db 2, BIG_NUGGET
 	db 2, THICK_CLUB
@@ -114,4 +124,14 @@ RockItemEncounter:
 	db 40, REVIVE
 	db 46, PEARL
 	db 67, NO_ITEM
+	db -1
+
+TreeItems:
+; 64 in 256 (1 in 4) gives an item; percentages are of those items.
+	db 25, TINYMUSHROOM ; 39%
+	db 13, ORAN_BERRY   ; 20%
+	db 13, BIG_MUSHROOM ; 20%
+	db 8, SITRUS_BERRY  ; 13%
+	db 5, MINT_LEAF     ;  8%
+	db 191, NO_ITEM
 	db -1

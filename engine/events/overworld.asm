@@ -1527,6 +1527,14 @@ HeadbuttScript:
 	end
 
 .no_battle
+	callasm TreeItemEncounter
+	iffalse .no_item
+	opentext
+	verbosegiveitem ITEM_FROM_MEM
+	closetext
+	end
+
+.no_item
 	farwritetext _HeadbuttNothingText
 	waitbutton
 	closetext
@@ -1744,6 +1752,7 @@ FishFunction:
 	dw .FishGotSomething
 	dw .FailFish
 	dw .FishNoFish
+	dw .FishGotItem
 
 .TryFish:
 	ld a, [wPlayerState]
@@ -1773,13 +1782,21 @@ FishFunction:
 	farcall Fish
 	ld a, d
 	and a
-	jr z, .nonibble
+	jr z, .no_mon
 	ld [wTempWildMonSpecies], a
 	ld a, e
 	ldh [hCurPartyLevel], a
 	ld a, BATTLETYPE_FISH
 	ld [wBattleType], a
 	ld a, $2
+	ret
+
+.no_mon
+	or e ; a = 0 here
+	jr z, .nonibble
+	; Script_GotAnItem reads the hooked item back from here.
+	ld [wTempWildMonSpecies], a
+	ld a, $5
 	ret
 
 .nonibble
@@ -1814,6 +1831,14 @@ FishFunction:
 	ld a, $81
 	ret
 
+.FishGotItem:
+	ld a, $1
+	ld [wFishingResult], a
+	ld hl, Script_GotAnItem
+	call QueueScript
+	ld a, $81
+	ret
+
 Script_NotEvenANibble:
 	scall Script_FishCastRod
 	writetext RodNothingText
@@ -1830,24 +1855,38 @@ Script_NotEvenANibble_FallThrough:
 	end
 
 Script_GotABite:
-	scall Script_FishCastRod
-	callasm Fishing_CheckFacingUp
-	iffalse .NotFacingUp
-	applymovement PLAYER, .Movement_FacingUp
-	sjump .FightTheHookedPokemon
-
-.NotFacingUp:
-	applymovement PLAYER, .Movement_NotFacingUp
-
-.FightTheHookedPokemon:
-	pause 40
-	applymovement PLAYER, .Movement_RestoreRod
+	scall Script_ReelIn
 	writetext RodBiteText
 	callasm PutTheRodAway
 	closetext
 	randomwildmon
 	startbattle
 	reloadmapafterbattle
+	end
+
+Script_GotAnItem:
+	scall Script_ReelIn
+	callasm PutTheRodAway
+	readmem wTempWildMonSpecies
+	opentext
+	verbosegiveitem ITEM_FROM_MEM
+	closetext
+	end
+
+Script_ReelIn:
+; Cast the rod, show the bite, and pull the rod back up.
+	scall Script_FishCastRod
+	callasm Fishing_CheckFacingUp
+	iffalse .NotFacingUp
+	applymovement PLAYER, .Movement_FacingUp
+	sjump .ReelIn
+
+.NotFacingUp:
+	applymovement PLAYER, .Movement_NotFacingUp
+
+.ReelIn:
+	pause 40
+	applymovement PLAYER, .Movement_RestoreRod
 	end
 
 .Movement_NotFacingUp:

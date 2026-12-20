@@ -1,7 +1,7 @@
 Fish:
 ; Using a fishing rod.
 ; Fish for monsters with rod e in encounter group d.
-; Return monster d at level e.
+; Return monster d at level e, or item e with d = 0, or de = 0 for nothing.
 
 	push af
 	push bc
@@ -65,7 +65,31 @@ endr
 	ret
 
 .no_bite
-	ld de, 0
+	; A roll between the bite chance and the item chance hooks an item.
+	ld e, FISHGROUP_ITEM_CHANCE ; d = 0 from GetFishGroupIndex
+	add hl, de
+	cp [hl]
+	jr nc, .nothing
+
+	; Each rod hooks its own item, or sometimes its rarer one.
+	ld a, b
+	ld e, a
+	add a
+	add e ; FishItems entries are 3 bytes
+	ld e, a ; d = 0 from FISHGROUP_ITEM_CHANCE
+	ld hl, FishItems
+	add hl, de
+	call Random
+	cp [hl] ; rare item chance
+	inc hl
+	jr c, .got_item
+	inc hl
+.got_item
+	ld e, [hl]
+	ret
+
+.nothing
+	ld e, d ; de = 0
 	ret
 
 .TimeEncounter:
@@ -119,3 +143,5 @@ GetFishGroupIndex:
 	jr .done
 
 INCLUDE "data/wild/fish.asm"
+
+INCLUDE "data/items/fish_items.asm"

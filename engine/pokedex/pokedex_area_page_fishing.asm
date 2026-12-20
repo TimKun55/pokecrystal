@@ -580,5 +580,6 @@ Fishing_Inc_Index:
 	ld [wPokedexStatus], a ; wildmon index, also zeros the rod type
 	inc hl
 	inc hl
-	inc hl ; need to skip extra byte for fishgrp bite rate
+	inc hl ; skip the item chance byte at the end of this fishgrp
+	inc hl ; and the bite rate byte at the start of the next one
 	ret

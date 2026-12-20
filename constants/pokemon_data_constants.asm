@@ -346,7 +346,8 @@ DEF NUM_WATERMON EQU 3 ; data/wild/*_water.asm table size
 
 DEF GRASS_WILDDATA_LENGTH EQU 2 + 3 + NUM_GRASSMON * 4 * 3
 DEF WATER_WILDDATA_LENGTH EQU 2 + 1 + NUM_WATERMON * 4
-DEF FISHGROUP_DATA_LENGTH EQU 1 + 2 * 3
+DEF FISHGROUP_ITEM_CHANCE EQU 1 + 2 * 3 ; offset of the item chance byte
+DEF FISHGROUP_DATA_LENGTH EQU FISHGROUP_ITEM_CHANCE + 1
 
 DEF NUM_ROAMMON_MAPS EQU 16 ; RoamMaps table size (see data/wild/roammon_maps.asm)
 DEF NUM_ROAMMONS EQU 3 ; G/S is three, and wram still has 3 roamers
