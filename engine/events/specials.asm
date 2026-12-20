@@ -191,7 +191,8 @@ StartGameCornerGame:
 	pop af
 	rst FarCall
 	call ExitAllMenus
-	farjp RestoreMusic
+	farcall RestoreMusic ; can't farjp: its section may be placed above bank $7f
+	ret
 
 CheckCoinsAndCoinCase:
 	ld hl, wCoins

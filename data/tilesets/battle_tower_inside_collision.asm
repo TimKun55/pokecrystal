@@ -78,9 +78,4 @@
 	tilecoll WALL, WALL, WALL, WALL ; 4d
 	tilecoll WALL, FLOOR, WALL, COUNTER ; 4e
 	tilecoll FLOOR, WALL, COUNTER, WALL ; 4f
-	tilecoll COUNTER, COUNTER, FLOOR, FLOOR ; 50
-	tilecoll WALL, WALL, FLOOR, WALL ; 51
-	tilecoll WALL, WALL, WALL, FLOOR ; 52
-	tilecoll FLOOR, COUNTER, FLOOR, COUNTER ; 53
-	tilecoll COUNTER, FLOOR, COUNTER, FLOOR ; 54
-	tilecoll WALL, WALL, WALL, WALL ; 55
+	tilecoll FLOOR, FLOOR, COUNTER, COUNTER ; 50

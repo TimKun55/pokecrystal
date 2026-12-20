@@ -95,7 +95,8 @@ EnterMap:
 	ldh [hMapEntryMethod], a
 	ld a, MAPSTATUS_HANDLE
 	ld [wMapStatus], a
-	farjp DeleteSavedMusic
+	farcall DeleteSavedMusic ; can't farjp: its section may be placed above bank $7f
+	ret
 
 HandleMap:
 	call HandleMapTimeAndJoypad

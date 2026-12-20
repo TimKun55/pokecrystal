@@ -34,6 +34,9 @@ Marts:
 	dw MartMtMoon
 	dw MartIndigoPlateau
 	dw MartUnderground
+	dw MartBattleTower1
+	dw MartBattleTower2
+	dw MartBattleTower3
 	assert_table_length NUM_MARTS
 
 MartCherrygrove:
@@ -418,6 +421,39 @@ MartUnderground:
 	db ENERGY_ROOT
 	db HEAL_POWDER
 	db REVIVAL_HERB
+	db -1 ; end
+
+; BP marts (MARTTYPE_BP) list each item with its price in Battle Points.
+MACRO bp_item
+	assert 0 < (\2) && (\2) < 100, "BP prices must be 1-99"
+	db \1, \2
+ENDM
+
+MartBattleTower1:
+	db 6 ; # items
+	bp_item CHOICE_BAND,  40
+	bp_item CHOICE_SPECS, 40
+	bp_item WISE_GLASSES, 32
+	bp_item MUSCLE_BAND,  32
+	bp_item LIFE_ORB,     48
+	bp_item LUCKY_EGG,    25
+	db -1 ; end
+
+MartBattleTower2:
+	db 6 ; # items
+	bp_item HP_UP,   1
+	bp_item PROTEIN, 1
+	bp_item IRON,    1
+	bp_item CALCIUM, 1
+	bp_item ZINC,    1
+	bp_item CARBOS,  1
+	db -1 ; end
+
+MartBattleTower3:
+	db 3 ; # items
+	bp_item BOTTLE_CAP,      25
+	bp_item GOLD_BOTTLE_CAP, 48
+	bp_item MINT_LEAF,       25
 	db -1 ; end
 
 DefaultMart:

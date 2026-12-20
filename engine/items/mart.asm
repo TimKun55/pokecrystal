@@ -23,6 +23,7 @@ OpenMartDialog::
 	dw Pharmacist
 	dw RooftopSale
 	dw MadamItems
+	dw BPMart
 
 MartDialog:
 	ld a, MARTTYPE_STANDARD
@@ -76,7 +77,20 @@ MadamItems:
 	call MartTextbox
 	call BuyMenu
 	ld hl, MadamItemsComeAgainText
-	jp MartTextbox
+	jmp MartTextbox
+
+BPMart:
+	call ReadBPMart
+	call LoadStandardMenuHeader
+	ld hl, BPMartIntroText
+	call MartTextbox
+	call BuyMenu_InitGFX
+.loop
+	call BPBuyMenuLoop
+	jr nc, .loop
+	call BuyMenu.Exit
+	ld hl, BPMartComeAgainText
+	jmp MartTextbox
 
 RooftopSale:
 	ld b, BANK(RooftopSaleMart1)
@@ -337,6 +351,28 @@ ReadMart:
 	ld [wCurMartCount], a
 	ret
 
+ReadBPMart:
+; BP mart data is local: a count, then item and BP price pairs, then -1.
+; The items go to wCurMartItems and the prices to wMartItem1BCD, one byte each.
+	ld hl, wMartPointer
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [hli]
+	ld [wCurMartCount], a
+	ld de, wCurMartItems
+	ld bc, wMartItem1BCD
+.loop
+	ld a, [hli]
+	ld [de], a
+	inc de
+	cp -1
+	ret z
+	ld a, [hli]
+	ld [bc], a
+	inc bc
+	jr .loop
+
 INCLUDE "data/items/bargain_shop.asm"
 
 BuyMenu:
@@ -344,6 +380,7 @@ BuyMenu:
 .loop
 	call BuyMenuLoop ; menu loop
 	jr nc, .loop
+.Exit:
 ; let the menu click reach its final note before the LCD is turned off
 	ld c, 4
 	call DelayFrames
@@ -705,6 +742,119 @@ MenuHeader_Buy:
 	add hl, bc
 	ld c, PRINTNUM_LEADINGZEROS | PRINTNUM_MONEY | 3
 	jmp PrintBCDNumber
+
+BPBuyMenuLoop:
+; Items are bought one at a time. Returns carry when the player leaves.
+	farcall PlaceBPTopRight
+	call UpdateSprites
+	ld hl, MenuHeader_BPBuy
+	call CopyMenuHeader
+	call DoMartScrollingMenu
+	call SpeechTextbox
+	ld a, [wMenuJoypad]
+	cp PAD_B
+	jr z, .leave
+	ld a, [wMartItemID]
+	ld e, a
+	ld d, 0
+	ld hl, wMartItem1BCD
+	add hl, de
+	ld a, [hl]
+	ldh [hMoneyTemp], a
+	ld a, 1
+	ld [wItemQuantityChange], a
+	predef PartyMonItemName
+	ld hl, BPMartCostsThisMuchText
+	call PrintText
+	call YesNoBox
+	jr c, .done
+	ldh a, [hMoneyTemp]
+	ld b, a
+	ld a, [wBattlePoints]
+	sub b
+	ld hl, BPMartNotEnoughPointsText
+	jr c, .print
+	push af
+	ld hl, wNumItems
+	call ReceiveItem
+	pop bc ; b = the Points left after paying
+	ld hl, MartPackFullText
+	jr nc, .print
+	ld a, b
+	ld [wBattlePoints], a
+	call PlayTransactionSound
+	farcall PlaceBPTopRight
+	ld hl, MartThanksText
+.print
+	call PrintText
+	call JoyWaitAorB
+.done
+	call SpeechTextbox
+	and a
+	ret
+
+.leave
+	scf
+	ret
+
+MenuHeader_BPBuy:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 6, 3, 19, 11
+	dw .MenuData
+	db 1 ; default option
+
+.MenuData
+	db SCROLLINGMENU_DISPLAY_ARROWS | SCROLLINGMENU_ENABLE_FUNCTION3 ; flags
+	db 4, 8 ; rows, columns
+	db SCROLLINGMENU_ITEMS_NORMAL ; item format
+	dbw 0, wCurMartCount
+	dba PlaceMartMenuItemName
+	dba .PrintBPPrices
+	dba UpdateItemIconAndDescriptionAndBagQuantity
+
+.PrintBPPrices:
+	ld a, [wScrollingMenuCursorPosition]
+	ld c, a
+	ld b, 0
+	ld hl, wMartItem1BCD
+	add hl, bc
+	push de
+	ld d, h
+	ld e, l
+	pop hl
+	ld bc, SCREEN_WIDTH - 2
+	add hl, bc
+	lb bc, 1, 2
+	call PrintNum
+	ld de, .BPString
+	jmp PlaceString
+
+.BPString:
+	db " BP@"
+
+BPMartIntroText:
+	text "Welcome to Battle"
+	line "Tower's Battle"
+	cont "Point Exchange!"
+	done
+
+BPMartComeAgainText:
+	text "We hope to see"
+	line "you again!"
+	done
+
+BPMartCostsThisMuchText:
+	text_ram wStringBuffer2
+	text " will"
+	line "be @"
+	text_decimal hMoneyTemp, 1, 2
+	text " BP. OK?"
+	done
+
+BPMartNotEnoughPointsText:
+	text "Sorry, you don't"
+	line "have enough BP."
+	done
 
 HerbShopLadyIntroText:
 	text_far _HerbShopLadyIntroText

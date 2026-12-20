@@ -144,7 +144,8 @@ SpriteAnimFunc_GameFreakLogo:
 	farjp GameFreakLogoSpriteAnim
 
 SpriteAnimFunc_SlotsGolem:
-	farjp Slots_AnimateGolem
+	farcall Slots_AnimateGolem ; can't farjp: its section may be placed above bank $7f
+	ret
 
 SpriteAnimFunc_SlotsChansey:
 	callfar Slots_AnimateChansey

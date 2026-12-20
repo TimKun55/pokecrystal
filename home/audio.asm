@@ -363,7 +363,8 @@ TryRestartMapMusic::
 	ret
 
 .restore
-	farjp RestoreMusic
+	farcall RestoreMusic ; can't farjp: its section may be placed above bank $7f
+	ret
 
 RestartMapMusic::
 	push hl
