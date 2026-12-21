@@ -1639,6 +1639,7 @@ _CGB_PackPals:
 	ld bc, 5 palettes
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
+	call LoadRegisteredIconPalette
 	call WipeAttrmap
 
 	hlcoord 0, 0, wAttrmap ; ◀▶ Pocket ▼▲ Items
@@ -1649,6 +1650,11 @@ _CGB_PackPals:
 	hlcoord 10, 0, wAttrmap ; SEL Move STA Sort
 	lb bc, 1, 10
 	ld a, $4
+	call FillBoxCGB
+
+	hlcoord 5, 2, wAttrmap ; "REG" icon, TM/HM numbers
+	lb bc, 10, 2
+	ld a, $6
 	call FillBoxCGB
 
 	hlcoord 7, 2, wAttrmap ; red arrow
@@ -1686,6 +1692,21 @@ INCLUDE "gfx/pack/pack.pal"
 
 .KrisPackPals:
 INCLUDE "gfx/pack/pack_f.pal"
+
+LoadRegisteredIconPalette:
+; Load the "REG" icon's colors to BG palette 6, which the TM/HM pocket shares
+; for its type icons. They show at the next palette update.
+	ld hl, .Palette
+	ld de, wBGPals1 palette 6
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
+	ld hl, .Palette
+	ld de, wBGPals2 palette 6
+	ld bc, 1 palettes
+	jmp FarCopyColorWRAM
+
+.Palette:
+INCLUDE "gfx/pack/registered_icon.pal"
 
 
 _CGB_GamefreakLogo:

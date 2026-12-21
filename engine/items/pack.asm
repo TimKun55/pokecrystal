@@ -88,6 +88,7 @@ Pack:
 	jmp .ItemBallsKey_LoadSubmenu
 
 .InitKeyItemsPocket:
+	farcall LoadRegisteredIconPalette
 	ld a, KEY_ITEM_POCKET
 	jmp Pack_InitPocket
 
@@ -486,6 +487,11 @@ RegisterItem:
 	ld a, [wItemAttributeValue]
 	and a
 	jr nz, .cant_register
+	ldh a, [hCurItem]
+	ld hl, wRegisteredItem
+	cp [hl]
+	jr z, .unregister
+	ld [hl], a
 	ld a, [wCurPocket]
 	rrca
 	rrca
@@ -496,12 +502,20 @@ RegisterItem:
 	and REGISTERED_NUMBER
 	or b
 	ld [wWhichRegisteredItem], a
-	ldh a, [hCurItem]
-	ld [wRegisteredItem], a
+	ld hl, RegisteredItemText
+	jr .print
+
+.unregister
+	xor a
+	ld [hl], a
+	ld [wWhichRegisteredItem], a
+	ld hl, UnregisteredItemText
+.print
+	push hl
 	call Pack_GetItemName
 	ld de, SFX_FULL_HEAL
 	call WaitPlaySFX
-	ld hl, RegisteredItemText
+	pop hl
 	jmp Pack_PrintTextNoScroll
 
 .cant_register
@@ -1393,6 +1407,10 @@ Pack_InitGFX:
 	ld hl, vTiles2
 	lb bc, BANK(PackMenuGFX), $27
 	call Copy2bpp
+	ld de, RegisteredIconGFX
+	ld hl, vTiles2 tile REGISTERED_ICON_TILE
+	lb bc, BANK(RegisteredIconGFX), 2
+	call Copy2bpp
 
 ; ◀▶ POCKET       ▼▲ ITEMS
 	hlcoord 0, 0
@@ -1481,6 +1499,38 @@ Pack_GetItemName:
 	ld [wNamedObjectIndex], a
 	call GetItemName
 	jmp CopyName1
+
+; "REG" icon left of the cursor, for the registered key item.
+; _CGB_PackPals colors these cells with BG palette 6.
+DEF REGISTERED_ICON_TILE EQU $40
+DEF REGISTERED_ICON_X    EQU 5
+
+PlaceKeyItemName:
+; Place the key item's name at de, and the "REG" icon if it's registered.
+; The icons are outside the box that the scrolling menu clears, so clear them
+; before the first row.
+	ld a, [wMenuScrollPosition]
+	ld b, a
+	ld a, [wScrollingMenuCursorPosition]
+	cp b
+	jr nz, .cleared
+	hlcoord REGISTERED_ICON_X, 2
+	lb bc, 10, 2
+	call ClearBox
+.cleared
+	ld a, [wRegisteredItem]
+	ld b, a
+	ld a, [wMenuSelection]
+	cp b
+	jr nz, .name
+	ld hl, REGISTERED_ICON_X - 8 ; names start at column 8
+	add hl, de
+	ld a, REGISTERED_ICON_TILE
+	ld [hli], a
+	inc a
+	ld [hl], a
+.name
+	farjp PlaceMenuItemName
 
 ClearPocketList:
 	hlcoord 5, 2
@@ -1580,7 +1630,7 @@ KeyItemsPocketMenuHeader:
 	db 5, 8 ; rows, columns
 	db SCROLLINGMENU_ITEMS_NORMAL ; item format
 	dbw 0, wNumKeyItems
-	dba PlaceMenuItemName
+	dba PlaceKeyItemName
 	dba PlaceMenuItemQuantity
 	dba UpdateItemIconAndDescription
 
@@ -1697,6 +1747,10 @@ RegisteredItemText:
 	text_far _RegisteredItemText
 	text_end
 
+UnregisteredItemText:
+	text_far _UnregisteredItemText
+	text_end
+
 CantRegisterText:
 	text_far _CantRegisterText
 	text_end
@@ -1714,3 +1768,5 @@ PackMenuGFX:
 INCBIN "gfx/pack/pack_menu.2bpp"
 PackGFX:
 INCBIN "gfx/pack/pack.2bpp"
+RegisteredIconGFX:
+INCBIN "gfx/pack/registered_icon.2bpp"
