@@ -143,16 +143,27 @@ UseRegisteredItem:
 	ret
 
 .Current:
+	ldh a, [hCurItem]
+	cp TYPE_CHART
+	jr z, .TypeChart
 	call OpenText
 	call DoItemEffect
 	call CloseText
 	and a
 	ret
 
+.TypeChart:
+; TypeChartEffect returns to the Pack, so show the chart directly.
+	call ReanchorMap
+	call FadeToMenu
+	farcall _TypeChart
+	jr .close_submenu
+
 .Party:
 	call ReanchorMap
 	call FadeToMenu
 	call DoItemEffect
+.close_submenu
 	call CloseSubmenu
 	call CloseText
 	and a

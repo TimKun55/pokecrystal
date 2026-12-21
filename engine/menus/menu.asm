@@ -413,6 +413,13 @@ _BattleTypeChart:
 	and a
 	ret nz
 
+	; only do this if the player has the Type Chart
+	ld a, TYPE_CHART
+	ld hl, wKeyItems
+	ld de, 1
+	call IsInArray
+	ret nc
+
 	ld de, SFX_READ_TEXT_2
 	call PlaySFX
 

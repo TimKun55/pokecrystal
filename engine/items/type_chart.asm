@@ -81,6 +81,9 @@ _TypeChart:
 	jr .loop
 
 .done
+; Blank the screen before leaving 8x16 sprite mode, or the sprites lose their
+; bottom halves for a frame.
+	call ClearBGPalettes
 	ld a, LCDC_DEFAULT
 	ldh [rLCDC], a
 
@@ -89,8 +92,7 @@ _TypeChart:
 
 	pop af
 	ldh [hInMenu], a
-
-	jp ClearBGPalettes
+	ret
 
 TypeChartPalettes:
 INCLUDE "gfx/type_chart/type_chart.pal"
