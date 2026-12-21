@@ -9,6 +9,8 @@ PrintLetterDelay::
 ; wTextboxFlags[!0] and A or B override text speed with a one-frame delay.
 ; wOptions[4] and wTextboxFlags[!1] disable the delay.
 
+; Callers place the letter first, so hl is usually one past it.
+
 	ld a, [wOptions]
 	bit NO_TEXT_SCROLL, a
 	ret nz
@@ -21,6 +23,15 @@ PrintLetterDelay::
 	push hl
 	push de
 	push bc
+
+; e = screen half holding the letter just placed (at hl - 1)
+	ld a, l
+	sub LOW(wTilemap + (SCREEN_HEIGHT / 2) * SCREEN_WIDTH + 1)
+	ld a, h
+	sbc HIGH(wTilemap + (SCREEN_HEIGHT / 2) * SCREEN_WIDTH + 1)
+	sbc a ; top half: -1, bottom half: 0
+	inc a
+	ld e, a
 
 	ld hl, hOAMUpdate
 	ld a, [hl]
@@ -46,6 +57,10 @@ PrintLetterDelay::
 
 .updatedelay
 	ld [wTextDelayFrames], a
+
+; Make the next VBlank copy that half, so the letter shows next frame.
+	ld a, e
+	ldh [hBGMapHalf], a
 
 .checkjoypad
 	call GetJoypad
