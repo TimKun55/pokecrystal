@@ -95,8 +95,8 @@ DEF MON_DEF_SPE_DV         rb
 DEF MON_SAT_SDF_DV         rb
 
 DEF MON_PERSONALITY        rw
-; low byte: bit 7 = shiny, bits 6-5 spare, bits 4-0 = nature
-; high byte: bit 7 = gender, bits 6-5 spare, bits 4-0 = unown form
+; low byte: bit 7 = shiny, bits 6-5 = hyper trained HP/Atk, bits 4-0 = nature
+; high byte: bit 7 = gender, bits 6-5 = hyper trained Def/Spe, bits 4-0 = unown form
 DEF MON_SHINY              EQU MON_PERSONALITY
 DEF MON_NATURE             EQU MON_PERSONALITY
 DEF MON_GENDER             EQU MON_PERSONALITY + 1
