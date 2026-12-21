@@ -1,4 +1,4 @@
-BattleCommand_BeatUp:
+_BattleCommand_BeatUp:
 	call ResetDamage
 	ldh a, [hBattleTurn]
 	and a
@@ -156,7 +156,7 @@ BattleCommand_BeatUp:
 	call GetPokemonName
 	ld hl, BeatUpAttackText
 	call StdBattleTextbox
-	jp EnemyAttackDamage
+	farjp EnemyAttackDamage
 
 .finish_beatup
 	ld hl, BeatUpAttackText
@@ -191,9 +191,9 @@ BattleCommand_BeatUp:
 
 .beatup_fail
 	ld b, buildopponentrage_command
-	jp SkipToBattleCommand
+	farjp SkipToBattleCommand
 
-BattleCommand_BeatUpFailText:
+_BattleCommand_BeatUpFailText:
 	ld a, [wBeatUpHitAtLeastOnce]
 	and a
 	ret nz
@@ -201,7 +201,7 @@ BattleCommand_BeatUpFailText:
 	inc a
 	ld [wAttackMissed], a
 
-	jp PrintButItFailed
+	farjp PrintButItFailed
 
 GetBeatupMonLocation:
 	push bc

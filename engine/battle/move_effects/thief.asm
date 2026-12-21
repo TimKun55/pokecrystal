@@ -1,4 +1,4 @@
-BattleCommand_Thief:
+_BattleCommand_Thief:
 	ldh a, [hBattleTurn]
 	and a
 	jr nz, .enemy

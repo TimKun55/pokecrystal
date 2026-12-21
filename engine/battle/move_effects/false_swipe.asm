@@ -1,4 +1,4 @@
-BattleCommand_FalseSwipe:
+_BattleCommand_FalseSwipe:
 ; Makes sure wCurDamage < MonHP
 
 	ld hl, wEnemyMonHP

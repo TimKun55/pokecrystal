@@ -150,6 +150,19 @@ SECTION "Effect Commands", ROMX
 INCLUDE "engine/battle/effect_commands.asm"
 
 
+SECTION "Effect Commands 2", ROMX
+
+; Move effects reached by farjp from "Effect Commands".
+
+INCLUDE "engine/battle/move_effects/beat_up.asm"
+INCLUDE "engine/battle/move_effects/false_swipe.asm"
+INCLUDE "engine/battle/move_effects/pay_day.asm"
+INCLUDE "engine/battle/move_effects/thief.asm"
+INCLUDE "engine/battle/move_effects/fury_cutter.asm"
+INCLUDE "engine/battle/move_effects/return.asm"
+INCLUDE "engine/battle/move_effects/rapid_spin.asm"
+
+
 SECTION "Effect Command Pointers", ROMX
 
 INCLUDE "data/battle/effect_command_pointers.asm"

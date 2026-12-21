@@ -1,4 +1,4 @@
-BattleCommand_FuryCutter:
+_BattleCommand_FuryCutter:
 	ld hl, wPlayerFuryCutterCount
 	ldh a, [hBattleTurn]
 	and a
@@ -8,7 +8,7 @@ BattleCommand_FuryCutter:
 .go
 	ld a, [wAttackMissed]
 	and a
-	jp nz, ResetFuryCutterCount
+	jr nz, _ResetFuryCutterCount
 
 	inc [hl]
 
@@ -36,7 +36,7 @@ BattleCommand_FuryCutter:
 	ld [hl], a
 	ret
 
-ResetFuryCutterCount:
+_ResetFuryCutterCount:
 	push hl
 
 	ld hl, wPlayerFuryCutterCount

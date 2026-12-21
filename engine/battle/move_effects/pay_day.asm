@@ -1,4 +1,4 @@
-BattleCommand_PayDay:
+_BattleCommand_PayDay:
 	ldh a, [hBattleTurn]
 	and a
 	ld a, [wBattleMonLevel]

@@ -1,4 +1,4 @@
-BattleCommand_HappinessPower:
+_BattleCommand_HappinessPower:
 	push bc
 	ld hl, wBattleMonHappiness
 	ldh a, [hBattleTurn]

@@ -2977,7 +2977,11 @@ EnemyAttackDamage:
 	and a
 	ret
 
-INCLUDE "engine/battle/move_effects/beat_up.asm"
+BattleCommand_BeatUp:
+	farjp _BattleCommand_BeatUp
+
+BattleCommand_BeatUpFailText:
+	farjp _BattleCommand_BeatUpFailText
 
 BattleCommand_ClearMissDamage:
 	ld a, [wAttackMissed]
@@ -3540,7 +3544,8 @@ INCLUDE "engine/battle/move_effects/destiny_bond.asm"
 
 INCLUDE "engine/battle/move_effects/spite.asm"
 
-INCLUDE "engine/battle/move_effects/false_swipe.asm"
+BattleCommand_FalseSwipe:
+	farjp _BattleCommand_FalseSwipe
 
 INCLUDE "engine/battle/move_effects/heal_bell.asm"
 
@@ -6105,7 +6110,8 @@ INCLUDE "engine/battle/move_effects/splash.asm"
 
 INCLUDE "engine/battle/move_effects/disable.asm"
 
-INCLUDE "engine/battle/move_effects/pay_day.asm"
+BattleCommand_PayDay:
+	farjp _BattleCommand_PayDay
 
 INCLUDE "engine/battle/move_effects/conversion.asm"
 
@@ -6396,7 +6402,8 @@ ResetTurn:
 	call DoMove
 	jp EndMoveEffect
 
-INCLUDE "engine/battle/move_effects/thief.asm"
+BattleCommand_Thief:
+	farjp _BattleCommand_Thief
 
 BattleCommand_ArenaTrap:
 ; Doesn't work on an absent opponent.
@@ -6474,11 +6481,16 @@ INCLUDE "engine/battle/move_effects/sandstorm.asm"
 
 INCLUDE "engine/battle/move_effects/rollout.asm"
 
-INCLUDE "engine/battle/move_effects/fury_cutter.asm"
+BattleCommand_FuryCutter:
+	farjp _BattleCommand_FuryCutter
+
+ResetFuryCutterCount:
+	farjp _ResetFuryCutterCount
 
 INCLUDE "engine/battle/move_effects/attract.asm"
 
-INCLUDE "engine/battle/move_effects/return.asm"
+BattleCommand_HappinessPower:
+	farjp _BattleCommand_HappinessPower
 
 INCLUDE "engine/battle/move_effects/present.asm"
 
@@ -6525,7 +6537,8 @@ INCLUDE "engine/battle/move_effects/baton_pass.asm"
 
 INCLUDE "engine/battle/move_effects/pursuit.asm"
 
-INCLUDE "engine/battle/move_effects/rapid_spin.asm"
+BattleCommand_ClearHazards:
+	farjp _BattleCommand_ClearHazards
 
 BattleCommand_HealWeather:
 ; Weather-sensitive heal.
