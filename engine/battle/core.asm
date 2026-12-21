@@ -6206,8 +6206,11 @@ LoadEnemyMon:
 	call ApplyLegendaryDVs
 	xor a
 	call .GeneratePersonality
+; Save the new roll to the RoamMon struct
 	call GetRoamMonDVs
-	ld de, wDVAndPersonalityBuffer
+	ld d, h
+	ld e, l
+	ld hl, wDVAndPersonalityBuffer
 	ld bc, MON_PP - MON_DVS
 	call CopyBytes
 	jr .WriteDVPersonality

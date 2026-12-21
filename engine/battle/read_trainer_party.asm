@@ -157,10 +157,12 @@ ReadTrainerPartyPieces:
 	and a
 	jr z, .no_personality
 	push hl
+	push bc
 	ld a, [wOTPartyCount]
 	dec a
 	ld hl, wOTPartyMon1Personality + 1
-	call GetPartyLocation
+	call GetPartyLocation ; clobbers bc
+	pop bc
 	ld a, [hl]
 	and GENDER_MASK
 	or b
