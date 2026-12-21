@@ -48,21 +48,12 @@ CloseText::
 	farjp LoadMapNameSignGFX
 
 OpenText::
-	newfarcall PauseWeather
-	call ClearWindowData
-	ldh a, [hROMBank]
-	push af
-	ld a, BANK(ReanchorBGMap_NoOAMUpdate) ; aka BANK(LoadFonts_NoOAMUpdate)
-	rst Bankswitch
+	xor a ; no upcoming text
+	; fallthrough
 
-	call ReanchorBGMap_NoOAMUpdate ; anchor bgmap
-	call SpeechTextbox
-	call HDMATransferTilemapAndAttrmap_Menu ; transfer bgmap
-	call LoadFonts_NoOAMUpdate ; load font
-	pop af
-	rst Bankswitch
-
-	ret
+OpenTextWithNametag::
+; Open the textbox with the nametag of the text at a:hl, if it has one.
+	farjp _OpenText
 
 HDMATransferTilemapAndAttrmap_Menu::
 	ldh a, [hOAMUpdate]

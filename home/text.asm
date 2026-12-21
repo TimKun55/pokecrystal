@@ -147,7 +147,14 @@ RadioTerminator::
 	text_end
 
 PrintText::
-	call SetUpTextbox
+	push hl
+	call SpeechTextbox
+	pop hl
+	push hl
+	call PlaceTextNametag
+	call UpdateSprites
+	call ApplyTilemap
+	pop hl
 	; fallthrough
 
 BuenaPrintText::
@@ -161,14 +168,6 @@ BuenaPrintText::
 PrintTextboxText::
 	bccoord TEXTBOX_INNERX, TEXTBOX_INNERY
 	jmp PrintTextboxTextAt
-
-SetUpTextbox::
-	push hl
-	call SpeechTextbox
-	call UpdateSprites
-	call ApplyTilemap
-	pop hl
-	ret
 
 PlaceVWFString::
 ; Place string de at hl with offset in c.
@@ -807,36 +806,75 @@ TextCommand_START::
 	ret
 
 TextCommand_NAMETAG::
-; target the top border of the textbox
-    ld d, h
-    ld e, l
-    hlcoord TEXTBOX_INNERX, TEXTBOX_Y
-; clear possible existing nametag
-    push hl
-    ld a, '─'
-    ld b, SCREEN_WIDTH - 2 ; adjust this if you change TEXTBOX_INNERX above
-.loop
-    ld [hli], a
-    dec b
-    jr nz, .loop
-; print nametag
+; Replace the nametag, then clear the textbox and prep for printing `text`.
+	ld d, h
+	ld e, l
+	call PlaceNametag
+	inc de
+	push de
+	hlcoord TEXTBOX_INNERX, TEXTBOX_INNERY - 1
+	lb bc, TEXTBOX_INNERH, TEXTBOX_INNERW
+	call ClearBox
+	pop hl
+	bccoord TEXTBOX_INNERX, TEXTBOX_INNERY
+	ret
+
+PlaceFarTextNametag::
+; PlaceTextNametag for the text at a:hl.
+	ldh [hTempBank], a
+	ldh a, [hROMBank]
+	push af
+	ldh a, [hTempBank]
+	rst Bankswitch
+	call PlaceTextNametag
+	pop af
+	rst Bankswitch
+	ret
+
+PlaceTextNametag::
+; If the text at hl starts with a nametag, draw it on the textbox's top border.
+; This lets the nametag appear together with the box, before any text prints.
+	ld a, [hli]
+	cp TX_FAR
+	jr z, .far
+	cp TX_NAMETAG
+	ret nz
+	ld d, h
+	ld e, l
+	; fallthrough
+
+PlaceNametag:
+; Place string de on the textbox's top border, and restore the border after it.
+; Nothing is blanked first, so redrawing the same nametag can't flicker.
+; Returns de pointing to the string's terminator.
 	ld hl, wTextboxFlags
 	ld a, [hl]
-	res TEXT_DELAY_F, [hl]
-	pop hl
 	push af
-    call PlaceString
+	res TEXT_DELAY_F, [hl]
+	hlcoord TEXTBOX_INNERX, TEXTBOX_Y
+	call PlaceString
 	pop af
 	ld [wTextboxFlags], a
-    inc de
-; clear the textbox and prep for printing `text`
-    push de
-    hlcoord TEXTBOX_INNERX, TEXTBOX_INNERY - 1
-    lb bc, TEXTBOX_INNERH, TEXTBOX_INNERW
-    call ClearBox
-    pop hl ;de into hl
-    bccoord TEXTBOX_INNERX, TEXTBOX_INNERY
-    ret
+	ld h, b
+	ld l, c
+.border
+	assert HIGH(wTilemap + TEXTBOX_Y * SCREEN_WIDTH) == HIGH(wTilemap + (TEXTBOX_Y + 1) * SCREEN_WIDTH - 1)
+	ld a, l
+	cp LOW(wTilemap + (TEXTBOX_Y + 1) * SCREEN_WIDTH - 1)
+	ret nc
+	ld a, '─'
+	ld [hli], a
+	jr .border
+
+PlaceTextNametag.far:
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ld a, [hl]
+	ld h, d
+	ld l, e
+	jr PlaceFarTextNametag
 
 TextCommand_RAM::
 ; write text from a ram address (little endian)

@@ -965,6 +965,9 @@ MapTextbox::
 
 	push hl
 	call SpeechTextbox
+	pop hl
+	push hl
+	call PlaceTextNametag
 	call SafeUpdateSprites
 	ld a, 1
 	ldh [hOAMUpdate], a

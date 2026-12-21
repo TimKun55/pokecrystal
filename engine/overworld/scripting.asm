@@ -491,7 +491,9 @@ Script__2dmenu:
 	ret
 
 Script_battletowertext:
-	call SetUpTextbox
+	call SpeechTextbox
+	call UpdateSprites
+	call ApplyTilemap
 	call GetScriptByte
 	ld c, a
 	farjp BattleTowerText
@@ -2227,7 +2229,81 @@ Script_reloadend:
 	jp Script_end
 
 Script_opentext:
-	jmp OpenText
+; If the next command prints a text, open the box with that text's nametag.
+	ld hl, wScriptPos
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call .GetNextByte
+	cp writetext_command
+	jr z, .script_bank
+	cp writetextend_command
+	jr z, .script_bank
+	cp farwritetext_command
+	jr z, .far
+	cp repeattext_command
+	jmp nz, OpenText
+
+; jumptext
+	ld hl, wScriptTextBank
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	jr .open
+
+.far
+	call .GetNextByte
+	ld b, a
+	jr .get_address
+
+.script_bank
+	ld a, [wScriptBank]
+	ld b, a
+.get_address
+	ld a, [wScriptBank]
+	call GetFarWord
+.open
+	ld a, b
+	jmp OpenTextWithNametag
+
+.GetNextByte:
+	ld a, [wScriptBank]
+	call GetFarByte
+	inc hl
+	ret
+
+_OpenText::
+; Open the textbox with the nametag of the text at a:hl, if it has one.
+; a = 0 if no text is known yet.
+	push af
+	push hl
+	newfarcall PauseWeather
+	call ClearWindowData
+; Hide grass, shadows, etc. now, because the font overwrites their tiles.
+	call UpdateSprites
+	newfarcall ReanchorBGMap_NoOAMUpdate
+	call SpeechTextbox
+	pop hl
+	pop af
+	and a
+	call nz, PlaceFarTextNametag
+; The window covers the screen until hWY changes,
+; so the box, nametag and font all appear at once.
+	call HDMATransferTilemapAndAttrmap_Menu
+	ldh a, [hOAMUpdate]
+	push af
+	ld a, 1
+	ldh [hOAMUpdate], a
+	call LoadFontsExtra
+	call LoadStandardFont
+	ld a, SCREEN_HEIGHT_PX
+	ldh [hWY], a
+	call SafeUpdateSprites
+	pop af
+	ldh [hOAMUpdate], a
+	ret
 
 Script_reanchormap:
 	call ReanchorMap
