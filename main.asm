@@ -775,6 +775,11 @@ SECTION "Prism tilemap copy functions", ROMX
 INCLUDE "engine/gfx/copy_tilemap_at_once.asm"
 
 
+SECTION "Sort Items", ROMX
+
+INCLUDE "engine/items/sort_items.asm"
+
+
 SECTION "Type Chart", ROMX
 
 INCLUDE "engine/items/type_chart.asm"

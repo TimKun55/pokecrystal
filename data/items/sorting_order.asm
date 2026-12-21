@@ -1,4 +1,5 @@
-ItemNameOrder:
+ItemTypeOrder:
+; Items grouped by purpose
  	table_width 1
 
 	db NO_ITEM      ; 00

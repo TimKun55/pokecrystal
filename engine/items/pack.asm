@@ -1361,17 +1361,7 @@ Pack_InterpretJoypad:
 	ret
 
 .start
-	ld hl, Text_SortItems
-	call PrintText
-	ld c, 30
-	call DelayFrames
-	farcall SortItemsInBag
-	ld de, SFX_TALLY
-	call WaitPlaySFX
-	ld hl, Text_SortComplete
-	call PrintText
-	ld c, 30
-	call DelayFrames
+	farcall SortPocketMenu
 	scf
 	ret
 
@@ -1714,14 +1704,6 @@ PC_Mart_BallsPocketMenuHeader:
 	dba PlaceMenuItemName
 	dba PlaceMenuItemQuantity
 	dba UpdateItemIconAndDescription
-
-Text_SortItems:
-	text "Sorting items…"
-	done
-
-Text_SortComplete:
-	text "Sorting complete!"
-	done
 
 AskThrowAwayText:
 	text_far _AskThrowAwayText
