@@ -61,20 +61,13 @@ Pack:
 	dw Pack_QuitRunScript  ; 14
 
 .InitGFX:
-	xor a
-	ldh [hBGMapMode], a
-	call Pack_InitGFX
 	ld a, [wPackJumptableIndex]
 	ld [wJumptableIndex], a
-	jmp Pack_InitColors
+	jmp Pack_InitScreen
 
 .InitItemsPocket:
 	xor a ; ITEM_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_JumptableNext
+	jmp Pack_InitPocket
 
 .ItemsPocketMenu:
 	ld hl, ItemsPocketMenuHeader
@@ -96,11 +89,7 @@ Pack:
 
 .InitKeyItemsPocket:
 	ld a, KEY_ITEM_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_JumptableNext
+	jmp Pack_InitPocket
 
 .KeyItemsPocketMenu:
 	ld hl, KeyItemsPocketMenuHeader
@@ -122,13 +111,7 @@ Pack:
 
 .InitTMHMPocket:
 	ld a, TM_HM_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	xor a
-	ldh [hBGMapMode], a
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_JumptableNext
+	jmp Pack_InitPocket
 
 .TMHMPocketMenu:
 	farcall TMHMPocket
@@ -178,19 +161,11 @@ Pack:
 	pop af
 	ld [wOptions], a
 .declined
-	xor a
-	ldh [hBGMapMode], a
-	call Pack_InitGFX
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_InitColors
+	jmp Pack_InitScreen
 
 .InitBallsPocket:
 	ld a, BALL_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_JumptableNext
+	jmp Pack_InitPocket
 
 .BallsPocketMenu:
 	ld hl, BallsPocketMenuHeader
@@ -212,11 +187,7 @@ Pack:
 	
 .InitBerryPocket:
 	ld a, BERRY_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_JumptableNext
+	jmp Pack_InitPocket
 
 .BerryPocketMenu:
 	ld hl, BerryPocketMenuHeader
@@ -238,11 +209,7 @@ Pack:
 	
 .InitMedicinePocket:
 	ld a, MEDICINE_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_JumptableNext
+	jmp Pack_InitPocket
 
 .MedicinePocketMenu:
 	ld hl, MedicinePocketMenuHeader
@@ -474,11 +441,7 @@ UseItem:
 	and a
 	jr z, .NoPokemon
 	call DoItemEffect
-	xor a
-	ldh [hBGMapMode], a
-	call Pack_InitGFX
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_InitColors
+	jmp Pack_InitScreen
 
 .NoPokemon:
 	ld hl, YouDontHaveAMonText
@@ -592,11 +555,7 @@ GiveItem:
 .finish
 	pop af
 	ld [wOptions], a
-	xor a
-	ldh [hBGMapMode], a
-	call Pack_InitGFX
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_InitColors
+	jmp Pack_InitScreen
 
 .NoPokemon:
 	ld hl, YouDontHaveAMonText
@@ -636,37 +595,21 @@ BattlePack:
 
 .Jumptable:
 ; entries correspond to PACKSTATE_* constants
-	dw .InitGFX            ;  0
-	dw .InitItemsPocket    ;  1
-	dw .ItemsPocketMenu    ;  2
-	dw .InitBallsPocket    ;  3
-	dw .BallsPocketMenu    ;  4
-	dw .InitKeyItemsPocket ;  5
-	dw .KeyItemsPocketMenu ;  6
-	dw .InitTMHMPocket     ;  7
-	dw .TMHMPocketMenu     ;  8
-	dw .InitBerryPocket    ;  9
-	dw .BerryPocketMenu    ; 10
-	dw .InitMedicinePocket ; 11
-	dw .MedicinePocketMenu ; 12
-	dw Pack_QuitNoScript   ; 13
-	dw Pack_QuitRunScript  ; 14
-
-.InitGFX:
-	xor a
-	ldh [hBGMapMode], a
-	call Pack_InitGFX
-	ld a, [wPackJumptableIndex]
-	ld [wJumptableIndex], a
-	jmp Pack_InitColors
-
-.InitItemsPocket:
-	xor a ; ITEM_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_JumptableNext
+	dw Pack.InitGFX            ;  0
+	dw Pack.InitItemsPocket    ;  1
+	dw .ItemsPocketMenu        ;  2
+	dw Pack.InitBallsPocket    ;  3
+	dw .BallsPocketMenu        ;  4
+	dw Pack.InitKeyItemsPocket ;  5
+	dw .KeyItemsPocketMenu     ;  6
+	dw .InitTMHMPocket         ;  7
+	dw .TMHMPocketMenu         ;  8
+	dw Pack.InitBerryPocket    ;  9
+	dw .BerryPocketMenu        ; 10
+	dw Pack.InitMedicinePocket ; 11
+	dw .MedicinePocketMenu     ; 12
+	dw Pack_QuitNoScript       ; 13
+	dw Pack_QuitRunScript      ; 14
 
 .ItemsPocketMenu:
 	ld hl, ItemsPocketMenuHeader
@@ -685,14 +628,6 @@ BattlePack:
 	call Pack_InterpretJoypad
 	ret c
 	jmp ItemSubmenu
-
-.InitKeyItemsPocket:
-	ld a, KEY_ITEM_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_JumptableNext
 
 .KeyItemsPocketMenu:
 	ld hl, KeyItemsPocketMenuHeader
@@ -714,12 +649,7 @@ BattlePack:
 
 .InitTMHMPocket:
 	ld a, TM_HM_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	xor a
-	ldh [hBGMapMode], a
-	call WaitBGMap_DrawPackGFX
+	call InitPocket
 	ld hl, PackEmptyText
 	call Pack_PrintTextNoScroll
 	jmp Pack_JumptableNext
@@ -732,14 +662,6 @@ BattlePack:
 	ret c
 	xor a
 	jmp TMHMSubmenu
-
-.InitBallsPocket:
-	ld a, BALL_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_JumptableNext
 
 .BallsPocketMenu:
 	ld hl, BallsPocketMenuHeader
@@ -759,14 +681,6 @@ BattlePack:
 	ret c
 	jr ItemSubmenu
 	
-.InitBerryPocket:
-	ld a, BERRY_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_JumptableNext
-
 .BerryPocketMenu:
 	ld hl, BerryPocketMenuHeader
 	call CopyMenuHeader
@@ -784,14 +698,6 @@ BattlePack:
 	call Pack_InterpretJoypad
 	ret c
 	jr ItemSubmenu
-
-.InitMedicinePocket:
-	ld a, MEDICINE_POCKET
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_JumptableNext
 
 .MedicinePocketMenu:
 	ld hl, MedicinePocketMenuHeader
@@ -899,11 +805,7 @@ TMHMSubmenu:
 	ld a, [wItemEffectSucceeded]
 	and a
 	jr nz, .quit_run_script
-	xor a
-	ldh [hBGMapMode], a
-	call Pack_InitGFX
-	call WaitBGMap_DrawPackGFX
-	jmp Pack_InitColors
+	jmp Pack_InitScreen
 
 .ReturnToBattle:
 	call ClearBGPalettes
@@ -947,14 +849,12 @@ InitPackBuffers:
 
 DepositSellInitPackBuffers:
 	xor a
-	ldh [hBGMapMode], a
 	ld [wJumptableIndex], a ; PACKSTATE_INITGFX
 	ld [wPackJumptableIndex], a ; PACKSTATE_INITGFX
 	ld [wCurPocket], a ; ITEM_POCKET
 	ld [wPackUsedItem], a
 	ld [wSwitchItem], a
-	call Pack_InitGFX
-	jmp Pack_InitColors
+	jmp Pack_InitScreen
 
 DepositSellPack:
 .loop
@@ -1029,7 +929,6 @@ DepositSellPack:
 .TMHMPocket:
 	ld a, TM_HM_POCKET
 	call InitPocket
-	call WaitBGMap_DrawPackGFX
 	farcall TMHMPocket
 	ret nc
 	; fallthrough
@@ -1072,12 +971,6 @@ DepositSellPack:
 	ld a, [wMenuCursorY]
 	ld [wBerryPocketCursor], a
 	ret
-
-InitPocket:
-	ld [wCurPocket], a
-	call ClearPocketList
-;	call DrawPocketName
-	jmp WaitBGMap_DrawPackGFX
 
 DepositSellTutorial_InterpretJoypad:
 	ld hl, wMenuJoypad
@@ -1216,7 +1109,6 @@ TutorialPack:
 .TMHM:
 	ld a, TM_HM_POCKET
 	call InitPocket
-	call WaitBGMap_DrawPackGFX
 	farcall TMHMPocket
 	ret nc
 	jmp DepositSellPack.RefuseTMHM
@@ -1297,6 +1189,9 @@ TutorialPack:
 	call CopyMenuHeader
 	jmp ScrollingMenu
 
+Pack_InitPocket:
+	call InitPocket
+	; fallthrough
 Pack_JumptableNext:
 	ld hl, wJumptableIndex
 	inc [hl]
@@ -1336,8 +1231,14 @@ Pack_PrintTextNoScroll:
 	ld [wOptions], a
 	ret
 
-WaitBGMap_DrawPackGFX:
-	call ApplyTilemapInVBlank
+InitPocket:
+; Switch to pocket a. The old list stays on screen until the new one is
+; ready, instead of blanking in halves.
+	ld [wCurPocket], a
+	xor a
+	ldh [hBGMapMode], a
+	call ClearPocketList
+	; fallthrough
 DrawPackGFX:
 	ld a, [wCurPocket]
 	maskbits NUM_POCKETS
@@ -1348,19 +1249,21 @@ DrawPackGFX:
 	jr z, .female
 	ld a, [wPlayerGender]
 	bit PLAYERGENDER_FEMALE_F, a
-	jr nz, .female
 	ld hl, PackGFXPointers
+	ld b, BANK(PackGFX)
+	jr z, .got_gfx
+.female
+	ld hl, PackFGFXPointers
+	ld b, BANK(PackFGFX)
+.got_gfx
 	add hl, de
 	add hl, de
 	ld a, [hli]
-	ld e, a
 	ld d, [hl]
+	ld e, a
 	ld hl, vTiles2 tile $27
-	lb bc, BANK(PackGFX), 25
+	ld c, 25
 	jmp Request2bpp
-
-.female
-	farjp DrawKrisPackGFX
 
 PackGFXPointers:
 	dw PackGFX + (25 tiles) * 1 ; ITEM_POCKET
@@ -1369,6 +1272,14 @@ PackGFXPointers:
 	dw PackGFX + (25 tiles) * 3 ; TM_HM_POCKET
 	dw PackGFX + (25 tiles) * 5 ; BERRY_POCKET
 	dw PackGFX + (25 tiles) * 2 ; MEDICINE_POCKET
+
+PackFGFXPointers:
+	dw PackFGFX + (25 tiles) * 1 ; ITEM_POCKET
+	dw PackFGFX + (25 tiles) * 4 ; BALL_POCKET
+	dw PackFGFX + (25 tiles) * 0 ; KEY_ITEM_POCKET
+	dw PackFGFX + (25 tiles) * 3 ; TM_HM_POCKET
+	dw PackFGFX + (25 tiles) * 5 ; BERRY_POCKET
+	dw PackFGFX + (25 tiles) * 2 ; MEDICINE_POCKET
 
 Pack_InterpretJoypad:
 	ld hl, wMenuJoypad
@@ -1473,23 +1384,19 @@ Pack_InterpretJoypad:
 	ret
 
 Pack_InitGFX:
-	call ClearBGPalettes
-	call ClearTilemap
+	call ClearPalettes
+	call ClearTilemap ; also waits for the palettes to update
 	call ClearSprites
 	call DisableLCD
-	ld hl, PackMenuGFX
-	ld de, vTiles2
-	ld bc, $60 tiles
-	ld a, BANK(PackMenuGFX)
-	call FarCopyBytes
+; Tiles $27-$3f are loaded by DrawPackGFX.
+	ld de, PackMenuGFX
+	ld hl, vTiles2
+	lb bc, BANK(PackMenuGFX), $27
+	call Copy2bpp
 
-; This is where the items themselves will be listed.
-	hlcoord 5, 1
-	lb bc, 11, 15
-	call ClearBox
 ; ◀▶ POCKET       ▼▲ ITEMS
 	hlcoord 0, 0
-	ld a, $00
+	xor a
 	ld c, SCREEN_WIDTH
 .loop
 	ld [hli], a
@@ -1515,8 +1422,6 @@ Pack_InitGFX:
 	inc de
 	jr .loop2
 .ok
-;	call DrawPocketName
-	call PlacePackGFX
 ; Place the textbox for displaying the item description
 	hlcoord 0, SCREEN_HEIGHT - 4 - 2
 	lb bc, 4, SCREEN_WIDTH - 2
@@ -1536,23 +1441,6 @@ Pack_InitGFX:
 	db $15, $20, $21, $22, $16, 0
 	db $15, $23, $24, $25, $16, 0 
 	db $14, $1b, $1b, $1b, $14, -1
-
-PlacePackGFX:
-	hlcoord 0, 2
-	ld a, $27
-	ld de, SCREEN_WIDTH - 5
-	ld b, 5
-.row
-	ld c, 5
-.column
-	ld [hli], a
-	inc a
-	dec c
-	jr nz, .column
-	add hl, de
-	dec b
-	jr nz, .row
-	ret
 
 ;DrawPocketName:
 ;	ld a, [wCurPocket]
@@ -1599,6 +1487,13 @@ ClearPocketList:
 	lb bc, 10, SCREEN_WIDTH - 5
 	jmp ClearBox
 
+Pack_InitScreen:
+; Load the pack graphics, tilemap and palettes.
+	xor a
+	ldh [hBGMapMode], a
+	call Pack_InitGFX
+	call ApplyTilemap ; show the whole screen at once
+	; fallthrough
 Pack_InitColors:
 	call ApplyTilemapInVBlank
 	ld b, CGB_PACKPALS
@@ -1814,6 +1709,7 @@ PackEmptyText:
 	text_far _PackEmptyText
 	text_end
 
+	ds align[4] ; for GDMA
 PackMenuGFX:
 INCBIN "gfx/pack/pack_menu.2bpp"
 PackGFX:

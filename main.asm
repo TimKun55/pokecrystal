@@ -39,7 +39,7 @@ INCLUDE "engine/pokemon/knows_move.asm"
 INCLUDE "engine/events/elevator.asm"
 
 
-SECTION "bank4", ROMX
+SECTION "bank4", ROMX, ALIGN[4]
 
 INCLUDE "engine/items/pack.asm"
 INCLUDE "engine/overworld/time.asm"

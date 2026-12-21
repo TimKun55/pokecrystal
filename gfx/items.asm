@@ -5,25 +5,49 @@ UpdateItemIconAndDescription::
 UpdateItemIconAndDescriptionAndBagQuantity::
 	farcall UpdateItemDescriptionAndBagQuantity
 _UpdateItemIcon:
-	ldh a, [hCurItem]
-	ld c, a
 	ld de, vTiles2 tile $1d
-	call DecompressItemIcon
-	farcall LoadItemIconPalette
-	call SetDefaultBGPAndOBP
-	jmp ApplyTilemapInVBlank
+	jr LoadItemIconAndPalette
 
 UpdatePCItemIconAndDescription::
 	farcall UpdateItemDescription
+	ld de, vTiles2 tile $4b
+	; fallthrough
+
+LoadItemIconAndPalette:
+; Load the icon of item hCurItem to de, and its palette to BG palette 7.
+; The tiles are sent right after the VBlank that updates the palette, before
+; the icon's rows are drawn, so it never shows with the last item's colors.
+	push de
 	ldh a, [hCurItem]
 	ld c, a
-	ld de, vTiles2 tile $4b
-	call DecompressItemIcon
+	call GetItemIconPointer
+	ld a, BANK(sScratch)
+	call OpenSRAM
+	ld de, sScratch
+	ld a, BANK(NoItemIcon)
+	call FarDecompress
 	farcall LoadItemIconPalette
-	call SetDefaultBGPAndOBP
+	ld hl, wBGPals1 palette 7
+	ld de, wBGPals2 palette 7
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	call DelayFrame
+	pop hl
+	ld de, sScratch
+	lb bc, BANK(NoItemIcon), 9
+	call Request2bpp
+	call CloseSRAM
 	jmp ApplyTilemapInVBlank
 
 DecompressItemIcon::
+	call GetItemIconPointer
+	lb bc, BANK(NoItemIcon), 9
+	jp DecompressRequest2bpp
+
+GetItemIconPointer:
+; Return the icon of item c in hl. Preserves de.
 	ld a, c
 	cp NUM_ITEMS + 1
 	jr c, .ok_id
@@ -37,8 +61,7 @@ DecompressItemIcon::
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	lb bc, BANK(NoItemIcon), $9
-	jp DecompressRequest2bpp
+	ret
 
 LoadTMHMIcon::
 	ld hl, TMHMIcon

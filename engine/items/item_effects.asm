@@ -1141,11 +1141,7 @@ DiplomaEffect:
 	call FadeToMenu
 	farcall _Diploma
 	call Call_ExitMenu
-	xor a
-	ldh [hBGMapMode], a
-	farcall Pack_InitGFX
-	farcall WaitBGMap_DrawPackGFX
-	farjp Pack_InitColors
+	farjp Pack_InitScreen
 
 BicycleEffect:
 	farjp BikeFunction
@@ -2269,11 +2265,7 @@ TypeChartEffect:
 	call FadeToMenu
 	farcall _TypeChart
 	call Call_ExitMenu
-	xor a
-	ldh [hBGMapMode], a
-	farcall Pack_InitGFX
-	farcall WaitBGMap_DrawPackGFX
-	farcall Pack_InitColors
+	farcall Pack_InitScreen
 	xor a ; viewing the chart is not a battle action
 	ld [wItemEffectSucceeded], a
 	ret
