@@ -8499,6 +8499,7 @@ ExitBattle:
 	and $f
 	ret nz
 	call CheckPayDay
+	farcall HandleWildItemDrop
 	xor a
 	ld [wForceEvolution], a
 	predef EvolveAfterBattle
