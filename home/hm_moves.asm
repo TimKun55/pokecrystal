@@ -1,5 +1,3 @@
-; HM moves can't be forgotten
-
 IsHM::
 ; Return carry if TM/HM number a is an HM.
 	cp HM01
@@ -9,18 +7,3 @@ IsHM::
 .NotHM:
 	and a
 	ret
-
-IsHMMove::
-	ld hl, .HMMoves
-	ld de, 1
-	jp IsInArray
-
-.HMMoves:
-	db CUT
-	db FLY
-	db SURF
-	db STRENGTH
-	db FLASH
-	db WATERFALL
-	db WHIRLPOOL
-	db -1 ; end

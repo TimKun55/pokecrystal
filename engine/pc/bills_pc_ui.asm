@@ -2788,11 +2788,10 @@ BillsPC_CanReleaseMon:
 ; 0: Can release
 ; 1: Can't release last healthy mon
 ; 2: Can't release Egg
-; 3: Can't release mon knowing HMs
-; 4: Empty slot
+; 3: Empty slot
 	; Is there even anything there?
 	call GetStorageBoxMon
-	ld a, 4
+	ld a, 3
 	jr z, .done
 
 	; If we're dealing with our party, ensure that this isn't our last mon.
@@ -2818,33 +2817,7 @@ BillsPC_CanReleaseMon:
 	cp EGG
 	ld a, 2
 	jr z, .done
-
-	; Ensure that the mon doesn't know any HMs.
-	push de
-	push hl
-	push bc
-	ld hl, wBufferMonMoves
-	ld b, NUM_MOVES
-.loop
-	ld a, [hli]
-	and a
-	jr z, .hm_check_done
-	push hl
-	push bc
-	call IsHMMove
-	pop bc
-	pop hl
-	ld a, 3
-	jr c, .hm_check_done
-	dec b
-	jr nz, .loop
 	xor a
-.hm_check_done
-	pop bc
-	pop hl
-	; fallthrough
-.pop_de_done
-	pop de
 .done
 	and a
 	ret
@@ -2864,7 +2837,7 @@ BillsPC_ReleaseAll:
 	jr c, .done
 
 	; We want to give 3 possible messages:
-	; * Nothing was released. You can't release Eggs or PKMN knowing HMs.
+	; * Nothing was released. You can't release Eggs.
 	; * There's nothing there!
 	; * X PKMN released.
 	lb de, 0, 0 ; Successful and failed releases.
@@ -2888,7 +2861,7 @@ BillsPC_ReleaseAll:
 	jr .loop
 .failed_release
 	; Check if there was something there.
-	cp 4
+	cp 3
 	jr z, .loop
 	inc e
 	jr .loop
@@ -2933,8 +2906,7 @@ BillsPC_ReleaseAll:
 
 .NothingReleased:
 	text "You can't release"
-	line "Eggs or #mon"
-	cont "with HM moves."
+	line "Eggs."
 	prompt
 
 .ReleasedXMon:
@@ -2945,8 +2917,7 @@ BillsPC_ReleaseAll:
 	prompt
 
 .TheRestWasnt:
-	text "The rest are Eggs"
-	line "or know HM moves."
+	text "The rest are Eggs."
 	prompt
 
 BillsPC_Release:
@@ -2958,11 +2929,8 @@ BillsPC_Release:
 	ld hl, .CantReleaseEgg
 	dec a
 	jr z, .print
-	ld hl, .CantReleaseHMMons
-	dec a
-	jr z, .print
 
-	; We don't need to check for error 4 (empty slot) since we can't get to this
+	; We don't need to check for error 3 (empty slot) since we can't get to this
 	; menu in that case.
 	call BillsPC_HideCursorAndMode
 	ld hl, .ReallyReleaseMon
@@ -3003,11 +2971,6 @@ BillsPC_Release:
 .CantReleaseEgg:
 	text "You can't release"
 	line "an Egg!"
-	prompt
-
-.CantReleaseHMMons:
-	text "You can't release"
-	line "<PK><MN> with HM moves!"
 	prompt
 
 .ReallyReleaseMon:

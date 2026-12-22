@@ -70,7 +70,7 @@ EvolveAfterBattle_MasterLoop:
 
 	ldh a, [hLinkMode]
 	and a
-	jp nz, .dont_evolve_2
+	jp nz, .skip_method
 
 	ld a, b
 	cp EVOLVE_ITEM
@@ -78,7 +78,7 @@ EvolveAfterBattle_MasterLoop:
 
 	ld a, [wForceEvolution]
 	and a
-	jp nz, .dont_evolve_2
+	jp nz, .skip_method
 
 	ld a, b
 	cp EVOLVE_LEVEL
@@ -357,6 +357,13 @@ endr
 	ld h, d
 	jp EvolveAfterBattle_MasterLoop
 
+.skip_method
+; These methods have one more parameter.
+	ld a, b
+	cp EVOLVE_STAT
+	jr z, .dont_evolve_1
+	cp EVOLVE_HELD_LEVEL
+	jr nz, .dont_evolve_2
 .dont_evolve_1
 	inc hl
 .dont_evolve_2

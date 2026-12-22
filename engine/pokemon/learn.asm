@@ -134,7 +134,6 @@ ForgetMove:
 	pop hl
 	ret c
 
-.loop
 	ldh a, [hCurPartyMon]
 	ld hl, wPartyMon1Moves
 	ld bc, PARTYMON_STRUCT_LENGTH
@@ -150,18 +149,9 @@ ForgetMove:
 	ld h, d
 	ld l, e
 	add hl, bc
-	push hl
-	call IsHMMove
-	pop hl
-	jr c, .hmmove
 	ld a, [hl]
 	and a
 	ret
-
-.hmmove
-	ld hl, MoveCantForgetHMText
-	call PrintText
-	jr .loop
 
 .cancel
 	scf
@@ -315,8 +305,4 @@ Text_1_2_and_Poof:
 
 .MoveForgotText:
 	text_far _MoveForgotText
-	text_end
-
-MoveCantForgetHMText:
-	text_far _MoveCantForgetHMText
 	text_end
