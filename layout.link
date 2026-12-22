@@ -360,6 +360,7 @@ WRAMX 5
 	"Pic Animations"
 	org $d800
 	"WRAM 5"
+	"Used Storage"
 WRAMX 6
 	"Scratch RAM"
 WRAMX 7

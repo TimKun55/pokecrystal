@@ -2707,7 +2707,7 @@ StorageFullText:
 	text_end
 
 DatabaseTaxedText:
-	text_far _StorageFullText
+	text_far _DatabaseFullText
 	text_end
 
 ItemUsedText:
