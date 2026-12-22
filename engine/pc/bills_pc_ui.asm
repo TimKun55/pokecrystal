@@ -2817,7 +2817,7 @@ BillsPC_CanReleaseMon:
 	ld a, [wBufferMonAltSpecies]
 	cp EGG
 	ld a, 2
-	ret z
+	jr z, .done
 
 	; Ensure that the mon doesn't know any HMs.
 	push de

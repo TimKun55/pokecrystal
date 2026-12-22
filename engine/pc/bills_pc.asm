@@ -642,6 +642,10 @@ SetStorageBoxPointer:
 	inc a
 	ld c, a
 	ld [wPartyCount], a
+	; b is 0. Move the list's end marker past the new mon.
+	ld hl, wPartySpecies
+	add hl, bc
+	ld [hl], -1
 
 .partyslot_not_empty
 	; b is 0 from earlier, from referencing the party.
