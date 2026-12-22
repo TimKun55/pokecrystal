@@ -585,7 +585,7 @@ ComposeMailMessage:
 	farcall _ComposeMailMessage
 	ld hl, wPlayerName
 	ld de, wTempMailAuthor
-	ld bc, PLAYER_NAME_LENGTH
+	ld bc, PLAYER_NAME_LENGTH + 2 ; includes the nationality
 	call CopyBytes
 	ld hl, wPlayerID
 	ld bc, 2
