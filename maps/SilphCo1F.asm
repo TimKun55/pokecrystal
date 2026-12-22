@@ -198,7 +198,7 @@ SilphCoEmployeeDayBallFamilyText:
 	text_promptbutton
 
 	ntag " Ron "
-	para "I'm Ron."
+	text "I'm Ron."
 
 	para "I'm glad my Maizie"
 	line "is doing well."

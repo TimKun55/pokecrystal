@@ -4290,7 +4290,7 @@ Lyra1Group:
 	db 45, ARCANINE,   "Wan@",     CHARCOAL
 	db 45, AZUMARILL,  "Ruri@",    MYSTIC_WATER
 	db 46, AMPHAROS,   "Meep@",    MAGNET
-	db 47, MEGANIUM,   "Chicory",  SITRUS_BERRY
+	db 47, MEGANIUM,   "Chicory@",  SITRUS_BERRY
 	db -1 ; end
 
 	; LYRA1 (11)
@@ -4321,7 +4321,7 @@ Lyra2Group:
 	db 70, AZUMARILL, "Ruri@",   MYSTIC_WATER
 	db 71, AMPHAROS,  "Meep@",   MAGNET
 	db 68, GIRAFARIG, "Riki@",   TWISTEDSPOON
-	db 72, MEGANIUM,  "Chicory", BERRY_JUICE
+	db 72, MEGANIUM,  "Chicory@", BERRY_JUICE
 	db -1 ; end
 
 	; LYRA2 (2)

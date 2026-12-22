@@ -473,11 +473,11 @@ AcademyNotebookText3:
 	cont "other trainers."
 
 	para "The next page"
-	line "is… blank!"
+	line "is… blank!@"
 	text_promptbutton
 
 	ntag " Boy "
-	para "E-he-he…"
+	text "E-he-he…"
 
 	para "I haven't written"
 	line "anymore…"

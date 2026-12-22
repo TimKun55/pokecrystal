@@ -601,7 +601,7 @@ RadioTower4FDJMaryText_ThanksForInterview:
 
 RadioTower4FDJMaryInterview_PlayerResponse:
 	ntag " <PLAYER> "
-	text "… … …@"
+	text "… … …"
 	done
 
 GruntM9SeenText:

@@ -3059,7 +3059,17 @@ BillsPC_Theme:
 	call CopyMenuHeader
 	call InitScrollingMenu
 	call GetBoxTheme
+	ld c, 1
+	cp NUM_BILLS_PC_THEMES - 5
+	jr c, .got_scroll
+	sub NUM_BILLS_PC_THEMES - 5
+	inc a
+	ld c, a
+	ld a, NUM_BILLS_PC_THEMES - 5
+.got_scroll
 	ld [wMenuScrollPosition], a
+	ld a, c
+	ld [wMenuCursorPosition], a
 	call ScrollingMenu
 
 	call BillsPC_UpdateCursorLocation

@@ -71,7 +71,7 @@ MountMortarB1FKiyoIntroText:
 	text_promptbutton
 
 	ntag " Kiyo "
-	para "I am Kiyo the"
+	text "I am Kiyo the"
 	line "Karate King!"
 
 	para "I train alone here"

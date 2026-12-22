@@ -1245,11 +1245,42 @@ VitaminEffect:
     add hl, bc
     ld a, [hl]
     cp MAX_EV
-    jr nc, NoEffectMessage
+	jr nc, NoEffectMessage
 
-    add 10
-    jr c, .ev_overflow
-    cp MAX_EV + 1
+	push hl
+	ld a, MON_EVS
+	call GetPartyParamLocation
+	ld de, 0
+	ld b, NUM_STATS
+.sum_evs
+	ld a, [hli]
+	add e
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+	dec b
+	jr nz, .sum_evs
+	pop hl
+; Raise by what is left of the total, up to 10.
+	ld a, LOW(MAX_TOTAL_EV)
+	sub e
+	ld e, a
+	ld a, HIGH(MAX_TOTAL_EV)
+	sbc d
+	jr c, NoEffectMessage
+	jr nz, .ten
+	ld a, e
+	and a
+	jr z, NoEffectMessage
+	cp 10
+	jr c, .got_amount
+.ten
+	ld a, 10
+.got_amount
+	add [hl]
+	jr c, .ev_overflow
+	cp MAX_EV + 1
     jr c, .got_ev
 .ev_overflow
     ld a, MAX_EV

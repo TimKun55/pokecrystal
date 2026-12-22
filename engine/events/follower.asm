@@ -1291,6 +1291,7 @@ QuilavaRoute31Interaction:
 .blew_a_fireball:
 	text "@"
 	text_ram wStringBuffer1
+	text_start
 	line "blew out a"
 	cont "fireball…"
 	done
@@ -1620,6 +1621,7 @@ Route38TaurosInteraction:
 .Text
 	text "@"
 	text_ram wStringBuffer1
+	text_start
 	line "suddenly roared!"
 	done
 
@@ -1708,6 +1710,7 @@ Route34DittoInteraction:
 .Text:
 	text "…Oh? @"
 	text_ram wStringBuffer1
+	text_start
 	line "looks just the"
 	cont "same!"
 	done
@@ -1818,18 +1821,21 @@ DragonsDenInteraction:
 .SuddenlyBarkedText
 	text "@"
 	text_ram wStringBuffer1
+	text_start
 	line "suddenly barked!"
 	done
 
 .LooksExcitedText
 	text "@"
 	text_ram wStringBuffer1
+	text_start
 	line "looks excited!"
 	done
 
 .SuddenlyHowled
 	text "@"
 	text_ram wStringBuffer1
+	text_start
 	line "suddenly howled!"
 	done
 
@@ -1867,6 +1873,7 @@ VictoryRoadTyphlosionInteraction:
 .Text:
 	text "@"
 	text_ram wStringBuffer1
+	text_start
 	line "emitted fire"
 	cont "and shouted!"
 	done
@@ -1895,12 +1902,14 @@ Route1Interaction:
 .Text1:
 	text "@"
 	text_ram wStringBuffer1
+	text_start
 	line "wiggled its vine!"
 	done
 
 .Text2:
 	text "@"
 	text_ram wStringBuffer1
+	text_start
 	line "snapped its vine!"
 	done
 

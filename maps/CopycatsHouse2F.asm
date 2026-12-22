@@ -328,8 +328,8 @@ CopycatText_Female_2:
 	text_promptbutton
 
 	ntag " <PLAYER> "
-	para "Sure, I'll look"
-	line "for it!@"
+	text "Sure, I'll look"
+	line "for it!"
 
 	para "You think you lost"
 	line "it when you were"
@@ -343,11 +343,11 @@ CopycatText_Female_3:
 	text_promptbutton
 
 	ntag " <PLAYER> "
-	para " …Pardon?@"
+	text " …Pardon?@"
 	text_promptbutton
 
 	ntag " <PLAYER> "
-	para "Is it really that"
+	text "Is it really that"
 	line "fun to copy what"
 	cont "I say and do?"
 	done
