@@ -155,6 +155,13 @@ endc
 	dec c
 	jr nz, .party_patch_loop
 
+; Restore the bytes that were replaced in names
+	lb de, SERIAL_NAME_REPLACEMENT_BYTE, SERIAL_PREAMBLE_BYTE
+	ld hl, wLinkPlayerName
+	call Link_ReplaceNameBytes
+	ld hl, wLinkPlayerPartyMonOTs
+	call Link_ReplacePartyNameBytes
+
 	ldh a, [hLinkMode]
 	cp LINK_TRADECENTER
 	jp nz, .skip_mail
@@ -535,6 +542,13 @@ Link_PrepPartyData_Gen2:
 	ld bc, PARTY_LENGTH * MON_NAME_LENGTH
 	call CopyBytes
 
+; Names can contain "7" and "8", which have special meanings during the transfer
+	lb de, SERIAL_PREAMBLE_BYTE, SERIAL_NAME_REPLACEMENT_BYTE
+	ld hl, wLinkSendPartyPlayerName
+	call Link_ReplaceNameBytes
+	ld hl, wLinkSendPartyPlayerPartyMon1OT
+	call Link_ReplacePartyNameBytes
+
 ; Okay, we did all that.  Now, are we in the trade center?
 	ldh a, [hLinkMode]
 	cp LINK_TRADECENTER
@@ -610,6 +624,30 @@ Link_PrepPartyData_Gen2:
 	jr nz, .metadata_patch_loop
 	ld a, SERIAL_PATCH_LIST_PART_TERMINATOR
 	ld [de], a
+	ret
+
+Link_ReplacePartyNameBytes:
+; The OT names and nicknames are contiguous.
+	ld c, PARTY_LENGTH * (NAME_LENGTH + MON_NAME_LENGTH)
+	jr Link_ReplaceBytes
+
+Link_ReplaceNameBytes:
+	ld c, NAME_LENGTH
+	; fallthrough
+
+Link_ReplaceBytes:
+; Replace bytes d and d + 1 with e and e + 1 in the c bytes at hl.
+.loop
+	ld a, [hl]
+	sub d
+	cp 2
+	jr nc, .next
+	add e
+	ld [hl], a
+.next
+	inc hl
+	dec c
+	jr nz, .loop
 	ret
 
 Link_CopyMailPreamble:
