@@ -240,6 +240,9 @@ ScriptCommandTable:
 	dw Script_checktmhm                  ; b0
 	dw Script_verbosegivetmhm            ; b1
 	dw Script_gettmhmname                ; b2
+	dw Script_setmonval                  ; b3
+	dw Script_ifnotmon                   ; b4
+	dw Script_setmoveval                 ; b5
 	assert_table_length NUM_EVENT_COMMANDS
 
 StartScript:
@@ -441,9 +444,51 @@ Script_closewindow:
 	call CloseWindow
 	jmp UpdateSprites
 
+GetScriptSpecies:
+; Return the ID of a species argument in a, or 0 and z if it is 0.
+; clobbers hl
+	call GetScriptByte
+	ld l, a
+	call GetScriptByte
+	ld h, a
+	or l
+	ret z
+	get_species_id
+	and a
+	ret
+
+Script_setmonval:
+	call GetScriptSpecies
+	ldh [hScriptVar], a
+	ret
+
+Script_setmoveval:
+	call GetScriptByte
+	ld l, a
+	call GetScriptByte
+	ld h, a
+	get_move_id
+	ldh [hScriptVar], a
+	ret
+
+Script_ifnotmon:
+	call GetScriptByte
+	ld c, a
+	call GetScriptByte
+	ld b, a
+	ldh a, [hScriptVar]
+	get_species_index
+	ld a, h
+	cp b
+	jmp nz, Script_sjump
+	ld a, l
+	cp c
+	jmp nz, Script_sjump
+	jmp SkipTwoScriptBytes
+
 Script_pokepic:
 ; pokepic 0 shows the species in hScriptVar, which must be that of hCurPartyMon.
-	call GetScriptByte
+	call GetScriptSpecies
 	ld bc, wGiftShininess - (MON_SHINY - MON_DVS)
 	and a
 	jr nz, .ok
@@ -867,11 +912,7 @@ Script_warpsound:
 	jmp PlaySFX
 
 Script_cry:
-	call GetScriptByte
-	push af
-	call GetScriptByte
-	pop af
-	and a
+	call GetScriptSpecies
 	jr nz, .ok
 	ldh a, [hScriptVar]
 .ok
@@ -1211,7 +1252,7 @@ Script_loadtemptrainer:
 Script_loadwildmon:
 	ld a, (1 << 7)
 	ld [wBattleScriptFlags], a
-	call GetScriptByte
+	call GetScriptSpecies
 	ld [wTempWildMonSpecies], a
 	call GetScriptByte
 	ldh [hCurPartyLevel], a
@@ -1638,8 +1679,7 @@ Script_checkver:
 	db GS_VERSION
 
 Script_getmonname:
-	call GetScriptByte
-	and a
+	call GetScriptSpecies
 	jr nz, .gotit
 	ldh a, [hScriptVar]
 .gotit
@@ -1916,7 +1956,7 @@ Script_checktime:
 Script_checkpoke:
 	xor a
 	ldh [hScriptVar], a
-	call GetScriptByte
+	call GetScriptSpecies
 	ld hl, wPartySpecies
 	ld de, 1
 	call IsInArray
@@ -1979,7 +2019,7 @@ Script_checkphonecall:
 	ret
 
 Script_givepoke:
-	call GetScriptByte
+	call GetScriptSpecies
 	ldh [hCurPartySpecies], a
 	call GetScriptByte
 	ldh [hCurPartyLevel], a
@@ -2011,7 +2051,7 @@ Script_giveegg:
 	xor a ; PARTYMON
 	ldh [hScriptVar], a
 	ldh [hMonType], a
-	call GetScriptByte
+	call GetScriptSpecies
 	ldh [hCurPartySpecies], a
 	call GetScriptByte
 	ldh [hCurPartyLevel], a

@@ -38,7 +38,7 @@ BattleCommand_Sketch:
 ; Fail if move is invalid or is Struggle.
 	and a
 	jr z, .fail
-	cp STRUGGLE
+	cp_move STRUGGLE
 	jr z, .fail
 ; Fail if user already knows that move
 	ld c, NUM_MOVES
@@ -55,7 +55,7 @@ BattleCommand_Sketch:
 .find_sketch
 	dec c
 	ld a, [hld]
-	cp SKETCH
+	cp_move SKETCH
 	jr nz, .find_sketch
 	inc hl
 ; The Sketched move is loaded to that slot.
@@ -64,8 +64,7 @@ BattleCommand_Sketch:
 ; Copy the base PP from that move.
 	push bc
 	push hl
-	dec a
-	ld hl, Moves + MOVE_PP
+	ld hl, Moves + MOVE_PP - MOVE_LENGTH
 	call GetMoveAttr
 	pop hl
 	ld bc, wBattleMonPP - wBattleMonMoves

@@ -27,8 +27,10 @@ SaveAfterLinkTrade:
 	call PauseGameLogic
 	farcall StageRTCTimeForSave
 	call SavePokemonData
+	call SaveIndexTables
 	call SaveChecksum
 	call SaveBackupPokemonData
+	call SaveBackupIndexTables
 	call SaveBackupChecksum
 	farcall BackupPartyMonMail
 	farcall SaveRTC
@@ -160,6 +162,7 @@ SaveGameData:
 	call SaveOptions
 	call SavePlayerData
 	call SavePokemonData
+	call SaveIndexTables
 	ld a, BANK(sBattleTowerChallengeState)
 	call OpenSRAM
 	ld a, [sBattleTowerChallengeState]
@@ -195,6 +198,7 @@ WriteBackupSave:
 	call SaveBackupOptions
 	call SaveBackupPlayerData
 	call SaveBackupPokemonData
+	call SaveBackupIndexTables
 	call SaveBackupChecksum
 
 	; Finished saving.
@@ -445,6 +449,9 @@ SetSavePhase:
 TryLoadSaveFile:
 	call VerifyChecksum
 	jr nz, .backup
+	call VerifyIndexTables
+	jr nz, .backup
+	call LoadIndexTables
 	call LoadPlayerData
 	call LoadPokemonData
 	; If a mid-save was aborted but main save data is good, finish it.
@@ -462,6 +469,9 @@ TryLoadSaveFile:
 .backup
 	call VerifyBackupChecksum
 	jr nz, .corrupt
+	call VerifyBackupIndexTables
+	jr nz, .corrupt
+	call LoadBackupIndexTables
 	call LoadBackupPlayerData
 	call LoadBackupPokemonData
 	farcall RestorePartyMonMail
@@ -693,8 +703,132 @@ _LoadData:
 	call CopyBytes
 	jmp CloseSRAM
 
+; The tables that give the IDs in the saved data their meaning. Each copy has its
+; own checksum, as the move tables are in a different SRAM bank.
+
+SaveIndexTables:
+	ld hl, wPokemonIndexTable
+	ld de, sPokemonIndexTable
+	ld a, BANK(sPokemonIndexTable)
+	call CopyPokemonIndexTable
+	ld hl, wMoveIndexTable
+	ld de, sMoveIndexTable
+	ld a, BANK(sMoveIndexTable)
+	call CopyMoveIndexTable
+	call ChecksumIndexTables
+	ld hl, sIndexTablesChecksum
+	jr StoreIndexTablesChecksum
+
+SaveBackupIndexTables:
+	ld hl, wPokemonIndexTable
+	ld de, sBackupPokemonIndexTable
+	ld a, BANK(sBackupPokemonIndexTable)
+	call CopyPokemonIndexTable
+	ld hl, wMoveIndexTable
+	ld de, sBackupMoveIndexTable
+	ld a, BANK(sBackupMoveIndexTable)
+	call CopyMoveIndexTable
+	call ChecksumBackupIndexTables
+	ld hl, sBackupIndexTablesChecksum
+	; fallthrough
+
+StoreIndexTablesChecksum:
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	jmp CloseSRAM
+
+LoadIndexTables:
+	ld hl, sPokemonIndexTable
+	ld de, wPokemonIndexTable
+	ld a, BANK(sPokemonIndexTable)
+	call CopyPokemonIndexTable
+	ld hl, sMoveIndexTable
+	ld de, wMoveIndexTable
+	ld a, BANK(sMoveIndexTable)
+	jr CopyMoveIndexTable
+
+LoadBackupIndexTables:
+	ld hl, sBackupPokemonIndexTable
+	ld de, wPokemonIndexTable
+	ld a, BANK(sBackupPokemonIndexTable)
+	call CopyPokemonIndexTable
+	ld hl, sBackupMoveIndexTable
+	ld de, wMoveIndexTable
+	ld a, BANK(sBackupMoveIndexTable)
+	; fallthrough
+
+CopyMoveIndexTable:
+	ld bc, wMoveIndexTableEnd - wMoveIndexTable
+	jr CopyIndexTable
+
+CopyPokemonIndexTable:
+	ld bc, wPokemonIndexTableEnd - wPokemonIndexTable
+	; fallthrough
+
+CopyIndexTable:
+; Copy bc bytes from hl to de, between SRAM bank a and the tables' WRAM bank.
+	assert BANK(wPokemonIndexTable) == BANK(wMoveIndexTable)
+	call OpenSRAM
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wPokemonIndexTable)
+	ldh [rWBK], a
+	call CopyBytes
+	pop af
+	ldh [rWBK], a
+	jmp CloseSRAM
+
+VerifyIndexTables:
+; Return z if the saved tables are valid.
+	call ChecksumIndexTables
+	ld hl, sIndexTablesChecksum
+	jr CompareIndexTablesChecksum
+
+VerifyBackupIndexTables:
+	call ChecksumBackupIndexTables
+	ld hl, sBackupIndexTablesChecksum
+	; fallthrough
+
+CompareIndexTablesChecksum:
+	ld a, [hli]
+	cp e
+	jr nz, .done
+	ld a, [hl]
+	cp d
+.done
+	jmp CloseSRAM
+
+ChecksumIndexTables:
+; Return the checksum in de, with the bank that stores it open.
+	assert BANK(sPokemonIndexTable) == BANK(sIndexTablesChecksum)
+	ld a, BANK(sMoveIndexTable)
+	call OpenSRAM
+	ld hl, sMoveIndexTable
+	ld bc, wMoveIndexTableEnd - wMoveIndexTable
+	call Checksum
+	ld a, BANK(sPokemonIndexTable)
+	call OpenSRAM
+	ld hl, sPokemonIndexTable
+	ld bc, wPokemonIndexTableEnd - wPokemonIndexTable
+	jr AddToChecksum
+
+ChecksumBackupIndexTables:
+	assert BANK(sBackupPokemonIndexTable) == BANK(sBackupIndexTablesChecksum)
+	ld a, BANK(sBackupMoveIndexTable)
+	call OpenSRAM
+	ld hl, sBackupMoveIndexTable
+	ld bc, wMoveIndexTableEnd - wMoveIndexTable
+	call Checksum
+	ld a, BANK(sBackupPokemonIndexTable)
+	call OpenSRAM
+	ld hl, sBackupPokemonIndexTable
+	ld bc, wPokemonIndexTableEnd - wPokemonIndexTable
+	jr AddToChecksum
+
 Checksum:
 	ld de, 0
+AddToChecksum:
 .loop
 	ld a, [hli]
 	add e

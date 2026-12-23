@@ -1,3 +1,10 @@
+; The picker counts in 8 bits, so it stops at species 254.
+if NUM_POKEMON < 254
+DEF DEBUGCOLOR_NUM_MONS EQU NUM_POKEMON
+else
+DEF DEBUGCOLOR_NUM_MONS EQU 254
+endc
+
 	; DebugColor_GFX tile IDs
 	const_def $6a
 	const DEBUGTEST_TICKS_1 ; $6a
@@ -79,7 +86,7 @@ DebugColor_InitMonOrTrainerColor:
 
 DebugColor_InitMonColor:
 	ld de, wDebugOriginalColors
-	ld c, NUM_POKEMON + 1
+	ld c, DEBUGCOLOR_NUM_MONS + 1
 .loop
 	push bc
 	push hl
@@ -276,7 +283,7 @@ DebugColorMain:
 	and a
 	jr nz, .trainer
 ; mon
-	ld a, NUM_POKEMON ; CELEBI
+	ld a, DEBUGCOLOR_NUM_MONS
 	ret
 .trainer
 	ld a, NUM_TRAINER_CLASSES ; MYSTICALMAN
@@ -325,6 +332,12 @@ DebugColor_InitScreen:
 	jr nz, .trainer
 
 ; mon
+	ldh a, [hCurPartySpecies]
+	ld l, a
+	ld h, 0
+	get_species_id
+	ldh [hCurPartySpecies], a
+	ld [wNamedObjectIndex], a
 	ld a, UNOWN_A
 	ld [wUnownLetter], a
 	call GetPokemonName

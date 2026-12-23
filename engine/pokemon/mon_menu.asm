@@ -585,16 +585,22 @@ ComposeMailMessage:
 	farcall _ComposeMailMessage
 	ld hl, wPlayerName
 	ld de, wTempMailAuthor
-	ld bc, PLAYER_NAME_LENGTH + 2 ; includes the nationality
+	ld bc, PLAYER_NAME_LENGTH
 	call CopyBytes
 	ld hl, wPlayerID
+	ld de, wTempMailAuthorID
 	ld bc, 2
 	call CopyBytes
 	ldh a, [hCurPartySpecies]
-	ld [de], a
-	inc de
+	get_species_index
+	ld a, l
+	ld [wTempMailSpecies], a
+	ld a, h
+	ld [wTempMailSpeciesHigh], a
+	xor a
+	ld [wTempMailSpeciesHigh + 1], a ; unused
 	ldh a, [hCurItem]
-	ld [de], a
+	ld [wTempMailType], a
 	ldh a, [hCurPartyMon]
 	ld hl, sPartyMail
 	ld bc, MAIL_STRUCT_LENGTH
@@ -1403,10 +1409,9 @@ PlaceMoveData:
 
 	; getting the actual Move's accuracy
 	ldh a, [hCurSpecies]
-	dec a
-	ld hl, Moves + MOVE_ACC
+	ld hl, Moves + MOVE_ACC - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	call Adjust_percent ; outputs accuracy in decimal instead of hex to print appropiatley
@@ -1418,10 +1423,9 @@ PlaceMoveData:
 ; Place Move Effect Chance
 ; repeat steps but for Move's effect chance
 	ldh a, [hCurSpecies]
-	dec a
-	ld hl, Moves + MOVE_CHANCE
+	ld hl, Moves + MOVE_CHANCE - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	hlcoord 15, 13
@@ -1443,10 +1447,9 @@ PlaceMoveData:
 
 ; Print Pow Num
 	ldh a, [hCurSpecies]
-	dec a
-	ld hl, Moves + MOVE_POWER
+	ld hl, Moves + MOVE_POWER - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	hlcoord 6, 12
@@ -1504,7 +1507,7 @@ PlaceMoveScreenLeftArrow:
 	jr z, .prev
 	cp EGG
 	jr z, .prev
-	cp NUM_POKEMON + 1
+	cp MAX_SPECIES_ID + 1
 	jr c, .legal
 
 .prev
@@ -1537,7 +1540,7 @@ PlaceMoveScreenRightArrow:
 	jr z, .next
 	cp EGG
 	jr z, .next
-	cp NUM_POKEMON + 1
+	cp MAX_SPECIES_ID + 1
 	jr c, .legal
 
 .next

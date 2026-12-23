@@ -153,7 +153,7 @@ CeladonGameCornerPrizeRoomPokemonVendor:
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	setval PORYGON
+	setmonval PORYGON
 	special GameCornerPrizeMonCheckDex
 	givepoke PORYGON, 45
 	takecoins CELADONGAMECORNERPRIZEROOM_PORYGON_COINS
@@ -171,7 +171,7 @@ CeladonGameCornerPrizeRoomPokemonVendor:
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	setval PORYGON2
+	setmonval PORYGON2
 	special GameCornerPrizeMonCheckDex
 	givepoke PORYGON2, 45
 	takecoins CELADONGAMECORNERPRIZEROOM_PORYGON2_COINS
@@ -189,7 +189,7 @@ CeladonGameCornerPrizeRoomPokemonVendor:
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	setval PORYGON_Z
+	setmonval PORYGON_Z
 	special GameCornerPrizeMonCheckDex
 	givepoke PORYGON_Z, 45
 	takecoins CELADONGAMECORNERPRIZEROOM_PORYGON_Z_COINS

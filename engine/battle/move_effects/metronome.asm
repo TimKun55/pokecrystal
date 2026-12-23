@@ -13,17 +13,31 @@ BattleCommand_Metronome:
 	call LoadMoveAnim
 
 .GetMove:
+	ld b, 0
+if HIGH(NUM_ATTACKS)
+	assert HIGH(MAX_ATTACKS) == 1
 	call BattleRandom
+	and 1
+	ld b, a
+endc
+	push bc
+	call BattleRandom
+	pop bc
+	ld c, a
 
 ; No invalid moves.
-	cp NUM_ATTACKS + 1
+	sub LOW(NUM_ATTACKS + 1)
+	ld a, b
+	sbc HIGH(NUM_ATTACKS + 1)
 	jr nc, .GetMove
 
 ; None of the moves in MetronomeExcepts.
+	ld h, b
+	ld l, c
+	get_move_id
 	push af
-	ld de, 1
 	ld hl, MetronomeExcepts
-	call IsInArray
+	call IsMoveInArray
 	pop bc
 	jr c, .GetMove
 

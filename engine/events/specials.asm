@@ -20,11 +20,9 @@ UnusedDummySpecial:
 
 GameCornerPrizeMonCheckDex:
 	ldh a, [hScriptVar]
-	dec a
 	call CheckCaughtMon
 	ret nz
 	ldh a, [hScriptVar]
-	dec a
 	call SetSeenAndCaughtMon
 	call FadeToMenu
 	ldh a, [hScriptVar]
@@ -34,7 +32,6 @@ GameCornerPrizeMonCheckDex:
 
 ShowPokedexEntry:
     ldh a, [hScriptVar]
-    dec a
     call SetSeenMon
     call FadeToMenu
     ldh a, [hScriptVar]
@@ -44,7 +41,6 @@ ShowPokedexEntry:
 
 UnusedSetSeenMon:
 	ldh a, [hScriptVar]
-	dec a
 	jmp SetSeenMon
 
 FindPartyMonAboveLevel:
@@ -458,7 +454,7 @@ RespawnOneOffs:
 	ret
 
 RespawnRoamingRaikou:
-	ld a, RAIKOU
+	load_species_id RAIKOU
 	ld [wRoamMon1Species], a
 	ld a, 50
 	ld [wRoamMon1Level], a
@@ -471,7 +467,7 @@ RespawnRoamingRaikou:
 	ret
 
 RespawnRoamingEntei:
-	ld a, ENTEI
+	load_species_id ENTEI
 	ld [wRoamMon2Species], a
 	ld a, 50
 	ld [wRoamMon2Level], a
@@ -484,7 +480,7 @@ RespawnRoamingEntei:
 	ret
 
 RespawnRoamingSuicune:
-	ld a, SUICUNE
+	load_species_id SUICUNE
 	ld [wRoamMon3Species], a
 	ld a, 50
 	ld [wRoamMon3Level], a
@@ -502,17 +498,20 @@ FillPokedex:
 	set STATUSFLAGS_POKEDEX_F, [hl]
 	ld a, UNOWN_A
 	ld [wFirstUnownSeen], a
-	ld a, 1
-	ldh [hScriptVar], a
+	ld bc, 1
 .loop
-	ldh a, [hScriptVar]
-	dec a
+	push bc
+	ld h, b
+	ld l, c
+	get_species_id
 	call SetSeenAndCaughtMon
-	ldh a, [hScriptVar]
-	inc a
-	cp NUM_POKEMON + 1
-	ret z
-	ldh [hScriptVar], a
-	jr .loop
+	pop bc
+	inc bc
+	ld a, c
+	sub LOW(NUM_POKEMON + 1)
+	ld a, b
+	sbc HIGH(NUM_POKEMON + 1)
+	jr c, .loop
+	ret
 
 endc

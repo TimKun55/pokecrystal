@@ -62,7 +62,7 @@ GeneratePersonality::
 ; Form: Unown letters are gated by the unlock table
 	pop bc ; b = species, c = passed-in form
 	ld a, b
-	cp UNOWN
+	cp_species UNOWN
 	jr nz, .use_passed_form
 	ld a, [wUnlockedUnowns]
 	and a

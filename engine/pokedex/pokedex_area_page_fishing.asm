@@ -380,44 +380,46 @@ Check_this_rod:
 	ld b, c ; for the next entry's calculation, need raw % not the calculated difference
 	ld c, a ; adjusted %
 	
-	inc hl
+	inc hl ; species
+	; d is set if this entry is our species in the day, and e at nite
+	ld de, 0
 	ld a, BANK(FishGroups)
-	call GetFarByte ; successfuly gets the Species in the Rod table
-	ld d, a
-	ld e, a
-	and a
-	call z, Dex_FishTimeGroupsGet ; if zero, not the species, 
-	; looks at Daytime table to determine the species
-	ldh a, [hCurSpecies]
-	; we cannot assume we didnt call the ToD table, which can hold two species,
-	;  so check both d and e
-	cp d
-	jr z, .found
-	cp e
-	jr z, .found
-	; pop af ; dont need this value (diff of entry %), clean stack
+	call Dex_IsCurSpecies
+	jr nz, .not_direct
+	lb de, TRUE, TRUE
+	jr .found
+.not_direct
+	push hl
+	ld a, BANK(FishGroups)
+	call GetFarWord
+	ld a, h
+	or l
+	pop hl
+	call z, Dex_FishTimeGroupsGet ; species 0 uses the time of day table
+	ld a, d
+	or e
+	jr nz, .found
 .resume
 	ld a, b
 	cp 255 ; this is how we tell if we are looking at the last entry of the table (FF)
 	jr z, .end
 	; we have not reached the end, increment to next entry % loop
-	inc hl ; species
+	inc hl
 	inc hl ; encounter level
+	inc hl ; next entry
 	jr .loop
 .found
-	; return true flag for match, plus %
-	; b has adjusted %
-	; a is species rn, use to determine day/nite
-	cp d
-	jr nz, .trynite
-	push af ; species
+	; c has this entry's %
+	ld a, d
+	and a
+	jr z, .trynite
 	ld a, [wPokedexEvoStage2]
 	add c
 	ld [wPokedexEvoStage2], a
-	pop af ; species
 .trynite
-	cp e
-	jr nz, .resume
+	ld a, e
+	and a
+	jr z, .resume
 	ld a, [wPokedexEvoStage3]
 	add c
 	ld [wPokedexEvoStage3], a
@@ -437,9 +439,12 @@ Check_this_rod:
 ;;;;;;;;;;;;;;;;;;;;;;;;; Main 3 Fishing Funcs End;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;; Fishing Utility Funcs ;;;;;;;;;;;;;;;;;;;;;;;
 Dex_FishTimeGroupsGet:
+; in: hl = species 0 of a rod entry, de = 0
+; out: d is set if the time group has our species in the day, and e at nite
 	push hl
 	push bc
 	push af
+	inc hl
 	inc hl
 	ld a, BANK(FishGroups)
 	call GetFarByte ; index
@@ -447,19 +452,22 @@ Dex_FishTimeGroupsGet:
 	ld hl, TimeFishGroups
 	ld b, 0
 	ld c, a
+rept 6
 	add hl, bc
-	add hl, bc
-	add hl, bc
-	add hl, bc
+endr
 	ld a, BANK(TimeFishGroups)
-	call GetFarByte
-	ld d, a ; species 1
+	call Dex_IsCurSpecies
+	jr nz, .not_day
+	inc d
+.not_day
 	inc hl
 	inc hl
+	inc hl
 	ld a, BANK(TimeFishGroups)
-	call GetFarByte
-	ld e, a ; species 2
-.done	
+	call Dex_IsCurSpecies
+	jr nz, .done
+	inc e
+.done
 	pop af
 	pop bc
 	pop hl

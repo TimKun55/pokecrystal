@@ -319,15 +319,9 @@ DebugRoomMenu_PokedexComp:
 	ld a, BANK(sGameData) ; aka BANK(sPlayerData)
 	call OpenSRAM
 	ld hl, sPlayerData + (wPokedexCaught - wPlayerData)
-	ld b, wEndPokedexSeen - wPokedexCaught
-	ld a, %11111111
-.loop1
-	ld [hli], a
-	dec b
-	jr nz, .loop1
-	ld a, (1 << (NUM_POKEMON % 8)) - 1 ; %00000111
-	ld [sPlayerData + (wEndPokedexCaught - 1 - wPlayerData)], a
-	ld [sPlayerData + (wEndPokedexSeen - 1 - wPlayerData)], a
+	call .FillDexFlags
+	ld hl, sPlayerData + (wPokedexSeen - wPlayerData)
+	call .FillDexFlags
 	ld hl, sPlayerData + (wStatusFlags - wPlayerData)
 	set STATUSFLAGS_UNOWN_DEX_F, [hl]
 	ld a, UNOWN_A
@@ -341,6 +335,16 @@ DebugRoomMenu_PokedexComp:
 	jr nz, .loop2
 	call CloseSRAM
 	jmp DebugRoom_SaveChecksum
+
+.FillDexFlags:
+; Set the flags at hl of every species that exists.
+	ld bc, NUM_POKEMON / 8
+	ld a, %11111111
+	call ByteFill
+if NUM_POKEMON % 8
+	ld [hl], (1 << (NUM_POKEMON % 8)) - 1
+endc
+	ret
 
 DebugRoomMenu_PokedexClr:
 	call YesNoBox
@@ -1124,7 +1128,7 @@ DebugRoom_PrintItemName:
 
 DebugRoomMenu_ItemGet_Page1Values:
 	db 2
-	paged_value wDebugRoomItemID,       1, NUM_POKEMON, MASTER_BALL, .ItemNameString, DebugRoom_PrintItemName, FALSE
+	paged_value wDebugRoomItemID,       1, $ff,         MASTER_BALL, .ItemNameString, DebugRoom_PrintItemName, FALSE
 	paged_value wDebugRoomItemQuantity, 1, 99,          1,           .NumberString,   NULL,                    FALSE
 
 .ItemNameString: db "ITEM NAME@"
@@ -1175,6 +1179,17 @@ DebugRoom_SavePokemon:
 	ld de, wBufferMon
 	ld bc, BOXMON_STRUCT_LENGTH
 	call CopyBytes
+	call DebugRoom_GetSpeciesID
+	ld [wBufferMonSpecies], a
+
+	ld hl, wBufferMonMoves
+	ld b, NUM_MOVES
+.move_loop
+	ld a, [hl]
+	call DebugRoom_NumberToMoveID
+	ld [hli], a
+	dec b
+	jr nz, .move_loop
 
 	; Clear the party-only fields: status, HP, and calculated stats.
 	ld hl, wBufferMon + MON_STATUS
@@ -1182,14 +1197,14 @@ DebugRoom_SavePokemon:
 	xor a
 	call ByteFill
 
-	ld a, [wDebugRoomMonSpecies]
+	call DebugRoom_GetSpeciesID
 	ldh [hCurSpecies], a
 	ldh [hCurPartySpecies], a
 	call GetBaseData
 	farcall CalcBufferMonStats
 
 	; Give the temporary mon a default nickname and OT.
-	ld a, [wDebugRoomMonSpecies]
+	call DebugRoom_GetSpeciesID
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, wStringBuffer1
@@ -1203,7 +1218,7 @@ DebugRoom_SavePokemon:
 
 	ld a, BUFFERMON
 	ldh [hMonType], a
-	ld a, [wDebugRoomMonSpecies]
+	call DebugRoom_GetSpeciesID
 	ldh [hCurPartySpecies], a
 	farjp _OpenPartySummary
 
@@ -1317,7 +1332,18 @@ DebugRoom_SavePokemon:
 ;	text "BOX IS FULL!"
 ;	done
 
+DebugRoom_GetSpeciesID:
+	ld a, [wDebugRoomMonSpecies]
+DebugRoom_NumberToSpeciesID:
+	push hl
+	ld l, a
+	ld h, 0
+	get_species_id
+	pop hl
+	ret
+
 DebugRoom_PrintPokemonName:
+	call DebugRoom_NumberToSpeciesID
 	ld [wNamedObjectIndex], a
 	push bc
 	call GetPokemonName
@@ -1329,7 +1355,16 @@ DebugRoom_PrintItemName2:
 	call GetItemName
 	jr _DebugRoom_FinishGetName
 
+DebugRoom_NumberToMoveID:
+	push hl
+	ld l, a
+	ld h, 0
+	get_move_id
+	pop hl
+	ret
+
 DebugRoom_PrintMoveName:
+	call DebugRoom_NumberToMoveID
 	ld [wNamedObjectIndex], a
 	push bc
 	call GetMoveName
@@ -1345,11 +1380,10 @@ _DebugRoom_FinishGetName:
 	jmp PlaceString
 
 DebugRoom_UpdateExpForLevel:
-	ld hl, BaseData + BASE_GROWTH_RATE
+	ld hl, BaseData + BASE_GROWTH_RATE - BASE_DATA_SIZE
 	ld bc, BASE_DATA_SIZE
-	ld a, [wDebugRoomMonSpecies]
-	dec a
-	call AddNTimes
+	call DebugRoom_GetSpeciesID
+	call AddSpeciesTimes
 	ld a, BANK(BaseData)
 	call GetFarByte
 	ld [wBaseGrowthRate], a
@@ -1365,14 +1399,26 @@ DebugRoom_UpdateExpForLevel:
 	ld [hl], a
 	ret
 
+; This menu edits single bytes, so it reaches only the first 255 species.
+if NUM_POKEMON < 255
+DEF DEBUGROOM_MAX_SPECIES EQU NUM_POKEMON
+else
+DEF DEBUGROOM_MAX_SPECIES EQU 255
+endc
+if NUM_ATTACKS < 255
+DEF DEBUGROOM_MAX_MOVE EQU NUM_ATTACKS
+else
+DEF DEBUGROOM_MAX_MOVE EQU 255
+endc
+
 DebugRoomMenu_PokemonGet_Page1Values:
 	db 8
-	paged_value wDebugRoomMonSpecies,       1,   NUM_POKEMON, BULBASAUR,      DebugRoom_BoxStructStrings.Pokemon,   DebugRoom_PrintPokemonName, FALSE
+	paged_value wDebugRoomMonSpecies,       1,   DEBUGROOM_MAX_SPECIES, BULBASAUR,      DebugRoom_BoxStructStrings.Pokemon,   DebugRoom_PrintPokemonName, FALSE
 	paged_value wDebugRoomMonItem,          1,   $ff,         MASTER_BALL,    DebugRoom_BoxStructStrings.Item,      DebugRoom_PrintItemName2,   FALSE
-	paged_value wDebugRoomMonMoves+0,       1,   NUM_ATTACKS, TACKLE,         DebugRoom_BoxStructStrings.Move1,     DebugRoom_PrintMoveName,    FALSE
-	paged_value wDebugRoomMonMoves+1,       1,   NUM_ATTACKS, TACKLE,         DebugRoom_BoxStructStrings.Move2,     DebugRoom_PrintMoveName,    FALSE
-	paged_value wDebugRoomMonMoves+2,       1,   NUM_ATTACKS, TACKLE,         DebugRoom_BoxStructStrings.Move3,     DebugRoom_PrintMoveName,    FALSE
-	paged_value wDebugRoomMonMoves+3,       1,   NUM_ATTACKS, TACKLE,         DebugRoom_BoxStructStrings.Move4,     DebugRoom_PrintMoveName,    FALSE
+	paged_value wDebugRoomMonMoves+0,       1,   DEBUGROOM_MAX_MOVE, TACKLE,   DebugRoom_BoxStructStrings.Move1,     DebugRoom_PrintMoveName,    FALSE
+	paged_value wDebugRoomMonMoves+1,       1,   DEBUGROOM_MAX_MOVE, TACKLE,   DebugRoom_BoxStructStrings.Move2,     DebugRoom_PrintMoveName,    FALSE
+	paged_value wDebugRoomMonMoves+2,       1,   DEBUGROOM_MAX_MOVE, TACKLE,   DebugRoom_BoxStructStrings.Move3,     DebugRoom_PrintMoveName,    FALSE
+	paged_value wDebugRoomMonMoves+3,       1,   DEBUGROOM_MAX_MOVE, TACKLE,   DebugRoom_BoxStructStrings.Move4,     DebugRoom_PrintMoveName,    FALSE
 	paged_value wDebugRoomMonID+0,          $00, $ff,         HIGH(1234),     DebugRoom_BoxStructStrings.ID0,       NULL,                       FALSE
 	paged_value wDebugRoomMonID+1,          $00, $ff,         LOW(1234),      DebugRoom_BoxStructStrings.ID1,       NULL,                       FALSE
 

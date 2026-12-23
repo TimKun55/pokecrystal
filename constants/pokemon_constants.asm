@@ -271,7 +271,9 @@ DEF JOHTO_POKEMON EQU const_value
 	const CELEBI     ; fb
 	const SYLVEON    ; fc
 DEF NUM_POKEMON EQU const_value - 1
-	const EGG        ; fd
+
+; An Egg's ID in RAM. Its index is $ff00 + EGG, so species can use index $fd.
+DEF EGG EQU $fd
 
 ; Unown forms
 ; indexes for:

@@ -1,16 +1,16 @@
 ; AI_SMART encourages Rain Dance if it also knows these moves.
 
 RainDanceMoves:
-	db WATER_PULSE
-	db WATER_GUN
-	db HYDRO_PUMP
-	db SURF
-	db BUBBLEBEAM
-	db THUNDER
-	db WATERFALL
-	db AQUA_JET
-	db HURRICANE	
-	db SCALD
-	db AQUA_TAIL
-	db WHIRLPOOL
-	db -1 ; end
+	dw WATER_PULSE
+	dw WATER_GUN
+	dw HYDRO_PUMP
+	dw SURF
+	dw BUBBLEBEAM
+	dw THUNDER
+	dw WATERFALL
+	dw AQUA_JET
+	dw HURRICANE	
+	dw SCALD
+	dw AQUA_TAIL
+	dw WHIRLPOOL
+	dw -1 ; end

@@ -16,7 +16,7 @@ GiveDratini:
 .CheckForDratini:
 ; start at the end of the party and search backwards for a Dratini
 	ld a, [hl]
-	cp DRATINI
+	cp_species DRATINI
 	jr z, .GiveMoveset
 	ld a, l
 	sub e
@@ -41,19 +41,19 @@ GiveDratini:
 	inc de
 
 .GiveMoves:
-	ld a, [hl]
-	and a ; is the move 00?
-	ret z ; if so, we're done here
-
+	ld a, [hli]
 	push hl
-	push de
+	ld h, [hl]
+	ld l, a
+	or h ; is the move 00?
+	jr z, .done
+	get_move_id
 	ld [de], a ; give the Pokémon the new move
 
 	; get the PP of the new move
-	dec a
-	ld hl, Moves + MOVE_PP
+	ld hl, Moves + MOVE_PP - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 
@@ -62,27 +62,30 @@ GiveDratini:
 	add hl, de
 	ld [hl], a
 
-	pop de
 	pop hl
 	inc de
 	inc hl
 	jr .GiveMoves
 
+.done
+	pop hl
+	ret
+
 .Movesets:
 .Moveset0:
 ; Dratini does not normally learn Extremespeed. This is a special gift.
-	db WRAP
-	db THUNDER_WAVE
-	db TWISTER
-	db EXTREMESPEED
-	db 0
+	dw WRAP
+	dw THUNDER_WAVE
+	dw TWISTER
+	dw EXTREMESPEED
+	dw 0
 .Moveset1:
 ; This is the normal moveset of a level 15 Dratini
-	db WRAP
-	db LEER
-	db THUNDER_WAVE
-	db TWISTER
-	db 0
+	dw WRAP
+	dw LEER
+	dw THUNDER_WAVE
+	dw TWISTER
+	dw 0
 
 .GetNthPartyMon:
 ; inputs:

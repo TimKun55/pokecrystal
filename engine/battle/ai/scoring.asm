@@ -281,8 +281,7 @@ AI_Types:
 	push de
 	push bc
 	ld hl, RainDanceMoves
-	ld de, 1
-	call IsInArray
+	call IsMoveInArray
 
 	pop bc
 	pop de
@@ -315,8 +314,7 @@ AI_Types:
 	push de
 	push bc
 	ld hl, SunnyDayMoves
-	ld de, 1
-	call IsInArray
+	call IsMoveInArray
 
 	pop bc
 	pop de
@@ -833,8 +831,7 @@ AI_Smart_MirrorMove:
 .usedmove
 	push hl
 	ld hl, UsefulMoves
-	ld de, 1
-	call IsInArray
+	call IsMoveInArray
 	pop hl
 
 ; ...do nothing if he didn't use a useful move.
@@ -1169,10 +1166,9 @@ AI_Smart_SpDefenseUp2:
 	push hl
 ; Get the pointer for the player's Pokémon's base Attack
 	ld a, [wBattleMonSpecies]
-	dec a
-	ld hl, BaseData + BASE_ATK
+	ld hl, BaseData + BASE_ATK - BASE_DATA_SIZE
 	ld bc, BASE_DATA_SIZE
-	call AddNTimes
+	call AddSpeciesTimes
 ; Get the Pokémon's base Attack
 	ld a, BANK(BaseData)
 	call GetFarByte
@@ -1258,7 +1254,7 @@ AI_Smart_SpeedDownHit:
 ; Player is faster than enemy.
 
 	ld a, [wEnemyMoveStruct + MOVE_ANIM]
-	cp ICY_WIND
+	cp_move ICY_WIND
 	ret nz
 	call AICheckEnemyQuarterHP
 	ret nc
@@ -1378,8 +1374,7 @@ AI_Smart_Mimic:
 	ld a, [wLastPlayerCounterMove]
 	push hl
 	ld hl, UsefulMoves
-	ld de, 1
-	call IsInArray
+	call IsMoveInArray
 
 	pop hl
 	ret nc
@@ -1493,8 +1488,7 @@ AI_Smart_Encore:
 	push hl
 	ld a, [wLastPlayerCounterMove]
 	ld hl, EncoreMoves
-	ld de, 1
-	call IsInArray
+	call IsMoveInArray
 	pop hl
 	jr nc, .discourage
 
@@ -1747,8 +1741,7 @@ AI_Smart_Disable:
 	push hl
 	ld a, [wLastPlayerCounterMove]
 	ld hl, UsefulMoves
-	ld de, 1
-	call IsInArray
+	call IsMoveInArray
 
 	pop hl
 	jr nc, .notencourage
@@ -2117,8 +2110,8 @@ AI_Smart_Hail:
 	ret
 
 .GoodHailMoves
-	db BLIZZARD
-	db -1 ; end
+	dw BLIZZARD
+	dw -1 ; end
 
 AI_Smart_Endure:
 ; Greatly discourage this move if the enemy already used Protect.
@@ -2266,7 +2259,7 @@ AI_Smart_Magnitude:
 AI_Smart_Earthquake:
 ; Greatly encourage this move if the player is underground and the enemy is faster.
 	ld a, [wLastPlayerCounterMove]
-	cp DIG
+	cp_move DIG
 	ret nz
 
 	ld a, [wPlayerSubStatus3]
@@ -2630,7 +2623,7 @@ AI_Smart_Twister:
 AI_Smart_Gust:
 ; Greatly encourage this move if the player is flying and the enemy is faster.
 	ld a, [wLastPlayerCounterMove]
-	cp FLY
+	cp_move FLY
 	ret nz
 
 	ld a, [wPlayerSubStatus3]
@@ -2899,26 +2892,27 @@ AIHasMoveInArray:
 	push hl
 	push de
 	push bc
-
-.next
-	ld a, [hli]
-	cp -1
-	jr z, .done
-
-	ld b, a
-	ld c, NUM_MOVES + 1
-	ld de, wEnemyMonMoves
+	ld d, h
+	ld e, l
+	ld hl, wEnemyMonMoves
+	ld c, NUM_MOVES
 
 .check
+	ld a, [hli]
+	and a
+	jr z, .done
+
+	push hl
+	push bc
+	ld h, d
+	ld l, e
+	call IsMoveInArray
+	pop bc
+	pop hl
+	jr c, .done
+
 	dec c
-	jr z, .next
-
-	ld a, [de]
-	inc de
-	cp b
 	jr nz, .check
-
-	scf
 
 .done
 	pop bc
@@ -2961,8 +2955,7 @@ AI_Opportunist:
 	push de
 	push bc
 	ld hl, StallMoves
-	ld de, 1
-	call IsInArray
+	call IsMoveInArray
 
 	pop bc
 	pop de
@@ -3129,8 +3122,7 @@ AI_Cautious:
 	push de
 	push bc
 	ld hl, ResidualMoves
-	ld de, 1
-	call IsInArray
+	call IsMoveInArray
 
 	pop bc
 	pop de
@@ -3297,14 +3289,8 @@ AIGetEnemyMove:
 	push hl
 	push de
 	push bc
-	dec a
-	ld hl, Moves
-	ld bc, MOVE_LENGTH
-	call AddNTimes
-
 	ld de, wEnemyMoveStruct
-	ld a, BANK(Moves)
-	call FarCopyBytes
+	newfarcall GetMoveData
 
 	pop bc
 	pop de

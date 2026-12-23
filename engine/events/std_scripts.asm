@@ -1254,7 +1254,7 @@ Movement_ContestResults_WalkAfterWarp:
 	step_end
 	
 PokecenterChanseyScript:
-	setval CHANSEY
+	setmonval CHANSEY
 	; fallthrough
 
 OverworldMonScript:

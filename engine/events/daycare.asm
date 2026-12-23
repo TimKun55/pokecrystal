@@ -551,11 +551,11 @@ DayCare_InitBreeding:
 	ld a, TEMPMON
 	ldh [hMonType], a
 	ld a, [wBreedMon1Species]
-	cp DITTO
+	cp_species DITTO
 	ld a, $1
 	jr z, .LoadWhichBreedmonIsTheMother
 	ld a, [wBreedMon2Species]
-	cp DITTO
+	cp_species DITTO
 	ld a, $0
 	jr z, .LoadWhichBreedmonIsTheMother
 	farcall GetGender
@@ -579,13 +579,15 @@ DayCare_InitBreeding:
 
 ; Nidoran♀ can give birth to either gender of Nidoran
 	ldh a, [hCurPartySpecies]
-	cp NIDORAN_F
+	cp_species NIDORAN_F
 	jr nz, .GotEggSpecies
 	call Random
 	cp 50 percent + 1
-	ld a, NIDORAN_F
-	jr c, .GotEggSpecies
-	ld a, NIDORAN_M
+	ld hl, NIDORAN_F
+	jr c, .GotNidoran
+	ld hl, NIDORAN_M
+.GotNidoran
+	get_species_id
 .GotEggSpecies:
 	ldh [hCurPartySpecies], a
 	ldh [hCurSpecies], a

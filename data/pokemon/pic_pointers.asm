@@ -1,5 +1,13 @@
 ; Pics are defined in gfx/pics.asm
 
+if SPECIES_USE_ID_TABLES
+; The Egg's index is EGG - $100, so its row comes before the table.
+	dba EggPic
+	dbw -1, -1 ; unused
+	ds 3 * 2
+	ds 3 * 2
+	ds 3 * 2
+endc
 PokemonPicPointers::
 ; entries correspond to Pokémon species, two apiece
 	table_width 3 * 2
@@ -511,6 +519,8 @@ PokemonPicPointers::
 	dba SylveonFrontpic
 	dba SylveonBackpic
 	assert_table_length NUM_POKEMON
+if !SPECIES_USE_ID_TABLES
 	dba EggPic
 	dbw -1, -1 ; unused
 	assert_table_length EGG
+endc

@@ -442,7 +442,7 @@ PokeAnim_StopWaitAnim:
 
 PokeAnim_IsUnown:
 	ld a, [wPokeAnimSpecies]
-	cp UNOWN
+	cp_species UNOWN
 	ret
 
 PokeAnim_IsEgg:
@@ -894,10 +894,7 @@ GetMonAnimPointer:
 	ld l, e
 .idles
 
-	ld a, [wPokeAnimSpeciesOrUnown]
-	dec a
-	ld e, a
-	ld d, 0
+	call PokeAnim_GetTableRow
 	add hl, de
 	add hl, de
 	ld a, c
@@ -952,7 +949,11 @@ GetMonFramesPointer:
 	ld hl, UnownFramesPointers
 	jr z, .got_frames
 	ld a, [wPokeAnimSpecies]
-	cp JOHTO_POKEMON
+	get_species_index
+	ld a, l
+	sub LOW(JOHTO_POKEMON)
+	ld a, h
+	sbc HIGH(JOHTO_POKEMON)
 	ld b, BANK(FramesPointers)
 	ld c, BANK(KantoFrames)
 	ld hl, FramesPointers
@@ -962,10 +963,7 @@ GetMonFramesPointer:
 	ld a, c
 	ld [wPokeAnimFramesBank], a
 
-	ld a, [wPokeAnimSpeciesOrUnown]
-	dec a
-	ld e, a
-	ld d, 0
+	call PokeAnim_GetTableRow
 	add hl, de
 	add hl, de
 	ld a, b
@@ -1000,10 +998,7 @@ GetMonBitmaskPointer:
 .unown
 	ld [wPokeAnimBitmaskBank], a
 
-	ld a, [wPokeAnimSpeciesOrUnown]
-	dec a
-	ld e, a
-	ld d, 0
+	call PokeAnim_GetTableRow
 	add hl, de
 	add hl, de
 	ld a, [wPokeAnimBitmaskBank]
@@ -1023,6 +1018,22 @@ GetMonBitmaskPointer:
 	ld [wPokeAnimBitmaskAddr], a
 	ld a, h
 	ld [wPokeAnimBitmaskAddr + 1], a
+	ret
+
+PokeAnim_GetTableRow:
+; Return the 0-based row for this species or Unown letter in de. Preserves bc and hl.
+	push hl
+	call PokeAnim_IsUnown
+	ld a, [wPokeAnimSpeciesOrUnown]
+	ld l, a
+	ld h, 0
+	jr z, .got_index
+	get_species_index
+.got_index
+	dec hl
+	ld d, h
+	ld e, l
+	pop hl
 	ret
 
 PokeAnim_GetSpeciesOrUnown:

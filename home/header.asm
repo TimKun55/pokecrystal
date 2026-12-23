@@ -26,7 +26,8 @@ BetterFarCall::
 	jp RstBetterFarCall
 
 SECTION "rst20", ROM0[$0020]
-	rst $38
+CompareMoveRst::
+	jp CompareMove
 
 SECTION "rst28", ROM0[$0028]
 JumpTable::

@@ -218,29 +218,11 @@ GetRemindableMoves:
 	ld b, 0
 	ld de, wd002 + 1
 
-	; Retrieves the currently selected Pokémon's evolution
-	; and attack address from the "EvosAttacksPointers"
-	; table that is located in another bank. This is the
-	; list of evolutions and learnset of every Pokémon.
+	; Finds the learnset of the currently selected
+	; Pokémon, which is located in another bank.
 	ldh a, [hCurPartySpecies]
-	dec a
 	push bc
-	ld c, a
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarWord
-
-; Skips the evolution data to start at the learnset for the
-; currently selected Pokémon in the "EvosAttacksPointers"
-; table. This is "db 0 ; no more evolutions".
-.skip_evos
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	inc hl
-	and a
-	jr nz, .skip_evos
+	newfarcall GetSpeciesLearnset
 
 ; Loops through the move list until it reaches
 ; the end of the "EvosAttacksPointers" table
@@ -258,10 +240,17 @@ GetRemindableMoves:
 	and a
 	jr z, .done
 	ld c, a
+	push hl
+	ld a, BANK("Evolutions and Attacks")
+	call GetFarWord
 	ldh a, [hCurPartyLevel]
 	cp c
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
+	jr c, .skip_move
+	get_move_id
+	and a ; clear carry
+.skip_move
+	pop hl
+	inc hl
 	inc hl
 	jr c, .loop_moves
 
@@ -508,7 +497,7 @@ ChooseMoveToLearn:
 	ld a, [wMenuSelection]
 	ld bc, MOVE_LENGTH
 	ld hl, (Moves + MOVE_PP) - MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	ld [wBuffer1], a
@@ -632,7 +621,7 @@ ChooseMoveToLearn:
 	ld a, [wMenuSelection]
 	ld bc, MOVE_LENGTH
 	ld hl, (Moves + MOVE_CHANCE) - MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	cp 1
@@ -663,7 +652,7 @@ ChooseMoveToLearn:
 	ld a, [wMenuSelection]
 	ld bc, MOVE_LENGTH
 	ld hl, (Moves + MOVE_EFFECT) - MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	cp EFFECT_MIRROR_MOVE
@@ -671,7 +660,7 @@ ChooseMoveToLearn:
 	ld a, [wMenuSelection]
 	ld bc, MOVE_LENGTH
 	ld hl, (Moves + MOVE_ACC) - MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	Call ConvertPercentages
@@ -696,7 +685,7 @@ ChooseMoveToLearn:
 	ld a, [wMenuSelection]
 	ld bc, MOVE_LENGTH
 	ld hl, (Moves + MOVE_POWER) - MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	cp 2

@@ -18,9 +18,7 @@ DEF NO_INPUT EQU %00000000
 ; G/S version ID: 0 = Gold, 1 = Silver (used by checkver)
 DEF GS_VERSION EQU 0
 
-; save file corruption check values
-DEF SAVE_CHECK_VALUE_1 EQU 99
-DEF SAVE_CHECK_VALUE_2 EQU 127
+; The save file check values are in constants/16_bit_translation_constants.asm.
 
 ; RTC halted check value
 DEF RTC_HALT_VALUE EQU $1234

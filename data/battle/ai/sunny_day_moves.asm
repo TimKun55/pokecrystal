@@ -2,14 +2,14 @@
 
 SunnyDayMoves:
 ; BUG: "Smart" AI does not encourage Sunny Day when it knows Solar Beam, Flame Wheel, or Moonlight during Sunny Day (see docs/bugs_and_glitches.md)
-	db FIRE_PUNCH
-	db FLAME_CHARGE
-	db EMBER
-	db FLAMETHROWER
-	db SOLARBEAM
-	db FIRE_SPIN
-	db FIRE_BLAST
-	db FLAME_WHEEL
-	db HEAT_WAVE
-	db SACRED_FIRE
-	db -1 ; end
+	dw FIRE_PUNCH
+	dw FLAME_CHARGE
+	dw EMBER
+	dw FLAMETHROWER
+	dw SOLARBEAM
+	dw FIRE_SPIN
+	dw FIRE_BLAST
+	dw FLAME_WHEEL
+	dw HEAT_WAVE
+	dw SACRED_FIRE
+	dw -1 ; end

@@ -280,11 +280,9 @@ endr
 .registerpokedex
 	ldh a, [hCurPartySpecies]
 	ld [wTempSpecies], a
-	dec a
 	push de
 	call CheckCaughtMon
 	ld a, [wTempSpecies]
-	dec a
 	call SetSeenAndCaughtMon
 	pop de
 
@@ -484,7 +482,7 @@ endr
 	and $f
 	jr nz, .done
 	ldh a, [hCurPartySpecies]
-	cp UNOWN
+	cp_species UNOWN
 	jr nz, .done
 	ld hl, wPartyMon1DVs
 	ld a, [wPartyCount]
@@ -505,20 +503,15 @@ FillPP:
 	ld a, [hli]
 	and a
 	jr z, .next
-	dec a
 	push hl
-	push de
 	push bc
-	ld hl, Moves
+	ld hl, Moves + MOVE_PP - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
-	ld de, wStringBuffer1
+	call AddMoveTimes
 	ld a, BANK(Moves)
-	call FarCopyBytes
+	call GetFarByte
 	pop bc
-	pop de
 	pop hl
-	ld a, [wStringBuffer1 + MOVE_PP]
 
 .next
 	ld [de], a
@@ -582,7 +575,6 @@ AddTempmonToParty:
 	ld [wNamedObjectIndex], a
 	cp EGG
 	jr z, .egg
-	dec a
 	call SetSeenAndCaughtMon
 	ld hl, wPartyMon1Happiness
 	ld a, [wPartyCount]
@@ -593,7 +585,7 @@ AddTempmonToParty:
 .egg
 
 	ldh a, [hCurPartySpecies]
-	cp UNOWN
+	cp_species UNOWN
 	jr nz, .done
 	ld hl, wPartyMon1DVs
 	ld a, [wPartyCount]
@@ -881,10 +873,9 @@ SendMonIntoBox:
 	ldh a, [hCurPartyLevel]
 	ld [de], a
 	ldh a, [hCurPartySpecies]
-	dec a
 	call SetSeenAndCaughtMon
 	ldh a, [hCurPartySpecies]
-	cp UNOWN
+	cp_species UNOWN
 	jr nz, .not_unown
 	ld hl, wBufferMonDVs
 	predef GetUnownLetter
@@ -909,7 +900,6 @@ GiveEgg::
 	callfar GetPreEvolution
 	callfar GetPreEvolution
 	ldh a, [hCurPartySpecies]
-	dec a
 
 ; TryAddMonToParty sets Seen and Caught flags
 ; when it is successful.  This routine will make
@@ -931,12 +921,9 @@ GiveEgg::
 	and a
 	jr nz, .skip_caught_flag
 	ldh a, [hCurPartySpecies]
-	dec a
-	ld c, a
-	ld d, $0
 	ld hl, wPokedexCaught
 	ld b, RESET_FLAG
-	predef SmallFarFlagAction
+	call PokedexFlagAction
 
 .skip_caught_flag
 ; If we haven't seen this Pokemon before receiving
@@ -947,12 +934,9 @@ GiveEgg::
 	and a
 	jr nz, .skip_seen_flag
 	ldh a, [hCurPartySpecies]
-	dec a
-	ld c, a
-	ld d, $0
 	ld hl, wPokedexSeen
 	ld b, RESET_FLAG
-	predef SmallFarFlagAction
+	call PokedexFlagAction
 
 .skip_seen_flag
 	pop af

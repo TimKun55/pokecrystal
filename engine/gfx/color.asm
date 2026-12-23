@@ -187,16 +187,15 @@ DecodeMoveTypeCategory:
 
 GetMoveTypeCategory:
 ; Decode the MOVE_TYPE byte of a move.
-; input:  c = 1-based move ID. Passed in c, not a, because farcall
+; input:  c = move ID. Passed in c, not a, because farcall
 ;         overwrites a (and hl) with the bank/address, while
 ;         FarCall preserves bc and de.
 ; output: b = category index, c = type index (see DecodeMoveTypeCategory)
 ; clobbers: a, hl, bc
 	ld a, c
-	dec a
-	ld hl, Moves + MOVE_TYPE
+	ld hl, Moves + MOVE_TYPE - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	jp DecodeMoveTypeCategory
@@ -209,7 +208,7 @@ GetBattleMoveTypeCategory:
 ; clobbers: a, de
 	call .Decode
 	ld a, [wPlayerMoveStruct + MOVE_ANIM]
-	cp HIDDEN_POWER
+	cp_move HIDDEN_POWER
 	ret nz
 	push bc
 	ld de, wBattleMonDVs
@@ -955,8 +954,7 @@ BattleObjectPals:
 INCLUDE "gfx/battle_anims/battle_anims.pal"
 
 _GetMonPalettePointer:
-	ld l, a
-	ld h, 0
+	get_species_index
 	add hl, hl
 	add hl, hl
 	add hl, hl

@@ -20,8 +20,7 @@ BattleCommand_Conversion:
 	jr z, .okay
 	push hl
 	push bc
-	dec a
-	ld hl, Moves + MOVE_TYPE
+	ld hl, Moves + MOVE_TYPE - MOVE_LENGTH
 	call GetMoveAttr
 	and TYPE_MASK
 	ld [de], a

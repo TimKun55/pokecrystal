@@ -32,24 +32,26 @@ Movedex_SetSeenCurrentMove::
 ; Mark the move being used as seen.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+	and a
+	ret z
+	cp CANNOT_MOVE
+	ret z
 	push af
 	call Movedex_InitSaveData
 	pop af
-	dec a
-	cp NUM_ATTACKS
-	ret nc ; NO_MOVE or CANNOT_MOVE
+	get_move_index
 	ld b, SET_FLAG
 	jr Movedex_SeenFlagAction
 
 Movedex_CheckSeenMove:
-; Return nz if move a has been seen.
-	dec a
+; Return nz if the move with index hl has been seen.
 	ld b, CHECK_FLAG
 	; fallthrough
 
 Movedex_SeenFlagAction:
-	ld e, a
-	ld d, 0
+	ld d, h
+	ld e, l
+	dec de
 	ld hl, wMovedexSeen
 	jmp FlagAction
 
@@ -123,23 +125,20 @@ if DEF(_DEBUG)
 	call ClearSprites ; the slider would cover the menu
 	farcall DebugMovedexMenu
 ; rebuild the list without moving the cursor
-	ld hl, wMovedexScrollOffset
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
+	call Movedex_GetScrollOffset
 	push hl
+	ld a, [wMovedexCursor]
+	push af
 	call Movedex_InitList
-	pop hl
-	ld a, l
-	ld [wMovedexScrollOffset], a
-	ld a, h
+	pop af
 	ld [wMovedexCursor], a
+	pop hl
+	call Movedex_SetScrollOffset
 endc
 	jr .list
 
 .select_move
 	call Movedex_GetSelectedMove
-	and a
 	jr z, .unseen
 	call Movedex_CheckSeenMove
 	jr z, .unseen
@@ -164,83 +163,160 @@ endc
 	jmp DelayFrame
 
 Movedex_InitList:
-; Build the list for the current order in wPokedexOrder.
+; Build the list for the current order in wDexOrder.
 	xor a
-	ld [wMovedexScrollOffset], a
-	ld [wMovedexCursor], a
-	ld hl, wPokedexOrder
-	ld bc, wPokedexOrderEnd - wPokedexOrder
+	ld hl, wMovedexScrollOffset
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a ; wMovedexCursor
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wDexOrder)
+	ldh [rWBK], a
+	ld hl, wDexOrder
+	ld bc, MAX_ATTACKS * 2
+	xor a
 	call ByteFill
-	ld hl, wPokedexOrder
+	pop af
+	ldh [rWBK], a
 	ld a, [wMovedexSortMode]
 	and a
 	jr nz, .a_to_z
 
 ; By number: every move up to the last one seen, and at least one full page.
+	ld de, 0
 if DEF(_DEBUG)
-	lb bc, NUM_ATTACKS, 0 ; list everything, so that any move can be unlocked
+	ld bc, NUM_ATTACKS ; list everything, so that any move can be unlocked
 else
-	lb bc, MOVEDEX_LIST_HEIGHT, 0
+	ld bc, MOVEDEX_LIST_HEIGHT
 endc
 .number_loop
-	inc c
-	ld a, c
-	ld [hli], a
-	push hl
-	push bc
-	call Movedex_CheckSeenMove
-	pop bc
-	pop hl
-	jr z, .number_next
-	ld a, c
-	cp b
-	jr c, .number_next
-	ld b, c
-.number_next
-	ld a, c
-	cp NUM_ATTACKS
-	jr nz, .number_loop
-	ld a, b
-	ld [wMovedexListingEnd], a
-	ret
-
-; A to Z: only the moves that have been seen.
-.a_to_z
-	ld de, MovedexAlphabeticalOrder
-	lb bc, 0, NUM_ATTACKS
-.a_to_z_loop
-	ld a, [de]
-	push hl
+	ld h, d
+	ld l, e
+	inc de
+	call Movedex_SetListedMove
+	ld h, d
+	ld l, e
 	push de
 	push bc
 	call Movedex_CheckSeenMove
 	pop bc
 	pop de
-	pop hl
-	jr z, .a_to_z_next
-	ld a, [de]
-	ld [hli], a
-	inc b
-.a_to_z_next
-	inc de
-	dec c
-	jr nz, .a_to_z_loop
+	jr z, .number_next
+	ld a, c
+	sub e
 	ld a, b
-	ld [wMovedexListingEnd], a
+	sbc d
+	jr nc, .number_next
+	ld b, d
+	ld c, e
+.number_next
+	ld a, e
+	cp LOW(NUM_ATTACKS)
+	jr nz, .number_loop
+	ld a, d
+	cp HIGH(NUM_ATTACKS)
+	jr nz, .number_loop
+	jr .set_end
+
+; A to Z: only the moves that have been seen.
+.a_to_z
+	ld de, MovedexAlphabeticalOrder
+	ld bc, 0
+.a_to_z_loop
+	ld a, [de]
+	inc de
+	ld l, a
+	ld a, [de]
+	inc de
+	ld h, a
+	or l
+	jr z, .set_end
+	push de
+	push bc
+	push hl
+	call Movedex_CheckSeenMove
+	pop de
+	pop bc
+	jr z, .a_to_z_next
+	ld h, b
+	ld l, c
+	call Movedex_SetListedMove
+	inc bc
+.a_to_z_next
+	pop de
+	jr .a_to_z_loop
+
+.set_end
+	ld hl, wMovedexListingEnd
+	ld a, c
+	ld [hli], a
+	ld [hl], b
+	ret
+
+Movedex_SetListedMove:
+; Put index de at position hl of the list. Preserves bc and de.
+	add hl, hl
+	push bc
+	ld bc, wDexOrder
+	add hl, bc
+	pop bc
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wDexOrder)
+	ldh [rWBK], a
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	pop af
+	ldh [rWBK], a
+	ret
+
+Movedex_GetSelectedPosition:
+; Return the position of the cursor in the list in hl.
+	call Movedex_GetScrollOffset
+	ld a, [wMovedexCursor]
+	ld e, a
+	ld d, 0
+	add hl, de
+	ret
+
+Movedex_GetScrollOffset:
+	ld hl, wMovedexScrollOffset
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ret
+
+Movedex_SetScrollOffset:
+	ld a, l
+	ld [wMovedexScrollOffset], a
+	ld a, h
+	ld [wMovedexScrollOffset + 1], a
 	ret
 
 Movedex_GetSelectedMove:
-; Return the selected move in a, or 0 if there is none.
-	ld a, [wMovedexCursor]
-	ld hl, wMovedexScrollOffset
-	add [hl]
+; Return the index of the selected move in hl, or 0 and z if there is none.
+	call Movedex_GetSelectedPosition
+	; fallthrough
+
 Movedex_GetListedMove:
-; Return entry a of the list in a.
-	ld e, a
-	ld d, 0
-	ld hl, wPokedexOrder
+; Return the index at position hl of the list in hl, or 0 and z if there is none.
+; Preserves bc.
+	add hl, hl
+	ld de, wDexOrder
 	add hl, de
-	ld a, [hl]
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wDexOrder)
+	ldh [rWBK], a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop af
+	ldh [rWBK], a
+	ld a, h
+	or l
 	ret
 
 Movedex_ListHandleDPad:
@@ -256,26 +332,36 @@ Movedex_ListHandleDPad:
 
 ; right: next page
 	call .GetMaxScroll
-	ld hl, wMovedexScrollOffset
-	ld a, [hl]
+	call Movedex_GetScrollOffset
+	ld a, l
+	cp c
+	jr nz, .page_down
+	ld a, h
 	cp b
 	ret z
-	add MOVEDEX_LIST_HEIGHT
-	cp b
+.page_down
+	ld de, MOVEDEX_LIST_HEIGHT
+	add hl, de
+	ld a, l
+	sub c
+	ld a, h
+	sbc b
 	jr c, .scroll
-	ld a, b
+	ld h, b
+	ld l, c
 	jr .scroll
 
 .left
-	ld hl, wMovedexScrollOffset
-	ld a, [hl]
-	and a
+	call Movedex_GetScrollOffset
+	ld a, h
+	or l
 	ret z
-	sub MOVEDEX_LIST_HEIGHT
-	jr nc, .scroll
-	xor a
+	ld de, -MOVEDEX_LIST_HEIGHT
+	add hl, de
+	jr c, .scroll
+	ld hl, 0
 .scroll
-	ld [hl], a
+	call Movedex_SetScrollOffset
 	jr Movedex_UpdateList
 
 .up
@@ -287,21 +373,24 @@ Movedex_ListHandleDPad:
 	jr .move_cursor
 
 .scroll_up
-	ld hl, wMovedexScrollOffset
-	ld a, [hl]
-	and a
+	call Movedex_GetScrollOffset
+	ld a, h
+	or l
 	ret z
-	dec [hl]
-	jr Movedex_UpdateList
+	dec hl
+	jr .scroll
 
 .down
+	call Movedex_GetSelectedPosition
+	inc hl
 	ld a, [wMovedexListingEnd]
+	ld c, a
+	ld a, [wMovedexListingEnd + 1]
 	ld b, a
-	ld a, [wMovedexCursor]
-	ld hl, wMovedexScrollOffset
-	add [hl]
-	inc a
-	cp b
+	ld a, l
+	sub c
+	ld a, h
+	sbc b
 	ret nc
 	ld a, [wMovedexCursor]
 	cp MOVEDEX_LIST_HEIGHT - 1
@@ -325,16 +414,20 @@ Movedex_ListHandleDPad:
 	jr Movedex_ShowList
 
 .scroll_down
-	inc [hl]
-	jr Movedex_UpdateList
+	call Movedex_GetScrollOffset
+	inc hl
+	jr .scroll
 
 .GetMaxScroll:
-; Return the last valid scroll offset in b.
-	ld b, 0
+; Return the last valid scroll offset in bc.
 	ld a, [wMovedexListingEnd]
 	sub MOVEDEX_LIST_HEIGHT
-	ret c
+	ld c, a
+	ld a, [wMovedexListingEnd + 1]
+	sbc 0
 	ld b, a
+	ret nc
+	ld bc, 0
 	ret
 
 Movedex_UpdateList:
@@ -362,23 +455,32 @@ Movedex_PlaceListTile:
 	ld [hl], e
 	ret
 
+Movedex_CheckCanScroll:
+; Return carry if the whole list fits on the screen.
+	ld a, [wMovedexListingEnd]
+	sub MOVEDEX_LIST_HEIGHT + 1
+	ld a, [wMovedexListingEnd + 1]
+	sbc 0
+	ret
+
 Movedex_PlaceSlider:
 ; Show how far down the list the cursor is, if the list can scroll.
-	ld a, [wMovedexListingEnd]
-	cp MOVEDEX_LIST_HEIGHT + 1
+	call Movedex_CheckCanScroll
 	jmp c, ClearSprites
 
 ; b = entry * (track height - 1 tile) / last entry, in pixels
-	ld a, [wMovedexCursor]
-	ld hl, wMovedexScrollOffset
-	add [hl]
+	call Movedex_GetSelectedPosition
+	ld b, h
+	ld c, l
 	ld hl, 0
-	ld bc, (MOVEDEX_TRACK_HEIGHT - 1) * TILE_WIDTH
+	assert MAX_ATTACKS * (MOVEDEX_TRACK_HEIGHT - 1) * TILE_WIDTH < $10000
+	ld a, (MOVEDEX_TRACK_HEIGHT - 1) * TILE_WIDTH
 	call AddNTimes
 	ld a, [wMovedexListingEnd]
-	dec a
 	ld e, a
-	ld d, 0
+	ld a, [wMovedexListingEnd + 1]
+	ld d, a
+	dec de
 	ld b, -1
 .divide
 	inc b
@@ -428,9 +530,7 @@ Movedex_DrawListScreen:
 	ld b, wMovedexSeenEnd - wMovedexSeen
 	call CountSetBits
 	hlcoord 16, 1
-	ld de, wNumSetBits
-	lb bc, 1, 3
-	call PrintNum
+	call PrintSetBitCount
 
 	hlcoord 1, 17
 	ld a, MOVEDEX_STATUS_TILE
@@ -466,12 +566,14 @@ Movedex_PrintList:
 .loop
 	push bc
 	push hl
-	ld a, [wMovedexScrollOffset]
-	add c
-	push hl
+	call Movedex_GetScrollOffset
+	ld b, 0
+	add hl, bc
 	call Movedex_GetListedMove
+	ld d, h
+	ld e, l
 	pop hl
-	and a
+	push hl
 	call nz, .PrintEntry
 	pop hl
 	ld bc, 2 * SCREEN_WIDTH
@@ -486,8 +588,7 @@ Movedex_PrintList:
 	call Movedex_PlaceCursorTile
 
 ; Draw the slider's track and arrows, if the list can scroll.
-	ld a, [wMovedexListingEnd]
-	cp MOVEDEX_LIST_HEIGHT + 1
+	call Movedex_CheckCanScroll
 	ret c
 	hlcoord 18, 3
 	ld [hl], MOVEDEX_UP_TILE
@@ -503,19 +604,23 @@ Movedex_PrintList:
 	ret
 
 .PrintEntry:
-; Print the number and name of move a at hl, or the name of status condition a.
-	ld [wNamedObjectIndex], a
+; Print the number and name of move index de at hl, or the name of status condition e.
 	ld a, [wMovedexListingStatuses]
 	and a
 	jr nz, .status
 	push hl
-	ld de, wNamedObjectIndex
-	lb bc, PRINTNUM_LEADINGZEROS | 1, 3
-	call PrintNum
-	ld a, [wNamedObjectIndex]
+	push de
+	call Movedex_PrintNumber
+	pop hl
+	push hl
 	call Movedex_CheckSeenMove
+	pop hl
 	ld de, .UnseenString
-	call nz, GetMoveName
+	jr z, .got_name
+	get_move_id
+	ld [wNamedObjectIndex], a
+	call GetMoveName
+.got_name
 	pop hl
 	ld bc, 4
 	add hl, bc
@@ -523,7 +628,7 @@ Movedex_PrintList:
 
 .status
 	push hl
-	ld a, [wNamedObjectIndex]
+	ld a, e
 	call Movedex_GetStatusText
 	pop hl
 	inc hl
@@ -531,6 +636,22 @@ Movedex_PrintList:
 
 .UnseenString:
 	db "-----@"
+
+Movedex_PrintNumber:
+; Print de as three digits at hl.
+	ld a, d
+	ld d, e
+	ld e, a
+	push de ; big-endian
+	push hl
+	ld hl, sp + 2
+	ld d, h
+	ld e, l
+	pop hl
+	lb bc, PRINTNUM_LEADINGZEROS | 2, 3
+	call PrintNum
+	pop de
+	ret
 
 Movedex_DataPage:
 ; Show the selected move. Left and right go to the previous and next seen move,
@@ -679,46 +800,59 @@ Movedex_PlaceFrameRow:
 
 Movedex_FindSeenMove:
 ; Step through the list by c (1 or -1) until a seen move is found.
-; Return its position in a with carry, or no carry if there are no more.
-	ld a, [wMovedexListingEnd]
-	ld b, a
-	ld a, [wMovedexCursor]
-	ld hl, wMovedexScrollOffset
-	add [hl]
+; Return its position in hl with carry, or no carry if there are no more.
+	call Movedex_GetSelectedPosition
 .loop
-	add c
-	cp b
+	ld a, c
+	ld e, a
+	add a
+	sbc a
+	ld d, a
+	add hl, de
+	ld a, [wMovedexListingEnd]
+	ld e, a
+	ld a, [wMovedexListingEnd + 1]
+	ld d, a
+	ld a, l
+	sub e
+	ld a, h
+	sbc d
 	ret nc ; also catches going below 0
-	push af
+	push hl
 	push bc
 	call Movedex_GetListedMove
 	call Movedex_CheckSeenMove
 	pop bc
-	jr nz, .found
-	pop af
-	jr .loop
-
-.found
-	pop af
+	pop hl
+	jr z, .loop
 	scf
 	ret
 
 Movedex_SelectEntry:
-; Select entry a of the list, scrolling if it's not visible.
-	ld hl, wMovedexScrollOffset
-	ld b, a
-	sub [hl]
+; Select entry hl of the list, scrolling if it's not visible.
+	ld d, h
+	ld e, l
+	call Movedex_GetScrollOffset
+	ld a, e
+	sub l
+	ld c, a
+	ld a, d
+	sbc h
 	jr c, .above
+	jr nz, .below
+	ld a, c
 	cp MOVEDEX_LIST_HEIGHT
 	jr c, .got_cursor
-; below the visible entries
-	ld a, b
-	sub MOVEDEX_LIST_HEIGHT - 1
-	ld [hl], a
+.below
+	ld hl, -(MOVEDEX_LIST_HEIGHT - 1)
+	add hl, de
+	call Movedex_SetScrollOffset
 	ld a, MOVEDEX_LIST_HEIGHT - 1
 	jr .got_cursor
 .above
-	ld [hl], b
+	ld h, d
+	ld l, e
+	call Movedex_SetScrollOffset
 	xor a
 .got_cursor
 	ld [wMovedexCursor], a
@@ -739,6 +873,8 @@ Movedex_PrintMoveData:
 	call ClearBox
 
 	call Movedex_GetSelectedMove
+	push hl
+	get_move_id
 	ld [wNamedObjectIndex], a
 	call GetMoveName ; also sets hCurSpecies
 	hlcoord 1, 1
@@ -748,9 +884,8 @@ Movedex_PrintMoveData:
 	ld [hli], a
 	ld a, '.'
 	ld [hli], a
-	ld de, wNamedObjectIndex
-	lb bc, PRINTNUM_LEADINGZEROS | 1, 3
-	call PrintNum
+	pop de
+	call Movedex_PrintNumber
 
 	xor a ; first page
 	ld [wMovedexDescPage], a
@@ -771,10 +906,9 @@ Movedex_PrintMoveData:
 	predef PrintMoveType
 
 	ldh a, [hCurSpecies]
-	dec a
-	ld hl, Moves
+	ld hl, Moves - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld de, wStringBuffer2
 	ld a, BANK(Moves)
 	call FarCopyBytes

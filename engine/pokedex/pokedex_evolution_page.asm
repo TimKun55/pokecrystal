@@ -95,14 +95,7 @@ ENDC
 	ld [wSummaryScreenFlags], a
 	
 	ldh a, [hCurPartySpecies]
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarWord
+	newfarcall GetSpeciesEvolutions
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarByte ; if zero, no evos
 	and a
@@ -159,6 +152,8 @@ ENDC
 ; get Species	
 	cp EVOLVE_STAT
 	jr z, .extra_byte_1
+	cp EVOLVE_MOVE
+	jr z, .extra_byte_1
 IF DEF(EVOLVE_HELD_LEVEL)
 	cp EVOLVE_HELD_LEVEL
 	jr z, .extra_byte_1
@@ -169,7 +164,8 @@ ENDC
 .no_extra_1
 	inc hl ; species byte
 	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte ; species
+	call GetFarWord ; species
+	get_species_id
 	ld [wNamedObjectIndex], a
 
 	; will be overwritten if we havent seen mon, and the option is enabled
@@ -245,6 +241,8 @@ ENDC
 ; get Next EVO Manner or 0	
 	cp EVOLVE_STAT
 	jr z, .extra_byte_2
+	cp EVOLVE_MOVE
+	jr z, .extra_byte_2
 IF DEF(EVOLVE_HELD_LEVEL)
 	cp EVOLVE_HELD_LEVEL
 	jr z, .extra_byte_2
@@ -253,7 +251,8 @@ ENDC
 .extra_byte_2
 	inc hl
 .no_extra_2
-	inc hl ; species byte
+	inc hl ; species
+	inc hl
 	inc hl ; points to next evo manner or 0
 	ld a, BANK(EvosAttacksPointers)
 	call GetFarByte
@@ -285,17 +284,12 @@ ENDC
 	jp z, .exit_early_print_cont2
 	push bc ; count and stage
 	ldh a, [hCurPartySpecies] ; stage 1 evo
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarWord
+	newfarcall GetSpeciesEvolutions
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarByte ; manner of stage 1 evo ; if zero, no evos
 	cp EVOLVE_STAT
+	jr z, .extra_byte_3
+	cp EVOLVE_MOVE
 	jr z, .extra_byte_3
 IF DEF(EVOLVE_HELD_LEVEL)
 	cp EVOLVE_HELD_LEVEL
@@ -308,11 +302,10 @@ ENDC
 	inc hl
 	inc hl ; species byte
 	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte ; stage 2 species
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosAttacksPointers
+	call GetFarWord ; stage 2 species
+	ld b, h
+	ld c, l
+	ld hl, EvosAttacksPointers - 2
 	add hl, bc
 	add hl, bc
 	ld a, BANK(EvosAttacksPointers)
@@ -558,13 +551,14 @@ EVO_stats:
 
 EVO_move:
 	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
+	call GetFarWord
+	get_move_id
 	call EVO_inchlcoord
-	push af ; item index
+	push af ; move
 	ld de, .knowing_text
 	call PlaceString ; item:
 
-	pop af ; item index
+	pop af ; move
 	ld [wNamedObjectIndex], a
 	call GetMoveName
 
@@ -1032,14 +1026,7 @@ EVO_set_multi_page_ptr:
 .start
 	push bc
 	ldh a, [hCurPartySpecies] ; stage 1 evo
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarWord
+	newfarcall GetSpeciesEvolutions
 	ld a, [wCurDamage + 1]
 	and a 
 	call nz, .get_stage2
@@ -1057,6 +1044,8 @@ EVO_set_multi_page_ptr:
 	ld a, d
 	cp EVOLVE_STAT
 	jr z, .extra_4
+	cp EVOLVE_MOVE
+	jr z, .extra_4
 IF DEF(EVOLVE_HELD_ITEM)
 	cp EVOLVE_HELD_ITEM
 	jr z, .extra_4
@@ -1066,7 +1055,8 @@ ENDC
 	inc hl
 .no_extra_4
 	inc hl
-	inc hl ; species byte
+	inc hl ; species
+	inc hl
 	inc hl ; next EVO manner byte
 	jr .loop
 .get_stage2:
@@ -1074,6 +1064,8 @@ ENDC
 	call GetFarByte ; manner of evo ; if zero, no evos
 	; check for 0? shouldnt encounter 0
 	cp EVOLVE_STAT
+	jr z, .extra_5
+	cp EVOLVE_MOVE
 	jr z, .extra_5
 IF DEF(EVOLVE_HELD_ITEM)
 	cp EVOLVE_HELD_ITEM
@@ -1086,11 +1078,10 @@ ENDC
 	inc hl
 	inc hl ; species byte
 	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte ; stage 2 species		
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosAttacksPointers
+	call GetFarWord ; stage 2 species
+	ld b, h
+	ld c, l
+	ld hl, EvosAttacksPointers - 2
 	add hl, bc
 	add hl, bc
 	ld a, BANK(EvosAttacksPointers)
@@ -1102,7 +1093,6 @@ EVO_place_CaughtIcon:
 	push bc
 	push af
 	ld a, [wTempSpecies]
-	dec a
 	call CheckCaughtMon
 	and a
 	jr z, .done
@@ -1275,7 +1265,6 @@ EVO_CheckSeenMon:
 	push de
 	push hl
 	ld a, [wNamedObjectIndex]
-	dec a
 	call CheckSeenMon
 	pop hl
 	pop de

@@ -18,7 +18,7 @@ VioletMoveTutor1Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 2500
 	ifequal HAVE_LESS, .NotEnough
-	setval ICICLE_SPEAR
+	setmoveval ICICLE_SPEAR
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
@@ -46,7 +46,7 @@ VioletMoveTutor2Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 2500
 	ifequal HAVE_LESS, .NotEnough
-	setval SAND_TOMB
+	setmoveval SAND_TOMB
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused

@@ -19,7 +19,7 @@ EcruteakMoveTutor1Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 4000
 	ifequal HAVE_LESS, .NotEnough
-	setval ROCK_BLAST
+	setmoveval ROCK_BLAST
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
@@ -47,7 +47,7 @@ EcruteakMoveTutor2Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 4000
 	ifequal HAVE_LESS, .NotEnough
-	setval GROWTH_PUNCH
+	setmoveval GROWTH_PUNCH
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
@@ -75,7 +75,7 @@ EcruteakMoveTutor3Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 4000
 	ifequal HAVE_LESS, .NotEnough
-	setval FLAME_CHARGE
+	setmoveval FLAME_CHARGE
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused

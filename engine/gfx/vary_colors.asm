@@ -18,8 +18,7 @@ rept MON_SHINY - MON_DVS
 	inc hl
 endr
 	ld e, [hl]
-	ld l, a
-	ld h, 0
+	get_species_index
 	add hl, hl
 	add hl, hl
 	add hl, hl ; 2 palettes of 2 colours per species
@@ -39,7 +38,7 @@ endr
 	ld hl, wMonPalBuffer
 	cp EGG
 	ret z ; eggs keep their normal or shiny colours
-	cp SMEARGLE
+	cp_species SMEARGLE
 	jr z, VarySmeargleColors
 	; fallthrough
 

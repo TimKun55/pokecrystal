@@ -1,24 +1,30 @@
 Movedex_StatusList:
 ; List the status conditions, and open the selected one's page with A.
 ; This borrows the move list's variables, then sets them up again.
-	ld hl, wMovedexScrollOffset
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
+	call Movedex_GetScrollOffset
 	push hl
+	ld a, [wMovedexCursor]
+	push af
 
 	ld a, TRUE
 	ld [wMovedexListingStatuses], a
-	ld hl, wPokedexOrder
-	xor a
+	ld de, 0
 .fill_list
-	inc a
-	ld [hli], a
+	ld h, d
+	ld l, e
+	inc de
+	call Movedex_SetListedMove
+	ld a, e
 	cp NUM_MOVEDEX_STATUSES
 	jr nz, .fill_list
-	ld [wMovedexListingEnd], a
+	ld hl, wMovedexListingEnd
+	ld [hli], a
 	xor a
-	ld [wMovedexScrollOffset], a
+	ld [hl], a
+	ld h, a
+	ld l, a
+	call Movedex_SetScrollOffset
+	xor a
 	ld [wMovedexCursor], a
 
 .list
@@ -59,12 +65,10 @@ endc
 	xor a
 	ld [wMovedexListingStatuses], a
 	call Movedex_InitList
-	pop hl
-	ld a, l
-	ld [wMovedexScrollOffset], a
-	ld a, h
+	pop af
 	ld [wMovedexCursor], a
-	ret
+	pop hl
+	jmp Movedex_SetScrollOffset
 
 .ShowPage:
 ; Left and right go to the previous and next condition.
@@ -73,6 +77,7 @@ endc
 	call Movedex_ClearAttrmap
 	call Movedex_DrawFrame
 	call Movedex_GetSelectedMove
+	ld a, l
 	push af
 	call Movedex_GetStatusText
 	hlcoord 1, 1
@@ -112,10 +117,13 @@ endc
 
 .change_page
 	call Movedex_GetSelectedMove
+	ld a, l
 	dec a
 	add c
 	cp NUM_MOVEDEX_STATUSES
 	jr nc, .page_wait ; also catches going below 0
+	ld l, a
+	ld h, 0
 	call Movedex_SelectEntry
 	jr .ShowPage
 

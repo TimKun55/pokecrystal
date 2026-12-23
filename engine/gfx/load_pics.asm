@@ -99,20 +99,21 @@ _GetFrontpic:
 
 GetFrontpicPointer:
 	ldh a, [hCurPartySpecies]
-	cp UNOWN
+	cp_species UNOWN
 	jr z, .unown
-	ld hl, PokemonPicPointers
-	ldh a, [hCurPartySpecies]
+	ld hl, PokemonPicPointers - 6
 	ld d, BANK(PokemonPicPointers)
+	ld bc, 6
+	call AddSpeciesTimes
 	jr .ok
 .unown
 	ld hl, UnownPicPointers
 	ld a, [wUnownLetter]
 	ld d, BANK(UnownPicPointers)
-.ok
 	dec a
 	ld bc, 6
 	call AddNTimes
+.ok
 	ld a, d
 	call GetFarByte
 	push af
@@ -223,18 +224,22 @@ GetMonBackpic:
 	ldh [rWBK], a
 	push de
 
-	ld hl, PokemonPicPointers
 	ld a, b
+	cp_species UNOWN
+	jr z, .unown
+	ld hl, PokemonPicPointers - 6
 	ld d, BANK(PokemonPicPointers)
-	cp UNOWN
-	jr nz, .ok
+	ld bc, 6
+	call AddSpeciesTimes
+	jr .ok
+.unown
 	ld hl, UnownPicPointers
 	ld a, c
 	ld d, BANK(UnownPicPointers)
-.ok
 	dec a
 	ld bc, 6
 	call AddNTimes
+.ok
 	ld bc, 3
 	add hl, bc
 	ld a, d

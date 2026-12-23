@@ -15,8 +15,8 @@ GameFreakGameDesignerScript:
 	checkevent EVENT_GOT_DIPLOMA
 	iftrue .GotDiploma
 	writetext GameFreakGameDesignerText
-	readvar VAR_DEXCAUGHT
-	ifgreater NUM_POKEMON - 2 - 1, .CompletedPokedex ; ignore Mew and Celebi
+	callasm GameFreakCheckPokedex
+	iftrue .CompletedPokedex
 	waitbutton
 	closetext
 	end
@@ -38,6 +38,22 @@ GameFreakGameDesignerScript:
 
 .GotDiploma
 	writetextend GameFreakGameDesignerGotDiplomaText
+
+GameFreakCheckPokedex:
+; Set hScriptVar if every species is caught, ignoring Mew and Celebi.
+	ld hl, wPokedexCaught
+	ld b, wEndPokedexCaught - wPokedexCaught
+	call CountSetBits
+	ld a, c
+	sub LOW(NUM_POKEMON - 2)
+	ld a, b
+	sbc HIGH(NUM_POKEMON - 2)
+	ld a, FALSE
+	jr c, .got_result
+	inc a ; TRUE
+.got_result
+	ldh [hScriptVar], a
+	ret
 
 GameFreakGraphicArtistScript:
 	jumptextfaceplayer GameFreakGraphicArtistText

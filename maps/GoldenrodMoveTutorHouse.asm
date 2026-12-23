@@ -37,21 +37,21 @@ GoldenrodMoveTutorHouseTutorScript:
 	sjump .Refused
 
 .Flamethrower:
-	setval MT01_MOVE
+	setmoveval MT01_MOVE
 	writetext GoldenrodMoveTutorHouseMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 	sjump .TutorLoop
 
 .Thunderbolt:
-	setval MT02_MOVE
+	setmoveval MT02_MOVE
 	writetext GoldenrodMoveTutorHouseMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 	sjump .TutorLoop
 
 .IceBeam:
-	setval MT03_MOVE
+	setmoveval MT03_MOVE
 	writetext GoldenrodMoveTutorHouseMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove

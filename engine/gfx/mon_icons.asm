@@ -1,7 +1,7 @@
 LoadOverworldMonIcon:
 	ld a, e
 	ld [wCurIcon], a
-	cp ICON_UNOWN
+	cp_species UNOWN
 	jr nz, .not_unown
 
 	ld a, [wCurIconForm]
@@ -19,8 +19,7 @@ LoadOverworldMonIcon:
 .not_unown
 	; fallthrough
 _LoadOverworldMonIcon:
-	ld l, a
-	ld h, 0
+	get_species_index
 	add hl, hl
 	ld de, IconPointers
 	add hl, de
@@ -108,10 +107,10 @@ GetMenuMonIconPalette:
 	farcall CheckShininess
 	push af
 	ldh a, [hCurPartySpecies]
-	dec a
-	ld c, a
-	ld b, 0
-	ld hl, MonMenuIconPals
+	get_species_index
+	ld b, h
+	ld c, l
+	ld hl, MonMenuIconPals - 1
 	add hl, bc
 	ld e, [hl]
 	pop af
@@ -318,7 +317,7 @@ Pokedex_InitAnimatedMonIcon:
 
 	ld a, [wTempIconSpecies]
 	ld [wCurIcon], a
-	cp ICON_UNOWN
+	cp_species UNOWN
 	jr nz, .normal_mini
 	farcall Pokedex_SetUnownLetter
 	ld a, [wUnownLetter]
@@ -423,8 +422,7 @@ Pokedex_ReapplyPicsMini::
 Pokedex_ApplyMiniPalette:
 ; a = species, b = OBJ palette number
 	push bc
-	ld l, a
-	ld h, 0
+	get_species_index
 	add hl, hl
 	add hl, hl
 	add hl, hl                        ; 8 bytes per species entry
@@ -514,7 +512,7 @@ Trade_LoadMonIconGFX:
 	call GetMiniNoItem
 	call AdvanceMiniTile
 	ld a, [wCurIcon]
-	cp ICON_UNOWN
+	cp_species UNOWN
 	jr nz, .skip_form
 	ld a, [wUnownLetter]
 	ld [wCurIconForm], a
@@ -632,7 +630,7 @@ endr
 
 	push hl
 	ld a, [wCurIcon]
-	cp ICON_UNOWN
+	cp_species UNOWN
 	jr nz, .not_unown
 	ld l, e
 	ld h, d
@@ -651,8 +649,7 @@ endr
 	jr .continue
 
 .not_unown
-	ld l, a
-	ld h, 0
+	get_species_index
 	add hl, hl
 	ld de, IconPointers
 	add hl, de
@@ -667,8 +664,14 @@ endr
 	ret
 
 GetIconBank:
+	push hl
 	ld a, [wCurIcon]
-	cp MAGIKARP ; first species in "Mon Icons 2"
+	get_species_index
+	ld a, l
+	sub LOW(MAGIKARP) ; first species in "Mon Icons 2"
+	ld a, h
+	sbc HIGH(MAGIKARP)
+	pop hl
 	lb bc, BANK("Mon Icons 1"), 8
 	ret c
 	ld b, BANK("Mon Icons 2")
@@ -728,7 +731,7 @@ endr
 
 	push hl
 	ld a, [wCurIcon]
-	cp ICON_UNOWN
+	cp_species UNOWN
 	jr nz, .not_unown
 	ld a, d
 	or e
@@ -747,8 +750,7 @@ endr
 	jr .got_index
 
 .not_unown
-	ld l, a
-	ld h, 0
+	get_species_index
 	ld de, MiniIconPointers
 
 .got_index
@@ -787,15 +789,18 @@ GetStorageIcon:
 
 LoadStorageMini:
 ; Output: b = bank, de = frame 1 of the mini for wCurIcon (wCurIconForm for Unown), c = 4 tiles
-	ld de, MiniIconPointers
 	ld a, [wCurIcon]
-	cp ICON_UNOWN
-	jr nz, .got_index
+	cp_species UNOWN
+	jr z, .unown
+	ld de, MiniIconPointers
+	get_species_index
+	jr .got_index
+.unown
 	ld de, MiniUnownPointers
 	ld a, [wCurIconForm]
-.got_index
 	ld l, a
 	ld h, 0
+.got_index
 	ld b, h
 	ld c, l
 	add hl, hl
@@ -933,7 +938,7 @@ FlyMap_LoadMiniGFX::
 	ld de, wTempMonDVs
 	call GetMini
 	ld a, [wCurIcon]
-	cp ICON_UNOWN
+	cp_species UNOWN
 	jr nz, .skip_form
 	ld a, [wUnownLetter]
 	ld [wCurIconForm], a
@@ -1053,15 +1058,18 @@ CopyMiniPaletteBytes::
 
 LoadStorageMask::
 ; Output: b = bank, de = mask frame 1 for wCurIcon (wCurIconForm for Unown), c = 4 tiles
-	ld de, MiniMaskPointers
 	ld a, [wCurIcon]
-	cp ICON_UNOWN
-	jr nz, .got_table
+	cp_species UNOWN
+	jr z, .unown
+	ld de, MiniMaskPointers
+	get_species_index
+	jr .got_table
+.unown
 	ld de, MiniUnownMaskPointers
 	ld a, [wCurIconForm]
-.got_table
 	ld l, a
 	ld h, 0
+.got_table
 	ld b, h
 	ld c, l
 	add hl, hl

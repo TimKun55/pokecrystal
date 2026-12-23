@@ -46,31 +46,31 @@ SafariZoneSign:
 ; The pen Pokemon can't be reached, so they share their signs' scripts.
 FuchsiaCityLapras:
 LaprasSign:
-	setval LAPRAS
+	setmonval LAPRAS
 	callstd OverworldMonScript
 	jumptext LaprasSignText
 
 FuchsiaCityNidoking:
 NidokingSign:
-	setval NIDOKING
+	setmonval NIDOKING
 	callstd OverworldMonScript
 	jumptext NidokingSignText
 
 FuchsiaCityNidoqueen:
 NidoqueenSign:
-	setval NIDOQUEEN
+	setmonval NIDOQUEEN
 	callstd OverworldMonScript
 	jumptext NidoqueenSignText
 
 FuchsiaCityPinsir:
 PinsirSign:
-	setval PINSIR
+	setmonval PINSIR
 	callstd OverworldMonScript
 	jumptext PinsirSignText
 
 FuchsiaCityTauros:
 TaurosSign:
-	setval TAUROS
+	setmonval TAUROS
 	callstd OverworldMonScript
 	jumptext TaurosSignText
 

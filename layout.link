@@ -73,6 +73,7 @@ ROMX $11
 ROMX $12
 	"Crystal Features 1"
 	"Effect Commands 2"
+	"16-bit Conversion"
 ROMX $13
 	"bank13"
 	"Shrink Pics"
@@ -322,6 +323,8 @@ ROMX $7f
 ROMX $8f
 	"Movedex"
 	"Movedex Descriptions"
+ROMX $90
+	"Enemy Trainer Parties 2"
 WRAM0
 	"Stack"
 	"Audio RAM"
@@ -337,6 +340,8 @@ WRAM0
 	"Overworld Map"
 	align 4
 	"Video"
+	align 5
+	"Conversion Table Bitmap"
 WRAMX 1
 	"WRAM 1"
 	"Miscellaneous WRAM 1"
@@ -358,9 +363,12 @@ WRAMX 5
 	"Battle Animations"
 	org $d470
 	"Pic Animations"
-	org $d800
 	"WRAM 5"
-	"Used Storage"
+	"Sound Engine Backup"
+	"Used Storage" ; must stay out of what ClearBattleAnims clears
+	org $d900
+	"16-bit WRAM Tables"
+	"Pokedex Order"
 WRAMX 6
 	"Scratch RAM"
 WRAMX 7
@@ -373,6 +381,7 @@ SRAM $00
 	"Scratch"
 	org $a600
 	"SRAM Bank 0"
+	"Saved Move Index Tables"
 	org $b200
 	"Backup Save"
 SRAM $01

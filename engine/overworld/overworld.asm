@@ -211,7 +211,11 @@ GetMonSprite:
 	ld d, 0
 	ld hl, SpriteMons
 	add hl, de
-	ld a, [hl]
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	get_species_id
 	jr .Mon
 
 .BreedMon1

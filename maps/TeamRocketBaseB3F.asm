@@ -112,7 +112,7 @@ Petrel:
 	end
 
 RocketBaseMurkrow:
-	setval MURKROW
+	setmonval MURKROW
 	callstd OverworldMonScript
 	setevent EVENT_LEARNED_HAIL_GIOVANNI
 	jumptext RocketBaseMurkrowText

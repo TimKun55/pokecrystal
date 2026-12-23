@@ -1,7 +1,7 @@
 NamesPointers::
 ; entries correspond to GetName constants (see constants/text_constants.asm)
 	dba PokemonNames        ; MON_NAME (not used; jumps to GetPokemonName)
-	dba MoveNames           ; MOVE_NAME
+	dba NULL                ; MOVE_NAME (not used; call GetMoveName)
 	dba NULL                ; DUMMY_NAME
 	dba ItemNames           ; ITEM_NAME
 	dbw 0, wPartyMonOTs     ; PARTY_OT_NAME
@@ -111,16 +111,14 @@ GetPokemonName::
 
 ; Each name is ten characters
 	ld a, [wNamedObjectIndex]
-	dec a
-	ld d, 0
-	ld e, a
-	ld h, 0
-	ld l, a
+	get_species_index
+	ld d, h
+	ld e, l
 	add hl, hl
 	add hl, hl
 	add hl, de
 	add hl, hl
-	ld de, PokemonNames
+	ld de, PokemonNames - (MON_NAME_LENGTH - 1)
 	add hl, de
 
 ; Terminator
@@ -145,15 +143,13 @@ GetPokemonNumber::
 	rst Bankswitch
 
 	ld a, [wNamedObjectIndex]
-	dec a
-	ld d, 0
-	ld e, a
-	ld h, 0
-	ld l, a
+	get_species_index
+	ld d, h
+	ld e, l
 	add hl, hl ; hl = hl * 4
 	add hl, hl ; hl = hl * 4
 	add hl, de ; hl = (hl*4) + de
-	ld de, PokemonNumbers
+	ld de, PokemonNumbers - 5
 	add hl, de
 
 	ld de, wStringBuffer1
@@ -186,89 +182,13 @@ GetItemName::
 
 GetTMHMName::
 ; Get the name ("TM##" or "HM##") of TM/HM number wNamedObjectIndex.
-
-	push hl
-	push de
-	push bc
-	ld a, [wNamedObjectIndex]
-	push af
-
-; TM/HM prefix
-	cp HM01
-	push af
-	jr c, .TM
-
-	ld hl, .HMText
-	ld bc, .HMTextEnd - .HMText
-	jr .copy
-
-.TM:
-	ld hl, .TMText
-	ld bc, .TMTextEnd - .TMText
-
-.copy
-	ld de, wStringBuffer1
-	call CopyBytes
-
-; HM numbers start after the TMs
-	pop af
-	ld a, [wNamedObjectIndex]
-	jr c, .not_hm
-	sub NUM_TMS
-.not_hm
-
-; Divide and mod by 10 to get the top and bottom digits respectively
-	ld b, '0'
-.mod10
-	sub 10
-	jr c, .done_mod
-	inc b
-	jr .mod10
-
-.done_mod
-	add 10
-	push af
-	ld a, b
-	ld [de], a
-	inc de
-	pop af
-
-	ld b, '0'
-	add b
-	ld [de], a
-
-; End the string
-	inc de
-	ld a, '@'
-	ld [de], a
-
-	pop af
-	ld [wNamedObjectIndex], a
-	jp PopBCDEHL
-
-.TMText:
-	db "TM"
-.TMTextEnd:
-	db "@"
-
-.HMText:
-	db "HM"
-.HMTextEnd:
-	db "@"
+; clobbers af
+	farjp _GetTMHMName
 
 INCLUDE "home/hm_moves.asm"
 
 GetMoveName::
-	push hl
-
-	ld a, MOVE_NAME
-	ld [wNamedObjectType], a
-
-	ld a, [wNamedObjectIndex] ; move id
-	ldh [hCurSpecies], a
-
-	call GetName
-	ld de, wStringBuffer1
-
-	pop hl
-	ret
+; Copy the name of move wNamedObjectIndex to wStringBuffer1.
+; out: de = wStringBuffer1, hCurSpecies = the move
+; clobbers af
+	farjp _GetMoveName

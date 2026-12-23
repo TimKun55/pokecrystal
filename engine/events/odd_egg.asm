@@ -1,7 +1,7 @@
 ; The probability table has 14 entries (non-shiny/shiny pairs); the data table
 ; below stores only the seven distinct species. Its low bit is the shiny flag.
 DEF NUM_ODD_EGG_SPECIES EQU 7
-DEF ODD_EGG_STRUCT_LENGTH EQU 1 + NUM_MOVES
+DEF ODD_EGG_STRUCT_LENGTH EQU 2 + 2 * NUM_MOVES
 
 GiveOddEgg:
 	farjp _GiveOddEgg
@@ -65,10 +65,27 @@ _GiveOddEgg:
 
 	; Species and its four fixed moves are the only per-egg table data.
 	ld a, [hli]
+	push hl
+	ld h, [hl]
+	ld l, a
+	get_species_id
 	ld [wOddEggSpecies], a
+	pop hl
+	inc hl
 	ld de, wOddEggMoves
-	ld bc, NUM_MOVES
-	call CopyBytes
+	ld b, NUM_MOVES
+.copy_moves
+	ld a, [hli]
+	push hl
+	ld h, [hl]
+	ld l, a
+	get_move_id
+	pop hl
+	inc hl
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .copy_moves
 
 	ld a, EGG_LEVEL
 	ld [wOddEggLevel], a

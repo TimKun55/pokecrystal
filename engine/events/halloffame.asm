@@ -161,6 +161,11 @@ GetHallOfFameParty:
 	ld hl, MON_SPECIES
 	add hl, bc
 	ld a, [hl]
+	get_species_index
+	ld a, h
+	ld [de], a
+	inc de
+	ld a, l
 	ld [de], a
 	inc de
 
@@ -424,6 +429,13 @@ DisplayHOFMon:
 	xor a
 	ldh [hBGMapMode], a
 	ld a, [hli]
+	ld d, a
+	ld a, [hli]
+	push hl
+	ld h, d
+	ld l, a
+	get_species_id
+	pop hl
 	ld [wTempMonSpecies], a
 	ld a, [hli]
 	ld [wTempMonID], a

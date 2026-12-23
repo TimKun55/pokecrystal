@@ -249,21 +249,19 @@ InitBattleAnimBuffer:
 	ld d, a
 	ld a, [wBattleAnimTempFixY]
 	cp $ff
-	jr nz, .check_freshsnack
+	jr nz, .check_move
 	ld a, 5 * TILE_WIDTH
 	add d
 	jr .done
 
-.check_freshsnack
+.check_move
 	sub d
 	push af
-	ld a, [wFXAnimID + 1]
-	or a
-	jr nz, .no_sub
 	ld a, [wFXAnimID]
-	cp FRESH_SNACK
-	jr z, .do_sub
-.do_sub
+	sub LOW(NUM_ATTACKS + 1)
+	ld a, [wFXAnimID + 1]
+	sbc HIGH(NUM_ATTACKS + 1)
+	jr nc, .no_sub
 	pop af
 	sub 1 * TILE_WIDTH
 	jr .done

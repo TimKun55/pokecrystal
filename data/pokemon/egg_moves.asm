@@ -11,855 +11,855 @@ SECTION "Egg Moves", ROMX
 INCLUDE "data/pokemon/egg_move_pointers.asm"
 
 BulbasaurEggMoves:
-	db LIGHT_SCREEN
-	db SAFEGUARD
-	db PETAL_DANCE
-	db -1 ; end
+	dw LIGHT_SCREEN
+	dw SAFEGUARD
+	dw PETAL_DANCE
+	dw -1 ; end
 
 CharmanderEggMoves:
-	db BELLY_DRUM
-	db ANCIENTPOWER
-	db ROCK_SLIDE
-	db BITE
-	db OUTRAGE
-	db BEAT_UP
-	db DRAGON_PULSE
-	db -1 ; end
+	dw BELLY_DRUM
+	dw ANCIENTPOWER
+	dw ROCK_SLIDE
+	dw BITE
+	dw OUTRAGE
+	dw BEAT_UP
+	dw DRAGON_PULSE
+	dw -1 ; end
 
 SquirtleEggMoves:
-	db MIRROR_COAT
-	db HAZE
-	db MIST
-	db CONFUSION
-	db FORESIGHT
-	db REVERSAL
-	db DRAGON_PULSE
-	db AQUA_JET
-	db -1 ; end
+	dw MIRROR_COAT
+	dw HAZE
+	dw MIST
+	dw CONFUSION
+	dw FORESIGHT
+	dw REVERSAL
+	dw DRAGON_PULSE
+	dw AQUA_JET
+	dw -1 ; end
 
 PidgeyEggMoves:
-	db PURSUIT
-	db FEINT_ATTACK
-	db FORESIGHT
-	db OMINOUS_WIND
-	db AIR_SLASH
-	db -1 ; end
+	dw PURSUIT
+	dw FEINT_ATTACK
+	dw FORESIGHT
+	dw OMINOUS_WIND
+	dw AIR_SLASH
+	dw -1 ; end
 
 RattataEggMoves:
-	db SCREECH
-	db FLAME_WHEEL
-	db FURY_STRIKES
-	db BITE
-	db COUNTER
-	db REVERSAL
-	db -1 ; end
+	dw SCREECH
+	dw FLAME_WHEEL
+	dw FURY_STRIKES
+	dw BITE
+	dw COUNTER
+	dw REVERSAL
+	dw -1 ; end
 
 MarillEggMoves:
-	db LIGHT_SCREEN
-	db PRESENT
-	db AMNESIA
-	db FUTURE_SIGHT
-	db BELLY_DRUM
-	db SUPERSONIC
-	db FORESIGHT
-	db DISARM_VOICE
-	db AQUA_JET
-	db -1 ; end
+	dw LIGHT_SCREEN
+	dw PRESENT
+	dw AMNESIA
+	dw FUTURE_SIGHT
+	dw BELLY_DRUM
+	dw SUPERSONIC
+	dw FORESIGHT
+	dw DISARM_VOICE
+	dw AQUA_JET
+	dw -1 ; end
 
 EkansEggMoves:
-	db PURSUIT
-	db SLAM
-	db SPITE
-	db BEAT_UP
-	db CRUNCH
-	db -1 ; end
+	dw PURSUIT
+	dw SLAM
+	dw SPITE
+	dw BEAT_UP
+	dw CRUNCH
+	dw -1 ; end
 
 PikachuEggMoves:
-	db REVERSAL
-	db PRESENT
-	db ENCORE
-	db DOUBLESLAP
-	db DISARM_VOICE
-	db BIDE
-	db NASTY_PLOT
-	db -1 ; end
+	dw REVERSAL
+	dw PRESENT
+	dw ENCORE
+	dw DOUBLESLAP
+	dw DISARM_VOICE
+	dw BIDE
+	dw NASTY_PLOT
+	dw -1 ; end
 
 SandshrewEggMoves:
-	db REVERSAL
-	db SAFEGUARD
-	db COUNTER
-	db RAPID_SPIN
-	db METAL_CLAW
-	db -1 ; end
+	dw REVERSAL
+	dw SAFEGUARD
+	dw COUNTER
+	dw RAPID_SPIN
+	dw METAL_CLAW
+	dw -1 ; end
 
 NidoranFEggMoves:
-	db SUPERSONIC
-	db DISABLE
-	db TAKE_DOWN
-	db FOCUS_ENERGY
-	db CHARM
-	db COUNTER
-	db BEAT_UP
-	db -1 ; end
+	dw SUPERSONIC
+	dw DISABLE
+	dw TAKE_DOWN
+	dw FOCUS_ENERGY
+	dw CHARM
+	dw COUNTER
+	dw BEAT_UP
+	dw -1 ; end
 
 NidoranMEggMoves:
-	db SUPERSONIC
-	db DISABLE
-	db TAKE_DOWN
-	db CONFUSION
-	db AMNESIA
-	db COUNTER
-	db BEAT_UP
-	db -1 ; end
+	dw SUPERSONIC
+	dw DISABLE
+	dw TAKE_DOWN
+	dw CONFUSION
+	dw AMNESIA
+	dw COUNTER
+	dw BEAT_UP
+	dw -1 ; end
 
 ClefairyEggMoves:
-	db AMNESIA
-	db BELLY_DRUM
-	db METRONOME
-	db MIMIC
-	db PRESENT
-	db SPLASH
-	db FRESH_SNACK
-	db SWEET_KISS
-	db -1 ; end
+	dw AMNESIA
+	dw BELLY_DRUM
+	dw METRONOME
+	dw MIMIC
+	dw PRESENT
+	dw SPLASH
+	dw FRESH_SNACK
+	dw SWEET_KISS
+	dw -1 ; end
 
 VulpixEggMoves:
-	db FEINT_ATTACK
-	db HYPNOSIS
-	db REVERSAL
-	db SPITE
-	db DISABLE
-	db NASTY_PLOT
-	db HEX
-	db HEAT_WAVE
-	db ENERGY_BALL
-	db FLAME_CHARGE
-	db -1 ; end
+	dw FEINT_ATTACK
+	dw HYPNOSIS
+	dw REVERSAL
+	dw SPITE
+	dw DISABLE
+	dw NASTY_PLOT
+	dw HEX
+	dw HEAT_WAVE
+	dw ENERGY_BALL
+	dw FLAME_CHARGE
+	dw -1 ; end
 	
 JigglypuffEggMoves:
-	db FEINT_ATTACK
-	db MOONBLAST
-	db PRESENT
-	db CHARM
-	db SWEET_KISS
-	db -1 ; end
+	dw FEINT_ATTACK
+	dw MOONBLAST
+	dw PRESENT
+	dw CHARM
+	dw SWEET_KISS
+	dw -1 ; end
 
 ZubatEggMoves:
-	db QUICK_ATTACK
-	db PURSUIT
-	db FEINT_ATTACK
-	db GUST
-	db OMINOUS_WIND
-	db NASTY_PLOT
-	db HEX
-	db ZEN_HEADBUTT
-	db -1 ; end
+	dw QUICK_ATTACK
+	dw PURSUIT
+	dw FEINT_ATTACK
+	dw GUST
+	dw OMINOUS_WIND
+	dw NASTY_PLOT
+	dw HEX
+	dw ZEN_HEADBUTT
+	dw -1 ; end
 
 OddishEggMoves:
-	db SWORDS_DANCE
-	db RAZOR_LEAF
-	db REVERSAL
-	db HEALINGLIGHT
-	db -1 ; end
+	dw SWORDS_DANCE
+	dw RAZOR_LEAF
+	dw REVERSAL
+	dw HEALINGLIGHT
+	dw -1 ; end
 
 ParasEggMoves:
-	db FALSE_SWIPE
-	db SCREECH
-	db COUNTER
-	db PSYBEAM
-	db REVERSAL
-	db LIGHT_SCREEN
-	db PURSUIT
-	db -1 ; end
+	dw FALSE_SWIPE
+	dw SCREECH
+	dw COUNTER
+	dw PSYBEAM
+	dw REVERSAL
+	dw LIGHT_SCREEN
+	dw PURSUIT
+	dw -1 ; end
 
 VenonatEggMoves:
-	db BATON_PASS
-	db SCREECH
-	db GIGA_DRAIN
-	db SIGNAL_BEAM
-	db -1 ; end
+	dw BATON_PASS
+	dw SCREECH
+	dw GIGA_DRAIN
+	dw SIGNAL_BEAM
+	dw -1 ; end
 
 DiglettEggMoves:
-	db FEINT_ATTACK
-	db SCREECH
-	db ANCIENTPOWER
-	db PURSUIT
-	db BEAT_UP
-	db -1 ; end
+	dw FEINT_ATTACK
+	dw SCREECH
+	dw ANCIENTPOWER
+	dw PURSUIT
+	dw BEAT_UP
+	dw -1 ; end
 
 MeowthEggMoves:
-	db SPITE
-	db CHARM
-	db HYPNOSIS
-	db AMNESIA
-	db -1 ; end
+	dw SPITE
+	dw CHARM
+	dw HYPNOSIS
+	dw AMNESIA
+	dw -1 ; end
 
 PsyduckEggMoves:
-	db ICE_BEAM
-	db HYPNOSIS
-	db PSYBEAM
-	db FORESIGHT
-	db LIGHT_SCREEN
-	db FUTURE_SIGHT
-	db PSYCHIC_M
-	db CROSS_CHOP
-	db -1 ; end
+	dw ICE_BEAM
+	dw HYPNOSIS
+	dw PSYBEAM
+	dw FORESIGHT
+	dw LIGHT_SCREEN
+	dw FUTURE_SIGHT
+	dw PSYCHIC_M
+	dw CROSS_CHOP
+	dw -1 ; end
 
 MankeyEggMoves:
-	db ROCK_SLIDE
-	db FORESIGHT
-	db BULK_UP
-	db COUNTER
-	db REVERSAL
-	db BEAT_UP
-	db -1 ; end
+	dw ROCK_SLIDE
+	dw FORESIGHT
+	dw BULK_UP
+	dw COUNTER
+	dw REVERSAL
+	dw BEAT_UP
+	dw -1 ; end
 
 GrowlitheEggMoves:
-	db BODY_SLAM
-	db SAFEGUARD
-	db CRUNCH
-	db THRASH
-	db FIRE_SPIN
-	db HEAT_WAVE
-	db -1 ; end
+	dw BODY_SLAM
+	dw SAFEGUARD
+	dw CRUNCH
+	dw THRASH
+	dw FIRE_SPIN
+	dw HEAT_WAVE
+	dw -1 ; end
 
 PoliwagEggMoves:
-	db MIST
-	db SPLASH
-	db BUBBLEBEAM
-	db HAZE
-	db LOCK_ON
-	db WATER_PULSE
-	db -1 ; end
+	dw MIST
+	dw SPLASH
+	dw BUBBLEBEAM
+	dw HAZE
+	dw LOCK_ON
+	dw WATER_PULSE
+	dw -1 ; end
 
 AbraEggMoves:
-	db LIGHT_SCREEN
-	db ENCORE
-	db BARRIER
-	db NASTY_PLOT
-	db -1 ; end
+	dw LIGHT_SCREEN
+	dw ENCORE
+	dw BARRIER
+	dw NASTY_PLOT
+	dw -1 ; end
 
 MachopEggMoves:
-	db LIGHT_SCREEN
-	db BULK_UP
-	db GROWTH_PUNCH
-	db ENCORE
-	db -1 ; end
+	dw LIGHT_SCREEN
+	dw BULK_UP
+	dw GROWTH_PUNCH
+	dw ENCORE
+	dw -1 ; end
 
 BellsproutEggMoves:
-	db SWORDS_DANCE
-	db ENCORE
-	db REFLECT
-	db HEALINGLIGHT
-	db LEECH_LIFE
-	db -1 ; end
+	dw SWORDS_DANCE
+	dw ENCORE
+	dw REFLECT
+	dw HEALINGLIGHT
+	dw LEECH_LIFE
+	dw -1 ; end
 
 TentacoolEggMoves:
-	db AURORA_BEAM
-	db MIRROR_COAT
-	db RAPID_SPIN
-	db HAZE
-	db SAFEGUARD
-	db -1 ; end
+	dw AURORA_BEAM
+	dw MIRROR_COAT
+	dw RAPID_SPIN
+	dw HAZE
+	dw SAFEGUARD
+	dw -1 ; end
 
 GeodudeEggMoves:
-	db MEGA_PUNCH
-	db ROCK_SLIDE
-	db SAND_TOMB
-	db -1 ; end
+	dw MEGA_PUNCH
+	dw ROCK_SLIDE
+	dw SAND_TOMB
+	dw -1 ; end
 
 PonytaEggMoves:
-	db FLAME_WHEEL
-	db THRASH
-	db DOUBLE_KICK
-	db HYPNOSIS
-	db CHARM
-	db QUICK_ATTACK
-	db -1 ; end
+	dw FLAME_WHEEL
+	dw THRASH
+	dw DOUBLE_KICK
+	dw HYPNOSIS
+	dw CHARM
+	dw QUICK_ATTACK
+	dw -1 ; end
 
 SlowpokeEggMoves:
-	db SAFEGUARD
-	db BELLY_DRUM
-	db FUTURE_SIGHT
-	db STOMP
-	db SCALD
-	db ZEN_HEADBUTT
-	db -1 ; end
+	dw SAFEGUARD
+	dw BELLY_DRUM
+	dw FUTURE_SIGHT
+	dw STOMP
+	dw SCALD
+	dw ZEN_HEADBUTT
+	dw -1 ; end
 
 FarfetchDEggMoves:
-	db FORESIGHT
-	db MIRROR_MOVE
-	db GUST
-	db QUICK_ATTACK
-	db REVERSAL
-	db OMINOUS_WIND
-	db HURRICANE
-	db -1 ; end
+	dw FORESIGHT
+	dw MIRROR_MOVE
+	dw GUST
+	dw QUICK_ATTACK
+	dw REVERSAL
+	dw OMINOUS_WIND
+	dw HURRICANE
+	dw -1 ; end
 
 DoduoEggMoves:
-	db QUICK_ATTACK
-	db SUPERSONIC
-	db HAZE
-	db FEINT_ATTACK
-	db REVERSAL
-	db -1 ; end
+	dw QUICK_ATTACK
+	dw SUPERSONIC
+	dw HAZE
+	dw FEINT_ATTACK
+	dw REVERSAL
+	dw -1 ; end
 
 SeelEggMoves:
-	db LICK
-	db DISABLE
-	db PECK
-	db SLAM
-	db ENCORE
-	db ICICLE_SPEAR
-	db SIGNAL_BEAM
-	db WATER_PULSE
-	db -1 ; end
+	dw LICK
+	dw DISABLE
+	dw PECK
+	dw SLAM
+	dw ENCORE
+	dw ICICLE_SPEAR
+	dw SIGNAL_BEAM
+	dw WATER_PULSE
+	dw -1 ; end
 
 GrimerEggMoves:
-	db HAZE
-	db MEAN_LOOK
-	db LICK
-	db GROWTH_PUNCH
-	db -1 ; end
+	dw HAZE
+	dw MEAN_LOOK
+	dw LICK
+	dw GROWTH_PUNCH
+	dw -1 ; end
 
 ShellderEggMoves:
-	db BUBBLEBEAM
-	db TAKE_DOWN
-	db BARRIER
-	db RAPID_SPIN
-	db SCREECH
-	db ROCK_BLAST
-	db ICICLE_SPEAR
-	db WATER_PULSE
-	db -1 ; end
+	dw BUBBLEBEAM
+	dw TAKE_DOWN
+	dw BARRIER
+	dw RAPID_SPIN
+	dw SCREECH
+	dw ROCK_BLAST
+	dw ICICLE_SPEAR
+	dw WATER_PULSE
+	dw -1 ; end
 
 GastlyEggMoves:
-	db HAZE
-	db OMINOUS_WIND
-	db WILL_O_WISP
-	db -1 ; end
+	dw HAZE
+	dw OMINOUS_WIND
+	dw WILL_O_WISP
+	dw -1 ; end
 
 OnixEggMoves:
-	db ROCK_SLIDE
-	db REVERSAL
-	db ROCK_BLAST
-	db -1 ; end
+	dw ROCK_SLIDE
+	dw REVERSAL
+	dw ROCK_BLAST
+	dw -1 ; end
 
 DrowzeeEggMoves:
-	db LIGHT_SCREEN
-	db BARRIER
-	db NASTY_PLOT
-	db -1 ; end
+	dw LIGHT_SCREEN
+	dw BARRIER
+	dw NASTY_PLOT
+	dw -1 ; end
 
 KrabbyEggMoves:
-	db DIG
-	db HAZE
-	db AMNESIA
-	db REVERSAL
-	db SLAM
-	db SCALD
-	db -1 ; end
+	dw DIG
+	dw HAZE
+	dw AMNESIA
+	dw REVERSAL
+	dw SLAM
+	dw SCALD
+	dw -1 ; end
 
 ExeggcuteEggMoves:
-	db HEALINGLIGHT
-	db REFLECT
-	db MEGA_DRAIN
-	db ANCIENTPOWER
-	db -1 ; end
+	dw HEALINGLIGHT
+	dw REFLECT
+	dw MEGA_DRAIN
+	dw ANCIENTPOWER
+	dw -1 ; end
 
 CuboneEggMoves:
-	db ROCK_SLIDE
-	db ANCIENTPOWER
-	db BELLY_DRUM
-	db SCREECH
-	db SWORDS_DANCE
-	db IRON_BASH
-	db -1 ; end
+	dw ROCK_SLIDE
+	dw ANCIENTPOWER
+	dw BELLY_DRUM
+	dw SCREECH
+	dw SWORDS_DANCE
+	dw IRON_BASH
+	dw -1 ; end
 
 KoffingEggMoves:
-	db SCREECH
-	db PSYBEAM
-	db DESTINY_BOND
-	db PAIN_SPLIT
-	db WILL_O_WISP
-	db -1 ; end
+	dw SCREECH
+	dw PSYBEAM
+	dw DESTINY_BOND
+	dw PAIN_SPLIT
+	dw WILL_O_WISP
+	dw -1 ; end
 
 RhyhornEggMoves:
-	db CRUNCH
-	db REVERSAL
-	db ROCK_SLIDE
-	db THRASH
-	db PURSUIT
-	db COUNTER
-	db MAGNITUDE
-	db -1 ; end
+	dw CRUNCH
+	dw REVERSAL
+	dw ROCK_SLIDE
+	dw THRASH
+	dw PURSUIT
+	dw COUNTER
+	dw MAGNITUDE
+	dw -1 ; end
 
 ChanseyEggMoves:
-	db PRESENT
-	db METRONOME
-	db HEAL_BELL
-	db REFLECT
-	db -1 ; end
+	dw PRESENT
+	dw METRONOME
+	dw HEAL_BELL
+	dw REFLECT
+	dw -1 ; end
 
 TangelaEggMoves:
-	db REVERSAL
-	db CONFUSION
-	db MEGA_DRAIN
-	db REFLECT
-	db AMNESIA
-	db -1 ; end
+	dw REVERSAL
+	dw CONFUSION
+	dw MEGA_DRAIN
+	dw REFLECT
+	dw AMNESIA
+	dw -1 ; end
 
 KangaskhanEggMoves:
-	db STOMP
-	db FORESIGHT
-	db FOCUS_ENERGY
-	db SAFEGUARD
-	db DISABLE
-	db -1 ; end
+	dw STOMP
+	dw FORESIGHT
+	dw FOCUS_ENERGY
+	dw SAFEGUARD
+	dw DISABLE
+	dw -1 ; end
 
 HorseaEggMoves:
-	db REVERSAL
-	db AURORA_BEAM
-	db DISABLE
-	db SPLASH
-	db DRAGON_RAGE
-	db SIGNAL_BEAM
-	db -1 ; end
+	dw REVERSAL
+	dw AURORA_BEAM
+	dw DISABLE
+	dw SPLASH
+	dw DRAGON_RAGE
+	dw SIGNAL_BEAM
+	dw -1 ; end
 
 TogepiEggMoves:
-	db PRESENT
-	db MIRROR_MOVE
-	db PECK
-	db FORESIGHT
-	db FUTURE_SIGHT
-	db NASTY_PLOT
-	db CALM_MIND
-	db -1 ; end
+	dw PRESENT
+	dw MIRROR_MOVE
+	dw PECK
+	dw FORESIGHT
+	dw FUTURE_SIGHT
+	dw NASTY_PLOT
+	dw CALM_MIND
+	dw -1 ; end
 
 MrMimeEggMoves:
-	db FUTURE_SIGHT
-	db HYPNOSIS
-	db MIMIC
-	db NASTY_PLOT
-	db -1 ; end
+	dw FUTURE_SIGHT
+	dw HYPNOSIS
+	dw MIMIC
+	dw NASTY_PLOT
+	dw -1 ; end
 
 ScytherEggMoves:
-	db COUNTER
-	db SAFEGUARD
-	db BATON_PASS
-	db REVERSAL
-	db LIGHT_SCREEN
-	db SILVER_WIND
-	db -1 ; end
+	dw COUNTER
+	dw SAFEGUARD
+	dw BATON_PASS
+	dw REVERSAL
+	dw LIGHT_SCREEN
+	dw SILVER_WIND
+	dw -1 ; end
 	
 JynxEggMoves:
-	db NASTY_PLOT
-	db -1 ; end
+	dw NASTY_PLOT
+	dw -1 ; end
 
 ElectabuzzEggMoves:
-	db BARRIER
-	db CROSS_CHOP
-	db KARATE_CHOP
-	db BULK_UP
-	db GROWTH_PUNCH
-	db -1 ; end
+	dw BARRIER
+	dw CROSS_CHOP
+	dw KARATE_CHOP
+	dw BULK_UP
+	dw GROWTH_PUNCH
+	dw -1 ; end
 
 MagmarEggMoves:
-	db BARRIER
-	db BELLY_DRUM
-	db CROSS_CHOP
-	db FOCUS_ENERGY
-	db KARATE_CHOP
-	db MACH_PUNCH
-	db SCREECH
-	db -1 ; end	
+	dw BARRIER
+	dw BELLY_DRUM
+	dw CROSS_CHOP
+	dw FOCUS_ENERGY
+	dw KARATE_CHOP
+	dw MACH_PUNCH
+	dw SCREECH
+	dw -1 ; end	
 
 PinsirEggMoves:
-	db FURY_STRIKES
-	db REVERSAL
-	db FALSE_SWIPE
-	db -1 ; end
+	dw FURY_STRIKES
+	dw REVERSAL
+	dw FALSE_SWIPE
+	dw -1 ; end
 
 LaprasEggMoves:
-	db AURORA_BEAM
-	db FORESIGHT
-	db DRAGON_PULSE
-	db -1 ; end
+	dw AURORA_BEAM
+	dw FORESIGHT
+	dw DRAGON_PULSE
+	dw -1 ; end
 
 EeveeEggMoves:
-	db REVERSAL
-	db CHARM
-	db DRAIN_KISS
-	db NASTY_PLOT
-	db -1 ; end
+	dw REVERSAL
+	dw CHARM
+	dw DRAIN_KISS
+	dw NASTY_PLOT
+	dw -1 ; end
 
 OmanyteEggMoves:
-	db BUBBLEBEAM
-	db AURORA_BEAM
-	db SLAM
-	db SUPERSONIC
-	db HAZE
-	db WATER_PULSE
-	db -1 ; end
+	dw BUBBLEBEAM
+	dw AURORA_BEAM
+	dw SLAM
+	dw SUPERSONIC
+	dw HAZE
+	dw WATER_PULSE
+	dw -1 ; end
 
 KabutoEggMoves:
-	db BUBBLEBEAM
-	db AURORA_BEAM
-	db RAPID_SPIN
-	db DIG
-	db REVERSAL
-	db -1 ; end
+	dw BUBBLEBEAM
+	dw AURORA_BEAM
+	dw RAPID_SPIN
+	dw DIG
+	dw REVERSAL
+	dw -1 ; end
 
 AerodactylEggMoves:
-	db PURSUIT
-	db FORESIGHT
-	db HURRICANE
-	db -1 ; end
+	dw PURSUIT
+	dw FORESIGHT
+	dw HURRICANE
+	dw -1 ; end
 
 SnorlaxEggMoves:
-	db LICK
-	db GROWTH_PUNCH
-	db -1 ; end
+	dw LICK
+	dw GROWTH_PUNCH
+	dw -1 ; end
 
 DratiniEggMoves:
-	db LIGHT_SCREEN
-	db MIST
-	db HAZE
-	db SUPERSONIC
-	db DRAGON_PULSE
-	db AQUA_JET
-	db WATER_PULSE
-	db -1 ; end
+	dw LIGHT_SCREEN
+	dw MIST
+	dw HAZE
+	dw SUPERSONIC
+	dw DRAGON_PULSE
+	dw AQUA_JET
+	dw WATER_PULSE
+	dw -1 ; end
 
 ChikoritaEggMoves:
-	db VINE_WHIP
-	db LEECH_SEED
-	db COUNTER
-	db ANCIENTPOWER
-	db REVERSAL
-	db SWORDS_DANCE
-	db -1 ; end
+	dw VINE_WHIP
+	dw LEECH_SEED
+	dw COUNTER
+	dw ANCIENTPOWER
+	dw REVERSAL
+	dw SWORDS_DANCE
+	dw -1 ; end
 
 CyndaquilEggMoves:
-	db FURY_STRIKES
-	db QUICK_ATTACK
-	db REVERSAL
-	db THRASH
-	db FORESIGHT
-	db OMINOUS_WIND
-	db -1 ; end
+	dw FURY_STRIKES
+	dw QUICK_ATTACK
+	dw REVERSAL
+	dw THRASH
+	dw FORESIGHT
+	dw OMINOUS_WIND
+	dw -1 ; end
 
 TotodileEggMoves:
-	db CRUNCH
-	db THRASH
-	db HYDRO_PUMP
-	db ANCIENTPOWER
-	db ROCK_SLIDE
-	db AQUA_JET
-	db WATER_PULSE
-	db -1 ; end
+	dw CRUNCH
+	dw THRASH
+	dw HYDRO_PUMP
+	dw ANCIENTPOWER
+	dw ROCK_SLIDE
+	dw AQUA_JET
+	dw WATER_PULSE
+	dw -1 ; end
 
 SentretEggMoves:
-	db PURSUIT
-	db SLASH
-	db FOCUS_ENERGY
-	db REVERSAL
-	db -1 ; end
+	dw PURSUIT
+	dw SLASH
+	dw FOCUS_ENERGY
+	dw REVERSAL
+	dw -1 ; end
 
 HoothootEggMoves:
-	db MIRROR_MOVE
-	db SUPERSONIC
-	db FEINT_ATTACK
-	db WING_ATTACK
-	db HURRICANE
-	db -1 ; end
+	dw MIRROR_MOVE
+	dw SUPERSONIC
+	dw FEINT_ATTACK
+	dw WING_ATTACK
+	dw HURRICANE
+	dw -1 ; end
 
 LedybaEggMoves:
-	db PSYBEAM
-	db LIGHT_SCREEN
-	db OMINOUS_WIND
-	db MOONBLAST
-	db BIDE
-	db SILVER_WIND
-	db DRAIN_PUNCH
-	db -1 ; end
+	dw PSYBEAM
+	dw LIGHT_SCREEN
+	dw OMINOUS_WIND
+	dw MOONBLAST
+	dw BIDE
+	dw SILVER_WIND
+	dw DRAIN_PUNCH
+	dw -1 ; end
 
 SpinarakEggMoves:
-	db PSYBEAM
-	db DISABLE
-	db SONICBOOM
-	db BATON_PASS
-	db PURSUIT
-	db HEX
-	db AGILITY
-	db SIGNAL_BEAM
-	db -1 ; end
+	dw PSYBEAM
+	dw DISABLE
+	dw SONICBOOM
+	dw BATON_PASS
+	dw PURSUIT
+	dw HEX
+	dw AGILITY
+	dw SIGNAL_BEAM
+	dw -1 ; end
 
 ChinchouEggMoves:
-	db REVERSAL
-	db SUPERSONIC
-	db SCREECH
-	db WATER_PULSE
-	db -1 ; end
+	dw REVERSAL
+	dw SUPERSONIC
+	dw SCREECH
+	dw WATER_PULSE
+	dw -1 ; end
 	
 NatuEggMoves:
-	db HAZE
-	db DRILL_PECK
-	db QUICK_ATTACK
-	db FEINT_ATTACK
-	db STEEL_WING
-	db DAZZLINGLEAM
-	db ZEN_HEADBUTT
-	db -1 ; end
+	dw HAZE
+	dw DRILL_PECK
+	dw QUICK_ATTACK
+	dw FEINT_ATTACK
+	dw STEEL_WING
+	dw DAZZLINGLEAM
+	dw ZEN_HEADBUTT
+	dw -1 ; end
 
 MareepEggMoves:
-	db THUNDERBOLT
-	db TAKE_DOWN
-	db BODY_SLAM
-	db SAFEGUARD
-	db SCREECH
-	db REFLECT
-	db DRAGON_PULSE
-	db -1 ; end
+	dw THUNDERBOLT
+	dw TAKE_DOWN
+	dw BODY_SLAM
+	dw SAFEGUARD
+	dw SCREECH
+	dw REFLECT
+	dw DRAGON_PULSE
+	dw -1 ; end
 
 SudowoodoEggMoves:
-	db -1 ; end
+	dw -1 ; end
 
 SunkernEggMoves:
-	db STUN_SPORE
-	db POISONPOWDER
-	db SLEEP_POWDER
-	db -1 ; end
+	dw STUN_SPORE
+	dw POISONPOWDER
+	dw SLEEP_POWDER
+	dw -1 ; end
 
 HoppipEggMoves:
-	db CONFUSION
-	db GROWL
-	db ENCORE
-	db REFLECT
-	db AMNESIA
-	db PAY_DAY
-	db -1 ; end
+	dw CONFUSION
+	dw GROWL
+	dw ENCORE
+	dw REFLECT
+	dw AMNESIA
+	dw PAY_DAY
+	dw -1 ; end
 
 YanmaEggMoves:
-	db REVERSAL
-	db LEECH_LIFE
-	db DRAGON_PULSE
-	db SILVER_WIND
-	db HURRICANE
-	db SIGNAL_BEAM
-	db -1 ; end
+	dw REVERSAL
+	dw LEECH_LIFE
+	dw DRAGON_PULSE
+	dw SILVER_WIND
+	dw HURRICANE
+	dw SIGNAL_BEAM
+	dw -1 ; end
 
 MurkrowEggMoves:
-	db DRILL_PECK
-	db QUICK_ATTACK
-	db MIRROR_MOVE
-	db WING_ATTACK
-	db HURRICANE
-	db -1 ; end
+	dw DRILL_PECK
+	dw QUICK_ATTACK
+	dw MIRROR_MOVE
+	dw WING_ATTACK
+	dw HURRICANE
+	dw -1 ; end
 
 WooperEggMoves:
-	db BODY_SLAM
-	db ANCIENTPOWER
-	db SAFEGUARD
-	db GROWTH_PUNCH
-	db -1 ; end
+	dw BODY_SLAM
+	dw ANCIENTPOWER
+	dw SAFEGUARD
+	dw GROWTH_PUNCH
+	dw -1 ; end
 
 MisdreavusEggMoves:
-	db SCREECH
-	db DESTINY_BOND
-	db DRAIN_KISS
-	db NASTY_PLOT
-	db WILL_O_WISP
-	db -1 ; end
+	dw SCREECH
+	dw DESTINY_BOND
+	dw DRAIN_KISS
+	dw NASTY_PLOT
+	dw WILL_O_WISP
+	dw -1 ; end
 
 GirafarigEggMoves:
-	db TAKE_DOWN
-	db AMNESIA
-	db FORESIGHT
-	db FUTURE_SIGHT
-	db BEAT_UP
-	db -1 ; end
+	dw TAKE_DOWN
+	dw AMNESIA
+	dw FORESIGHT
+	dw FUTURE_SIGHT
+	dw BEAT_UP
+	dw -1 ; end
 
 PinecoEggMoves:
-	db REFLECT
-	db PIN_MISSILE
-	db REVERSAL
-	db SWIFT
-	db -1 ; end
+	dw REFLECT
+	dw PIN_MISSILE
+	dw REVERSAL
+	dw SWIFT
+	dw -1 ; end
 
 DunsparceEggMoves:
-	db ANCIENTPOWER
-	db ROCK_SLIDE
-	db BITE
-	db RAGE
-	db BIDE
-	db HEX
-	db AQUA_TAIL
-	db -1 ; end
+	dw ANCIENTPOWER
+	dw ROCK_SLIDE
+	dw BITE
+	dw RAGE
+	dw BIDE
+	dw HEX
+	dw AQUA_TAIL
+	dw -1 ; end
 
 CorsolaEggMoves:
-	db ROCK_SLIDE
-	db SAFEGUARD
-	db SCREECH
-	db MIST
-	db AMNESIA
-	db ICICLE_SPEAR
-	db WATER_PULSE
-	db -1 ; end
+	dw ROCK_SLIDE
+	dw SAFEGUARD
+	dw SCREECH
+	dw MIST
+	dw AMNESIA
+	dw ICICLE_SPEAR
+	dw WATER_PULSE
+	dw -1 ; end
 
 SnubbullEggMoves:
-	db METRONOME
-	db FEINT_ATTACK
-	db REFLECT
-	db PRESENT
-	db CRUNCH
-	db HEAL_BELL
-	db LICK
-	db LEER
-	db -1 ; end
+	dw METRONOME
+	dw FEINT_ATTACK
+	dw REFLECT
+	dw PRESENT
+	dw CRUNCH
+	dw HEAL_BELL
+	dw LICK
+	dw LEER
+	dw -1 ; end
 
 QwilfishEggMoves:
-	db REVERSAL
-	db HAZE
-	db BUBBLEBEAM
-	db SUPERSONIC
-	db AQUA_JET
-	db SIGNAL_BEAM
-	db WATER_PULSE
-	db -1 ; end
+	dw REVERSAL
+	dw HAZE
+	dw BUBBLEBEAM
+	dw SUPERSONIC
+	dw AQUA_JET
+	dw SIGNAL_BEAM
+	dw WATER_PULSE
+	dw -1 ; end
 
 ShuckleEggMoves:
-	db SWEET_SCENT
-	db SILVER_WIND
-	db ROCK_BLAST
-	db -1 ; end
+	dw SWEET_SCENT
+	dw SILVER_WIND
+	dw ROCK_BLAST
+	dw -1 ; end
 
 HeracrossEggMoves:
-	db HARDEN
-	db REVERSAL
-	db BIDE
-	db PURSUIT
-	db ROCK_BLAST
-	db FALSE_SWIPE
-	db -1 ; end
+	dw HARDEN
+	dw REVERSAL
+	dw BIDE
+	dw PURSUIT
+	dw ROCK_BLAST
+	dw FALSE_SWIPE
+	dw -1 ; end
 
 DelibirdEggMoves:
-	db AURORA_BEAM
-	db QUICK_ATTACK
-	db FUTURE_SIGHT
-	db SPLASH
-	db RAPID_SPIN
-	db HURRICANE
-	db -1 ; end
+	dw AURORA_BEAM
+	dw QUICK_ATTACK
+	dw FUTURE_SIGHT
+	dw SPLASH
+	dw RAPID_SPIN
+	dw HURRICANE
+	dw -1 ; end
 
 TeddiursaEggMoves:
-	db CRUNCH
-	db TAKE_DOWN
-	db SEISMIC_TOSS
-	db FOCUS_ENERGY
-	db COUNTER
-	db METAL_CLAW
-	db BELLY_DRUM
-	db PLAY_ROUGH
-	db -1 ; end
+	dw CRUNCH
+	dw TAKE_DOWN
+	dw SEISMIC_TOSS
+	dw FOCUS_ENERGY
+	dw COUNTER
+	dw METAL_CLAW
+	dw BELLY_DRUM
+	dw PLAY_ROUGH
+	dw -1 ; end
 
 SlugmaEggMoves:
-	db HEAT_WAVE
-	db CURSE
-	db SMOKESCREEN
-	db WILL_O_WISP
-	db -1 ; end
+	dw HEAT_WAVE
+	dw CURSE
+	dw SMOKESCREEN
+	dw WILL_O_WISP
+	dw -1 ; end
 
 SwinubEggMoves:
-	db TAKE_DOWN
-	db BITE
-	db BODY_SLAM
-	db ROCK_SLIDE
-	db ANCIENTPOWER
-	db ICICLE_SPEAR
-	db -1 ; end
+	dw TAKE_DOWN
+	dw BITE
+	dw BODY_SLAM
+	dw ROCK_SLIDE
+	dw ANCIENTPOWER
+	dw ICICLE_SPEAR
+	dw -1 ; end
 
 RemoraidEggMoves:
-	db AURORA_BEAM
-	db SUPERSONIC
-	db HAZE
-	db SCREECH
-	db ROCK_BLAST
-	db SCALD
-	db -1 ; end
+	dw AURORA_BEAM
+	dw SUPERSONIC
+	dw HAZE
+	dw SCREECH
+	dw ROCK_BLAST
+	dw SCALD
+	dw -1 ; end
 
 PhanpyEggMoves:
-	db FOCUS_ENERGY
-	db BODY_SLAM
-	db ANCIENTPOWER
-	db WATER_GUN
-	db PLAY_ROUGH
-	db -1 ; end
+	dw FOCUS_ENERGY
+	dw BODY_SLAM
+	dw ANCIENTPOWER
+	dw WATER_GUN
+	dw PLAY_ROUGH
+	dw -1 ; end
 
 SkarmoryEggMoves:
-	db DRILL_PECK
-	db PURSUIT
-	db HURRICANE
-	db OMINOUS_WIND
-	db -1 ; end
+	dw DRILL_PECK
+	dw PURSUIT
+	dw HURRICANE
+	dw OMINOUS_WIND
+	dw -1 ; end
 
 HoundourEggMoves:
-	db FIRE_SPIN
-	db RAGE
-	db PURSUIT
-	db COUNTER
-	db SPITE
-	db REVERSAL
-	db BEAT_UP
-	db NASTY_PLOT
-	db -1 ; end
+	dw FIRE_SPIN
+	dw RAGE
+	dw PURSUIT
+	dw COUNTER
+	dw SPITE
+	dw REVERSAL
+	dw BEAT_UP
+	dw NASTY_PLOT
+	dw -1 ; end
 
 MantineEggMoves:
-	db TWISTER
-	db HYDRO_PUMP
-	db HAZE
-	db SLAM
-	db SCALD
-	db -1 ; end
+	dw TWISTER
+	dw HYDRO_PUMP
+	dw HAZE
+	dw SLAM
+	dw SCALD
+	dw -1 ; end
 
 SneaselEggMoves:
-	db COUNTER
-	db SPITE
-	db FORESIGHT
-	db REFLECT
-	db BITE
-	db HEALINGLIGHT
-	db IRON_BASH
-	db -1 ; end
+	dw COUNTER
+	dw SPITE
+	dw FORESIGHT
+	dw REFLECT
+	dw BITE
+	dw HEALINGLIGHT
+	dw IRON_BASH
+	dw -1 ; end
 
 GligarEggMoves:
-	db METAL_CLAW
-	db WING_ATTACK
-	db COUNTER
-	db -1 ; end
+	dw METAL_CLAW
+	dw WING_ATTACK
+	dw COUNTER
+	dw -1 ; end
 
 TyrogueEggMoves:
-	db RAPID_SPIN
-	db HI_JUMP_KICK
-	db MACH_PUNCH
-	db LOCK_ON
-	db -1 ; end
+	dw RAPID_SPIN
+	dw HI_JUMP_KICK
+	dw MACH_PUNCH
+	dw LOCK_ON
+	dw -1 ; end
 	
 MiltankEggMoves:
-	db PRESENT
-	db REVERSAL
-	db SEISMIC_TOSS
-	db -1 ; end
+	dw PRESENT
+	dw REVERSAL
+	dw SEISMIC_TOSS
+	dw -1 ; end
 
 LarvitarEggMoves:
-	db PURSUIT
-	db STOMP
-	db OUTRAGE
-	db FOCUS_ENERGY
-	db ANCIENTPOWER
-	db IRON_BASH
-	db IRON_DEFENSE
-	db -1 ; end
+	dw PURSUIT
+	dw STOMP
+	dw OUTRAGE
+	dw FOCUS_ENERGY
+	dw ANCIENTPOWER
+	dw IRON_BASH
+	dw IRON_DEFENSE
+	dw -1 ; end
 	
 NoEggMoves:
-	db -1 ; end
+	dw -1 ; end

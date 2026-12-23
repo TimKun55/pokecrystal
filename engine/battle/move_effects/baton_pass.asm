@@ -100,10 +100,9 @@ BattleCommand_BatonPass:
 .skip_fast_anims
 	xor a
 	ld [wNumHits], a
-	ld [wFXAnimID + 1], a
 	ld a, $2
 	ld [wBattleAnimParam], a
-	ld a, SUBSTITUTE
+	ld hl, SUBSTITUTE
 	jp LoadAnim
 
 .FailedBatonPass:

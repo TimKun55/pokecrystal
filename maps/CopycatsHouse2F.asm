@@ -156,7 +156,7 @@ Copycat:
 	writetextend CopycatText_ItsAScream
 
 CopycatsDodrio:
-	setval DODRIO
+	setmonval DODRIO
 	callstd OverworldMonScript
 	jumptext CopycatsDodrioText
 

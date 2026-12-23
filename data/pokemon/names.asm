@@ -1,3 +1,10 @@
+if SPECIES_USE_ID_TABLES
+; The Egg's index is EGG - $100, so its row comes before the table.
+	dname "EGG"
+	dname "?????"
+	dname "?????"
+	dname "?????"
+endc
 PokemonNames::
 	table_width NAME_LENGTH - 1
 	dname "Bulbasaur"
@@ -253,9 +260,11 @@ PokemonNames::
 	dname "Celebi"
 	dname "Sylveon"
 	assert_table_length NUM_POKEMON
+if !SPECIES_USE_ID_TABLES
 	dname "EGG"
 	assert_table_length EGG
 	dname "?????"
 	dname "?????"
 	dname "?????"
 	assert_table_length $100
+endc

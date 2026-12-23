@@ -527,13 +527,11 @@ endc
 	ldh [hCurPartyLevel], a
 
 	ld a, [wTempSpecies]
-	dec a
 	call CheckCaughtMon
 
 	ld a, c
 	push af
 	ld a, [wTempSpecies]
-	dec a
 	call SetSeenAndCaughtMon
 	pop af
 	and a
@@ -793,10 +791,10 @@ HeavyBallMultiplier:
 ; else add 40 to catch rate
 ; Pokédex weights are stored in tenths of kilograms.
 	ld a, [wEnemyMonSpecies]
-	ld hl, PokedexDataPointerTable
-	dec a
-	ld e, a
-	ld d, 0
+	get_species_index
+	ld d, h
+	ld e, l
+	ld hl, PokedexDataPointerTable - 3
 	add hl, de
 	add hl, de
 	add hl, de
@@ -885,33 +883,10 @@ LureBallMultiplier:
 MoonBallMultiplier:
 	push bc
 	ld a, [wTempEnemyMonSpecies]
-	dec a
-	ld c, a
-	ld b, 0
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarWord
+	ld c, MOON_STONE
+	newfarcall CanEvolveWithItem
 	pop bc
-
-	push bc
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	cp EVOLVE_ITEM
-	pop bc
-	ret nz
-
-	inc hl
-	inc hl
-	inc hl
-
-	push bc
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	cp MOON_STONE
-	pop bc
-	ret nz
+	ret nc
 
 	sla b
 	jr c, .max
@@ -2392,7 +2367,7 @@ RestorePPEffect:
 	jp nz, Not_PP_Up
 
 	ld a, [hl]
-	cp SKETCH
+	cp_move SKETCH
 	jr z, .CantUsePPUpOnSketch
 
 	ld bc, MON_PP - MON_MOVES
@@ -2927,12 +2902,11 @@ GetMaxPPOfMove:
 
 .gotdatmove
 	ld a, [hl]
-	dec a
 
 	push hl
-	ld hl, Moves + MOVE_PP
+	ld hl, Moves + MOVE_PP - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	ld b, a

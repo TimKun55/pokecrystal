@@ -238,7 +238,7 @@ IndigoPlateauPokecenter1FTutorScript:
 	iffalse .TutorRefused
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iffalse .payfortutor
-	setval GIGA_IMPACT
+	setmoveval GIGA_IMPACT
 	writetext IndigoPlateauPokecenter1FGigaImpactClear
 	special MoveTutor
 	ifequal FALSE, .TeachMove
@@ -252,7 +252,7 @@ IndigoPlateauPokecenter1FTutorScript:
 	writetext IndigoPlateauPokecenter1FGigaImpactForAPrice
 	yesorno
 	iffalse .TutorRefused
-	setval GIGA_IMPACT
+	setmoveval GIGA_IMPACT
 	writetext IndigoPlateauPokecenter1FGigaImpactClear
 	special MoveTutor
 	ifequal FALSE, .TeachMovePay

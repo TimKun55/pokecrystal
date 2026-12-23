@@ -1,20 +1,20 @@
 ; AI_CAUTIOUS discourages these moves after the first turn.
 
 ResidualMoves:
-	db MIST
-	db LEECH_SEED
-	db POISONPOWDER
-	db STUN_SPORE
-	db THUNDER_WAVE
-	db TOXIC
-	db FOCUS_ENERGY
-	db BIDE
-	db GLARE
-	db TRANSFORM
-	db CONVERSION
-	db SUBSTITUTE
-	db BELLY_DRUM
-	db SPIKES
-	db MEAN_LOOK
-	db ATTRACT
-	db -1 ; end
+	dw MIST
+	dw LEECH_SEED
+	dw POISONPOWDER
+	dw STUN_SPORE
+	dw THUNDER_WAVE
+	dw TOXIC
+	dw FOCUS_ENERGY
+	dw BIDE
+	dw GLARE
+	dw TRANSFORM
+	dw CONVERSION
+	dw SUBSTITUTE
+	dw BELLY_DRUM
+	dw SPIKES
+	dw MEAN_LOOK
+	dw ATTRACT
+	dw -1 ; end

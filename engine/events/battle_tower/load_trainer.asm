@@ -117,51 +117,57 @@ LoadRandomBattleTowerMon:
 	; includes check if item is double at the current team
 	ld bc, BATTLETOWER_MON_STRUCT_LENGTH
 	call AddNTimes
+	push de
+	push hl
 	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a ; de = species index
+	ld c, [hl] ; item
+	ld h, d
+	ld l, e
+	get_species_id
 	ld b, a
-	ld a, [hld]
-	ld c, a
-	ld a, [wBT_OTMon1]
+for n, 1, BATTLETOWER_PARTY_LENGTH + 1
+	ld a, [wBT_OTMon{d:n}]
 	cp b
-	jr z, .FindARandomBattleTowerMon
-	ld a, [wBT_OTMon1Item]
+	jr z, .taken
+	ld a, [wBT_OTMon{d:n}Item]
 	cp c
-	jr z, .FindARandomBattleTowerMon
-	ld a, [wBT_OTMon2]
-	cp b
-	jr z, .FindARandomBattleTowerMon
-	ld a, [wBT_OTMon2Item]
-	cp c
-	jr z, .FindARandomBattleTowerMon
-	ld a, [wBT_OTMon3]
-	cp b
-	jr z, .FindARandomBattleTowerMon
-	ld a, [wBT_OTMon3Item]
-	cp c
-	jr z, .FindARandomBattleTowerMon
-	ld a, [sBTMonPrevTrainer1]
-	cp b
-	jr z, .FindARandomBattleTowerMon
-	ld a, [sBTMonPrevTrainer2]
-	cp b
-	jr z, .FindARandomBattleTowerMon
-	ld a, [sBTMonPrevTrainer3]
-	cp b
-	jr z, .FindARandomBattleTowerMon
-	ld a, [sBTMonPrevPrevTrainer1]
-	cp b
-	jr z, .FindARandomBattleTowerMon
-	ld a, [sBTMonPrevPrevTrainer2]
-	cp b
-	jr z, .FindARandomBattleTowerMon
-	ld a, [sBTMonPrevPrevTrainer3]
-	cp b
-	jr z, .FindARandomBattleTowerMon
+	jr z, .taken
+endr
+	ld hl, sBTMonPrevTrainer1
+	ld b, BATTLETOWER_PARTY_LENGTH * 2
+.check_previous
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	jr nz, .different
+	cp d
+	jr z, .taken
+.different
+	dec b
+	jr nz, .check_previous
+	pop hl
+	pop de
+	jr .copy
 
+.taken
+	pop hl
+	pop de
+	jr .FindARandomBattleTowerMon
+
+.copy
 	; Copy only the compact fields into the already-zeroed OT party mon.
 	; ID, EXP, PP, status, caught data and stored stats stay zero; PP and
 	; stats are derived when the Battle Tower battle loads.
 	ld a, [hli]
+	push hl
+	ld h, [hl]
+	ld l, a
+	get_species_id
+	pop hl
+	inc hl
 	ld [de], a ; species
 	inc de
 	ld a, [hli]
@@ -171,6 +177,12 @@ LoadRandomBattleTowerMon:
 	ld b, NUM_MOVES
 .copy_moves
 	ld a, [hli]
+	push hl
+	ld h, [hl]
+	ld l, a
+	get_move_id
+	pop hl
+	inc hl
 	ld [de], a
 	inc de
 	dec b
@@ -220,7 +232,7 @@ LoadRandomBattleTowerMon:
 	ld [de], a ; level
 	inc de
 
-	; hl already points at the next compact 19-byte row. Advance only de to
+	; hl already points at the next compact row. Advance only de to
 	; the next NICKNAMED_MON_STRUCT_LENGTH destination block.
 	ld bc, NICKNAMED_MON_STRUCT_LENGTH - (MON_LEVEL + 1)
 	push hl
@@ -257,19 +269,28 @@ LoadRandomBattleTowerMon:
 	dec c
 	jp nz, .loop
 
-	ld a, [sBTMonPrevTrainer1]
-	ld [sBTMonPrevPrevTrainer1], a
-	ld a, [sBTMonPrevTrainer2]
-	ld [sBTMonPrevPrevTrainer2], a
-	ld a, [sBTMonPrevTrainer3]
-	ld [sBTMonPrevPrevTrainer3], a
+	ld hl, sBTMonPrevTrainer1
+	ld de, sBTMonPrevPrevTrainer1
+	ld bc, BATTLETOWER_PARTY_LENGTH * 2
+	call CopyBytes
+	ld de, sBTMonPrevTrainer1
 	ld a, [wBT_OTMon1]
-	ld [sBTMonPrevTrainer1], a
+	call .StoreIndex
 	ld a, [wBT_OTMon2]
-	ld [sBTMonPrevTrainer2], a
+	call .StoreIndex
 	ld a, [wBT_OTMon3]
-	ld [sBTMonPrevTrainer3], a
+	call .StoreIndex
 	jmp CloseSRAM
+
+.StoreIndex:
+	get_species_index
+	ld a, l
+	ld [de], a
+	inc de
+	ld a, h
+	ld [de], a
+	inc de
+	ret
 
 INCLUDE "data/battle_tower/classes.asm"
 

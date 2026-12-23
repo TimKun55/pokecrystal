@@ -2,33 +2,38 @@ CanLearnTMHMMove:
 	ldh a, [hCurPartySpecies]
 	ldh [hCurSpecies], a
 	call GetBaseData
-	ld hl, wBaseTMHM
-	push hl
-
 	ld a, [wPutativeTMHMMove]
-	ld b, a
-	ld c, 0
+	get_move_index
+	push de
+	ld d, h
+	ld e, l
 	ld hl, TMHMMoves
+	ld c, 0
 .loop
 	ld a, [hli]
-	and a
+	ld b, a
+	or [hl]
 	jr z, .end
-	cp b
+	ld a, [hli]
+	cp d
+	jr nz, .next
+	ld a, b
+	cp e
 	jr z, .found
+.next
 	inc c
 	jr .loop
 
 .found
-	pop hl
+	ld hl, wBaseTMHM
 	ld b, CHECK_FLAG
-	push de
 	ld d, 0
 	predef SmallFarFlagAction
 	pop de
 	ret
 
 .end
-	pop hl
+	pop de
 	ld c, 0
 	ret
 
@@ -39,7 +44,11 @@ GetTMHMMove:
 	ld b, 0
 	ld c, a
 	add hl, bc
-	ld a, [hl]
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	get_move_id
 	ld [wTempTMHM], a
 	ret
 

@@ -714,7 +714,7 @@ ParsePlayerAction:
 	ld b, 2
 	newfarcall _SafeCopyTilemapAtOnce
 	ld a, [wCurPlayerMove]
-	cp STRUGGLE
+	cp_move STRUGGLE
 	jr z, .struggle
 	call PlayClickSFX
 
@@ -857,7 +857,7 @@ GetMovePriority:
 	ld b, a
 
 	; Vital Throw goes last.
-	cp VITAL_THROW
+	cp_move VITAL_THROW
 	ld a, 0
 	ret z
 
@@ -882,10 +882,9 @@ INCLUDE "data/moves/effects_priorities.asm"
 
 GetMoveEffect:
 	ld a, b
-	dec a
-	ld hl, Moves + MOVE_EFFECT
+	ld hl, Moves + MOVE_EFFECT - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	ld b, a
@@ -1196,7 +1195,13 @@ HandleWrap:
 
 	ld a, [de]
 	ld [wNamedObjectIndex], a
+	push hl
+	get_move_index
+	ld a, l
 	ld [wFXAnimID], a
+	ld a, h
+	ld [wFXAnimID + 1], a
+	pop hl
 	call GetMoveName
 	dec [hl]
 	jr z, .release_from_bounds
@@ -1209,7 +1214,6 @@ HandleWrap:
 	call SwitchTurnCore
 	xor a
 	ld [wNumHits], a
-	ld [wFXAnimID + 1], a
 	predef PlayBattleAnim
 	call SwitchTurnCore
 
@@ -2913,13 +2917,8 @@ LookUpTheEffectivenessOfEveryMove:
 	push hl
 	push de
 	push bc
-	dec a
-	ld hl, Moves
-	ld bc, MOVE_LENGTH
-	call AddNTimes
 	ld de, wEnemyMoveStruct
-	ld a, BANK(Moves)
-	call FarCopyBytes
+	newfarcall GetMoveData
 	call SetEnemyTurn
 	callfar BattleCheckTypeMatchup
 	pop bc
@@ -2945,10 +2944,9 @@ IsThePlayerMonTypesEffectiveAgainstOTMon:
 	ld b, 0
 	add hl, bc
 	ld a, [hl]
-	dec a
-	ld hl, BaseData + BASE_TYPES
+	ld hl, BaseData + BASE_TYPES - BASE_DATA_SIZE
 	ld bc, BASE_DATA_SIZE
-	call AddNTimes
+	call AddSpeciesTimes
 	ld de, wEnemyMonType
 	ld bc, BASE_CATCH_RATE - BASE_TYPES
 	ld a, BANK(BaseData)
@@ -3067,7 +3065,7 @@ LoadEnemyMonToSwitchTo:
 	call MaybePlayFinalPokemonMusic
 
 	ldh a, [hCurPartySpecies]
-	cp UNOWN
+	cp_species UNOWN
 	jr nz, .skip_unown
 	ld a, [wFirstUnownSeen]
 	and a
@@ -5824,7 +5822,7 @@ Adjust_Percent_Battle:
     ret
 
 CheckPlayerHasUsableMoves:
-	ld a, STRUGGLE
+	load_move_id STRUGGLE
 	ld [wCurPlayerMove], a
 	ld a, [wPlayerDisableCount]
 	and a
@@ -6015,7 +6013,7 @@ ParseEnemyAction:
 	ret
 
 .struggle
-	ld a, STRUGGLE
+	load_move_id STRUGGLE
 	jr .finish
 
 ResetVarsForSubstatusRage:
@@ -6279,7 +6277,7 @@ LoadEnemyMon:
 
 ; Unown
 	ld a, [wTempEnemyMonSpecies]
-	cp UNOWN
+	cp_species UNOWN
 	jr nz, .Magikarp
 
 ; The stored form was already checked against the unlock table.
@@ -6289,7 +6287,7 @@ LoadEnemyMon:
 .Magikarp:
 ; wMagikarpLength is big-endian millimetres.
 	ld a, [wTempEnemyMonSpecies]
-	cp MAGIKARP
+	cp_species MAGIKARP
 	jr nz, .Happiness
 
 ; Get Magikarp's length
@@ -6563,11 +6561,7 @@ LoadEnemyMon:
 
 ; Saw this mon
 	ld a, [wTempEnemyMonSpecies]
-	dec a
-	ld c, a
-	ld b, SET_FLAG
-	ld hl, wPokedexSeen
-	predef SmallFarFlagAction
+	call SetSeenMon
 
 	ld hl, wEnemyMonStats
 	ld de, wEnemyStats
@@ -6598,16 +6592,8 @@ ApplyLegendaryDVs::
 
 	ldh a, [hCurPartySpecies]
 	ld hl, LegendaryMons
-.search
-	ld c, [hl]
-	ld a, c
-	and a
-	jr z, .done ; terminator
-	ldh a, [hCurPartySpecies]
-	cp c
-	jr z, .okay
-	inc hl
-	jr .search
+	call IsSpeciesInArray
+	jr nc, .done
 
 .okay
 	pop hl ; restore the DV-block pointer
@@ -6657,8 +6643,8 @@ ApplyLegendaryDVs::
 	ret
 
 LegendaryMons:
-	db ARTICUNO, ZAPDOS, MOLTRES, RAIKOU, ENTEI, SUICUNE
-	db 0
+	dw ARTICUNO, ZAPDOS, MOLTRES, RAIKOU, ENTEI, SUICUNE
+	dw -1
 
 CheckSleepingTreeMon:
 ; Return carry if species is in the list
@@ -6680,8 +6666,7 @@ CheckSleepingTreeMon:
 
 .Check:
 	ld a, [wTempEnemyMonSpecies]
-	ld de, 1 ; length of species id
-	call IsInArray
+	call IsSpeciesInArray
 ; If it's a match, the opponent is asleep
 	ret c
 
@@ -8414,7 +8399,7 @@ InitEnemyWildmon:
 	ld hl, wEnemyMonDVs
 	predef GetUnownLetter
 	ldh a, [hCurPartySpecies]
-	cp UNOWN
+	cp_species UNOWN
 	jr nz, .skip_unown
 	ld a, [wFirstUnownSeen]
 	and a
@@ -8447,10 +8432,9 @@ FillEnemyMovesFromMoveIndicesBuffer: ; unreferenced
 	push hl
 
 	push hl
-	dec a
-	ld hl, Moves + MOVE_PP
+	ld hl, Moves + MOVE_PP - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	pop hl

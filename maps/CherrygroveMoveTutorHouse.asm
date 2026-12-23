@@ -19,7 +19,7 @@ CherrygroveMoveTutor1Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 20000
 	ifequal HAVE_LESS, .NotEnough
-	setval STONE_EDGE
+	setmoveval STONE_EDGE
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
@@ -47,7 +47,7 @@ CherrygroveMoveTutor2Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 20000
 	ifequal HAVE_LESS, .NotEnough
-	setval GUNK_SHOT
+	setmoveval GUNK_SHOT
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
@@ -75,7 +75,7 @@ CherrygroveMoveTutor3Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 20000
 	ifequal HAVE_LESS, .NotEnough
-	setval FOCUS_BLAST
+	setmoveval FOCUS_BLAST
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused

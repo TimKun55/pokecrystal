@@ -68,7 +68,7 @@ MACRO savemon_struct
 \1CaughtGender::
 \1CaughtLocation:: db ; bits 6-0 landmark, bit 7 met gender
 \1Level::          db
-\1AltSpecies::     db ; holds the alternative species byte (to handle eggs)
+\1AltSpecies::     db ; bit 7 Egg, bits 6-3 high bit of moves 4-1, bits 2-0 high bits of the species
 \1Nickname::       ds MON_NAME_LENGTH - 1 ; terminator is implicit
 \1OT::             ds PLAYER_NAME_LENGTH - 1 ; terminator is implicit
 \1End::
@@ -264,9 +264,10 @@ MACRO mailmsg
 \1LineBreak::   db ; '<NEXT>'
 \1Line2::       ds MAIL_LINE_LENGTH
 \1Author::      ds PLAYER_NAME_LENGTH
-\1Nationality:: dw
+\1SpeciesHigh:: db
+               ds 1
 \1AuthorID::    dw
-\1Species::     db
+\1Species::     db ; low byte of the index
 \1Type::        db
 \1End::
 ENDM
@@ -307,7 +308,7 @@ MACRO bugcontestwinner
 ENDM
 
 MACRO hof_mon
-\1Species::     db
+\1Species::     dw ; big-endian index; a first byte of -1 ends the team
 \1ID::          dw
 \1DVs::         ds 3 ; for colour variation; personality must follow, as in box_struct
 \1Personality:: dw

@@ -159,8 +159,11 @@ GetTreeMon:
 .skip
 	ld a, [hli]
 	cp -1
-	jr nz, .skip
-	jr SelectTreeMon
+	jr z, SelectTreeMon
+	inc hl
+	inc hl
+	inc hl
+	jr .skip
 
 GetRockMons:
 ; Return the address of TreeMon table a in hl.
@@ -197,6 +200,7 @@ SelectTreeMon:
 	inc hl
 	inc hl
 	inc hl
+	inc hl
 	jr .loop
 
 .ok
@@ -205,9 +209,15 @@ SelectTreeMon:
 	jr z, NoTreeMon
 
 	ld a, [hli]
-	ld [wTempWildMonSpecies], a
+	ld e, a
+	ld a, [hli]
+	ld d, a
 	ld a, [hl]
 	ldh [hCurPartyLevel], a
+	ld h, d
+	ld l, e
+	get_species_id
+	ld [wTempWildMonSpecies], a
 	scf
 	ret
 

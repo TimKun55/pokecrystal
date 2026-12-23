@@ -1556,6 +1556,12 @@ DebugTrade: ; unreferenced
 	ld hl, .DebugTradeData
 
 	ld a, [hli]
+	push hl
+	ld h, [hl]
+	ld l, a
+	get_species_id
+	pop hl
+	inc hl
 	ld [wPlayerTrademonSpecies], a
 	ld de, wPlayerTrademonSenderName
 	ld c, NAME_LENGTH + 2 ; JP: NAME_LENGTH_JAPANESE + 2
@@ -1567,6 +1573,12 @@ DebugTrade: ; unreferenced
 	jr nz, .loop1
 
 	ld a, [hli]
+	push hl
+	ld h, [hl]
+	ld l, a
+	get_species_id
+	pop hl
+	inc hl
 	ld [wOTTrademonSpecies], a
 	ld de, wOTTrademonSenderName
 	ld c, NAME_LENGTH + 2 ; JP: NAME_LENGTH_JAPANESE + 2
@@ -1580,7 +1592,7 @@ DebugTrade: ; unreferenced
 
 MACRO debugtrade
 ; species, ot name, ot id
-	db \1
+	dw \1
 	dname \2, NAME_LENGTH_JAPANESE
 	dw \3
 ENDM

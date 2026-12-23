@@ -792,6 +792,79 @@ ENDM
 .Bank2Pointers:
 	pokedb_section sNewBoxMons2
 
+EncodeBufferMonIndexes:
+; Replace the species and moves with the low bytes of their indexes. Gather the
+; high bits and the Egg flag in wEncodedBufferMonAltSpecies.
+	ld a, [wBufferMonAltSpecies]
+	cp EGG
+	ld b, SAVEMON_EGG_MASK
+	jr z, .got_egg
+	ld b, 0
+.got_egg
+	ld a, [wBufferMonSpecies]
+	get_species_index
+	ld a, l
+	ld [wBufferMonSpecies], a
+	ld a, h
+	and SAVEMON_SPECIES_HIGH_MASK
+	or b
+	ld b, a
+	ld c, 1 << SAVEMON_MOVE1_HIGH_F
+	ld de, wBufferMonMoves
+.move_loop
+	ld a, [de]
+	get_move_index
+	ld a, l
+	ld [de], a
+	inc de
+	bit 0, h
+	jr z, .next
+	ld a, b
+	or c
+	ld b, a
+.next
+	sla c
+	bit SAVEMON_MOVE1_HIGH_F + NUM_MOVES, c
+	jr z, .move_loop
+	ld a, b
+	ld [wEncodedBufferMonAltSpecies], a
+	ret
+
+DecodeBufferMonIndexes:
+; Undo EncodeBufferMonIndexes, once wBufferMonAltSpecies holds the encoded byte.
+	ld a, [wBufferMonAltSpecies]
+	ld b, a
+	and SAVEMON_SPECIES_HIGH_MASK
+	ld h, a
+	ld a, [wBufferMonSpecies]
+	ld l, a
+	get_species_id
+	ld [wBufferMonSpecies], a
+	assert SAVEMON_EGG_MASK == 1 << 7
+	bit 7, b
+	jr z, .got_alt_species
+	ld a, EGG
+.got_alt_species
+	ld [wBufferMonAltSpecies], a
+	ld c, 1 << SAVEMON_MOVE1_HIGH_F
+	ld de, wBufferMonMoves
+.move_loop
+	ld a, [de]
+	ld l, a
+	ld h, 0
+	ld a, b
+	and c
+	jr z, .got_index
+	inc h
+.got_index
+	get_move_id
+	ld [de], a
+	inc de
+	sla c
+	bit SAVEMON_MOVE1_HIGH_F + NUM_MOVES, c
+	jr z, .move_loop
+	ret
+
 EncodeBufferMon:
 ; Encodes party_struct wBufferMon in-place to savemon_struct wEncodedBufferMon.
 ; Bytes identical to both structs do not need encoding.
@@ -818,8 +891,7 @@ EncodeBufferMon:
 	ld bc, wEncodedBufferMonAltSpecies - wEncodedBufferMonHappiness
 	call CopyBytes
 
-	ld a, [wBufferMonAltSpecies]
-	ld [wEncodedBufferMonAltSpecies], a
+	call EncodeBufferMonIndexes
 
 	; Move name-related bytes.
 	ld hl, wBufferMonNickname
@@ -1005,6 +1077,7 @@ DecodeBufferMon:
 
 	pop af
 	jr nz, .bad_checksum_decode
+	call DecodeBufferMonIndexes
 	ld a, [wSkipMonStats]
 	and a
 	jr nz, .skip_stats
@@ -1019,6 +1092,10 @@ DecodeBufferMon:
 	ld de, wBufferMon
 	ld bc, BadEggEnd - BadEgg
 	call CopyBytes
+	load_species_id BULBASAUR
+	ld [wBufferMonSpecies], a
+	load_move_id TACKLE
+	ld [wBufferMonMoves], a
 	call SetTempPartyMonData
 	scf
 	ret

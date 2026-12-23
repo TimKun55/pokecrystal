@@ -64,15 +64,21 @@ ReadAnyMail:
 	push hl
 	ld a, BANK(sPartyMail)
 	call OpenSRAM
-	ld de, sPartyMon1MailAuthorID - sPartyMon1Mail
+	ld de, sPartyMon1MailSpeciesHigh - sPartyMon1Mail
 	add hl, de
+	ld a, [hli] ; high byte of the species
+	ld d, a
+	inc hl
 	ld a, [hli] ; author id
 	ld [wCurMailAuthorID], a
 	ld a, [hli]
 	ld [wCurMailAuthorID + 1], a
-	ld a, [hli] ; species
-	ldh [hCurPartySpecies], a
+	ld a, [hli] ; low byte of the species
 	ld b, [hl] ; type
+	ld h, d
+	ld l, a
+	get_species_id
+	ldh [hCurPartySpecies], a
 	call CloseSRAM
 	ld hl, MailGFXPointers
 	ld c, 0

@@ -48,6 +48,12 @@ sLuckyNumberDay:: db
 sLuckyIDNumber::  dw
 
 
+SECTION "Saved Move Index Tables", SRAM
+
+sMoveIndexTable:: ds wMoveIndexTableEnd - wMoveIndexTable
+sBackupMoveIndexTable:: ds wMoveIndexTableEnd - wMoveIndexTable
+
+
 SECTION "Backup Save", SRAM
 
 sBackupOptions:: ds wOptionsEnd - wOptions
@@ -61,7 +67,11 @@ sBackupPokemonData:: ds wPokemonDataEnd - wPokemonData
 sBackupGameDataEnd::
 sBackupSurfingMinigameHiScoreSRAM:: dw
 
-	ds $188
+; sBackupMoveIndexTable is in "Saved Move Index Tables"
+sBackupPokemonIndexTable:: ds wPokemonIndexTableEnd - wPokemonIndexTable
+sBackupIndexTablesChecksum:: dw ; covers both tables
+
+	ds $86
 
 sBackupChecksum:: dw
 
@@ -91,7 +101,11 @@ sPokemonData:: ds wPokemonDataEnd - wPokemonData
 sGameDataEnd::
 sSurfingMinigameHiScoreSRAM:: dw
 
-	ds $188
+; sMoveIndexTable is in "Saved Move Index Tables"
+sPokemonIndexTable:: ds wPokemonIndexTableEnd - wPokemonIndexTable
+sIndexTablesChecksum:: dw ; covers both tables
+
+	ds $86
 
 sChecksum:: dw
 
@@ -112,7 +126,7 @@ sBackupNewBoxEnd::
 
 sWritingBackup:: db ; 1 if we're saving, anything else if not.
 
-	ds $ff
+	ds $51
 
 
 SECTION "Link Battle Data", SRAM
@@ -169,12 +183,12 @@ sBTMonOfTrainers::
 ; team of previous trainer
 ; sBTMonPrevTrainer1 - sBTMonPrevTrainer3
 for n, 1, BATTLETOWER_PARTY_LENGTH + 1
-sBTMonPrevTrainer{d:n}:: db
+sBTMonPrevTrainer{d:n}:: dw ; species index
 endr
 ; team of preprevious trainer
 ; sBTMonPrevPrevTrainer1 - sBTMonPrevPrevTrainer3
 for n, 1, BATTLETOWER_PARTY_LENGTH + 1
-sBTMonPrevPrevTrainer{d:n}:: db
+sBTMonPrevPrevTrainer{d:n}:: dw ; species index
 endr
 
 

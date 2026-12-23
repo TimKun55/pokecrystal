@@ -179,7 +179,6 @@ Dex_Pics_DrawBorder:
 	ld [hli], a
 
 	ld a, [wTempSpecies]
-	dec a
 	call CheckCaughtMon
 	jr z, .caught_ball_done
 	hlcoord 6, 10

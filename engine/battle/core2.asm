@@ -120,7 +120,7 @@ HandleLeppaberry:
 .restore
 	; lousy hack
 	ld a, [hl]
-	cp SKETCH
+	cp_move SKETCH
 	ld b, 1
 	jr z, .sketch
 	ld b, 5
@@ -468,9 +468,13 @@ HandleFutureSight:
 
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVarAddr
-	push af
-	ld a, FUTURE_SIGHT
-	ld [hl], a
+	ld d, h
+	ld e, l
+; Only keep the index: nothing protects an ID on the stack.
+	get_move_index
+	push hl
+	load_move_id FUTURE_SIGHT
+	ld [de], a
 
 	callfar UpdateMoveData
 	xor a
@@ -485,8 +489,11 @@ HandleFutureSight:
 
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVarAddr
-	pop af
-	ld [hl], a
+	ld d, h
+	ld e, l
+	pop hl
+	get_move_id
+	ld [de], a
 
 	call UpdateBattleMonInParty
 	jp UpdateEnemyMonInParty
@@ -509,7 +516,7 @@ HandleRedsPikachuOffenses:
 
 	; Check species is Pikachu
 	ld a, [wEnemyMonSpecies]
-	cp PIKACHU
+	cp_species PIKACHU
 	ret nz
 
 ; boost by 50%
@@ -536,7 +543,7 @@ HandleRedsPikachuDefenses:
 
 	; Check species is Pikachu
 	ld a, [wEnemyMonSpecies]
-	cp PIKACHU
+	cp_species PIKACHU
 	ret nz
 
 ; boost by 50%

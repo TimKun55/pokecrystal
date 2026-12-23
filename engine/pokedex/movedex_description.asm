@@ -7,10 +7,10 @@ Movedex_PrintDescription::
 	call ClearBox
 
 	ldh a, [hCurSpecies]
-	dec a
-	ld c, a
-	ld b, 0
-	ld hl, MovedexDescriptions
+	get_move_index
+	ld b, h
+	ld c, l
+	ld hl, MovedexDescriptions - 2
 	add hl, bc
 	add hl, bc
 	ld a, [hli]

@@ -4,7 +4,7 @@ IsAPokemon::
 	jr z, .NotAPokemon
 	cp EGG
 	jr z, .Pokemon
-	cp NUM_POKEMON + 1
+	cp MAX_SPECIES_ID + 1
 	jr c, .Pokemon
 
 .NotAPokemon:
@@ -181,19 +181,16 @@ endr
 	ret
 
 GetCryIndex::
-	and a
-	jr z, .no
-	cp NUM_POKEMON + 1
-	jr nc, .no
-
-	dec a
-	ld c, a
-	ld b, 0
-	and a
-	ret
-
-.no
-	scf
+; Return the 0-based index of species a in bc, or carry if it has no cry.
+	get_species_index
+	ld b, h
+	ld c, l
+	dec bc
+	ld a, c
+	sub LOW(NUM_POKEMON)
+	ld a, b
+	sbc HIGH(NUM_POKEMON)
+	ccf
 	ret
 
 PrintLevel::
@@ -241,10 +238,9 @@ GetBaseData::
 	jr z, .egg
 
 ; Get BaseData
-	dec a
 	ld bc, BASE_DATA_SIZE
-	ld hl, BaseData
-	call AddNTimes
+	ld hl, BaseData - BASE_DATA_SIZE
+	call AddSpeciesTimes
 	ld de, wCurBaseData
 	ld bc, BASE_DATA_SIZE
 	call CopyBytes

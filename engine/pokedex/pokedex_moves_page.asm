@@ -1,5 +1,5 @@
 Field_Moves_List:
-	db TELEPORT, FRESH_SNACK, \
+	dw TELEPORT, FRESH_SNACK, \
 		HEADBUTT, ROCK_SMASH, SWEET_SCENT, DIG,\
 		CUT, FLY, SURF, STRENGTH, FLASH, WATERFALL, WHIRLPOOL
 Field_Moves_Method_List:
@@ -113,28 +113,15 @@ DisplayDexMonMoves::
 
 Pokedex_Calc_LvlMovesPtr:
 	ld a, [wTempSpecies]
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarWord
-.SkipEvoBytes	
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	inc hl
-	and a ; cp 0
-	jr nz, .SkipEvoBytes
+	newfarcall GetSpeciesLearnset
 .CalcPageoffset
 	call Pokedex_PrintPageNum ; page num is also returned in a
 	ld c, MAX_NUM_MOVES
 	call SimpleMultiply 
-	; double this num and add to first byte after Evo's 0
-	; for p16, triple the num
+	; triple this num and add to first byte after Evo's 0
 	ld b, 0
 	ld c, a
+	add hl, bc
 	add hl, bc
 	add hl, bc
 	ret
@@ -164,7 +151,8 @@ Pokedex_Print_NextLvlMoves:
 	inc hl
 	push hl
 	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
+	call GetFarWord
+	get_move_id
 	ld [wNamedObjectIndex], a
 	call GetMoveName
 	hlcoord 7, 9
@@ -173,6 +161,7 @@ Pokedex_Print_NextLvlMoves:
 	call PlaceString
 	pop bc
 	pop hl
+	inc hl
 	inc hl
 	inc bc
 	ld a, MAX_NUM_MOVES
@@ -198,12 +187,7 @@ Pokedex_PrintFieldMoves:
 	ld c, 0 ; current line
 .fm_loop
 	push bc
-	ld c, b
-	ld b, 0
-	ld hl, Field_Moves_List
-	add hl, bc
-	ld a, [hl]
-	ld d, a
+	call Pokedex_GetFieldMove
 	call Pokedex_CheckLvlUpMoves
 	ld a, c ; c has lvl we learn move
 	ld e, c
@@ -213,12 +197,7 @@ Pokedex_PrintFieldMoves:
 .check_machines
 ; check TM/HM
 	push bc
-	ld c, b 
-	ld b, 0
-	ld hl, Field_Moves_List
-	add hl, bc
-	ld a, [hl]
-	ld d, a
+	ld a, d
 	ld [wPutativeTMHMMove], a
 	farcall CanLearnTMHMMove
 	ld a, c
@@ -354,13 +333,7 @@ Pokedex_anymoreFieldMoves:
 	inc b
 .fmloop
 	push bc
-	ld d, 0
-	ld e, b 
-	ld hl, Field_Moves_List
-	add hl, de
-	ld a, [hl]
-	ld d, a
-
+	call Pokedex_GetFieldMove
 	call Pokedex_CheckLvlUpMoves
 	ld a, c ; c has lvl we learn move
 	ld d, a ; to preserve it for later
@@ -400,57 +373,27 @@ Pokedex_anymoreFieldMoves:
 	xor a
 	ret
 
+Pokedex_GetFieldMove:
+; in: b = position in Field_Moves_List
+; out: d = the ID of the move there
+; clobbers af, e, hl
+	ld d, 0
+	ld e, b
+	ld hl, Field_Moves_List
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	get_move_id
+	ld d, a
+	ret
+
 Pokedex_CheckLvlUpMoves: ; used by pokedex field moves
-; move looking for in 'd'
-	ldh a, [hCurPartySpecies]
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, BANK(EvosAttacksPointers)
-	ld b, a
-	call GetFarWord
-	ld a, b
-	call GetFarByte
-	inc hl
-	and a
-	jr z, .find_move ; does not evolve
-	dec hl
-; Skip Evo Bytes
-; Receives a pointer to the evos and attacks for a mon in b:hl, and skips to the attacks.
-.skip_evo_bytes	
-	ld a, b
-	call GetFarByte
-	inc hl
-	and a
-	jr z, .find_move ; found end
-	cp EVOLVE_STAT
-	jr nz, .no_extra_skip
-	inc hl
-.no_extra_skip
-	inc hl
-	inc hl
-	jr .skip_evo_bytes
-.find_move
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarByte
-	inc hl
-	and a
-	jr z, .notfound ; end of mon's lvl up learnset
-	ld c, a ; the lvl we learn move
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarByte
-	inc hl
-	cp d ; 'd' is not clobbered in any of the used funcs or farcalls
-	jr z, .found
-	jr .find_move
-.found
-	; lvl learned move in c
-	ret ; move is in lvl up learnset
-.notfound
-	xor a
+; in: d = move ID
+; out: c = level at which hCurPartySpecies learns it, or 0
+	ld a, d
+	newfarcall IsLevelUpMove
 	ld c, a
 	ret
 
@@ -468,12 +411,12 @@ Pokedex_Calc_EggMovesPtr:
 	callfar GetPreEvolution ; changes hCurPartyMon
 	callfar GetPreEvolution ; changes hCurPartyMon
 	ldh a, [hCurPartySpecies]
-	dec a ; Bulbasaur is No 1 but entry ZERO
-	ld b, 0
-	ld c, a
-	ld hl, EggMovePointers
-	add hl, bc ; trying to add the species number in only 'a' will overflow a
-	add hl, bc ; add twice to double the index, words/PTRs are TWO bytes ea
+	get_species_index
+	ld b, h
+	ld c, l
+	ld hl, EggMovePointers - 2
+	add hl, bc
+	add hl, bc
 	ldh a, [hCurSpecies]
 	ldh [hCurPartySpecies], a
 	ld [wTempSpecies], a
@@ -482,11 +425,11 @@ Pokedex_Calc_EggMovesPtr:
 	ld a, BANK(EggMovePointers)
 	call GetFarWord
 .check_if_any
-	ld a, BANK("Egg Moves")
-	call GetFarByte ; a will be -1 if no egg moves
+	call Pokedex_CheckEggMovesEnd
 	pop bc
 	add hl, bc
-	cp -1
+	add hl, bc
+	inc a
 	ret nz
 	; if we reach here, the mon has no egg moves at all
 	; will not call Pokedex_Print_Egg_moves
@@ -504,12 +447,12 @@ Pokedex_Print_Egg_moves:
 	ld c, 0 ; our move counter, max of MAX_NUM_MOVES - 1 for MAX_NUM_MOVES moves
 	; our adjusted pointer based on page num is in hl
 .Egg_loop
-	ld a, BANK("Egg Moves")
-	call GetFarByte ; EGG Move, or -1 for end
-	cp -1
+	call Pokedex_CheckEggMovesEnd
 	jr z, .FoundEnd
-	inc hl ; Moves HL to next Byte
 	push hl
+	ld a, BANK("Egg Moves")
+	call GetFarWord
+	get_move_id
 	ld [wNamedObjectIndex], a ; all the "Name" Funcs use this 
 	call GetMoveName ; returns the string pointer in de
 	hlcoord 3, 9
@@ -518,6 +461,8 @@ Pokedex_Print_Egg_moves:
 	call PlaceString ; places Move Name
 	pop bc
 	pop hl
+	inc hl
+	inc hl
 	ld a, MAX_NUM_MOVES - 1 ; means we just printed last move on page
 	cp c
 	jr z, .MaxedPage
@@ -525,9 +470,7 @@ Pokedex_Print_Egg_moves:
 	jr .Egg_loop
 .MaxedPage ; Printed MAX_NUM_MOVES moves. Moves are still left. Inc the Page counter
 ; CheckNextByte, we dont want blank screen if we just printed last move in slot 5
-	ld a, BANK("Egg Moves")
-	call GetFarByte; Move # returned in "a"
-	cp -1
+	call Pokedex_CheckEggMovesEnd
 	jr z, .FoundEnd
 	call DexEntry_IncPageNum
 	ldh a, [hCurPartySpecies]
@@ -542,6 +485,15 @@ Pokedex_Print_Egg_moves:
 	ldh [hCurSpecies], a
 	ld [wTempSpecies], a
 	ld [wTempMonSpecies], a
+	ret
+
+Pokedex_CheckEggMovesEnd:
+; Return z and a = -1 if hl is at the end of a list of egg moves.
+	inc hl
+	ld a, BANK("Egg Moves")
+	call GetFarByte ; only the end has $ff as its high byte
+	dec hl
+	cp -1
 	ret
 
 Pokedex_PrintTMs:

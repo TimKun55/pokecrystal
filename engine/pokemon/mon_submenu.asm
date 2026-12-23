@@ -90,14 +90,17 @@ PopulateMonMenu:
 
 GetMonMenuString:
 	ld hl, MonMenuOptions + 1
-	ld de, 3
+	ld de, 4
 	call IsInArray
 	dec hl
 	ld a, [hli]
 	cp MONMENU_MENUOPTION
 	jr z, .NotMove
 	inc hl
-	ld a, [hl]
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	get_move_id
 	ld [wNamedObjectIndex], a
 	jmp GetMoveName
 
@@ -169,8 +172,10 @@ GetMonSubmenuItems:
 	call AddMonMenuItem
 	jr TerminateMonSubmenu
 
-IsFieldMove:
-	ld b, a
+IsFieldMove: ; unreferenced
+	get_move_index
+	ld b, h
+	ld c, l
 	ld hl, MonMenuOptions
 .next
 	ld a, [hli]
@@ -181,6 +186,9 @@ IsFieldMove:
 	ld d, [hl]
 	inc hl
 	ld a, [hli]
+	cp c
+	ld a, [hli]
+	jr nz, .next
 	cp b
 	jr nz, .next
 	ld a, d
@@ -305,62 +313,6 @@ CheckMonKnowsMove:
 	xor a
 	ret z
 
-CheckLvlUpMoves:
-; move looking for in a
-	ld d, a
-	ldh a, [hCurPartySpecies]
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, BANK(EvosAttacksPointers)
-	ld b, a
-	call GetFarWord
-	ld a, b
-	call GetFarByte
-	inc hl
-	and a
-	jr z, .find_move
-	dec hl
-	call MonSubMenu_SkipEvolutions
-.find_move
-	call MonSubMenu_GetNextEvoAttackByte
-	and a
-	jr z, .notfound ; end of mon's lvl up learnset
-	call MonSubMenu_GetNextEvoAttackByte
-	cp d ;MAKE SURE NOT CLOBBERED
-	jr z, .found
-	jr .find_move
-.found
-	xor a
-	ret z ; move is in lvl up learnset
-.notfound
-	scf ; move isnt in lvl up learnset
-	ret
-
-MonSubMenu_SkipEvolutions:
-; Receives a pointer to the evos and attacks for a mon in b:hl, and skips to the attacks.
-	ld a, b
-	call GetFarByte
-	inc hl
-	and a
-	ret z
-	cp EVOLVE_STAT
-	jr nz, .no_extra_skip
-	inc hl
-.no_extra_skip
-	inc hl
-	inc hl
-	jr MonSubMenu_SkipEvolutions
-
-MonSubMenu_GetNextEvoAttackByte:
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarByte
-	inc hl
-	ret
-	
 CanUseFlash:
 ; Step 1: Badge Check
 	ld de, ENGINE_ZEPHYRBADGE
@@ -379,7 +331,7 @@ CanUseFlash:
 
 .valid_location
 ; Step 3: Check if Mon knows Move
-	ld a, FLASH
+	load_move_id FLASH
 	call CheckMonKnowsMove
 	and a
 	jr z, .yes
@@ -390,14 +342,14 @@ CanUseFlash:
 	ret nc ; hm isnt in bag
 
 ; Step 5: Check if Mon can learn move from TM/HM/Move Tutor
-	ld a, FLASH
+	load_move_id FLASH
 	call CheckMonCanLearn_TM_HM
 	jr c, .yes
 
 ; Step 6: Check if Mon can learn move from LVL-UP
-	ld a, FLASH
-	call CheckLvlUpMoves
-	ret c ; fail
+	load_move_id FLASH
+	newfarcall IsLevelUpMove
+	ret nc ; fail
 
 .yes
 	ld a, MONMENUITEM_FLASH
@@ -418,7 +370,7 @@ CanUseFly:
 	ret nz ; not outdoors, cant fly
 
 ; Step 3: Check if Mon knows Move
-	ld a, FLY
+	load_move_id FLY
 	call CheckMonKnowsMove
 	and a
 	jr z, .yes
@@ -429,14 +381,14 @@ CanUseFly:
 	ret nc ; .fail, hm isnt in bag
 
 ; Step 5: Check if mon can learn move via HM/TM/Move Tutor
-	ld a, FLY
+	load_move_id FLY
 	call CheckMonCanLearn_TM_HM
 	jr c, .yes
 
 ; Step 6: Check if Mon can learn move via LVL-UP
-	ld a, FLY
-	call CheckLvlUpMoves
-	ret c ; fail
+	load_move_id FLY
+	newfarcall IsLevelUpMove
+	ret nc ; fail
 .yes
 	ld a, MONMENUITEM_FLY
 	jmp AddMonMenuItem
@@ -452,7 +404,7 @@ Can_Use_Sweet_Scent:
 
 .valid_location
 ; Step 2: Check if mon knows Move 
-	ld a, SWEET_SCENT
+	load_move_id SWEET_SCENT
 	call CheckMonKnowsMove
 	and a
 	jr z, .yes
@@ -463,14 +415,14 @@ Can_Use_Sweet_Scent:
 	ret nc ; .fail, tm not in bag
 
 ; Step 4: Check if mon can learn Move via TM/HM/Move tutor
-	ld a, SWEET_SCENT
+	load_move_id SWEET_SCENT
 	call CheckMonCanLearn_TM_HM
 	jr c, .yes
 
 ; Step 5: Check if mon can learn move via LVL-UP
-	ld a, SWEET_SCENT
-	call CheckLvlUpMoves
-	ret c ; fail
+	load_move_id SWEET_SCENT
+	newfarcall IsLevelUpMove
+	ret nc ; fail
 .yes
 	ld a, MONMENUITEM_SWEETSCENT
 	jmp AddMonMenuItem
@@ -485,7 +437,7 @@ CanUseDig:
 
 .valid_location
 ; Step 2: Check if Mon knows Move
-	ld a, DIG
+	load_move_id DIG
 	call CheckMonKnowsMove
 	and a
 	jr z, .yes
@@ -496,14 +448,14 @@ CanUseDig:
 	ret nc ; .fail ; TM not in bag
 
 ; Step 4: Check if Mon can learn Dig via TM/HM/Move Tutor
-	ld a, DIG
+	load_move_id DIG
 	call CheckMonCanLearn_TM_HM
 	jr c, .yes
 
 ; Step 5: Check if Mon can learn move via LVL-UP
-	ld a, DIG
-	call CheckLvlUpMoves
-	ret c ; fail
+	load_move_id DIG
+	newfarcall IsLevelUpMove
+	ret nc ; fail
 .yes
 	ld a, MONMENUITEM_DIG
 	jmp AddMonMenuItem
@@ -515,21 +467,21 @@ CanUseTeleport:
 	ret nz ; .fail
 	
 ; Step 2: Check if mon knows move
-	ld a, TELEPORT
+	load_move_id TELEPORT
 	call CheckMonKnowsMove
 	and a
 	jr z, .yes
 
 ; Step 3: Check if mon learns move via LVL-UP
-	ld a, TELEPORT
-	call CheckLvlUpMoves
-	ret c ; fail
+	load_move_id TELEPORT
+	newfarcall IsLevelUpMove
+	ret nc ; fail
 .yes
 	ld a, MONMENUITEM_TELEPORT
 	jmp AddMonMenuItem	
 
 CanUseFreshSnack:
-	ld a, FRESH_SNACK
+	load_move_id FRESH_SNACK
 	call CheckMonKnowsMove
 	and a
 	ret nz

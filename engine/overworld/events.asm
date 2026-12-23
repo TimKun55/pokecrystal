@@ -1123,19 +1123,19 @@ RandomEncounter::
 	farcall ResetObject
 	pop bc
 	ld a, [wTempWildMonSpecies]
-	cp SUICUNE
+	cp_species SUICUNE
 	jr nz, .notroamingsuicune
 	ld a, BANK(RoamingSuicuneBattleScript)
 	ld hl, RoamingSuicuneBattleScript
 	jr .done
 .notroamingsuicune
-	cp RAIKOU
+	cp_species RAIKOU
 	jr nz, .notroamingraikou
 	ld a, BANK(RoamingRaikouBattleScript)
 	ld hl, RoamingRaikouBattleScript
 	jr .done
 .notroamingraikou
-	cp ENTEI
+	cp_species ENTEI
 	jr nz, .notroaming
 	ld a, BANK(RoamingEnteiBattleScript)
 	ld hl, RoamingEnteiBattleScript
@@ -1230,7 +1230,7 @@ ChooseWildEncounter_BugContest::
 	srl a
 
 	ld hl, ContestMons
-	ld de, 4
+	ld de, WILDMON_LENGTH
 .CheckMon:
 	sub [hl]
 	jr c, .GotMon
@@ -1242,6 +1242,13 @@ ChooseWildEncounter_BugContest::
 
 ; Species
 	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	push hl
+	ld h, a
+	ld l, c
+	get_species_id
+	pop hl
 	ld [wTempWildMonSpecies], a
 
 ; Min level

@@ -28,7 +28,7 @@ MagikarpLengthRaterScript:
 	writetextend MagikarpLengthRaterText_WorldsLargestMagikarp
 
 .AskedForMagikarp:
-	setval MAGIKARP
+	setmonval MAGIKARP
 	special FindPartyMonThatSpecies
 	iffalse .ClearedRocketHideout
 	writetext MagikarpLengthRaterText_YouHaveAMagikarp

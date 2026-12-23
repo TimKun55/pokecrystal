@@ -47,9 +47,13 @@ _PlayBattleAnim:
 	jmp WaitSFX
 
 BattleAnimRunScript:
-	ld a, [wFXAnimID + 1]
-	and a
-	jr nz, .hi_byte
+; Animations past the moves' play even when move animations are off.
+	ld hl, wFXAnimID
+	ld a, [hli]
+	sub LOW(NUM_ATTACKS + 1)
+	ld a, [hl]
+	sbc HIGH(NUM_ATTACKS + 1)
+	jr nc, .not_a_move
 
 	farcall CheckBattleScene
 	jr c, .disabled
@@ -86,7 +90,7 @@ BattleAnimRunScript:
 	ld a, h
 	ld [wFXAnimID + 1], a
 
-.hi_byte
+.not_a_move
 	call WaitSFX
 	call PlayHitSound
 	call RunBattleAnimScript
@@ -106,12 +110,11 @@ RunBattleAnimScript:
 	call BattleAnimRequestPals
 
 ; Speed up Rollout's animation.
-	ld a, [wFXAnimID + 1]
-	or a
-	jr nz, .not_rollout
-
 	ld a, [wFXAnimID]
-	cp ROLLOUT
+	cp LOW(ROLLOUT)
+	jr nz, .not_rollout
+	ld a, [wFXAnimID + 1]
+	cp HIGH(ROLLOUT)
 	jr nz, .not_rollout
 
 	ld a, BATTLE_BG_EFFECT_ROLLOUT

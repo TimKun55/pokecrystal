@@ -253,7 +253,14 @@ ComputeAIContestantScores:
 	add hl, bc
 	add hl, bc
 	add hl, bc
+	add hl, bc
 	ld a, [hli]
+	push hl
+	ld h, [hl]
+	ld l, a
+	get_species_id
+	pop hl
+	inc hl
 	ld [wBugContestTempMon], a
 	ld a, [hli]
 	ld h, [hl]

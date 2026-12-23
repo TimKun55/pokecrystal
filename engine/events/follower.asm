@@ -81,6 +81,7 @@ TryTalkToFollower::
 	ld a, [wCurLandmark]
 	cp [hl]
 	jr nz, .skip
+	push hl
 	inc hl
 	ld a, [hli]
 	and a
@@ -91,13 +92,22 @@ TryTalkToFollower::
 	jr nz, .next
 .species
 	ld a, [hli]
-	and a
-	jr z, .type
+	ld c, a
+	ld a, [hli]
 	ld b, a
+	or c
+	jr z, .type
+	push hl
 	ld a, [wFollowerSpecies]
+	get_species_index
+	ld a, l
+	cp c
+	jr nz, .different
+	ld a, h
 	cp b
+.different
+	pop hl
 	jr z, .match
-	dec hl
 	jr .next
 .type
 	ld a, [hl]
@@ -108,12 +118,10 @@ TryTalkToFollower::
 	ld a, [wBaseType2]
 	cp b
 	jr z, .match
-	dec hl
 .next
-	dec hl
-	dec hl
+	pop hl
 .skip
-	ld de, 6
+	ld de, 7
 	add hl, de
 	ld a, [hl]
 	and a
@@ -121,6 +129,7 @@ TryTalkToFollower::
 	ld hl, DefaultInteraction
 	ret
 .match
+	pop bc
 	inc hl
 	ld a, [hli]
 	ld h, [hl]
@@ -149,12 +158,9 @@ FollowerCaughtHere:
 	cp LANDMARK_NEW_BARK_TOWN
 	jr nz, .no
 	push hl
-	push de
 	ld a, [wFollowerSpecies]
 	ld hl, .Starters
-	ld de, 1
-	call IsInArray
-	pop de
+	call IsSpeciesInArray
 	pop hl
 	jr nc, .no
 .verb_ok
@@ -183,10 +189,10 @@ FollowerCaughtHere:
 	ret
 
 .Starters:
-	db CHIKORITA, BAYLEEF, MEGANIUM
-	db CYNDAQUIL, QUILAVA, TYPHLOSION
-	db TOTODILE, CROCONAW, FERALIGATR
-	db -1
+	dw CHIKORITA, BAYLEEF, MEGANIUM
+	dw CYNDAQUIL, QUILAVA, TYPHLOSION
+	dw TOTODILE, CROCONAW, FERALIGATR
+	dw -1
 
 ; Set CAUGHT_AWAY_F on each party mon whose caught location is not
 ; wCurLandmark. Gates (-1) and special maps (0) do not count as leaving.
@@ -441,152 +447,88 @@ FollowerSpin:
 .directions
 	db DOWN, LEFT, UP, RIGHT, DOWN, LEFT, UP, RIGHT, -1
 
+MACRO follower_interaction
+	db \1, \2
+	dw \3
+	db \4
+	dw \5
+ENDM
+
 ; Landmark, optional map number, species (0 checks either type), type, script.
 ; The scripts run after FollowerGreeting, which loads the nickname.
 FollowerInteractions:
-	table_width 6
-	db LANDMARK_ROUTE_29, 0, CHIKORITA, 0
-	dw BayleefRoute29Interaction
-	db LANDMARK_ROUTE_29, 0, BAYLEEF, 0
-	dw BayleefRoute29Interaction
-	db LANDMARK_ROUTE_29, 0, MEGANIUM, 0
-	dw BayleefRoute29Interaction
-	db LANDMARK_ROUTE_30, 0, TOTODILE, 0
-	dw CroconawRoute30Interaction
-	db LANDMARK_ROUTE_30, 0, CROCONAW, 0
-	dw CroconawRoute30Interaction
-	db LANDMARK_ROUTE_30, 0, FERALIGATR, 0
-	dw CroconawRoute30Interaction
-	db LANDMARK_ROUTE_31, 0, CYNDAQUIL, 0
-	dw QuilavaRoute31Interaction
-	db LANDMARK_ROUTE_31, 0, QUILAVA, 0
-	dw QuilavaRoute31Interaction
-	db LANDMARK_ROUTE_31, 0, TYPHLOSION, 0
-	dw QuilavaRoute31Interaction
-	db LANDMARK_DARK_CAVE, 0, 0, ICE
-	dw DarkCaveInteraction
-	db LANDMARK_SPROUT_TOWER, 0, BELLSPROUT, 0
-	dw BellsproutSproutTowerInteraction
-	db LANDMARK_RUINS_OF_ALPH, 0, UNOWN, 0
-	dw UnownRuinsOfAlphInteraction
-	db LANDMARK_AZALEA_TOWN, 0, 0, FIRE
-	dw AzaleaTownInteraction
-	db LANDMARK_SLOWPOKE_WELL, 0, SLOWPOKE, 0
-	dw SlowPokeWellInteraction
-	db LANDMARK_SLOWPOKE_WELL, 0, SLOWBRO, 0
-	dw SlowPokeWellInteraction
-	db LANDMARK_SLOWPOKE_WELL, 0, SLOWKING, 0
-	dw SlowPokeWellSlowkingInteraction
-	db LANDMARK_SLOWPOKE_WELL, 0, 0, FIRE
-	dw SlowPokeWellFireMonInteraction
-	db LANDMARK_SLOWPOKE_WELL, 0, 0, WATER
-	dw SlowPokeWellWaterMonInteraction
-	db LANDMARK_ILEX_FOREST, 0, CELEBI, 0
-	dw IlexForestCelebiInteraction
-	db LANDMARK_ILEX_FOREST, 0, FARFETCH_D, 0
-	dw IlexForestFarfetchdInteraction
-	db LANDMARK_ILEX_FOREST, 0, HERACROSS, 0
-	dw HeracrossInteraction
-	db LANDMARK_ROUTE_36, 0, SUDOWOODO, 0
-	dw Route36Interaction
-	db LANDMARK_GOLDENROD_CITY, MAP_GOLDENROD_GYM, CLEFAIRY, 0
-	dw GoldenrodGymInteraction
-	db LANDMARK_RADIO_TOWER, 0, 0, ELECTRIC
-	dw RadioTowerElectricInteraction
-	db LANDMARK_RADIO_TOWER, 0, 0, GHOST
-	dw RadioTowerGhostInteraction
-	db LANDMARK_NATIONAL_PARK, 0, 0, BUG
-	dw NationalParkInteraction
-	db LANDMARK_ECRUTEAK_CITY, MAP_DANCE_THEATER, BELLOSSOM, 0
-	dw DanceTheaterBellossomInteraction
-	db LANDMARK_BURNED_TOWER, 0, RAIKOU, 0
-	dw BurnedTowerLegendaryDogInteraction
-	db LANDMARK_BURNED_TOWER, 0, ENTEI, 0
-	dw BurnedTowerLegendaryDogInteraction
-	db LANDMARK_BURNED_TOWER, 0, SUICUNE, 0
-	dw BurnedTowerLegendaryDogInteraction
-	db LANDMARK_BURNED_TOWER, 0, HO_OH, 0
-	dw BurnedTowerHoOhInteraction
-	db LANDMARK_TIN_TOWER, 0, HO_OH, 0
-	dw TinTowerInteraction
-	db LANDMARK_ROUTE_38, 0, TAUROS, 0
-	dw Route38TaurosInteraction
-	db LANDMARK_ROUTE_39, 0, MILTANK, 0
-	dw Route39MiltankInteraction
-	db LANDMARK_LIGHTHOUSE, 0, AMPHAROS, 0
-	dw LighthouseInteraction
-	db LANDMARK_ROUTE_41, 0, POLIWAG, 0
-	dw PoliwhirlInteraction
-	db LANDMARK_ROUTE_41, 0, POLIWHIRL, 0
-	dw PoliwhirlInteraction
-	db LANDMARK_ROUTE_41, 0, POLIWRATH, 0
-	dw PoliwhirlInteraction
-	db LANDMARK_ROUTE_41, 0, POLITOED, 0
-	dw PoliwhirlInteraction
-	db LANDMARK_WHIRL_ISLANDS, 0, POLIWAG, 0
-	dw PoliwhirlInteraction
-	db LANDMARK_WHIRL_ISLANDS, 0, POLIWHIRL, 0
-	dw PoliwhirlInteraction
-	db LANDMARK_WHIRL_ISLANDS, 0, POLIWRATH, 0
-	dw PoliwhirlInteraction
-	db LANDMARK_WHIRL_ISLANDS, 0, POLITOED, 0
-	dw PoliwhirlInteraction
-	db LANDMARK_WHIRL_ISLANDS, 0, LUGIA, 0
-	dw WhirlIslandsLugiaInteraction
-	db LANDMARK_WHIRL_ISLANDS, 0, 0, WATER
-	dw WhirlIslandsWaterMonInteraction
-	db LANDMARK_ROUTE_45, 0, 0, ROCK
-	dw Route45Interaction
-	db LANDMARK_ROUTE_34, 0, DITTO, 0
-	dw Route34DittoInteraction
-	db LANDMARK_LAKE_OF_RAGE, 0, MAGIKARP, 0
-	dw LakeOfRageMagikarpInteraction
-	db LANDMARK_LAKE_OF_RAGE, 0, GYARADOS, 0
-	dw LakeOfRageGyradosInteraction
-	db LANDMARK_ICE_PATH, 0, 0, ICE
-	dw ColdIceMonInteraction
-	db LANDMARK_ICE_PATH, 0, 0, GRASS
-	dw ColdGrassMonInteraction
-	db LANDMARK_MAHOGANY_TOWN, MAP_MAHOGANY_GYM, 0, ICE
-	dw ColdIceMonInteraction
-	db LANDMARK_MAHOGANY_TOWN, MAP_MAHOGANY_GYM, 0, GRASS
-	dw ColdGrassMonInteraction
-	db LANDMARK_DRAGONS_DEN, 0, 0, DRAGON
-	dw DragonsDenInteraction
-	db LANDMARK_VICTORY_ROAD, 0, MEGANIUM, 0
-	dw VictoryRoadMeganiumInteraction
-	db LANDMARK_VICTORY_ROAD, 0, TYPHLOSION, 0
-	dw VictoryRoadTyphlosionInteraction
-	db LANDMARK_VICTORY_ROAD, 0, FERALIGATR, 0
-	dw VictoryRoadFeraligatrInteraction
-	db LANDMARK_ROUTE_1, 0, BULBASAUR, 0
-	dw Route1Interaction
-	db LANDMARK_ROUTE_1, 0, IVYSAUR, 0
-	dw Route1Interaction
-	db LANDMARK_ROUTE_1, 0, VENUSAUR, 0
-	dw Route1Interaction
-	db LANDMARK_ROUTE_2, 0, CHARMANDER, 0
-	dw Route2CharmeleonInteraction
-	db LANDMARK_ROUTE_2, 0, CHARMELEON, 0
-	dw Route2CharmeleonInteraction
-	db LANDMARK_ROUTE_2, 0, CHARIZARD, 0
-	dw Route2CharmeleonInteraction
-	db LANDMARK_ROUTE_2, 0, PIKACHU, 0
-	dw Route2PikachuInteraction
-	db LANDMARK_ROUTE_2, 0, RAICHU, 0
-	dw Route2PikachuInteraction
-	db LANDMARK_ROUTE_2, 0, HERACROSS, 0
-	dw HeracrossInteraction
-	db LANDMARK_ROUTE_3, 0, SQUIRTLE, 0
-	dw Route3Interaction
-	db LANDMARK_ROUTE_3, 0, WARTORTLE, 0
-	dw Route3Interaction
-	db LANDMARK_ROUTE_3, 0, BLASTOISE, 0
-	dw Route3BlastoiseInteraction
-	db LANDMARK_POWER_PLANT, 0, PIKACHU, 0
-	dw PowerPlantPikachuInteraction
-	db LANDMARK_POWER_PLANT, 0, RAICHU, 0
-	dw PowerPlantPikachuInteraction
+	table_width 7
+	follower_interaction LANDMARK_ROUTE_29, 0, CHIKORITA, 0, BayleefRoute29Interaction
+	follower_interaction LANDMARK_ROUTE_29, 0, BAYLEEF, 0, BayleefRoute29Interaction
+	follower_interaction LANDMARK_ROUTE_29, 0, MEGANIUM, 0, BayleefRoute29Interaction
+	follower_interaction LANDMARK_ROUTE_30, 0, TOTODILE, 0, CroconawRoute30Interaction
+	follower_interaction LANDMARK_ROUTE_30, 0, CROCONAW, 0, CroconawRoute30Interaction
+	follower_interaction LANDMARK_ROUTE_30, 0, FERALIGATR, 0, CroconawRoute30Interaction
+	follower_interaction LANDMARK_ROUTE_31, 0, CYNDAQUIL, 0, QuilavaRoute31Interaction
+	follower_interaction LANDMARK_ROUTE_31, 0, QUILAVA, 0, QuilavaRoute31Interaction
+	follower_interaction LANDMARK_ROUTE_31, 0, TYPHLOSION, 0, QuilavaRoute31Interaction
+	follower_interaction LANDMARK_DARK_CAVE, 0, 0, ICE, DarkCaveInteraction
+	follower_interaction LANDMARK_SPROUT_TOWER, 0, BELLSPROUT, 0, BellsproutSproutTowerInteraction
+	follower_interaction LANDMARK_RUINS_OF_ALPH, 0, UNOWN, 0, UnownRuinsOfAlphInteraction
+	follower_interaction LANDMARK_AZALEA_TOWN, 0, 0, FIRE, AzaleaTownInteraction
+	follower_interaction LANDMARK_SLOWPOKE_WELL, 0, SLOWPOKE, 0, SlowPokeWellInteraction
+	follower_interaction LANDMARK_SLOWPOKE_WELL, 0, SLOWBRO, 0, SlowPokeWellInteraction
+	follower_interaction LANDMARK_SLOWPOKE_WELL, 0, SLOWKING, 0, SlowPokeWellSlowkingInteraction
+	follower_interaction LANDMARK_SLOWPOKE_WELL, 0, 0, FIRE, SlowPokeWellFireMonInteraction
+	follower_interaction LANDMARK_SLOWPOKE_WELL, 0, 0, WATER, SlowPokeWellWaterMonInteraction
+	follower_interaction LANDMARK_ILEX_FOREST, 0, CELEBI, 0, IlexForestCelebiInteraction
+	follower_interaction LANDMARK_ILEX_FOREST, 0, FARFETCH_D, 0, IlexForestFarfetchdInteraction
+	follower_interaction LANDMARK_ILEX_FOREST, 0, HERACROSS, 0, HeracrossInteraction
+	follower_interaction LANDMARK_ROUTE_36, 0, SUDOWOODO, 0, Route36Interaction
+	follower_interaction LANDMARK_GOLDENROD_CITY, MAP_GOLDENROD_GYM, CLEFAIRY, 0, GoldenrodGymInteraction
+	follower_interaction LANDMARK_RADIO_TOWER, 0, 0, ELECTRIC, RadioTowerElectricInteraction
+	follower_interaction LANDMARK_RADIO_TOWER, 0, 0, GHOST, RadioTowerGhostInteraction
+	follower_interaction LANDMARK_NATIONAL_PARK, 0, 0, BUG, NationalParkInteraction
+	follower_interaction LANDMARK_ECRUTEAK_CITY, MAP_DANCE_THEATER, BELLOSSOM, 0, DanceTheaterBellossomInteraction
+	follower_interaction LANDMARK_BURNED_TOWER, 0, RAIKOU, 0, BurnedTowerLegendaryDogInteraction
+	follower_interaction LANDMARK_BURNED_TOWER, 0, ENTEI, 0, BurnedTowerLegendaryDogInteraction
+	follower_interaction LANDMARK_BURNED_TOWER, 0, SUICUNE, 0, BurnedTowerLegendaryDogInteraction
+	follower_interaction LANDMARK_BURNED_TOWER, 0, HO_OH, 0, BurnedTowerHoOhInteraction
+	follower_interaction LANDMARK_TIN_TOWER, 0, HO_OH, 0, TinTowerInteraction
+	follower_interaction LANDMARK_ROUTE_38, 0, TAUROS, 0, Route38TaurosInteraction
+	follower_interaction LANDMARK_ROUTE_39, 0, MILTANK, 0, Route39MiltankInteraction
+	follower_interaction LANDMARK_LIGHTHOUSE, 0, AMPHAROS, 0, LighthouseInteraction
+	follower_interaction LANDMARK_ROUTE_41, 0, POLIWAG, 0, PoliwhirlInteraction
+	follower_interaction LANDMARK_ROUTE_41, 0, POLIWHIRL, 0, PoliwhirlInteraction
+	follower_interaction LANDMARK_ROUTE_41, 0, POLIWRATH, 0, PoliwhirlInteraction
+	follower_interaction LANDMARK_ROUTE_41, 0, POLITOED, 0, PoliwhirlInteraction
+	follower_interaction LANDMARK_WHIRL_ISLANDS, 0, POLIWAG, 0, PoliwhirlInteraction
+	follower_interaction LANDMARK_WHIRL_ISLANDS, 0, POLIWHIRL, 0, PoliwhirlInteraction
+	follower_interaction LANDMARK_WHIRL_ISLANDS, 0, POLIWRATH, 0, PoliwhirlInteraction
+	follower_interaction LANDMARK_WHIRL_ISLANDS, 0, POLITOED, 0, PoliwhirlInteraction
+	follower_interaction LANDMARK_WHIRL_ISLANDS, 0, LUGIA, 0, WhirlIslandsLugiaInteraction
+	follower_interaction LANDMARK_WHIRL_ISLANDS, 0, 0, WATER, WhirlIslandsWaterMonInteraction
+	follower_interaction LANDMARK_ROUTE_45, 0, 0, ROCK, Route45Interaction
+	follower_interaction LANDMARK_ROUTE_34, 0, DITTO, 0, Route34DittoInteraction
+	follower_interaction LANDMARK_LAKE_OF_RAGE, 0, MAGIKARP, 0, LakeOfRageMagikarpInteraction
+	follower_interaction LANDMARK_LAKE_OF_RAGE, 0, GYARADOS, 0, LakeOfRageGyradosInteraction
+	follower_interaction LANDMARK_ICE_PATH, 0, 0, ICE, ColdIceMonInteraction
+	follower_interaction LANDMARK_ICE_PATH, 0, 0, GRASS, ColdGrassMonInteraction
+	follower_interaction LANDMARK_MAHOGANY_TOWN, MAP_MAHOGANY_GYM, 0, ICE, ColdIceMonInteraction
+	follower_interaction LANDMARK_MAHOGANY_TOWN, MAP_MAHOGANY_GYM, 0, GRASS, ColdGrassMonInteraction
+	follower_interaction LANDMARK_DRAGONS_DEN, 0, 0, DRAGON, DragonsDenInteraction
+	follower_interaction LANDMARK_VICTORY_ROAD, 0, MEGANIUM, 0, VictoryRoadMeganiumInteraction
+	follower_interaction LANDMARK_VICTORY_ROAD, 0, TYPHLOSION, 0, VictoryRoadTyphlosionInteraction
+	follower_interaction LANDMARK_VICTORY_ROAD, 0, FERALIGATR, 0, VictoryRoadFeraligatrInteraction
+	follower_interaction LANDMARK_ROUTE_1, 0, BULBASAUR, 0, Route1Interaction
+	follower_interaction LANDMARK_ROUTE_1, 0, IVYSAUR, 0, Route1Interaction
+	follower_interaction LANDMARK_ROUTE_1, 0, VENUSAUR, 0, Route1Interaction
+	follower_interaction LANDMARK_ROUTE_2, 0, CHARMANDER, 0, Route2CharmeleonInteraction
+	follower_interaction LANDMARK_ROUTE_2, 0, CHARMELEON, 0, Route2CharmeleonInteraction
+	follower_interaction LANDMARK_ROUTE_2, 0, CHARIZARD, 0, Route2CharmeleonInteraction
+	follower_interaction LANDMARK_ROUTE_2, 0, PIKACHU, 0, Route2PikachuInteraction
+	follower_interaction LANDMARK_ROUTE_2, 0, RAICHU, 0, Route2PikachuInteraction
+	follower_interaction LANDMARK_ROUTE_2, 0, HERACROSS, 0, HeracrossInteraction
+	follower_interaction LANDMARK_ROUTE_3, 0, SQUIRTLE, 0, Route3Interaction
+	follower_interaction LANDMARK_ROUTE_3, 0, WARTORTLE, 0, Route3Interaction
+	follower_interaction LANDMARK_ROUTE_3, 0, BLASTOISE, 0, Route3BlastoiseInteraction
+	follower_interaction LANDMARK_POWER_PLANT, 0, PIKACHU, 0, PowerPlantPikachuInteraction
+	follower_interaction LANDMARK_POWER_PLANT, 0, RAICHU, 0, PowerPlantPikachuInteraction
 	db 0 ; end
 
 SeemsVeryHappyText:

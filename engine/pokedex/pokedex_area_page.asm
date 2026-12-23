@@ -13,9 +13,9 @@ INCLUDE "engine/pokedex/pokedex_area_page_fishing.asm"
 INCLUDE "data/wild/non_wildmon_locations.asm"
 
 ; The encounter slots in data/wild/*_grass.asm and data/wild/*_water.asm are
-; 4 bytes each: db rate, species, min_lv, max_lv
+; WILDMON_LENGTH bytes each: db rate, dw species, db min_lv, max_lv
 ; The rate is stored per slot and is the real encounter chance for that slot.
-DEF AREA_ENTRY_SIZE_BYTES EQU 4
+DEF AREA_ENTRY_SIZE_BYTES EQU WILDMON_LENGTH
 
 ; Table header is map group, map num, then the encounter rates: 3 of them for
 ; grass (morn/day/nite) and 1 for surf.
@@ -23,7 +23,7 @@ DEF AREA_GRASS_SPECIES_OFFSET EQU 2 + 3 + 1 ; 6
 DEF AREA_SURF_SPECIES_OFFSET  EQU 2 + 1 + 1 ; 4
 
 ; Byte distance from one time-of-day group to the next within a grass table.
-DEF AREA_GRASS_TIMEGROUP_STRIDE EQU NUM_GRASSMON * AREA_ENTRY_SIZE_BYTES ; 28
+DEF AREA_GRASS_TIMEGROUP_STRIDE EQU NUM_GRASSMON * AREA_ENTRY_SIZE_BYTES
 
 assert GRASS_WILDDATA_LENGTH == 2 + 3 + NUM_GRASSMON * AREA_ENTRY_SIZE_BYTES * 3
 assert WATER_WILDDATA_LENGTH  == 2 + 1 + NUM_WATERMON * AREA_ENTRY_SIZE_BYTES
@@ -35,7 +35,52 @@ String_kanto_text:
 String_swarm_text:
 	db "Swarm:     @"
 
+Dex_IsCurSpecies:
+; in: a:hl = pointer to a dw species index
+; out: z if it is the species on this page
+; clobbers a
+	push hl
+	call GetFarWord
+	ld a, [wDexAreaSpecies]
+	cp l
+	jr nz, .done
+	ld a, [wDexAreaSpecies + 1]
+	cp h
+.done
+	pop hl
+	ret
+
+Dex_CheckListedSpecies:
+; in: a:hl = pointer to a dw species index, or -1 at the end of a list
+; out: z if it is the species on this page, carry at the end of the list
+; clobbers a
+	push hl
+	call GetFarWord
+	inc h
+	jr z, .end
+	dec h
+	ld a, [wDexAreaSpecies]
+	xor l
+	ld l, a
+	ld a, [wDexAreaSpecies + 1]
+	xor h
+	or l
+	pop hl
+	ret
+.end
+	pop hl
+	ld a, 1
+	and a
+	scf
+	ret
+
 Pokedex_DetailedArea:
+	ldh a, [hCurSpecies]
+	get_species_index
+	ld a, l
+	ld [wDexAreaSpecies], a
+	ld a, h
+	ld [wDexAreaSpecies + 1], a
 	xor a
 	ld [wCurDamage], a
 	ld [wCurDamage + 1], a
@@ -600,16 +645,14 @@ Pokedex_Parse_grass:
 	ld a, BANK(JohtoGrassWildMons)
 	call GetFarByte        ; a = this slot's stored encounter chance
 	push af                ; hold it: a is needed again for the bank
-	inc hl                 ; this slot's species byte
+	inc hl                 ; this slot's species
 	ld a, BANK(JohtoGrassWildMons)
-	call GetFarByte        ; a = species
-	ld d, a
+	call Dex_IsCurSpecies
+	inc hl
 	inc hl                 ; slot's min level
 	inc hl                 ; slot's max level
 	inc hl                 ; next slot's rate
 	inc hl                 ; next slot's species
-	ldh a, [hCurSpecies]
-	cp d                   ; mon species
 	jr z, .match
 	pop af                 ; drop this slot's rate
 	jr .next_slot
@@ -811,16 +854,14 @@ Pokedex_Parse_surf:
 	ld a, BANK(JohtoWaterWildMons)
 	call GetFarByte        ; a = this slot's stored encounter chance
 	push af                ; hold it: a is needed again for the bank
-	inc hl                 ; this slot's species byte
+	inc hl                 ; this slot's species
 	ld a, BANK(JohtoWaterWildMons)
-	call GetFarByte        ; a = species
-	ld d, a
+	call Dex_IsCurSpecies
+	inc hl
 	inc hl                 ; slot's min level
 	inc hl                 ; slot's max level
 	inc hl                 ; next slot's rate
 	inc hl                 ; next slot's species
-	ldh a, [hCurSpecies]
-	cp d                   ; mon species
 	jr z, .match
 	pop af                 ; drop this slot's rate
 	jr .next_slot
@@ -945,15 +986,13 @@ Pokedex_LookCheck_grass:
 	pop af
 	push af
 	push bc
-	call GetFarByte ; a is species
+	call Dex_IsCurSpecies
+	inc hl
 	inc hl ; slot's min level
 	inc hl ; slot's max level
 	inc hl ; next slot's rate
 	inc hl ; next slot's species
-	ld d, a ; a is mon species
-	ldh a, [hCurSpecies]
 	pop bc
-	cp d
 	jr z, .found
 	; pop bc ; % and NUM_GRASSMON
 	inc c
@@ -1019,15 +1058,13 @@ Pokedex_LookCheck_surf:
 	pop af
 	push af
 	push bc
-	call GetFarByte ; a is species
+	call Dex_IsCurSpecies
+	inc hl
 	inc hl ; slot's min level
 	inc hl ; slot's max level
 	inc hl ; next slot's rate
 	inc hl ; next slot's species
-	ld d, a ; a is mon species
-	ldh a, [hCurSpecies]
 	pop bc
-	cp d
 	jr z, .found
 	; pop bc ; % and NUM_WATERMON
 	inc c
@@ -1065,12 +1102,10 @@ Dex_Check_bugcontest:
 	; we arent at the end, so increment ptr by 1 and check species, that's all we care about
 	inc hl
 	ld a, BANK(ContestMons)
-	call GetFarByte ;; will be -1 at the end, otherwise it's the % chance to encounter
-	ld c, a ; pokemon species of entry in ContestMons
-	ldh a, [hCurSpecies] ; current pokedex entry species
-	cp c
+	call Dex_IsCurSpecies
 	jr z, .found
-	; species didnt match, inc hl by 3, need to check for -1
+	; species didnt match, inc hl by 4, need to check for -1
+	inc hl
 	inc hl
 	inc hl
 	inc hl
@@ -1120,13 +1155,11 @@ Pokedex_DetailedArea_bugcontest:
 	; we arent at the end, so increment ptr by 1 and check species, that's all we care about
 	inc hl
 	ld a, BANK(ContestMons)
-	call GetFarByte ;; will be -1 at the end, otherwise it's the % chance to encounter
-	ld c, a ; pokemon species of entry in ContestMons
-	ldh a, [hCurSpecies] ; current pokedex entry species
-	cp c
+	call Dex_IsCurSpecies
 	jr z, .found
-	; species didnt match, inc hl by 3, need to check for -1
+	; species didnt match, inc hl by 4, need to check for -1
 .continue
+	inc hl
 	inc hl
 	inc hl
 	inc hl
@@ -1377,17 +1410,11 @@ Dex_Check_casino:
 	inc hl ; pointing to casino mon species
 .loop ; for johto casino
 	ld a, BANK(CasinoMons)
-	call GetFarByte
-	cp -1
-	jr z, .check_kanto_casino
-	; we arent at the end yet, so this byte is the species
-	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ldh a, [hCurSpecies] ; current pokedex entry species
-	cp c
+	call Dex_CheckListedSpecies
+	jr c, .check_kanto_casino
 	jr z, .found
-	; species didnt match, inc hl by 3, need to check for -1
 .loop_b	
-	ld de, 3 ; size of casinomon entry, 3 bytes
+	ld de, 4 ; size of casinomon entry; also skips the end marker and Kanto's map_id
 	add hl, de
 	jr .loop
 .check_kanto_casino
@@ -1423,38 +1450,27 @@ Pokedex_DetailedArea_casino:
 	ld hl, CasinoMons + 2 ; ptr to 1st johto casinomon species
 .johto_loop
 	ld a, BANK(CasinoMons)
-	call GetFarByte
-	cp -1
-	jr z, .kanto_loop_setup
-	; we arent at the end yet, so this byte is the species
-	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ldh a, [hCurSpecies] ; current pokedex entry species
+	call Dex_CheckListedSpecies
+	jr c, .kanto_loop_setup
 	ld de, CasinoMons ; johto casino map_id
-	cp c
 	call z, Print_casinomon
-	; inc hl by 3, need to check for -1
-	ld de, 3 ; size of casinomon entry, 3 bytes
+	ld de, 4 ; size of casinomon entry
 	add hl, de
 	jr .johto_loop
 .kanto_loop_setup
+	inc hl
 	inc hl ; ptr to kanto casino map_id
 	push hl ; ptr to kanto casino map_id
 	inc hl
 	inc hl ; first kanto casinomon species
 .kanto_loop
 	ld a, BANK(CasinoMons)
-	call GetFarByte
-	cp -1
-	jr z, .kanto_done
-	; we arent at the end yet, so this byte is the species
-	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ldh a, [hCurSpecies] ; current pokedex entry species
+	call Dex_CheckListedSpecies
+	jr c, .kanto_done
 	pop de ; kanto casino map_id ptr
 	push de ; kanto casino map_id ptr
-	cp c
 	call z, Print_casinomon
-	; inc hl by 3, need to check for -1
-	ld de, 3 ; size of casinomon entry, 3 bytes
+	ld de, 4 ; size of casinomon entry
 	add hl, de
 	jr .kanto_loop
 .kanto_done
@@ -1493,6 +1509,7 @@ Print_casinomon:
 	
 	pop hl ; current casinomon species ptr
 	push hl ; current casinomon species ptr
+	inc hl
 	inc hl ; pointing to coins ptr
 	ld a, BANK(CasinoMons)
 	call GetFarWord ; hl contains coins
@@ -1557,11 +1574,7 @@ Dex_Check_npctrades:
 	jr z, .notfound
 
 	ld a, BANK(NPCTrades)
-	call GetFarByte
-	
-	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ldh a, [hCurSpecies] ; current pokedex entry species
-	cp c
+	call Dex_IsCurSpecies
 	jr z, .found
 	
 	; species didnt match, inc hl by NPCTRADE_STRUCT_LENGTH
@@ -1593,7 +1606,7 @@ Pokedex_DetailedArea_npctrades:
 
 ; cannot assume there will be no species repeats
 	ld hl, NPCTrades
-	ld c, NPCTRADE_STRUCT_LENGTH
+	ld bc, NPCTRADE_STRUCT_LENGTH
 	ld a, [wPokedexStatus] ; wildmon index
 	call AddNTimes
 	ld a, [wPokedexStatus] ; wildmon index
@@ -1607,11 +1620,7 @@ Pokedex_DetailedArea_npctrades:
 	jr z, .donedone
 
 	ld a, BANK(NPCTrades)
-	call GetFarByte
-	
-	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ldh a, [hCurSpecies] ; current pokedex entry species
-	cp c
+	call Dex_IsCurSpecies
 	jr z, .found
 .return
 	; species didnt match, inc hl by NPCTRADE_STRUCT_LENGTH
@@ -1651,8 +1660,8 @@ Dex_Print_TradeMon_Info:
 	; 'hl': blurb/hint: 	hlcoord 2, 11
 	push bc ; 'b' is current count out of max NUM_NPC_TRADES
 	; 'hl' is currently pointing to Target Trade Mon in NPCTrades
-	dec hl ; 'hl' now pointing to base of NPCTrades entry, Requested Species
-	dec hl
+	ld de, -NPCTRADE_GETMON
+	add hl, de ; 'hl' now pointing to base of NPCTrades entry, Requested Species
 	push hl ; pointing to base of NPCTrades entry, Requested Species
 	
 	; use 'b' to get map from NPCTradeMons_Locations
@@ -1692,7 +1701,8 @@ Dex_Print_TradeMon_Info:
 	ld a, [wTempSpecies]
 	push af ; real current mon species
 	ld a, BANK(NPCTrades)
-	call GetFarByte
+	call GetFarWord
+	get_species_id
 	ldh [hCurSpecies], a
 	ld [wTempSpecies], a
 	call GetPokemonName
@@ -1759,8 +1769,8 @@ Dex_Print_TradeMon_Info:
 	call PlaceFarString
 
 	pop hl ; pointing to base of NPCTrades entry, NPCTRADE_DIALOG
-	inc hl
-	inc hl ; pointing to Target Trade Mon in NPCTrades
+	ld bc, NPCTRADE_GETMON
+	add hl, bc ; pointing to Target Trade Mon in NPCTrades
 	pop bc ; 'b' is current count out of max NUM_NPC_TRADES
 	ret
 
@@ -1783,16 +1793,10 @@ Dex_Check_eventmons:
 	; ends with -1
 .loop
 	ld a, BANK(EventWildMons)
-	call GetFarByte ; will be -1 at the end, otherwise it's the % chance to encounter
-	cp -1
-	jr z, .notfound
-	; we arent at the end yet, so this byte is the species
-	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ldh a, [hCurSpecies] ; current pokedex entry species
-	cp c
+	call Dex_CheckListedSpecies
+	jr c, .notfound
 	jr z, .found
-	; species didnt match, inc hl by 7, need to check for -1
-	ld de, 7 ; size of specialencounter entry, 7 bytes
+	ld de, 8 ; size of specialencounter entry
 	add hl, de
 	jr .loop
 .found
@@ -1804,28 +1808,23 @@ Dex_Check_eventmons:
 
 Pokedex_DetailedArea_eventmons:
 	; 'hl' is EventWildMons/GiftMons
-	ld c, 7 ; specialencounter is 7 bytes, need to check for -1
+	ld bc, 8 ; size of specialencounter entry
 	ld a, [wPokedexStatus] ; wildmon index
 	call AddNTimes
 .loop	
 	ld a, BANK(EventWildMons)
-	call GetFarByte ; will be -1 at the end, otherwise it's the species
-	cp -1
-	jr z, .donedone
-
-	ld c, a ; pokemon species of entry in EventWildMons/GiftMons
-	ldh a, [hCurSpecies] ; current pokedex entry species
-	cp c
+	call Dex_CheckListedSpecies
+	jr c, .donedone
 	jr z, .found
 .notfound	
-	; species didnt match, inc hl by 7, need to check for -1
-	ld de, 7 ; size of specialencounter entry, 7 bytes
+	ld de, 8 ; size of specialencounter entry
 	add hl, de ; pointing to next species byte
 	call DexArea_IncWildMonIndex
 	jr .loop
 
 .found
 	; check event flag
+	inc hl
 	inc hl ; now pointing to event flag
 	push hl ; pointing to event flag constant
 	ld a, BANK(EventWildMons)

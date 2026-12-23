@@ -51,7 +51,7 @@ FindPartyFollower::
 	add hl, bc
 	ld a, [hl]
 	dec a
-	cp NUM_POKEMON
+	cp MAX_SPECIES_ID
 	jr nc, .none
 	ld a, c
 	ld hl, wPartyMon1
@@ -101,8 +101,7 @@ LoadPartyFollower::
 	jr nz, .invalidate_pal
 
 	ld a, [wFollowerSpecies]
-	ld hl, FollowerGraphics
-	cp UNOWN
+	cp_species UNOWN
 	jr nz, .normal
 	ld hl, MON_FORM
 	add hl, de
@@ -113,13 +112,16 @@ LoadPartyFollower::
 	jr c, .letter
 	xor a
 .letter
+	ld e, a
+	ld d, 0
 	ld hl, UnownFollowerGraphics
 	jr .lookup
 .normal
-	dec a
+	get_species_index
+	ld d, h
+	ld e, l
+	ld hl, FollowerGraphics - 3
 .lookup
-	ld e, a
-	ld d, 0
 	add hl, de
 	add hl, de
 	add hl, de

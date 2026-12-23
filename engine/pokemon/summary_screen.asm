@@ -1882,7 +1882,7 @@ SummaryScreen_PlaceFrontpic:
 	ld hl, wSummaryScreenFlags
 	set 5, [hl]
 	ldh a, [hCurPartySpecies]
-	cp UNOWN
+	cp_species UNOWN
 	jr z, .unown
 	hlcoord 0, 1
 	jmp PrepMonFrontpic
@@ -1895,7 +1895,7 @@ SummaryScreen_PlaceFrontpic:
 
 .AnimateEgg:
 	ldh a, [hCurPartySpecies]
-	cp UNOWN
+	cp_species UNOWN
 	jr z, .unownegg
 	ld a, TRUE
 	ld [wBoxAlignment], a

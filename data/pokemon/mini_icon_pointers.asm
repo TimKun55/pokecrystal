@@ -8,6 +8,12 @@ MACRO mini_mask
 	dw \1MiniMask
 ENDM
 
+if SPECIES_USE_ID_TABLES
+; The Egg's index is EGG - $100, so its row comes before the table.
+	mini_icon Egg
+	mini_icon Null
+	mini_icon Null
+endc
 MiniIconPointers:
 ; entries correspond to ICON_* constants (see constants/icon_constants.asm)
 	table_width 3
@@ -265,8 +271,10 @@ MiniIconPointers:
 	mini_icon Celebi
 	mini_icon Sylveon
 	assert_table_length NUM_POKEMON + 1
+if !SPECIES_USE_ID_TABLES
 	mini_icon Egg
 	assert_table_length EGG + 1
+endc
 
 MiniUnownPointers:
 ; entries correspond to UNOWN_* forms (see UnownIconPointers)
@@ -302,6 +310,12 @@ MiniUnownPointers:
 	mini_icon UnownQuestion
 	assert_table_length NUM_UNOWN + 1
 
+if SPECIES_USE_ID_TABLES
+; The Egg's index is EGG - $100, so its row comes before the table.
+	mini_mask Egg
+	mini_mask Null
+	mini_mask Null
+endc
 MiniMaskPointers:
 ; entries correspond to ICON_* constants (see constants/icon_constants.asm)
 	table_width 3
@@ -559,8 +573,10 @@ MiniMaskPointers:
 	mini_mask Celebi
 	mini_mask Sylveon
 	assert_table_length NUM_POKEMON + 1
+if !SPECIES_USE_ID_TABLES
 	mini_mask Egg
 	assert_table_length EGG + 1
+endc
 
 MiniUnownMaskPointers:
 ; entries correspond to UNOWN_* forms (see UnownIconPointers)

@@ -1,3 +1,9 @@
+if SPECIES_USE_ID_TABLES
+; The Egg's index is EGG - $100, so its row comes before the table.
+	dw EggIcon
+	dw NullIcon
+	dw NullIcon
+endc
 IconPointers:
 ; entries correspond to ICON_* constants (see constants/icon_constants.asm)
 	table_width 2
@@ -255,5 +261,7 @@ IconPointers:
 	dw CelebiIcon
 	dw SylveonIcon
 	assert_table_length NUM_POKEMON + 1
+if !SPECIES_USE_ID_TABLES
 	dw EggIcon
 	assert_table_length EGG + 1
+endc

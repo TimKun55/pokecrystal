@@ -6,7 +6,7 @@ GiveShuckle:
 	ldh [hMonType], a
 
 ; Level 30 Shuckle.
-	ld a, SHUCKLE
+	load_species_id SHUCKLE
 	ldh [hCurPartySpecies], a
 	ld a, 30
 	ldh [hCurPartyLevel], a
@@ -77,7 +77,7 @@ ReturnShuckie:
 	jr c, .refused
 
 	ldh a, [hCurPartySpecies]
-	cp SHUCKLE
+	cp_species SHUCKLE
 	jr nz, .DontReturn
 
 	ldh a, [hCurPartyMon]

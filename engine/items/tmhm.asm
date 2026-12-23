@@ -288,10 +288,9 @@ TMHM_ShowTMMoveDescription:
 
 	; getting the actual Move's accuracy
 	ldh a, [hCurSpecies]
-	dec a
-	ld hl, Moves + MOVE_ACC
+	ld hl, Moves + MOVE_ACC - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	call Adjust_percent ; outputs accuracy in decimal instead of hex to print appropiatley
@@ -303,10 +302,9 @@ TMHM_ShowTMMoveDescription:
 ; Place Move Effect Chance
 ; repeat steps but for Move's effect chance
 	ldh a, [hCurSpecies]
-	dec a
-	ld hl, Moves + MOVE_CHANCE
+	ld hl, Moves + MOVE_CHANCE - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	hlcoord 15, 14
@@ -328,10 +326,9 @@ TMHM_ShowTMMoveDescription:
 
 ; Print Pow Num
 	ldh a, [hCurSpecies]
-	dec a
-	ld hl, Moves + MOVE_POWER
+	ld hl, Moves + MOVE_POWER - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	hlcoord 6, 13

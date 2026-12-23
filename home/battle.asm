@@ -71,7 +71,7 @@ ResetDamage::
 ; If a == DRAIN_KISS, heals 3/4 of damage; otherwise heals 1/2.
 ; Preserves de, hl.
 GetDrainHealingAmount::
-	cp DRAIN_KISS
+	cp_move DRAIN_KISS
 	jr z, .three_quarters
 	srl b
 	rr c

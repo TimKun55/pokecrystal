@@ -94,7 +94,7 @@ GoldenrodPokecenter1FMoveTutor:
 	ifequal HAVE_LESS, .NotEnough
 	yesorno
 	iffalse .TutorRefused
-	setval IRON_DEFENSE
+	setmoveval IRON_DEFENSE
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused

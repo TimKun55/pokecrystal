@@ -131,7 +131,7 @@ wMapTimeOfDay:: db
 
 wPalFlags:: db
 
-wPrevDexEntry:: db
+wPrevDexEntry:: dw ; species index
 wDisableTextAcceleration:: db
 wPrevLandmark:: db
 wCurLandmark:: db
@@ -676,42 +676,39 @@ ENDU
 UNION
 ; pokedex
 wPokedexDataStart::
-wPokedexOrder:: ds $100 ; >= NUM_POKEMON
-wPokedexOrderEnd::
-wDexListingScrollOffset:: db ; offset of the first displayed entry from the start
+; The Movedex shares wDexOrder with the Pokedex for its list.
+wMovedexScrollOffset:: dw ; position of the first displayed entry
+wMovedexCursor:: db ; row of the cursor
+wMovedexListingEnd:: dw ; number of entries
+wMovedexDescPage:: db
+wMovedexListingStatuses:: db ; TRUE while listing status conditions instead of moves
+	ds 247
+wDexListingScrollOffset:: dw ; offset of the first displayed entry from the start
 wDexListingCursor:: db ; Dex cursor
-wDexListingEnd:: db ; Last mon to display
+wDexListingEnd:: dw ; Last mon to display
 wDexListingHeight:: db ; number of entries displayed at once in the dex listing
 wCurDexMode:: db ; Pokedex Mode
-wMovedexScrollOffset:: ; shared with the search screen, which sets these up itself
 wDexSearchMonType1:: db ; first type to search
-wMovedexCursor::
 wDexSearchMonType2:: db ; second type to search
-wMovedexListingEnd::
-wDexSearchResultCount:: db
+wDexSearchResultCount:: dw
 wDexArrowCursorPosIndex:: db
-wMovedexDescPage:: ; set up again by Pokedex_InitArrowCursor
 wDexArrowCursorDelayCounter:: db
-wMovedexListingStatuses:: ; also set up by Pokedex_InitArrowCursor
 wDexArrowCursorBlinkCounter:: db
 wDexSearchSlowpokeFrame:: db
 wUnlockedUnownMode:: db
+wDexAreaSpecies:: ; dw; index of the species on the area page, which Unown mode doesn't have
 wDexCurUnownIndex:: db
 wDexUnownCount:: db
 wDexConvertedMonType:: db ; mon type converted from dex search mon type
-wDexListingScrollOffsetBackup:: db
+wDexListingScrollOffsetBackup:: dw
 wDexListingCursorBackup:: db
 wBackupDexListingCursor:: db
-wBackupDexListingPage:: db
+wBackupDexListingPage:: dw
 wDexCurLocation:: db
 if DEF(_CRYSTAL11)
 wPokedexStatus:: db
-wPokedexDataEnd::
-else
-wPokedexDataEnd::
-	ds 1
 endc
-	ds 2
+wPokedexDataEnd::
 
 NEXTU
 ; pokegear
@@ -1548,14 +1545,13 @@ NEXTU
 ; pokedex
 wPrevDexEntryJumptableIndex:: db
 if DEF(_CRYSTAL11)
-wPrevDexEntryBackup:: db
+wPrevDexEntryBackup:: dw
 else
 ; BUG: Crystal 1.0 reused the same byte in WRAM for
 ; wPokedexStatus and wPrevDexEntryBackup.
 wPokedexStatus::
-wPrevDexEntryBackup:: db
+wPrevDexEntryBackup:: dw
 endc
-wUnusedPokedexByte:: db
 
 NEXTU
 ; pokegear
@@ -1906,6 +1902,13 @@ wSurfingMinigameHiScore:: dw ; little-endian BCD
 wWeatherChain:: db
 
 
+SECTION "Conversion Table Bitmap", WRAM0
+
+; One bit per 8-bit ID, for garbage collection. Must not cross a page.
+wConversionTableBitmap:: ds $20
+wConversionTableBitmapEnd::
+
+
 SECTION "WRAM 1", WRAMX
 
 wGBCOnlyDecompressBuffer:: ; a $540-byte buffer that continues past this SECTION
@@ -2118,8 +2121,8 @@ ENDU
 SECTION UNION "Miscellaneous WRAM 1", WRAMX
 
 ; prof. oak's pc
-wTempPokedexSeenCount:: db
-wTempPokedexCaughtCount:: db
+wTempPokedexSeenCount:: bigdw
+wTempPokedexCaughtCount:: bigdw
 
 
 SECTION UNION "Miscellaneous WRAM 1", WRAMX
@@ -3288,11 +3291,14 @@ wSelectedFollower:: db
 ; Steps until talking to the follower can roll for an item; 0 = ready.
 wFollowerPickupSteps:: db
 
-	ds 89 ; unused (was party follower state)
+	ds 7
+
+wBugContestSecondPartySpecies:: db
+wContestMon:: party_struct wContestMon
 
 ; These bytes held party follower state in older saves, so the Movedex data
 ; is only valid once wMovedexMagic is set (see Movedex_InitSaveData).
-wMovedexSeen:: flag_array NUM_ATTACKS
+wMovedexSeen:: flag_array MAX_ATTACKS
 wMovedexSeenEnd::
 ; 0: by number, 1: A to Z
 wMovedexSortMode:: db
@@ -3463,14 +3469,10 @@ wPartyMon{d:n}Nickname:: ds MON_NAME_LENGTH
 endr
 wPartyMonNicknamesEnd::
 
-	; Reduced from 20 to 7 to absorb the 13 bytes of growth from
-	; 6 party_structs + 3 box_structs + 1 contest party_struct + 3 roam_structs.
-	ds 7
-
-wPokedexCaught:: flag_array NUM_POKEMON
+wPokedexCaught:: flag_array MAX_POKEMON
 wEndPokedexCaught::
 
-wPokedexSeen:: flag_array NUM_POKEMON
+wPokedexSeen:: flag_array MAX_POKEMON
 wEndPokedexSeen::
 
 wUnownDex:: ds NUM_UNOWN
@@ -3507,9 +3509,6 @@ wBreedMon2:: box_struct wBreedMon2
 wEggMonNickname:: ds MON_NAME_LENGTH
 wEggMonOT:: ds NAME_LENGTH
 wEggMon:: box_struct wEggMon
-
-wBugContestSecondPartySpecies:: db
-wContestMon:: party_struct wContestMon
 
 wSwarmMapGroup:: db
 wSwarmMapNumber:: db
@@ -3811,7 +3810,23 @@ wSunShimmerWaterActive:: db ; nonzero: AnimateWaterPalette reads wSunShimmerWate
 wSunShimmerWaterColors:: ds 3 * PAL_COLOR_SIZE
 wWaterPalColor:: db ; water palette color AnimateWaterPalette last showed (0-2), -1 = none
 
-	ds $400 - WEATHER_FADE_BUFFER_SIZE - (2 + 3 * PAL_COLOR_SIZE) ; unused
+
+SECTION "Pokedex Order", WRAMX
+
+; species indexes in the order that the Pokedex lists them, or move indexes while the
+; Movedex is open
+wDexOrder:: ds MAX_POKEMON * 2
+	assert MAX_ATTACKS <= MAX_POKEMON
+
+
+SECTION "16-bit WRAM Tables", WRAMX
+
+	wram_conversion_table wPokemonIndexTable, MON_TABLE
+	wram_conversion_table wMoveIndexTable, MOVE_TABLE
+
+
+SECTION "Sound Engine Backup", WRAMX
+
 w5_dc00:: ds $d
 	ds $3d ; unused (was the mobile opponent battle messages)
 wSoundEngineBackup:: ds wMapMusic - wMusicPlaying

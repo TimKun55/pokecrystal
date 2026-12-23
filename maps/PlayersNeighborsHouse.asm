@@ -16,7 +16,7 @@ PlayersNeighborScript:
 	jumptextfaceplayer PlayersNeighborText
 	
 PlayersNeighborMagnemiteScript:
-	setval MAGNEMITE
+	setmonval MAGNEMITE
 	callstd OverworldMonScript
 	opentext
 	verbosegiveitem RARE_CANDY, 50

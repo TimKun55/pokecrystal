@@ -26,47 +26,47 @@ GenerateSwarmShiny:
 
 .sentret
     ldh a, [hCurPartySpecies]
-    cp SENTRET
+    cp_species SENTRET
     jr nz, .skipshine
     jr .rollshiny
 .qwilfish
     ldh a, [hCurPartySpecies]
-    cp QWILFISH
+    cp_species QWILFISH
     jr nz, .skipshine
     jr .rollshiny
 .yanma
     ldh a, [hCurPartySpecies]
-    cp YANMA
+    cp_species YANMA
     jr nz, .skipshine
     jr .rollshiny
 .mareep
     ldh a, [hCurPartySpecies]
-    cp MAREEP
+    cp_species MAREEP
     jr nz, .skipshine
     jr .rollshiny
 .miltank
     ldh a, [hCurPartySpecies]
-    cp MILTANK
+    cp_species MILTANK
     jr nz, .skipshine
     jr .rollshiny
 .mantine
     ldh a, [hCurPartySpecies]
-    cp MANTINE
+    cp_species MANTINE
     jr nz, .skipshine
     jr .rollshiny
 .girafarig
     ldh a, [hCurPartySpecies]
-    cp GIRAFARIG
+    cp_species GIRAFARIG
     jr nz, .skipshine
     jr .rollshiny
 .dunsparce
     ldh a, [hCurPartySpecies]
-    cp DUNSPARCE
+    cp_species DUNSPARCE
     jr nz, .skipshine
     jr .rollshiny
 .heracross
     ldh a, [hCurPartySpecies]
-    cp HERACROSS
+    cp_species HERACROSS
     jr nz, .skipshine	
     jr .rollshiny
 .rollshiny

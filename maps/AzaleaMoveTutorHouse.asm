@@ -19,7 +19,7 @@ AzaleaMoveTutor1Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 3000
 	ifequal HAVE_LESS, .NotEnough
-	setval IRON_DEFENSE
+	setmoveval IRON_DEFENSE
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
@@ -47,7 +47,7 @@ AzaleaMoveTutor2Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 5500
 	ifequal HAVE_LESS, .NotEnough
-	setval SILVER_WIND
+	setmoveval SILVER_WIND
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
@@ -75,7 +75,7 @@ AzaleaMoveTutor3Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 1000
 	ifequal HAVE_LESS, .NotEnough
-	setval FALSE_SWIPE
+	setmoveval FALSE_SWIPE
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused

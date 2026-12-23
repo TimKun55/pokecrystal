@@ -19,7 +19,7 @@ CianwoodMoveTutor1Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 8000
 	ifequal HAVE_LESS, .NotEnough
-	setval X_SCISSOR
+	setmoveval X_SCISSOR
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
@@ -47,7 +47,7 @@ CianwoodMoveTutor2Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 8000
 	ifequal HAVE_LESS, .NotEnough
-	setval DRAIN_PUNCH
+	setmoveval DRAIN_PUNCH
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
@@ -75,7 +75,7 @@ CianwoodMoveTutor3Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 8000
 	ifequal HAVE_LESS, .NotEnough
-	setval WATER_PULSE
+	setmoveval WATER_PULSE
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused

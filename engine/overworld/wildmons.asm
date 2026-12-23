@@ -108,25 +108,39 @@ FindNest:
 	jr .FindWater
 
 .SearchMapForMon:
-	inc hl
-.ScanMapLoop:
-	push af
+; in: a = number of slots, hl = first slot, bc = map
+	push de
+	push bc
+	push hl
+	ld b, a
 	ld a, [wNamedObjectIndex]
-	cp [hl]
+	get_species_index
+	ld d, h
+	ld e, l
+	pop hl
+	inc hl ; species
+.ScanMapLoop:
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	jr nz, .next_slot
+	cp d
 	jr z, .found
-	inc hl
-	inc hl
-	inc hl
-	inc hl
-	pop af
-	dec a
+.next_slot
+	inc hl ; max level
+	inc hl ; next chance
+	inc hl ; next species
+	dec b
 	jr nz, .ScanMapLoop
+	pop bc
+	pop de
 	and a
 	ret
 
 .found
-	pop af
-	jp .AppendNest
+	pop bc
+	pop de
+	; fallthrough
 
 .AppendNest:
 	push de
@@ -279,7 +293,7 @@ ChooseWildEncounter:
 	inc hl
 	inc hl
 	call GetTimeOfDayNotEve
-	ld bc, NUM_GRASSMON * 4
+	ld bc, NUM_GRASSMON * WILDMON_LENGTH
 	call AddNTimes
 
 .watermon
@@ -287,7 +301,7 @@ ChooseWildEncounter:
 	call Random
 	cp 100
 	jr nc, .randomloop
-	ld de, 4
+	ld de, WILDMON_LENGTH
 ; This next loop chooses which mon to load up.
 .prob_bracket_loop
 	sub [hl]
@@ -298,21 +312,30 @@ ChooseWildEncounter:
 .got_it
 	inc hl
 	ld a, [hli]
+	ld c, a
+	ld a, [hli]
 	ld b, a
 
-	call ValidateTempWildMonSpecies
+	call ValidateWildMonIndex
 	jr c, .nowildbattle
 
-	cp UNOWN
+	ld a, c
+	cp LOW(UNOWN)
+	jr nz, .load_species
+	ld a, b
+	cp HIGH(UNOWN)
 	jr nz, .load_species
 
 	ld a, [wUnlockedUnowns]
 	and a
 	jr z, .nowildbattle
-	
-	ld a, b
 
 .load_species
+	push hl
+	ld h, b
+	ld l, c
+	get_species_id
+	pop hl
 	ld [wTempWildMonSpecies], a
 
 ; Min level
@@ -479,9 +502,9 @@ InitRoamMons:
 ; initialize wRoamMon structs
 
 ; species
-	ld a, RAIKOU
+	load_species_id RAIKOU
 	ld [wRoamMon1Species], a
-	ld a, ENTEI
+	load_species_id ENTEI
 	ld [wRoamMon2Species], a
 
 ; level
@@ -738,17 +761,16 @@ _BackUpMapIndices:
 
 INCLUDE "data/wild/roammon_maps.asm"
 
-ValidateTempWildMonSpecies:
-; Due to a development oversight, this function is called with the wild Pokemon's level, not its species, in a.
-	and a
-	jr z, .nowildmon ; = 0
-	cp NUM_POKEMON + 1 ; 252
-	jr nc, .nowildmon ; >= 252
-	and a ; 1 <= Species <= 251
-	ret
-
-.nowildmon
+ValidateWildMonIndex:
+; Return carry if bc is not the index of a species.
+	ld a, b
+	or c
 	scf
+	ret z
+	ld a, LOW(NUM_POKEMON)
+	sub c
+	ld a, HIGH(NUM_POKEMON)
+	sbc b
 	ret
 
 ; Finds a rare wild Pokemon in the route of the trainer calling, then checks if it's been Seen already.
@@ -766,10 +788,10 @@ RandomUnseenWildMon:
 	jr nc, .done
 
 .GetGrassmon:
-	ld bc, 5 + 4 * 4 ; offset of the 5th wild Pokemon slot (0-based slot 4) in this map
+	ld bc, 5 + 4 * WILDMON_LENGTH ; offset of the 5th wild Pokemon slot (0-based slot 4) in this map
 	add hl, bc
 	call GetTimeOfDayNotEve
-	ld bc, NUM_GRASSMON * 4
+	ld bc, NUM_GRASSMON * WILDMON_LENGTH
 	call AddNTimes
 	push hl
 ; hl is at slot 4, the first of the rare slots. Pick one of the NUM_GRASSMON - 4
@@ -782,28 +804,36 @@ RandomUnseenWildMon:
 	ld c, a
 	ld b, 0
 ; We now have the pointer to one of the last (rarest) three wild Pokemon found in that area.
-	rept 4 ; each slot is db rate, species, min_lv, max_lv
-	add hl, bc
+	rept WILDMON_LENGTH
+		add hl, bc
 	endr
 	inc hl ; skip the rate byte
-	ld c, [hl] ; Contains the species index of this rare Pokemon
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a ; de = species index of this rare Pokemon
 	pop hl
-	ld de, 1 - 4 * 4 ; from slot 4 back to slot 0, skipping its rate byte
-	add hl, de ; Species index of the most common Pokemon on that route at this time of day
+	ld bc, 1 - 4 * WILDMON_LENGTH ; from slot 4 back to slot 0, skipping its rate byte
+	add hl, bc ; Species index of the most common Pokemon on that route at this time of day
 	ld b, 4
 .loop2
 	ld a, [hli]
-	cp c ; Compare this most common Pokemon with the rare one stored in c.
+	cp e ; Compare this most common Pokemon with the rare one stored in de.
+	ld a, [hli]
+	jr nz, .different
+	cp d
 	jr z, .done
+.different
 	inc hl
 	inc hl
 	inc hl ; skip min_lv, max_lv and the next slot's rate
 	dec b
 	jr nz, .loop2
 ; This Pokemon truly is rare.
+	ld h, d
+	ld l, e
+	get_species_id
+	ld c, a
 	push bc
-	dec c
-	ld a, c
 	call CheckSeenMon
 	pop bc
 	jr nz, .done
@@ -840,11 +870,11 @@ RandomPhoneWildMon:
 	call LookUpWildmonsForMapDE
 
 .ok
-	ld bc, 5 + 0 * 4
+	ld bc, 5
 	add hl, bc
 	call GetTimeOfDayNotEve
 	inc a
-	ld bc, NUM_GRASSMON * 4
+	ld bc, NUM_GRASSMON * WILDMON_LENGTH
 .loop
 	dec a
 	jr z, .done
@@ -861,12 +891,14 @@ RandomPhoneWildMon:
 	jr nc, .randloop
 	ld c, a
 	ld b, 0
-; each slot is db rate, species, min_lv, max_lv
-	rept 4
-	add hl, bc
+	rept WILDMON_LENGTH
+		add hl, bc
 	endr
 	inc hl ; skip the rate byte
-	ld a, [hl] ; species
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	get_species_id
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, wStringBuffer1
@@ -895,12 +927,7 @@ RandomPhoneMon:
 .skip_trainer
 	dec e
 	jr z, .skipped
-.skip
-	ld a, [wTrainerGroupBank]
-	call GetFarByte
-	inc hl
-	cp -1
-	jr nz, .skip
+	newfarcall SkipTrainer
 	jr .skip_trainer
 .skipped
 
@@ -919,38 +946,7 @@ RandomPhoneMon:
 ; TRAINERTYPE_NICKNAME has uneven length, so always use the first mon
 	bit TRAINERTYPE_NICKNAME_F, b
 	jr nz, .got_mon
-; c = mon length
-; All trainers use 2 bytes for level and species
-	ld c, 2
-; TRAINERTYPE_DVS uses 3 more bytes
-	bit TRAINERTYPE_DVS_F, b
-	jr z, .no_dvs
-	inc c
-	inc c
-	inc c
-.no_dvs
-; TRAINERTYPE_PERSONALITY uses 1 more byte
-	bit TRAINERTYPE_PERSONALITY_F, b
-	jr z, .no_personality
-	inc c
-.no_personality
-; TRAINERTYPE_ITEM uses 1 more byte
-	bit TRAINERTYPE_ITEM_F, b
-	jr z, .no_item
-	inc c
-.no_item
-; TRAINERTYPE_MOVES uses NUM_MOVES (4) more bytes
-	bit TRAINERTYPE_MOVES_F, b
-	jr z, .no_moves
-	ld a, NUM_MOVES
-	add c
-	ld c, a
-.no_moves
-; TRAINERTYPE_SHINY uses 1 more byte
-	bit TRAINERTYPE_SHINY_F, b
-	jr z, .no_shiny
-	inc c
-.no_shiny
+	newfarcall GetTrainerMonLength
 ; bc = mon length
 	xor a
 	ld b, a
@@ -982,7 +978,8 @@ RandomPhoneMon:
 
 	inc hl ; species
 	ld a, [wTrainerGroupBank]
-	call GetFarByte
+	call GetFarWord
+	get_species_id
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
 	ld hl, wStringBuffer1

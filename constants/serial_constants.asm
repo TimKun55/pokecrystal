@@ -51,3 +51,14 @@ DEF SERIAL_MAIL_REPLACEMENT_BYTE EQU $21
 
 ; timeout duration after exchanging a byte
 DEF SERIAL_LINK_BYTE_TIMEOUT EQU $5000
+
+; Both games must send the same value (0 to 15) before they can enter a room.
+; Change it whenever the format of the link data changes, so versions of the ROM
+; that would misread each other cannot connect. It was 6 before 16-bit species,
+; and 7 before 16-bit moves.
+DEF LINK_VERSION EQU 8
+
+; Each byte of the species list that is sent has the high byte of the species in
+; its low bits, then bit 8 of each move, then a bit that marks an Egg.
+DEF LINK_MOVES_F EQU 3 ; to 6
+DEF LINK_EGG_F   EQU 7

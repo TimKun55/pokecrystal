@@ -3,6 +3,13 @@ MACRO icon_pals
 	dn PAL_ICON_\1, PAL_ICON_\2
 ENDM
 
+if SPECIES_USE_ID_TABLES
+; The Egg's index is EGG - $100, so its row comes before the table.
+	icon_pals GREEN,  BLUE   ; EGG
+	db 0
+	db 0
+	db 0
+endc
 MonMenuIconPals:
 	table_width 1
 	;         normal, shiny
@@ -259,5 +266,7 @@ MonMenuIconPals:
 	icon_pals GREEN,  PINK   ; CELEBI
 	icon_pals PINK,   BLUE   ; SYLVEON
 	assert_table_length NUM_POKEMON
+if !SPECIES_USE_ID_TABLES
 	icon_pals GREEN,  BLUE   ; EGG
 	assert_table_length EGG
+endc

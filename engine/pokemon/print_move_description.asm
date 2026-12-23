@@ -1,10 +1,10 @@
 PrintMoveDescription:
 	push hl
-	ld hl, MoveDescriptions
 	ldh a, [hCurSpecies]
-	dec a
-	ld c, a
-	ld b, 0
+	get_move_index
+	ld b, h
+	ld c, l
+	ld hl, MoveDescriptions - 2
 	add hl, bc
 	add hl, bc
 	ld a, [hli]

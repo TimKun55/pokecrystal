@@ -42,15 +42,7 @@ EvolveAfterBattle_MasterLoop:
 	jp z, EvolveAfterBattle_MasterLoop
 
 	ld a, [wEvolutionOldSpecies]
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
+	call GetSpeciesEvolutions
 
 	push hl
 	xor a
@@ -189,7 +181,9 @@ EvolveAfterBattle_MasterLoop:
 .move
 	ld a, [hli]
 	push hl
-	push bc
+	ld h, [hl]
+	ld l, a
+	get_move_id
 	ld b, a
 	ld hl, wTempMonMoves
 rept NUM_MOVES
@@ -197,13 +191,13 @@ rept NUM_MOVES
 	cp b
 	jr z, .move_proceed
 endr
-	pop bc
 	pop hl
+	inc hl
 	jp .dont_evolve_3
 
 .move_proceed
-	pop bc
 	pop hl
+	inc hl
 	jr .proceed
 
 .held
@@ -236,7 +230,10 @@ endr
 
 	push hl
 
-	ld a, [hl]
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	get_species_id
 	ld [wEvolutionNewSpecies], a
 	ldh a, [hCurPartyMon]
 	ld hl, wPartyMonNicknames
@@ -270,7 +267,10 @@ endr
 
 	pop hl
 
-	ld a, [hl]
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	get_species_id
 	ldh [hCurSpecies], a
 	ld [wTempMonSpecies], a
 	ld [wEvolutionNewSpecies], a
@@ -336,11 +336,10 @@ endr
 	call LearnEvolutionMove
 	call LearnLevelMoves
 	ld a, [wTempSpecies]
-	dec a
 	call SetSeenAndCaughtMon
 
 	ld a, [wTempSpecies]
-	cp UNOWN
+	cp_species UNOWN
 	jr nz, .skip_unown
 
 	ld hl, wTempMonDVs
@@ -358,17 +357,16 @@ endr
 	jp EvolveAfterBattle_MasterLoop
 
 .skip_method
-; These methods have one more parameter.
 	ld a, b
-	cp EVOLVE_STAT
-	jr z, .dont_evolve_1
-	cp EVOLVE_HELD_LEVEL
-	jr nz, .dont_evolve_2
+	call SkipEvolutionParameters
+	jr .dont_evolve_3
+
 .dont_evolve_1
 	inc hl
 .dont_evolve_2
 	inc hl
 .dont_evolve_3
+	inc hl
 	inc hl
 	jp .loop
 
@@ -392,16 +390,18 @@ endr
 LearnEvolutionMove:
 	ld a, [wTempSpecies]
 	ldh [hCurPartySpecies], a
-	dec a
-	ld c, a
-	ld b, 0
-	ld hl, EvolutionMoves
+	get_species_index
+	ld b, h
+	ld c, l
+	ld hl, EvolutionMoves - 2
 	add hl, bc
-	ld a, [hl]
-	and a
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	or h
 	ret z
-
-	push hl
+	get_move_id
 	ld d, a
 	ld hl, wPartyMon1Moves
 	ldh a, [hCurPartyMon]
@@ -412,7 +412,7 @@ LearnEvolutionMove:
 .check_move
 	ld a, [hli]
 	cp d
-	jr z, .has_move
+	ret z
 	dec b
 	jr nz, .check_move
 
@@ -424,9 +424,6 @@ LearnEvolutionMove:
 	predef LearnMove
 	ldh a, [hCurPartySpecies]
 	ld [wTempSpecies], a
-
-.has_move
-	pop hl
 	ret
 
 UpdateSpeciesNameIfNotNicknamed:
@@ -498,20 +495,7 @@ EvolvingText:
 LearnLevelMoves:
 	ld a, [wTempSpecies]
 	ldh [hCurPartySpecies], a
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-
-.skip_evos
-	ld a, [hli]
-	and a
-	jr nz, .skip_evos
+	call GetSpeciesLearnset
 
 .find_move
 	ld a, [hli]
@@ -522,9 +506,12 @@ LearnLevelMoves:
 	ldh a, [hCurPartyLevel]
 	cp b
 	ld a, [hli]
-	jr nz, .find_move
+	jr nz, .next_move
 
 	push hl
+	ld h, [hl]
+	ld l, a
+	get_move_id
 	ld d, a
 	ld hl, wPartyMon1Moves
 	ldh a, [hCurPartyMon]
@@ -542,6 +529,8 @@ LearnLevelMoves:
 .has_move
 
 	pop hl
+.next_move
+	inc hl
 	jr .find_move
 
 .learn
@@ -552,7 +541,7 @@ LearnLevelMoves:
 	call CopyName1
 	predef LearnMove
 	pop hl
-	jr .find_move
+	jr .next_move
 
 .done
 	ldh a, [hCurPartySpecies]
@@ -565,26 +554,14 @@ FillMoves:
 	push hl
 	push de
 	push bc
-	ld hl, EvosAttacksPointers
-	ld b, 0
 	ldh a, [hCurPartySpecies]
-	dec a
-	add a
-	rl b
-	ld c, a
-	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-.GoToAttacks:
-	ld a, [hli]
-	and a
-	jr nz, .GoToAttacks
+	call GetSpeciesLearnset
 	jr .GetLevel
 
 .NextMove:
 	pop de
 .GetMove:
+	inc hl
 	inc hl
 .GetLevel:
 	ld a, [hli]
@@ -602,12 +579,19 @@ FillMoves:
 	jr nc, .GetMove
 
 .CheckMove:
+	push hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	get_move_id
+	pop hl
+	ld b, a
 	push de
 	ld c, NUM_MOVES
 .CheckRepeat:
 	ld a, [de]
 	inc de
-	cp [hl]
+	cp b
 	jr z, .NextMove
 	dec c
 	jr nz, .CheckRepeat
@@ -631,8 +615,10 @@ FillMoves:
 	and a
 	jr z, .ShiftedMove
 	push de
+	push bc
 	ld bc, wPartyMon1PP - (wPartyMon1Moves + NUM_MOVES - 1)
 	add hl, bc
+	pop bc
 	ld d, h
 	ld e, l
 	call ShiftMoves
@@ -642,20 +628,19 @@ FillMoves:
 	pop hl
 
 .LearnMove:
-	ld a, [hl]
+	ld a, b
 	ld [de], a
 	ld a, [wEvolutionOldSpecies]
 	and a
 	jr z, .NextMove
 	push hl
-	ld a, [hl]
 	ld hl, MON_PP - MON_MOVES
 	add hl, de
 	push hl
-	dec a
-	ld hl, Moves + MOVE_PP
+	ld a, b
+	ld hl, Moves + MOVE_PP - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	pop hl
@@ -692,10 +677,14 @@ GetPreEvolution:
 ; Return carry and the new species in hCurPartySpecies
 ; if a pre-evolution is found.
 
-	ld c, 0
+	push de
+	ldh a, [hCurPartySpecies]
+	get_species_index
+	ld d, h
+	ld e, l
+	ld bc, 0
 .loop ; For each Pokemon...
 	ld hl, EvosAttacksPointers
-	ld b, 0
 	add hl, bc
 	add hl, bc
 	ld a, [hli]
@@ -705,35 +694,136 @@ GetPreEvolution:
 	ld a, [hli]
 	and a
 	jr z, .no_evolve ; If we jump, this Pokemon does not evolve into hCurPartySpecies.
-	cp EVOLVE_HELD_LEVEL
-	jr z, .held_param
-	cp EVOLVE_STAT ; This evolution type has the extra parameter of stat comparison.
-	jr nz, .not_tyrogue
-	inc hl
-
-.held_param
-	inc hl
-.not_tyrogue
-	inc hl
-	ldh a, [hCurPartySpecies]
-	cp [hl]
-	jr z, .found_preevo
-	inc hl
-	ld a, [hl]
-	and a
+	call SkipEvolutionParameters
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	jr nz, .loop2
+	cp d
 	jr nz, .loop2
 
+; found
+	ld h, b
+	ld l, c
+	inc hl
+	get_species_id
+	ldh [hCurPartySpecies], a
+	pop de
+	scf
+	ret
+
 .no_evolve
-	inc c
+	inc bc
 	ld a, c
-	cp NUM_POKEMON
+	sub LOW(NUM_POKEMON)
+	ld a, b
+	sbc HIGH(NUM_POKEMON)
 	jr c, .loop
+	pop de
 	and a
 	ret
 
-.found_preevo
-	inc c
-	ld a, c
-	ldh [hCurPartySpecies], a
+GetSpeciesEvolutions::
+; in: a = species ID
+; out: hl = its evolutions, in this bank
+; clobbers af
+	push bc
+	get_species_index
+	ld b, h
+	ld c, l
+	ld hl, EvosAttacksPointers - 2
+	add hl, bc
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop bc
+	ret
+
+GetSpeciesLearnset::
+; in: a = species ID
+; out: hl = its learnset, in this bank
+; clobbers af
+	call GetSpeciesEvolutions
+.loop
+	ld a, [hli]
+	and a
+	ret z
+	call SkipEvolutionParameters
+	inc hl
+	inc hl
+	jr .loop
+
+SkipEvolutionParameters:
+; in: a = EVOLVE_* method, hl = what follows it
+; out: hl = the species it evolves into
+	inc hl
+	cp EVOLVE_STAT
+	jr z, .extra
+	cp EVOLVE_MOVE
+	jr z, .extra
+	cp EVOLVE_HELD_LEVEL
+	ret nz
+.extra
+	inc hl
+	ret
+
+IsLevelUpMove::
+; in: a = move ID, hCurPartySpecies
+; out: carry if the species learns the move by level; a = the level, or 0
+	push hl
+	push de
+	push bc
+	get_move_index
+	ld b, h
+	ld c, l
+	ldh a, [hCurPartySpecies]
+	call GetSpeciesLearnset
+.loop
+	ld a, [hli]
+	and a
+	jr z, .done
+	ld d, a
+	ld a, [hli]
+	cp c
+	ld a, [hli]
+	jr nz, .loop
+	cp b
+	jr nz, .loop
+	ld a, d
 	scf
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CanEvolveWithItem::
+; in: a = species ID, c = item
+; out: carry if using the item on it makes it evolve
+; clobbers a
+	push hl
+	push bc
+	call GetSpeciesEvolutions
+.loop
+	ld a, [hli]
+	and a
+	jr z, .done
+	ld b, a
+	cp EVOLVE_ITEM
+	jr nz, .next
+	ld a, [hl]
+	cp c
+	jr z, .yes
+	ld a, b
+.next
+	call SkipEvolutionParameters
+	inc hl
+	inc hl
+	jr .loop
+.yes
+	scf
+.done
+	pop bc
+	pop hl
 	ret

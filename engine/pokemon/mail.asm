@@ -235,9 +235,12 @@ GivePokeMail::
 	call AddNTimes
 	ld bc, PLAYER_NAME_LENGTH
 	call CopyBytes
-	xor a
+	ldh a, [hCurPartySpecies]
+	get_species_index
+	ld a, h
 	ld [de], a
 	inc de
+	xor a ; unused
 	ld [de], a
 	inc de
 	pop af
@@ -251,6 +254,8 @@ GivePokeMail::
 	ld [de], a
 	inc de
 	ldh a, [hCurPartySpecies]
+	get_species_index
+	ld a, l
 	ld [de], a
 	inc de
 	pop bc

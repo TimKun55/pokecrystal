@@ -13,8 +13,7 @@ BattleCommand_Conversion2:
 	and a
 	jr z, .failed
 	push hl
-	dec a
-	ld hl, Moves + MOVE_TYPE
+	ld hl, Moves + MOVE_TYPE - MOVE_LENGTH
 	call GetMoveAttr
 	and TYPE_MASK
 	ld d, a

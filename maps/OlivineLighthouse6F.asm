@@ -95,12 +95,12 @@ OlivineLighthouseAmphy:
 	faceplayer
 	checkevent EVENT_JASMINE_RETURNED_TO_GYM
 	iftrue .HealthyNow
-	setval AMPHAROS
+	setmonval AMPHAROS
 	special PlaySlowCry
 	jumptext AmphyBreathingLaboredText
 
 .HealthyNow:
-	setval AMPHAROS
+	setmonval AMPHAROS
 	callstd OverworldMonScript
 	special FadeOutPalettes
 	special LoadMapPalettes

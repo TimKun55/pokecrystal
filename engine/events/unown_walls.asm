@@ -1,7 +1,7 @@
 HoOhChamber:
 	ld hl, wPartySpecies
 	ld a, [hl]
-	cp SUNKERN ; is Sunkern the first Pokémon in the party?
+	cp_species SUNKERN ; is Sunkern the first Pokémon in the party?
 	jr nz, .done ; if not, we're done
 	call GetMapAttributesPointer ; pointless?
 	ld de, EVENT_WALL_OPENED_IN_HO_OH_CHAMBER

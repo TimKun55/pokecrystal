@@ -12,6 +12,7 @@ DEF ELM_INCOMPLETE_TYPES    EQUS "wStringBuffer5" ; flag_array NUM_TYPES
 DEF ELM_MILESTONES_REACHED  EQUS "wStringBuffer5 + 3"
 DEF ELM_GIFTS_HELD          EQUS "wStringBuffer5 + 4"
 DEF ELM_ITEMS_SENT          EQUS "wStringBuffer5 + 5"
+DEF ELM_MOVES_SEEN          EQUS "wStringBuffer5 + 6" ; big-endian
 	assert NUM_TYPES <= 3 * 8
 
 DEF NUM_ELM_COUNT_MILESTONES EQU EVENT_ELM_MOVEDEX_NORMAL - EVENT_ELM_MOVEDEX_50
@@ -109,45 +110,63 @@ ElmCountMovedex:
 ; count milestones it reaches in the script variable.
 	farcall Movedex_InitSaveData
 	call CountSeenMoves
-	ld c, 0
+	ld e, 0
 	ld hl, ElmMovedexCounts
 .loop
-	cp [hl]
+	call ElmCompareCount
 	jr c, .done
-	inc hl
-	inc c
+	inc e
 	jr .loop
 .done
-	ld a, c
+	ld a, e
 	ldh [hScriptVar], a
 	ld hl, wStringBuffer3
-	ld de, wNumSetBits
+	ld de, ELM_MOVES_SEEN
+	ld a, PRINTNUM_LEFTALIGN | 2
 	; fallthrough
 
 ElmPrintNumber:
-; Print the byte at de to the string buffer hl.
+; Print the number at de to the string buffer hl. a = PrintNum's flags and size.
+	push af
 	push hl
 	ld a, '@'
 	ld bc, 4
 	call ByteFill
 	pop hl
-	lb bc, PRINTNUM_LEFTALIGN | 1, 3
+	pop bc
+	ld c, 3
 	jmp PrintNum
 
+ElmCompareCount:
+; Return carry if bc is below the word at hl. Moves hl to the next word.
+	ld a, c
+	sub [hl]
+	inc hl
+	ld a, b
+	sbc [hl]
+	inc hl
+	ret
+
 CountSeenMoves:
+; Return the number of moves seen in bc and ELM_MOVES_SEEN.
 	ld hl, wMovedexSeen
 	ld b, wMovedexSeenEnd - wMovedexSeen
-	jmp CountSetBits
+	call CountSetBits
+	ld hl, ELM_MOVES_SEEN
+	ld a, b
+	ld [hli], a
+	ld [hl], c
+	ret
 
 ElmMovedexCounts:
-	table_width 1
-	db 50
-	db 100
-	db 150
-	db 200
-	db NUM_ATTACKS
+	table_width 2
+	dw 50
+	dw 100
+	dw 150
+	dw 200
+	dw NUM_ATTACKS
 	assert_table_length NUM_ELM_COUNT_MILESTONES
-	db -1 ; end
+	dw -1 ; end
 
 ElmSendMovedexGifts:
 ; Send a gift for each milestone that hasn't had one. Return the number of
@@ -190,6 +209,7 @@ ElmSendMovedexGifts:
 	ld a, [de]
 	ldh [hScriptVar], a
 	ld hl, wStringBuffer4
+	ld a, PRINTNUM_LEFTALIGN | 1
 	jr ElmPrintNumber
 
 .GiftFlagAction:
@@ -214,8 +234,12 @@ ElmSendMovedexGifts:
 	ld b, 0
 	ld hl, ElmMovedexCounts
 	add hl, bc
-	ld a, [wNumSetBits]
-	cp [hl]
+	add hl, bc
+	ld a, [ELM_MOVES_SEEN]
+	ld b, a
+	ld a, [ELM_MOVES_SEEN + 1]
+	ld c, a
+	call ElmCompareCount
 	ccf
 	ret
 
@@ -237,12 +261,13 @@ ElmSendMovedexGifts:
 	ld [hli], a
 	ld [hl], a
 	ld hl, Moves + MOVE_TYPE
+	ld b, a
 	ld c, a
 .move_loop
 	push hl
 	push bc
+	ld d, b
 	ld e, c
-	ld d, 0
 	ld hl, wMovedexSeen
 	ld b, CHECK_FLAG
 	call FlagAction
@@ -264,9 +289,12 @@ ElmSendMovedexGifts:
 .seen
 	ld de, MOVE_LENGTH
 	add hl, de
-	inc c
+	inc bc
 	ld a, c
-	cp NUM_ATTACKS
+	cp LOW(NUM_ATTACKS)
+	jr nz, .move_loop
+	ld a, b
+	cp HIGH(NUM_ATTACKS)
 	jr nz, .move_loop
 	ret
 

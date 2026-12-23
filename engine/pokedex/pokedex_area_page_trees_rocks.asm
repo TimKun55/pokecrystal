@@ -261,12 +261,10 @@ Dex_Check_commontree_rocksmash_set:
 	; we arent at the end, so increment ptr by 1 and check species, that's all we care about
 	inc hl
 	ld a, BANK(TreeMons)
-	call GetFarByte ;; will be -1 at the end, otherwise it's the % chance to encounter
-	ld c, a ; pokemon species of entry in ContestMons
-	ldh a, [hCurSpecies] ; current pokedex entry species
-	cp c
+	call Dex_IsCurSpecies
 	call z, .found
-	; species didnt match, inc hl by 3, need to check for -1
+	; inc hl to the next entry, need to check for -1
+	inc hl
 	inc hl
 	inc hl
 	jr .loop
@@ -303,6 +301,7 @@ Dex_Check_raretree_set:
 	inc hl
 	inc hl
 	inc hl
+	inc hl
 	jr .loop1
 .loop2setup
 	inc hl
@@ -315,12 +314,10 @@ Dex_Check_raretree_set:
 	; we arent at the end, so increment ptr by 1 and check species, that's all we care about
 	inc hl
 	ld a, BANK(TreeMons)
-	call GetFarByte ;; will be -1 at the end, otherwise it's the % chance to encounter
-	ld c, a ; pokemon species of entry in ContestMons
-	ldh a, [hCurSpecies] ; current pokedex entry species
-	cp c
+	call Dex_IsCurSpecies
 	call z, .found
-	; species didnt match, inc hl by 3, need to check for -1
+	; inc hl to the next entry, need to check for -1
+	inc hl
 	inc hl
 	inc hl
 	jr .loop2

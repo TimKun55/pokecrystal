@@ -19,7 +19,7 @@ OlivineMoveTutor1Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 6500
 	ifequal HAVE_LESS, .NotEnough
-	setval AQUA_TAIL
+	setmoveval AQUA_TAIL
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
@@ -47,7 +47,7 @@ OlivineMoveTutor2Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 6500
 	ifequal HAVE_LESS, .NotEnough
-	setval POISON_JAB
+	setmoveval POISON_JAB
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
@@ -75,7 +75,7 @@ OlivineMoveTutor3Script:
 	iffalse .TutorRefused
 	checkmoney YOUR_MONEY, 6500
 	ifequal HAVE_LESS, .NotEnough
-	setval NIGHT_SLASH
+	setmoveval NIGHT_SLASH
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused

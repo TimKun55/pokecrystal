@@ -60,8 +60,10 @@ CheckBadge:
 	text_end
 
 CheckPartyMove:
-; Check if a monster in your party has move d.
+; Check if a monster in your party has move hl (not an ID).
 
+	get_move_id
+	ld d, a
 	ld e, 0
 	xor a
 	ldh [hCurPartyMon], a
@@ -104,7 +106,9 @@ CheckPartyMove:
 	ret
 	
 CheckPartyCanLearnMove:
-; CHECK IF MONSTER IN PARTY CAN LEARN MOVE D
+; Check if a monster in your party can learn move hl (not an ID).
+	get_move_id
+	ld d, a
 	ld e, 0
 	xor a
 	ldh [hCurPartyMon], a
@@ -135,10 +139,8 @@ CheckPartyCanLearnMove:
 ; Check the Pokemon's Level-Up Learnset
 	ld b,b
 	ld a, d
-	push de
-	call OW_CheckLvlUpMoves
-	pop de
-	jr nc, .yes
+	newfarcall IsLevelUpMove
+	jr c, .yes
 ; done checking
 
 .next
@@ -153,62 +155,6 @@ CheckPartyCanLearnMove:
 	ret
 .no
 	ld a, 1
-	ret
-
-OW_CheckLvlUpMoves:
-; move looking for in a
-	ld d, a
-	ldh a, [hCurPartySpecies]
-	dec a
-	ld b, 0
-	ld c, a
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, BANK(EvosAttacksPointers)
-	ld b, a
-	call GetFarWord
-	ld a, b
-	call GetFarByte
-	inc hl
-	and a
-	jr z, .find_move ; no evolutions
-	dec hl ; does have evolution(s)
-	call OW_SkipEvolutions
-.find_move
-	call OW_GetNextEvoAttackByte
-	and a
-	jr z, .notfound ; end of mon's lvl up learnset
-	call OW_GetNextEvoAttackByte
-	cp d
-	jr z, .found
-	jr .find_move
-.found
-	xor a
-	ret ; move is in lvl up learnset
-.notfound
-	scf ; move isnt in lvl up learnset
-	ret
-
-OW_SkipEvolutions:
-; Receives a pointer to the evos and attacks, and skips to the attacks.
-	ld a, b
-	call GetFarByte
-	inc hl
-	and a
-	ret z
-	cp EVOLVE_STAT
-	jr nz, .no_extra_skip
-	inc hl
-.no_extra_skip
-	inc hl
-	inc hl
-	jr OW_SkipEvolutions
-
-OW_GetNextEvoAttackByte:
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarByte
-	inc hl
 	ret
 
 FieldMovePokepicScript:
@@ -394,8 +340,8 @@ TryFlashOW::
     and a
     jr z, .quit
 
-    ld d, FLASH
-    call CheckPartyCanLearnMove
+	ld hl, FLASH
+	call CheckPartyCanLearnMove
     and a
     jr nz, .quit
 
@@ -586,7 +532,7 @@ GetSurfType:
 	add hl, de
 
 	ld a, [hl]
-	cp PIKACHU
+	cp_species PIKACHU
 	ld a, PLAYER_SURF_PIKA
 	ret z
 	ld a, PLAYER_SURF
@@ -655,13 +601,13 @@ TrySurfOW::
 	jr z, .quit
 
 ; Step 3
-  	ld d, SURF
+	ld hl, SURF
 	call CheckPartyCanLearnMove
 	and a
 	jr z, .yes
 
 ; Step 4
-	ld d, SURF
+	ld hl, SURF
 	call CheckPartyMove
 	jr c, .quit
 .yes
@@ -886,13 +832,13 @@ TryWaterfallOW::
 	jr z, .failed
 
 ; Step 3
-	ld d, WATERFALL
+	ld hl, WATERFALL
 	call CheckPartyCanLearnMove
 	and a
 	jr z, .yes
 
 ; Step 4
-	ld d, WATERFALL
+	ld hl, WATERFALL
 	call CheckPartyMove
 	jr c, .failed
 .yes
@@ -1251,13 +1197,13 @@ TryStrengthOW:
 	jr z, .nope
 
 ; Step 3
-	ld d, STRENGTH
+	ld hl, STRENGTH
 	call CheckPartyCanLearnMove
 	and a
 	jr z, .yes
 
 ; Step 4
-	ld d, STRENGTH
+	ld hl, STRENGTH
 	call CheckPartyMove
 	jr c, .nope
 
@@ -1432,13 +1378,13 @@ TryWhirlpoolOW::
 	jr z, .failed
 
 ; Step 3
-	ld d, WHIRLPOOL
+	ld hl, WHIRLPOOL
 	call CheckPartyCanLearnMove
     and a
 	jr z, .yes
 
 ; Step 4
-	ld d, WHIRLPOOL
+	ld hl, WHIRLPOOL
 	call CheckPartyMove
 	jr c, .failed
 
@@ -1554,13 +1500,13 @@ TryHeadbuttOW::
 	jr z, .no
 
 ; Step 2
-	ld d, HEADBUTT
+	ld hl, HEADBUTT
 	call CheckPartyCanLearnMove
     and a
 	jr z, .can_use ; cannot learn headbutt
 
 ; Step 3
-	ld d, HEADBUTT
+	ld hl, HEADBUTT
 	call CheckPartyMove
 	jr c, .no
 .can_use
@@ -1713,13 +1659,13 @@ HasRockSmash:
 	jr z, .no
 
 ; Step 2
-	ld d, ROCK_SMASH
+	ld hl, ROCK_SMASH
 	call CheckPartyCanLearnMove
     and a
 	jr z, .yes
 
 ; Step 3
-	ld d, ROCK_SMASH
+	ld hl, ROCK_SMASH
 	call CheckPartyMove
 	jr nc, .yes
 .no
@@ -2126,13 +2072,13 @@ TryCutOW::
 	jr z, .cant_cut
 
 ; Step 3
-	ld d, CUT
+	ld hl, CUT
 	call CheckPartyCanLearnMove
     and a
 	jr z, .yes
 
 ; Step 4
-	ld d, CUT
+	ld hl, CUT
 	call CheckPartyMove
 	jr c, .cant_cut
 .yes

@@ -72,10 +72,9 @@ LearnMove:
 
 	push hl
 	push de
-	dec a
-	ld hl, Moves + MOVE_PP
+	ld hl, Moves + MOVE_PP - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	pop de
@@ -306,3 +305,4 @@ Text_1_2_and_Poof:
 .MoveForgotText:
 	text_far _MoveForgotText
 	text_end
+

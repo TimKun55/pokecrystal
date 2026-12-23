@@ -20,7 +20,7 @@ EcruteakFairyFamilyHouseMumScript:
 	writetext DisarmVoiceText
 	yesorno
 	iffalse .TutorRefused
-	setval DISARM_VOICE
+	setmoveval DISARM_VOICE
 	writetext DisarmVoiceClear
 	special MoveTutor
 	ifequal FALSE, .TeachMove
@@ -43,7 +43,7 @@ EcruteakFairyFamilyHouseDadScript:
 	writetext DrainKissText
 	yesorno
 	iffalse .TutorRefused
-	setval DRAIN_KISS
+	setmoveval DRAIN_KISS
 	writetext DrainKissClear
 	special MoveTutor
 	ifequal FALSE, .TeachMove
@@ -67,7 +67,7 @@ EcruteakFairyFamilyHouseGrampsScript:
 	writetext DazzlingleamText
 	yesorno
 	iffalse .TutorRefused
-	setval DAZZLINGLEAM
+	setmoveval DAZZLINGLEAM
 	writetext DazzlingleamClear
 	special MoveTutor
 	ifequal FALSE, .TeachMove
@@ -104,14 +104,14 @@ EcruteakFairyFamilyHouseGrannyScript:
 	sjump .TutorRefused
 	
 .Moonblast:
-	setval MOONBLAST
+	setmoveval MOONBLAST
 	writetext EcruteakFairyFamilyHouseGrannyMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 	sjump .TutorLoop
 
 .PlayRough:
-	setval PLAY_ROUGH
+	setmoveval PLAY_ROUGH
 	writetext EcruteakFairyFamilyHouseGrannyMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove

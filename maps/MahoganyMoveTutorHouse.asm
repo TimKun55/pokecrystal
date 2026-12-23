@@ -32,21 +32,21 @@ MahoganyMoveTutorScript:
 	sjump .Refused
 
 .EnergyBall:
-	setval ENERGY_BALL
+	setmoveval ENERGY_BALL
 	writetext MahoganyMoveTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 	sjump .TutorLoop
 
 .DarkPulse:
-	setval DARK_PULSE
+	setmoveval DARK_PULSE
 	writetext MahoganyMoveTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 	sjump .TutorLoop
 
 .AirSlash:
-	setval AIR_SLASH
+	setmoveval AIR_SLASH
 	writetext MahoganyMoveTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
@@ -103,14 +103,14 @@ MahoganyWeatherMoveTutor1:
 	sjump .Refused
 
 .Hail:
-	setval HAIL
+	setmoveval HAIL
 	writetext MahoganyMoveTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 	sjump .TutorLoop
 
 .Sandstorm:
-	setval SANDSTORM
+	setmoveval SANDSTORM
 	writetext MahoganyMoveTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
@@ -166,14 +166,14 @@ MahoganyWeatherMoveTutor2:
 	sjump .Refused
 
 .RainDance:
-	setval RAIN_DANCE
+	setmoveval RAIN_DANCE
 	writetext MahoganyMoveTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 	sjump .TutorLoop
 
 .SunnyDay:
-	setval SUNNY_DAY
+	setmoveval SUNNY_DAY
 	writetext MahoganyMoveTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove

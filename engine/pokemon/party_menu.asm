@@ -469,15 +469,15 @@ PlacePartyMonEvoStoneCompatibility:
 	ld bc, PARTYMON_STRUCT_LENGTH
 	ld hl, wPartyMon1Species
 	call AddNTimes
+	ldh a, [hCurItem]
+	ld c, a
 	ld a, [hl]
-	dec a
-	ld e, a
-	ld d, 0
-	ld hl, EvosAttacksPointers
-	add hl, de
-	add hl, de
-	call .DetermineCompatibility
+	newfarcall CanEvolveWithItem
 	pop hl
+	ld de, .string_able
+	jr c, .got_string
+	ld de, .string_not_able
+.got_string
 	call PlaceString
 
 .next
@@ -488,46 +488,6 @@ PlacePartyMonEvoStoneCompatibility:
 	inc b
 	dec c
 	jr nz, .loop
-	ret
-
-.DetermineCompatibility:
-	ld de, wStringBuffer1
-	ld a, BANK(EvosAttacksPointers)
-	ld bc, 2
-	call FarCopyBytes
-	ld hl, wStringBuffer1
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ld de, wStringBuffer1
-	ld a, BANK("Evolutions and Attacks")
-	ld bc, STRING_BUFFER_LENGTH
-	call FarCopyBytes
-	ld hl, wStringBuffer1
-.loop2
-	ld a, [hli]
-	and a
-	jr z, .nope
-	cp EVOLVE_STAT
-	jr nz, .not_four_bytes
-	inc hl
-.not_four_bytes	
-	inc hl
-	inc hl
-	cp EVOLVE_ITEM
-	jr nz, .loop2
-	dec hl
-	dec hl
-	ldh a, [hCurItem]
-	cp [hl]
-	inc hl
-	inc hl
-	jr nz, .loop2
-	ld de, .string_able
-	ret
-
-.nope
-	ld de, .string_not_able
 	ret
 
 .string_able

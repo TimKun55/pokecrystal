@@ -1,7 +1,7 @@
 ; Characteristics of each move.
 
 MACRO move
-	db \1 ; animation
+	db 0 ; MOVE_ANIM: GetMoveData puts the move's ID here
 	db \2 ; effect
 	db \3 ; power
 	db \4 | \5 ; type

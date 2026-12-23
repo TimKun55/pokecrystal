@@ -4,6 +4,72 @@ GetNextTrainerDataByte:
 	inc hl
 	ret
 
+SkipTrainer::
+; in: hl = a trainer's data in wTrainerGroupBank
+; out: hl = the next trainer's data
+; clobbers af
+	push bc
+.name
+	call GetNextTrainerDataByte
+	cp '@'
+	jr nz, .name
+	call GetNextTrainerDataByte
+	ld b, a
+	call GetTrainerMonLength
+.mon
+	call GetNextTrainerDataByte ; level, or -1 at the end
+	inc a
+	jr z, .end
+	inc hl
+	inc hl ; species
+	bit TRAINERTYPE_NICKNAME_F, b
+	jr z, .rest
+.nickname
+	call GetNextTrainerDataByte
+	cp '@'
+	jr nz, .nickname
+.rest
+	ld a, c
+	sub 3 ; level and species
+	add l
+	ld l, a
+	jr nc, .mon
+	inc h
+	jr .mon
+.end
+	pop bc
+	ret
+
+GetTrainerMonLength::
+; in: b = TRAINERTYPE_* flags
+; out: c = bytes per mon, not counting a nickname
+; clobbers af
+	ld c, 3 ; level and species
+	bit TRAINERTYPE_DVS_F, b
+	jr z, .no_dvs
+	inc c
+	inc c
+	inc c
+.no_dvs
+	bit TRAINERTYPE_PERSONALITY_F, b
+	jr z, .no_personality
+	inc c
+.no_personality
+	bit TRAINERTYPE_ITEM_F, b
+	jr z, .no_item
+	inc c
+.no_item
+	bit TRAINERTYPE_MOVES_F, b
+	jr z, .no_moves
+	ld a, NUM_MOVES * 2
+	add c
+	ld c, a
+.no_moves
+	bit TRAINERTYPE_SHINY_F, b
+	ret z
+	inc c
+	ret
+
 ReadTrainerParty:
 	ld a, [wInBattleTowerBattle]
 	bit 0, a
@@ -43,10 +109,7 @@ ReadTrainerParty:
 .skip_trainer
 	dec b
 	jr z, .got_trainer
-.loop
-	call GetNextTrainerDataByte
-	cp -1
-	jr nz, .loop
+	call SkipTrainer
 	jr .skip_trainer
 .got_trainer
 
@@ -78,6 +141,13 @@ ReadTrainerPartyPieces:
 
 ; species
 	call GetNextTrainerDataByte
+	ld c, a
+	call GetNextTrainerDataByte
+	push hl
+	ld h, a
+	ld l, c
+	get_species_id
+	pop hl
 	ldh [hCurPartySpecies], a
 
 ; add to party
@@ -204,6 +274,13 @@ ReadTrainerPartyPieces:
 	ld b, NUM_MOVES
 .copy_moves
 	call GetNextTrainerDataByte
+	ld c, a
+	call GetNextTrainerDataByte
+	push hl
+	ld h, a
+	ld l, c
+	get_move_id
+	pop hl
 	ld [de], a
 	inc de
 	dec b
@@ -233,10 +310,9 @@ ReadTrainerPartyPieces:
 
 	push hl
 	push bc
-	dec a
-	ld hl, Moves + MOVE_PP
+	ld hl, Moves + MOVE_PP - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
 	pop bc
@@ -361,10 +437,7 @@ GetTrainerName::
 	dec b
 	jr z, CopyTrainerName
 
-.skip
-	call GetNextTrainerDataByte
-	cp $ff
-	jr nz, .skip
+	call SkipTrainer
 	jr .loop
 
 CopyTrainerName:
@@ -405,6 +478,9 @@ SetTrainerBattleLevel:
 	ld hl, TrainerGroups
 	add hl, bc
 	add hl, bc
+	add hl, bc
+	ld a, [hli]
+	ld [wTrainerGroupBank], a
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -413,20 +489,16 @@ SetTrainerBattleLevel:
 	ld b, a
 .skip_trainer
 	dec b
-	jr z, .got_trainer
-.skip_party
-	ld a, [hli]
-	cp $ff
-	jr nz, .skip_party
+	jr z, .skip_name
+	call SkipTrainer
 	jr .skip_trainer
-.got_trainer
 
 .skip_name
-	ld a, [hli]
+	call GetNextTrainerDataByte
 	cp '@'
 	jr nz, .skip_name
 
-	inc hl
-	ld a, [hl]
+	inc hl ; trainer type
+	call GetNextTrainerDataByte
 	ldh [hCurPartyLevel], a
 	ret

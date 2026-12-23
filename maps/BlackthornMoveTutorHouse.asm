@@ -31,21 +31,21 @@ BlackthornMoveTutorScript:
 	sjump .Refused
 
 .Acrobatics:
-	setval ACROBATICS
+	setmoveval ACROBATICS
 	writetext BlackthornMoveTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 	sjump .TutorLoop
 
 .SignalBeam:
-	setval SIGNAL_BEAM
+	setmoveval SIGNAL_BEAM
 	writetext BlackthornMoveTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 	sjump .TutorLoop
 
 .ZenHeadbutt:
-	setval ZEN_HEADBUTT
+	setmoveval ZEN_HEADBUTT
 	writetext BlackthornMoveTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove

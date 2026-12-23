@@ -1,12 +1,12 @@
 MACRO casinomon
 ; species, coins needed
-	db \1
+	dw \1
 	dw \2
 ENDM
 
 MACRO specialencounter
-; requested mon, offered mon, item, OT ID, OT name, gender requested
-	db \1
+; species, event flag, map, hint
+	dw \1
 	dw \2
 	map_id \3
 	dw \4
@@ -22,13 +22,13 @@ CasinoMons::
 	casinomon ABRA, GOLDENRODGAMECORNER_ABRA_COINS
 	casinomon CUBONE, GOLDENRODGAMECORNER_CUBONE_COINS
 	casinomon WOBBUFFET, GOLDENRODGAMECORNER_WOBBUFFET_COINS 
-	db -1
+	dw -1
 	; kanto, from maps\celadongamecornerprizeroom.asm
 	map_id CELADON_GAME_CORNER_PRIZE_ROOM
 	casinomon PORYGON, CELADONGAMECORNERPRIZEROOM_PORYGON_COINS 
 	casinomon PORYGON2, CELADONGAMECORNERPRIZEROOM_PORYGON2_COINS 
 	casinomon PORYGON_Z, CELADONGAMECORNERPRIZEROOM_PORYGON_Z_COINS 
-	db -1
+	dw -1
 
 NPCTradeMons_Locations::
 ; corresponds to NPCTrades:: in data\events\npc_trades.asm
@@ -68,7 +68,7 @@ EventWildMons::
 	specialencounter MOLTRES, 	EVENT_FOUGHT_MOLTRES, 				CINNABAR_ISLAND, MoltresEvent_Str ; will not normally be seen by player w/o Dex Splash Page, may need new EVENT constant
 	specialencounter MEWTWO, 	EVENT_CERULEAN_CAVE_B1F_MEWTWO, 	CERULEAN_CAVE_B1F, MewtwoEvent_Str ; will not normally be seen by player w/o Dex Splash Page, may need new EVENT constant
 	specialencounter MEW, 		EVENT_FARAWAY_ISLAND_MEW, 			FARAWAY_ISLAND_INSIDE, MewEvent_Str ; will not normally be seen by player w/o Dex Splash Page, may need new EVENT constant
-	db -1
+	dw -1
 
 ; LoadWildMon Dex Hints, max 18 chars per line
 FridayLapras_Str:
@@ -148,7 +148,7 @@ GiftMons::
 	specialencounter AERODACTYL, EVENT_GAVE_PEWTER_SCIENTIST_OLD_AMBER, 		PEWTER_MUSEUM_1F, OldAmberEvent_Str
 	specialencounter KABUTO, 	 EVENT_GAVE_PEWTER_SCIENTIST_DOME_FOSSIL, 		PEWTER_MUSEUM_1F, DomeFossil_Str
 	specialencounter OMANYTE, 	 EVENT_GAVE_PEWTER_SCIENTIST_HELIX_FOSSIL, 		PEWTER_MUSEUM_1F, HelixFossil_Str
-	db -1
+	dw -1
 
 ; GivePoke Dex Hints, max 18 chars per line
 ShuckieEvent_Str:

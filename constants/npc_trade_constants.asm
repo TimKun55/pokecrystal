@@ -1,8 +1,8 @@
 ; npctrade struct members (see data/events/npc_trades.asm)
 rsreset
 DEF NPCTRADE_DIALOG   rb
-DEF NPCTRADE_GIVEMON  rb
-DEF NPCTRADE_GETMON   rb
+DEF NPCTRADE_GIVEMON  rw
+DEF NPCTRADE_GETMON   rw
 DEF NPCTRADE_NICKNAME rb MON_NAME_LENGTH
 DEF NPCTRADE_DVS      rb 3
 DEF NPCTRADE_PERSONALITY rw
@@ -12,7 +12,7 @@ DEF NPCTRADE_OT_NAME  rb NAME_LENGTH
 DEF NPCTRADE_GENDER   rb
                       rb_skip
 DEF NPCTRADE_STRUCT_LENGTH EQU _RS
-assert NPCTRADE_STRUCT_LENGTH == 35
+assert NPCTRADE_STRUCT_LENGTH == 37
 
 ; NPCTrades indexes (see data/events/npc_trades.asm)
 	const_def

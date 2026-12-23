@@ -179,9 +179,9 @@ BattleCommand_CheckTurn:
 
 	; Snore and Sleep Talk bypass sleep.
 	ld a, [wCurPlayerMove]
-	cp SNORE
+	cp_move SNORE
 	jr z, .not_asleep
-	cp SLEEP_TALK
+	cp_move SLEEP_TALK
 	jr z, .not_asleep
 
 	call CantMove
@@ -328,10 +328,10 @@ CantMove:
 
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp FLY
+	cp_move FLY
 	jr z, .fly_dig
 
-	cp DIG
+	cp_move DIG
 	ret nz
 
 .fly_dig
@@ -391,9 +391,9 @@ CheckEnemyTurn:
 .fast_asleep
 	; Snore and Sleep Talk bypass sleep.
 	ld a, [wCurEnemyMove]
-	cp SNORE
+	cp_move SNORE
 	jr z, .not_asleep
-	cp SLEEP_TALK
+	cp_move SLEEP_TALK
 	jr z, .not_asleep
 	call CantMove
 	jp EndTurn
@@ -878,9 +878,9 @@ IgnoreSleepOnly:
 	call GetBattleVar
 
 	; Snore and Sleep Talk bypass sleep.
-	cp SNORE
+	cp_move SNORE
 	jr z, .CheckSleep
-	cp SLEEP_TALK
+	cp_move SLEEP_TALK
 	jr z, .CheckSleep
 	and a
 	ret
@@ -962,7 +962,7 @@ BattleCommand_DoTurn:
 
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	cp STRUGGLE
+	cp_move STRUGGLE
 	ret z
 
 	ld a, [de]
@@ -1029,12 +1029,12 @@ BattleCommand_DoTurn:
 	ld b, 0
 	add hl, bc
 	ld a, [hl]
-	cp MIMIC
+	cp_move MIMIC
 	jr z, .mimic
 	ld hl, wWildMonMoves
 	add hl, bc
 	ld a, [hl]
-	cp MIMIC
+	cp_move MIMIC
 	ret z
 
 .mimic
@@ -1083,13 +1083,13 @@ CheckMimicUsed:
 
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	cp MIMIC
+	cp_move MIMIC
 	jr z, .mimic
 
 	ld b, 0
 	add hl, bc
 	ld a, [hl]
-	cp MIMIC
+	cp_move MIMIC
 	jr nz, .mimic
 
 	scf
@@ -1121,7 +1121,7 @@ BattleCommand_Critical:
 .Item:
 	ld c, 0
 
-	cp CHANSEY
+	cp_species CHANSEY
 	jr nz, .Farfetchd
 	ld a, [hl]
 	cp LUCKY_PUNCH
@@ -1132,7 +1132,7 @@ BattleCommand_Critical:
 	jr .Tally
 
 .Farfetchd:
-	cp FARFETCH_D
+	cp_species FARFETCH_D
 	jr nz, .FocusEnergy
 	ld a, [hl]
 	cp LEEK
@@ -1154,10 +1154,9 @@ BattleCommand_Critical:
 .CheckCritical:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	ld de, 1
 	ld hl, CriticalHitMoves
 	push bc
-	call IsInArray
+	call IsMoveInArray
 	pop bc
 	jr nc, .ScopeLens
 
@@ -1201,7 +1200,7 @@ BattleCommand_Stab:
 ; STAB = Same Type Attack Bonus
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp STRUGGLE
+	cp_move STRUGGLE
 	ret z
 
 	ld hl, wBattleMonType1
@@ -1682,9 +1681,9 @@ BattleCommand_CheckHit:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 
-	cp EARTHQUAKE
+	cp_move EARTHQUAKE
 	ret z
-	cp MAGNITUDE
+	cp_move MAGNITUDE
 	ret z
 
 .LockedOn:
@@ -1724,22 +1723,22 @@ BattleCommand_CheckHit:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 
-	cp GUST
+	cp_move GUST
 	ret z
-	cp HURRICANE
+	cp_move HURRICANE
 	ret z
-	cp THUNDER
+	cp_move THUNDER
 	ret z
-	cp TWISTER
+	cp_move TWISTER
 	ret
 
 .DigMoves:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 
-	cp EARTHQUAKE
+	cp_move EARTHQUAKE
 	ret z
-	cp MAGNITUDE
+	cp_move MAGNITUDE
 	ret
 
 .ThunderRain:
@@ -1931,10 +1930,9 @@ BattleCommand_LowerSub:
 
 	xor a
 	ld [wNumHits], a
-	ld [wFXAnimID + 1], a
 	inc a
 	ld [wBattleAnimParam], a
-	ld a, SUBSTITUTE
+	ld hl, SUBSTITUTE
 	jp LoadAnim
 
 .mimic_anims
@@ -1995,17 +1993,14 @@ BattleCommand_MoveAnimNoSub:
 	xor a
 	ld [wBattleAnimParam], a
 .continue
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld e, a
-	ld d, 0
+	call GetMoveAnimIndex
 	call PlayFXAnimID
 
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp FLY
+	cp_move FLY
 	jr z, .clear_sprite
-	cp DIG
+	cp_move DIG
 	ret nz
 .clear_sprite
 	jp AppearUserLowerSub
@@ -2018,10 +2013,7 @@ BattleCommand_MoveAnimNoSub:
 	ld a, [de]
 	cp 1
 	push af
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld e, a
-	ld d, 0
+	call GetMoveAnimIndex
 	pop af
 	jp z, PlayFXAnimID
 	xor a
@@ -2053,11 +2045,19 @@ BattleCommand_StatUpDownAnim:
 	ld [wNumHits], a
 	xor a
 	ld [wBattleAnimParam], a
+	call GetMoveAnimIndex
+	jp PlayFXAnimID
+
+GetMoveAnimIndex:
+; de = index of the move in use
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	ld e, a
-	ld d, 0
-	jp PlayFXAnimID
+	push hl
+	get_move_index
+	ld d, h
+	ld e, l
+	pop hl
+	ret
 
 BattleCommand_SwitchTurn:
 	ldh a, [hBattleTurn]
@@ -2076,10 +2076,9 @@ BattleCommand_RaiseSub:
 
 	xor a
 	ld [wNumHits], a
-	ld [wFXAnimID + 1], a
 	ld a, $2
 	ld [wBattleAnimParam], a
-	ld a, SUBSTITUTE
+	ld hl, SUBSTITUTE
 	jp LoadAnim
 
 BattleCommand_FailureText:
@@ -2092,9 +2091,9 @@ BattleCommand_FailureText:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVarAddr
 
-	cp FLY
+	cp_move FLY
 	jr z, .fly_dig
-	cp DIG
+	cp_move DIG
 	jr z, .fly_dig
 
 ; Move effect:
@@ -2414,10 +2413,9 @@ BattleCommand_CheckFaint:
 	call BattleCommand_SwitchTurn
 	xor a
 	ld [wNumHits], a
-	ld [wFXAnimID + 1], a
 	inc a
 	ld [wBattleAnimParam], a
-	ld a, DESTINY_BOND
+	ld hl, DESTINY_BOND
 	call LoadAnim
 	call BattleCommand_SwitchTurn
 
@@ -2519,7 +2517,7 @@ DittoMetalPowder:
 	ld a, [wTempEnemyMonSpecies]
 
 .got_species
-	cp DITTO
+	cp_species DITTO
 	ret nz
 
 	push bc
@@ -2563,7 +2561,7 @@ LightBallDefBoost:
 	ld a, [wTempEnemyMonSpecies]
 
 .got_species
-	cp PIKACHU
+	cp_species PIKACHU
 	ret nz
 
 	push bc
@@ -2605,24 +2603,13 @@ UnevolvedEviolite:
 
 .got_species
 ; check if the defender has any evolutions
-; hl := EvosAttacksPointers + (species - 1) * 2
-	dec a
 	push hl
-	push bc
-	ld c, a
-	ld b, 0
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-; hl := the species' entry from EvosAttacksPointers
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarWord
+	newfarcall GetSpeciesEvolutions
 ; a := the first byte of the species' *EvosAttacks data
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarByte
 ; if a == 0, there are no evolutions, so don't boost stats
 	and a
-	pop bc
 	pop hl
 	ret z
 
@@ -2821,7 +2808,11 @@ ThickClubBoost:
 ; If the attacking monster is Cubone or Marowak and it's holding a Thick Club, double it.
 	push bc
 	push de
-	lb bc, CUBONE, MAROWAK
+	call GetAttackerSpecies
+	cp_species CUBONE
+	jr z, .got_result
+	cp_species MAROWAK
+.got_result
 	ld d, THICK_CLUB
 	call SpeciesItemBoost
 	pop de
@@ -2834,40 +2825,36 @@ LightBallBoost:
 ; If the attacking monster is Pikachu and it's holding a Light Ball, double it.
 	push bc
 	push de
-	lb bc, PIKACHU, PIKACHU
+	call GetAttackerSpecies
+	cp_species PIKACHU
 	ld d, LIGHT_BALL
 	call SpeciesItemBoost
 	pop de
 	pop bc
 	ret
 
+GetAttackerSpecies:
+; Return the attacking monster's species in a. Preserves hl.
+	push hl
+	ld a, MON_SPECIES
+	call BattlePartyAttr
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [hl]
+	pop hl
+	ret z
+	ld a, [wTempEnemyMonSpecies]
+	ret
+
 SpeciesItemBoost:
 ; Return in hl the stat value at hl.
 
-; If the attacking monster is species b or c and it's holding item d, double it.
+; If z is set and the attacking monster is holding item d, double it.
 
 	ld a, [hli]
 	ld l, [hl]
 	ld h, a
-
-	push hl
-	ld a, MON_SPECIES
-	call BattlePartyAttr
-
-	ldh a, [hBattleTurn]
-	and a
-	ld a, [hl]
-	jr z, .CompareSpecies
-	ld a, [wTempEnemyMonSpecies]
-.CompareSpecies:
-	pop hl
-
-	cp b
-	jr z, .GetItemHeldEffect
-	cp c
 	ret nz
-
-.GetItemHeldEffect:
 	push hl
 	call GetUserItem
 	ld a, [hl]
@@ -3699,7 +3686,6 @@ UpdateMoveData:
 	ldh [hCurSpecies], a
 	ld [wNamedObjectIndex], a
 
-	dec a
 	call GetMoveData
 	call GetMoveName
 	jp CopyName1
@@ -4392,7 +4378,7 @@ MinimizeDropSub:
 .do_player
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp MINIMIZE
+	cp_move MINIMIZE
 	ret nz
 
 	ld a, $1
@@ -5406,7 +5392,7 @@ BattleCommand_ForceSwitch:
 	pop af
 
 	ld hl, FledInFearText
-	cp ROAR
+	cp_move ROAR
 	jr z, .do_text
 	ld hl, BlownAwayText
 .do_text
@@ -5689,9 +5675,9 @@ BattleCommand_Charge:
 	call LoadMoveAnim
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp FLY
+	cp_move FLY
 	jr z, .flying
-	cp DIG
+	cp_move DIG
 	jr z, .flying
 	call BattleCommand_RaiseSub
 	jr .not_flying
@@ -5704,9 +5690,9 @@ BattleCommand_Charge:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld b, a
-	cp FLY
+	cp_move FLY
 	jr z, .set_flying
-	cp DIG
+	cp_move DIG
 	jr nz, .dont_set_digging
 	set SUBSTATUS_UNDERGROUND, [hl]
 	jr .dont_set_digging
@@ -5742,15 +5728,15 @@ BattleCommand_Charge:
 	text_asm
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp SOLARBEAM
+	cp_move SOLARBEAM
 	ld hl, .BattleTookSunlightText
 	jr z, .done
 
-	cp FLY
+	cp_move FLY
 	ld hl, .BattleFlewText
 	jr z, .done
 
-	cp DIG
+	cp_move DIG
 	ld hl, .BattleDugText
 
 .done
@@ -5802,13 +5788,19 @@ BattleCommand_TrapTarget:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld [de], a
-	ld b, a
+	get_move_index
+	ld b, h
+	ld c, l
 	ld hl, .Traps
 
 .find_trap_text
 	ld a, [hli]
+	cp c
+	ld a, [hli]
+	jr nz, .next_trap
 	cp b
 	jr z, .found_trap_text
+.next_trap
 	inc hl
 	inc hl
 	jr .find_trap_text
@@ -5820,10 +5812,10 @@ BattleCommand_TrapTarget:
 	jp StdBattleTextbox
 
 .Traps:
-	dbw WRAP,      WrappedByText     ; 'was WRAPPED by'
-	dbw FIRE_SPIN, FireSpinTrapText  ; 'was trapped!'
-	dbw WHIRLPOOL, WhirlpoolTrapText ; 'was trapped!'
-	dbw SAND_TOMB, SandTombTrapText  ; 'was trapped!'
+	dw WRAP,      WrappedByText     ; 'was WRAPPED by'
+	dw FIRE_SPIN, FireSpinTrapText  ; 'was trapped!'
+	dw WHIRLPOOL, WhirlpoolTrapText ; 'was trapped!'
+	dw SAND_TOMB, SandTombTrapText  ; 'was trapped!'
 
 INCLUDE "engine/battle/move_effects/mist.asm"
 
@@ -6168,7 +6160,7 @@ BattleCommand_Heal:
 	pop hl
 	jp z, .hp_full
 	ld a, b
-	cp REST
+	cp_move REST
 	jr nz, .not_rest
 
 	push hl
@@ -6754,15 +6746,18 @@ AnimateCurrentMove:
 	ret
 
 PlayDamageAnim:
-	xor a
-	ld [wFXAnimID + 1], a
-
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	and a
 	ret z
 
+	push hl
+	get_move_index
+	ld a, l
 	ld [wFXAnimID], a
+	ld a, h
+	ld [wFXAnimID + 1], a
+	pop hl
 
 	ldh a, [hBattleTurn]
 	and a
@@ -6778,15 +6773,24 @@ PlayDamageAnim:
 LoadMoveAnim:
 	xor a
 	ld [wNumHits], a
-	ld [wFXAnimID + 1], a
 
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	and a
 	ret z
-; fallthrough
+
+	push hl
+	get_move_index
+	call LoadAnim
+	pop hl
+	ret
+
 LoadAnim:
+; Play animation hl.
+	ld a, l
 	ld [wFXAnimID], a
+	ld a, h
+	ld [wFXAnimID + 1], a
 ; fallthrough
 PlayUserBattleAnim:
 	push hl
@@ -6860,19 +6864,23 @@ SkipToBattleCommand:
 	ret
 
 GetMoveAttr:
-; Assuming hl = Moves + x, return attribute x of move a.
+; in: a = move, hl = Moves + MOVE_* - MOVE_LENGTH
+; out: a = that attribute of the move
 	push bc
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
 	call GetMoveByte
 	pop bc
 	ret
 
-GetMoveData:
-; Copy move struct a to de.
-	ld hl, Moves
+GetMoveData::
+; Copy the data of move a to de, with a as its MOVE_ANIM.
+	ld [de], a
+	inc de
+	ld hl, Moves + MOVE_EFFECT - MOVE_LENGTH
 	ld bc, MOVE_LENGTH
-	call AddNTimes
+	call AddMoveTimes
+	dec c
 	ld a, BANK(Moves)
 	jp FarCopyBytes
 

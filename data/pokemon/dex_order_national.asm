@@ -1,253 +1,255 @@
 NationalPokedexOrder:
-	db BULBASAUR  ; 01
-	db IVYSAUR    ; 02
-	db VENUSAUR   ; 03
-	db CHARMANDER ; 04
-	db CHARMELEON ; 05
-	db CHARIZARD  ; 06
-	db SQUIRTLE   ; 07
-	db WARTORTLE  ; 08
-	db BLASTOISE  ; 09
-	db CATERPIE   ; 0a
-	db METAPOD    ; 0b
-	db BUTTERFREE ; 0c
-	db WEEDLE     ; 0d
-	db KAKUNA     ; 0e
-	db BEEDRILL   ; 0f
-	db PIDGEY     ; 10
-	db PIDGEOTTO  ; 11
-	db PIDGEOT    ; 12
-	db RATTATA    ; 13
-	db RATICATE   ; 14
-	db MARILL     ; 15
-	db AZUMARILL  ; 16
-	db EKANS      ; 17
-	db ARBOK      ; 18
-	db PIKACHU    ; 19
-	db RAICHU     ; 1a
-	db SANDSHREW  ; 1b
-	db SANDSLASH  ; 1c
-	db NIDORAN_F  ; 1d
-	db NIDORINA   ; 1e
-	db NIDOQUEEN  ; 1f
-	db NIDORAN_M  ; 20
-	db NIDORINO   ; 21
-	db NIDOKING   ; 22
-	db CLEFAIRY   ; 23
-	db CLEFABLE   ; 24
-	db VULPIX     ; 25
-	db NINETALES  ; 26
-	db JIGGLYPUFF ; 27
-	db WIGGLYTUFF ; 28
-	db ZUBAT      ; 29
-	db GOLBAT     ; 2a
-	db ODDISH     ; 2b
-	db GLOOM      ; 2c
-	db VILEPLUME  ; 2d
-	db PARAS      ; 2e
-	db PARASECT   ; 2f
-	db VENONAT    ; 30
-	db VENOMOTH   ; 31
-	db DIGLETT    ; 32
-	db DUGTRIO    ; 33
-	db MEOWTH     ; 34
-	db PERSIAN    ; 35
-	db PSYDUCK    ; 36
-	db GOLDUCK    ; 37
-	db MANKEY     ; 38
-	db PRIMEAPE   ; 39
-	db GROWLITHE  ; 3a
-	db ARCANINE   ; 3b
-	db POLIWAG    ; 3c
-	db POLIWHIRL  ; 3d
-	db POLIWRATH  ; 3e
-	db ABRA       ; 3f
-	db KADABRA    ; 40
-	db ALAKAZAM   ; 41
-	db MACHOP     ; 42
-	db MACHOKE    ; 43
-	db MACHAMP    ; 44
-	db BELLSPROUT ; 45
-	db WEEPINBELL ; 46
-	db VICTREEBEL ; 47
-	db TENTACOOL  ; 48
-	db TENTACRUEL ; 49
-	db GEODUDE    ; 4a
-	db GRAVELER   ; 4b
-	db GOLEM      ; 4c
-	db PONYTA     ; 4d
-	db RAPIDASH   ; 4e
-	db SLOWPOKE   ; 4f
-	db SLOWBRO    ; 50
-	db MAGNEMITE  ; 51
-	db MAGNETON   ; 52
-	db FARFETCH_D ; 53
-	db DODUO      ; 54
-	db DODRIO     ; 55
-	db SEEL       ; 56
-	db DEWGONG    ; 57
-	db GRIMER     ; 58
-	db MUK        ; 59
-	db SHELLDER   ; 5a
-	db CLOYSTER   ; 5b
-	db GASTLY     ; 5c
-	db HAUNTER    ; 5d
-	db GENGAR     ; 5e
-	db ONIX       ; 5f
-	db DROWZEE    ; 60
-	db HYPNO      ; 61
-	db KRABBY     ; 62
-	db KINGLER    ; 63
-	db VOLTORB    ; 64
-	db ELECTRODE  ; 65
-	db EXEGGCUTE  ; 66
-	db EXEGGUTOR  ; 67
-	db CUBONE     ; 68
-	db MAROWAK    ; 69
-	db HITMONLEE  ; 6a
-	db HITMONCHAN ; 6b
-	db KOFFING    ; 6d
-	db WEEZING    ; 6e
-	db RHYHORN    ; 6f
-	db RHYDON     ; 70
-	db CHANSEY    ; 71
-	db TANGELA    ; 72
-	db KANGASKHAN 
-	db HORSEA
-	db SEADRA
-	db TOGEPI
-	db TOGETIC 
-	db TOGEKISS  
-	db STARYU
-	db STARMIE
-	db MR__MIME
-	db SCYTHER
-	db JYNX
-	db ELECTABUZZ
-	db MAGMAR
-	db PINSIR
-	db TAUROS
-	db MAGIKARP
-	db GYARADOS
-	db LAPRAS
-	db DITTO
-	db EEVEE
-	db VAPOREON
-	db JOLTEON
-	db FLAREON
-	db PORYGON
-	db OMANYTE
-	db OMASTAR
-	db KABUTO
-	db KABUTOPS
-	db AERODACTYL
-	db SNORLAX
-	db ARTICUNO 
-	db ZAPDOS 
-	db MOLTRES 
-	db DRATINI 
-	db DRAGONAIR
-	db DRAGONITE
-	db MEWTWO
-	db MEW
-	db CHIKORITA 
-	db BAYLEEF
-	db MEGANIUM 
-	db CYNDAQUIL
-	db QUILAVA 
-	db TYPHLOSION
-	db TOTODILE
-	db CROCONAW  
-	db FERALIGATR
-	db SENTRET 
-	db FURRET  
-	db HOOTHOOT
-	db NOCTOWL
-	db LEDYBA   
-	db LEDIAN 
-	db SPINARAK
-	db ARIADOS
-	db CROBAT 
-	db CHINCHOU
-	db LANTURN
-	db MAGNEZONE
-	db RHYPERIOR
-	db TANGROWTH
-	db ELECTIVIRE
-	db MAGMORTAR
-	db NATU
-	db XATU
-	db MAREEP
-	db FLAAFFY
-	db AMPHAROS
-	db BELLOSSOM
-	db SUDOWOODO
-	db POLITOED
-	db SUNKERN
-	db SUNFLORA 
-	db HOPPIP  
-	db SKIPLOOM 
-	db JUMPLUFF 
-	db YANMA
-	db YANMEGA
-	db MURKROW
-	db HONCHKROW
-	db WOOPER  
-	db QUAGSIRE
-	db ESPEON  
-	db UMBREON
-	db SLOWKING 
-	db MISDREAVUS
-	db MISMAGIUS
-	db UNOWN  
-	db WOBBUFFET 
-	db GIRAFARIG
-	db PINECO
-	db FORRETRESS
-	db DUNSPARCE
-	db CORSOLA
-	db STEELIX
-	db SNUBBULL
-	db GRANBULL
-	db QWILFISH
-	db SCIZOR
-	db SHUCKLE 
-	db HERACROSS
-	db DELIBIRD
-	db TEDDIURSA
-	db URSARING 
-	db SLUGMA 
-	db MAGCARGO
-	db SWINUB  
-	db PILOSWINE
-	db MAMOSWINE
-	db REMORAID
-	db OCTILLERY 
-	db PHANPY
-	db DONPHAN
-	db SKARMORY
-	db HOUNDOUR
-	db HOUNDOOM
-	db KINGDRA	
-	db MANTINE 
-	db SNEASEL 
-	db WEAVILE
-	db GLIGAR
-	db GLISCOR
-	db SMEARGLE 
-	db TYROGUE
-	db HITMONTOP
-	db PORYGON2
-	db PORYGON_Z
-	db MILTANK
-	db BLISSEY
-	db RAIKOU
-	db ENTEI
-	db SUICUNE
-	db LARVITAR
-	db PUPITAR
-	db TYRANITAR
-	db LUGIA
-	db HO_OH
-	db CELEBI
-	db SYLVEON
+	table_width 2
+	dw BULBASAUR  ; 01
+	dw IVYSAUR    ; 02
+	dw VENUSAUR   ; 03
+	dw CHARMANDER ; 04
+	dw CHARMELEON ; 05
+	dw CHARIZARD  ; 06
+	dw SQUIRTLE   ; 07
+	dw WARTORTLE  ; 08
+	dw BLASTOISE  ; 09
+	dw CATERPIE   ; 0a
+	dw METAPOD    ; 0b
+	dw BUTTERFREE ; 0c
+	dw WEEDLE     ; 0d
+	dw KAKUNA     ; 0e
+	dw BEEDRILL   ; 0f
+	dw PIDGEY     ; 10
+	dw PIDGEOTTO  ; 11
+	dw PIDGEOT    ; 12
+	dw RATTATA    ; 13
+	dw RATICATE   ; 14
+	dw MARILL     ; 15
+	dw AZUMARILL  ; 16
+	dw EKANS      ; 17
+	dw ARBOK      ; 18
+	dw PIKACHU    ; 19
+	dw RAICHU     ; 1a
+	dw SANDSHREW  ; 1b
+	dw SANDSLASH  ; 1c
+	dw NIDORAN_F  ; 1d
+	dw NIDORINA   ; 1e
+	dw NIDOQUEEN  ; 1f
+	dw NIDORAN_M  ; 20
+	dw NIDORINO   ; 21
+	dw NIDOKING   ; 22
+	dw CLEFAIRY   ; 23
+	dw CLEFABLE   ; 24
+	dw VULPIX     ; 25
+	dw NINETALES  ; 26
+	dw JIGGLYPUFF ; 27
+	dw WIGGLYTUFF ; 28
+	dw ZUBAT      ; 29
+	dw GOLBAT     ; 2a
+	dw ODDISH     ; 2b
+	dw GLOOM      ; 2c
+	dw VILEPLUME  ; 2d
+	dw PARAS      ; 2e
+	dw PARASECT   ; 2f
+	dw VENONAT    ; 30
+	dw VENOMOTH   ; 31
+	dw DIGLETT    ; 32
+	dw DUGTRIO    ; 33
+	dw MEOWTH     ; 34
+	dw PERSIAN    ; 35
+	dw PSYDUCK    ; 36
+	dw GOLDUCK    ; 37
+	dw MANKEY     ; 38
+	dw PRIMEAPE   ; 39
+	dw GROWLITHE  ; 3a
+	dw ARCANINE   ; 3b
+	dw POLIWAG    ; 3c
+	dw POLIWHIRL  ; 3d
+	dw POLIWRATH  ; 3e
+	dw ABRA       ; 3f
+	dw KADABRA    ; 40
+	dw ALAKAZAM   ; 41
+	dw MACHOP     ; 42
+	dw MACHOKE    ; 43
+	dw MACHAMP    ; 44
+	dw BELLSPROUT ; 45
+	dw WEEPINBELL ; 46
+	dw VICTREEBEL ; 47
+	dw TENTACOOL  ; 48
+	dw TENTACRUEL ; 49
+	dw GEODUDE    ; 4a
+	dw GRAVELER   ; 4b
+	dw GOLEM      ; 4c
+	dw PONYTA     ; 4d
+	dw RAPIDASH   ; 4e
+	dw SLOWPOKE   ; 4f
+	dw SLOWBRO    ; 50
+	dw MAGNEMITE  ; 51
+	dw MAGNETON   ; 52
+	dw FARFETCH_D ; 53
+	dw DODUO      ; 54
+	dw DODRIO     ; 55
+	dw SEEL       ; 56
+	dw DEWGONG    ; 57
+	dw GRIMER     ; 58
+	dw MUK        ; 59
+	dw SHELLDER   ; 5a
+	dw CLOYSTER   ; 5b
+	dw GASTLY     ; 5c
+	dw HAUNTER    ; 5d
+	dw GENGAR     ; 5e
+	dw ONIX       ; 5f
+	dw DROWZEE    ; 60
+	dw HYPNO      ; 61
+	dw KRABBY     ; 62
+	dw KINGLER    ; 63
+	dw VOLTORB    ; 64
+	dw ELECTRODE  ; 65
+	dw EXEGGCUTE  ; 66
+	dw EXEGGUTOR  ; 67
+	dw CUBONE     ; 68
+	dw MAROWAK    ; 69
+	dw HITMONLEE  ; 6a
+	dw HITMONCHAN ; 6b
+	dw KOFFING    ; 6d
+	dw WEEZING    ; 6e
+	dw RHYHORN    ; 6f
+	dw RHYDON     ; 70
+	dw CHANSEY    ; 71
+	dw TANGELA    ; 72
+	dw KANGASKHAN
+	dw HORSEA
+	dw SEADRA
+	dw TOGEPI
+	dw TOGETIC
+	dw TOGEKISS
+	dw STARYU
+	dw STARMIE
+	dw MR__MIME
+	dw SCYTHER
+	dw JYNX
+	dw ELECTABUZZ
+	dw MAGMAR
+	dw PINSIR
+	dw TAUROS
+	dw MAGIKARP
+	dw GYARADOS
+	dw LAPRAS
+	dw DITTO
+	dw EEVEE
+	dw VAPOREON
+	dw JOLTEON
+	dw FLAREON
+	dw PORYGON
+	dw OMANYTE
+	dw OMASTAR
+	dw KABUTO
+	dw KABUTOPS
+	dw AERODACTYL
+	dw SNORLAX
+	dw ARTICUNO
+	dw ZAPDOS
+	dw MOLTRES
+	dw DRATINI
+	dw DRAGONAIR
+	dw DRAGONITE
+	dw MEWTWO
+	dw MEW
+	dw CHIKORITA
+	dw BAYLEEF
+	dw MEGANIUM
+	dw CYNDAQUIL
+	dw QUILAVA
+	dw TYPHLOSION
+	dw TOTODILE
+	dw CROCONAW
+	dw FERALIGATR
+	dw SENTRET
+	dw FURRET
+	dw HOOTHOOT
+	dw NOCTOWL
+	dw LEDYBA
+	dw LEDIAN
+	dw SPINARAK
+	dw ARIADOS
+	dw CROBAT
+	dw CHINCHOU
+	dw LANTURN
+	dw MAGNEZONE
+	dw RHYPERIOR
+	dw TANGROWTH
+	dw ELECTIVIRE
+	dw MAGMORTAR
+	dw NATU
+	dw XATU
+	dw MAREEP
+	dw FLAAFFY
+	dw AMPHAROS
+	dw BELLOSSOM
+	dw SUDOWOODO
+	dw POLITOED
+	dw SUNKERN
+	dw SUNFLORA
+	dw HOPPIP
+	dw SKIPLOOM
+	dw JUMPLUFF
+	dw YANMA
+	dw YANMEGA
+	dw MURKROW
+	dw HONCHKROW
+	dw WOOPER
+	dw QUAGSIRE
+	dw ESPEON
+	dw UMBREON
+	dw SLOWKING
+	dw MISDREAVUS
+	dw MISMAGIUS
+	dw UNOWN
+	dw WOBBUFFET
+	dw GIRAFARIG
+	dw PINECO
+	dw FORRETRESS
+	dw DUNSPARCE
+	dw CORSOLA
+	dw STEELIX
+	dw SNUBBULL
+	dw GRANBULL
+	dw QWILFISH
+	dw SCIZOR
+	dw SHUCKLE
+	dw HERACROSS
+	dw DELIBIRD
+	dw TEDDIURSA
+	dw URSARING
+	dw SLUGMA
+	dw MAGCARGO
+	dw SWINUB
+	dw PILOSWINE
+	dw MAMOSWINE
+	dw REMORAID
+	dw OCTILLERY
+	dw PHANPY
+	dw DONPHAN
+	dw SKARMORY
+	dw HOUNDOUR
+	dw HOUNDOOM
+	dw KINGDRA
+	dw MANTINE
+	dw SNEASEL
+	dw WEAVILE
+	dw GLIGAR
+	dw GLISCOR
+	dw SMEARGLE
+	dw TYROGUE
+	dw HITMONTOP
+	dw PORYGON2
+	dw PORYGON_Z
+	dw MILTANK
+	dw BLISSEY
+	dw RAIKOU
+	dw ENTEI
+	dw SUICUNE
+	dw LARVITAR
+	dw PUPITAR
+	dw TYRANITAR
+	dw LUGIA
+	dw HO_OH
+	dw CELEBI
+	dw SYLVEON
+	assert_table_length NUM_POKEMON

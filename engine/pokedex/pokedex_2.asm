@@ -211,7 +211,6 @@ DisplayDexEntry:
 	ld l, c
 	push de ; dex entry ptr
 	ld a, [wTempSpecies]
-	dec a
 	call CheckCaughtMon
 	pop hl ; dex entry ptr
 	pop bc ; bank?
@@ -272,11 +271,11 @@ String_pokemon:
 GetDexEntryPointer:
 ; return dex entry pointer b:de
 	push hl
-	ld hl, PokedexDataPointerTable
 	ld a, b
-	dec a
-	ld d, 0
-	ld e, a
+	get_species_index
+	ld d, h
+	ld e, l
+	ld hl, PokedexDataPointerTable - 3
 	add hl, de
 	add hl, de
 	add hl, de

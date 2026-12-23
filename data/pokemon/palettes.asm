@@ -1,3 +1,10 @@
+if SPECIES_USE_ID_TABLES
+; The Egg's index is EGG - $100, so its row comes before the table.
+INCBIN "gfx/pokemon/egg/front.gbcpal", middle_colors ; not normal.gbcpal
+INCLUDE "gfx/pokemon/egg/shiny.pal"
+	ds COLOR_SIZE * 2 * 2
+	ds COLOR_SIZE * 2 * 2
+endc
 PokemonPalettes:
 ; entries correspond to Pokémon species, two apiece
 
@@ -522,6 +529,7 @@ INCLUDE "gfx/pokemon/sylveon/shiny.pal"
 
 	assert_table_length NUM_POKEMON + 1
 
+if !SPECIES_USE_ID_TABLES
 INCBIN "gfx/pokemon/egg/front.gbcpal", middle_colors ; not normal.gbcpal
 INCLUDE "gfx/pokemon/egg/shiny.pal"
 
@@ -542,3 +550,4 @@ INCLUDE "gfx/pokemon/egg/shiny.pal"
 	RGB 17, 17, 17
 
 	assert_table_length $100
+endc

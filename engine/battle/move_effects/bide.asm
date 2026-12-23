@@ -56,7 +56,9 @@ BattleCommand_StoreEnergy:
 
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVarAddr
-	ld a, BIDE
+	push hl
+	load_move_id BIDE
+	pop hl
 	ld [hl], a
 
 	ld b, unleashenergy_command

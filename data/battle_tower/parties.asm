@@ -6,189 +6,189 @@ BattleTowerMons:
 
 ; BattleTowerMons group 1
 
-	db JOLTEON
+	dw JOLTEON
 	db LUM_BERRY
-	db THUNDERBOLT, HYPER_BEAM, SHADOW_BALL, ROAR
+	dw THUNDERBOLT, HYPER_BEAM, SHADOW_BALL, ROAR
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 13, 11, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db ESPEON
+	dw ESPEON
 	db LEFTOVERS
-	db MUD_SLAP, PSYCHIC_M, CALM_MIND, TOXIC
+	dw MUD_SLAP, PSYCHIC_M, CALM_MIND, TOXIC
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 13, 15, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db UMBREON
+	dw UMBREON
 	db SITRUS_BERRY
-	db SHADOW_BALL, IRON_TAIL, MUD_SLAP, TOXIC
+	dw SHADOW_BALL, IRON_TAIL, MUD_SLAP, TOXIC
 	db 252, 0, 0, 0, 6, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 11, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CAREFUL, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db WOBBUFFET
+	dw WOBBUFFET
 	db FOCUS_BAND
-	db COUNTER, MIRROR_COAT, SAFEGUARD, DESTINY_BOND
+	dw COUNTER, MIRROR_COAT, SAFEGUARD, DESTINY_BOND
 	db 252, 6, 0, 0, 0, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 7, 15, 13, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CALM, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db KANGASKHAN
+	dw KANGASKHAN
 	db LUM_BERRY
-	db REVERSAL, HYPER_BEAM, EARTHQUAKE, ATTRACT
+	dw REVERSAL, HYPER_BEAM, EARTHQUAKE, ATTRACT
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 5, 14, 15, 12, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db CORSOLA
+	dw CORSOLA
 	db SCOPE_LENS
-	db SURF, PSYCHIC_M, RECOVER, ANCIENTPOWER
+	dw SURF, PSYCHIC_M, RECOVER, ANCIENTPOWER
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 15, 14, 15, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db MILTANK
+	dw MILTANK
 	db SITRUS_BERRY
-	db BLIZZARD, EARTHQUAKE, HYPER_BEAM, TOXIC
+	dw BLIZZARD, EARTHQUAKE, HYPER_BEAM, TOXIC
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 11, 11, 13, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db AERODACTYL
+	dw AERODACTYL
 	db LEFTOVERS
-	db HYPER_BEAM, SUPERSONIC, EARTHQUAKE, BITE
+	dw HYPER_BEAM, SUPERSONIC, EARTHQUAKE, BITE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 11, 15, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db LAPRAS
+	dw LAPRAS
 	db LUM_BERRY
-	db BLIZZARD, SURF, THUNDERBOLT, PSYCHIC_M
+	dw BLIZZARD, SURF, THUNDERBOLT, PSYCHIC_M
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db SNEASEL
+	dw SNEASEL
 	db SITRUS_BERRY
-	db SLASH, FEINT_ATTACK, SURF, BLIZZARD
+	dw SLASH, FEINT_ATTACK, SURF, BLIZZARD
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 11, 11, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db PORYGON2
+	dw PORYGON2
 	db BRIGHTPOWDER
-	db PSYCHIC_M, BLIZZARD, HYPER_BEAM, TRI_ATTACK
+	dw PSYCHIC_M, BLIZZARD, HYPER_BEAM, TRI_ATTACK
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 11, 13, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db MISDREAVUS
+	dw MISDREAVUS
 	db FOCUS_BAND
-	db DRAIN_KISS, MEAN_LOOK, PAIN_SPLIT, SHADOW_BALL
+	dw DRAIN_KISS, MEAN_LOOK, PAIN_SPLIT, SHADOW_BALL
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 15, 13, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db HOUNDOUR
+	dw HOUNDOUR
 	db SITRUS_BERRY
-	db FEINT_ATTACK, SOLARBEAM, ROAR, SUNNY_DAY
+	dw FEINT_ATTACK, SOLARBEAM, ROAR, SUNNY_DAY
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db GIRAFARIG
+	dw GIRAFARIG
 	db KINGS_ROCK
-	db PSYBEAM, MUD_SLAP, SHADOW_BALL, AGILITY
+	dw PSYBEAM, MUD_SLAP, SHADOW_BALL, AGILITY
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 13, 15, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db BLISSEY
+	dw BLISSEY
 	db QUICK_CLAW
-	db HEADBUTT, SOLARBEAM, ROLLOUT, STRENGTH
+	dw HEADBUTT, SOLARBEAM, ROLLOUT, STRENGTH
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 12, 13, 15, 12, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db SNORLAX
+	dw SNORLAX
 	db LUM_BERRY
-	db HEADBUTT, PROTECT, SNORE, SURF
+	dw HEADBUTT, PROTECT, SNORE, SURF
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 15, 15, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db EXEGGUTOR
+	dw EXEGGUTOR
 	db KINGS_ROCK
-	db TOXIC, GIGA_DRAIN, THIEF, CONFUSION
+	dw TOXIC, GIGA_DRAIN, THIEF, CONFUSION
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 10, 15, 14, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db HERACROSS
+	dw HERACROSS
 	db SITRUS_BERRY
-	db REVERSAL, ENDURE, COUNTER, ROCK_SMASH
+	dw REVERSAL, ENDURE, COUNTER, ROCK_SMASH
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 7, 15, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 10 ; Level
 
-	db UNOWN
+	dw UNOWN
 	db ORAN_BERRY
-	db HIDDEN_POWER, OMINOUS_WIND, 0, 0
+	dw HIDDEN_POWER, OMINOUS_WIND, 0, 0
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 15, 15, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, UNOWN_Z ; nature/form
 	db 0 ; Happiness
 	db 10 ; Level
 
-	db TAUROS
+	dw TAUROS
 	db KINGS_ROCK
-	db HEADBUTT, SWAGGER, TAIL_WHIP, ICY_WIND
+	dw HEADBUTT, SWAGGER, TAIL_WHIP, ICY_WIND
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 6, 5, 5, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 0 ; Happiness
 	db 10 ; Level
 
-	db MR__MIME
+	dw MR__MIME
 	db QUICK_CLAW
-	db TOXIC, BULK_UP, FIRE_PUNCH, HEADBUTT
+	dw TOXIC, BULK_UP, FIRE_PUNCH, HEADBUTT
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 7, 3, 6, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, GENDER_MASK ; nature/gender
@@ -198,189 +198,189 @@ BattleTowerMons:
 
 ; BattleTowerMons group 2
 
-	db UMBREON
+	dw UMBREON
 	db LEFTOVERS
-	db PROTECT, TOXIC, MUD_SLAP, ATTRACT
+	dw PROTECT, TOXIC, MUD_SLAP, ATTRACT
 	db 252, 0, 0, 0, 6, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 6, 12, 15, 11, 12, 12 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CAREFUL, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db STARMIE
+	dw STARMIE
 	db SITRUS_BERRY
-	db RECOVER, PSYCHIC_M, SURF, CALM_MIND
+	dw RECOVER, PSYCHIC_M, SURF, CALM_MIND
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 11, 13, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db GYARADOS
+	dw GYARADOS
 	db LUM_BERRY
-	db HYPER_BEAM, DRAGON_RAGE, THUNDERBOLT, FIRE_BLAST
+	dw HYPER_BEAM, DRAGON_RAGE, THUNDERBOLT, FIRE_BLAST
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 15, 10, 15, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db STEELIX
+	dw STEELIX
 	db SITRUS_BERRY
-	db ROAR, IRON_TAIL, SWAGGER, EARTHQUAKE
+	dw ROAR, IRON_TAIL, SWAGGER, EARTHQUAKE
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 15, 15, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db ALAKAZAM
+	dw ALAKAZAM
 	db BERRY_JUICE
-	db PSYCHIC_M, CALM_MIND, TOXIC, CHARGE_BEAM
+	dw PSYCHIC_M, CALM_MIND, TOXIC, CHARGE_BEAM
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db ARCANINE
+	dw ARCANINE
 	db BRIGHTPOWDER
-	db FLAMETHROWER, ROAR, HYPER_BEAM, IRON_TAIL
+	dw FLAMETHROWER, ROAR, HYPER_BEAM, IRON_TAIL
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 11, 15, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db HERACROSS
+	dw HERACROSS
 	db FOCUS_BAND
-	db ENDURE, REVERSAL, MEGAHORN, EARTHQUAKE
+	dw ENDURE, REVERSAL, MEGAHORN, EARTHQUAKE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 15, 13, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db EXEGGUTOR
+	dw EXEGGUTOR
 	db LEFTOVERS
-	db HYPER_BEAM, PSYCHIC_M, TOXIC, DREAM_EATER
+	dw HYPER_BEAM, PSYCHIC_M, TOXIC, DREAM_EATER
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db AERODACTYL
+	dw AERODACTYL
 	db SITRUS_BERRY
-	db REST, HYPER_BEAM, EARTHQUAKE, DRAGON_RAGE
+	dw REST, HYPER_BEAM, EARTHQUAKE, DRAGON_RAGE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 11, 11, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db BLISSEY
+	dw BLISSEY
 	db BRIGHTPOWDER
-	db PSYCHIC_M, DAZZLINGLEAM, FRESH_SNACK, COUNTER
+	dw PSYCHIC_M, DAZZLINGLEAM, FRESH_SNACK, COUNTER
 	db 252, 6, 0, 0, 0, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 11, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CALM, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db LAPRAS
+	dw LAPRAS
 	db SITRUS_BERRY
-	db PSYCHIC_M, THUNDERBOLT, BLIZZARD, CONFUSE_RAY
+	dw PSYCHIC_M, THUNDERBOLT, BLIZZARD, CONFUSE_RAY
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 15, 14, 13, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db PIKACHU
+	dw PIKACHU
 	db LIGHT_BALL
-	db THUNDERBOLT, THUNDER_WAVE, STRENGTH, TOXIC
+	dw THUNDERBOLT, THUNDER_WAVE, STRENGTH, TOXIC
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 10, 15, 12, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db SCIZOR
+	dw SCIZOR
 	db FOCUS_BAND
-	db STEEL_WING, SLASH, TOXIC, SANDSTORM
+	dw STEEL_WING, SLASH, TOXIC, SANDSTORM
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db HITMONCHAN
+	dw HITMONCHAN
 	db SITRUS_BERRY
-	db THUNDERPUNCH, ICE_PUNCH, FIRE_PUNCH, MEGA_PUNCH
+	dw THUNDERPUNCH, ICE_PUNCH, FIRE_PUNCH, MEGA_PUNCH
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 11, 15, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db TAUROS
+	dw TAUROS
 	db BRIGHTPOWDER
-	db THUNDERBOLT, EARTHQUAKE, HYPER_BEAM, BLIZZARD
+	dw THUNDERBOLT, EARTHQUAKE, HYPER_BEAM, BLIZZARD
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 11, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db AZUMARILL
+	dw AZUMARILL
 	db MYSTIC_WATER
-	db SURF, BLIZZARD, ATTRACT, RAIN_DANCE
+	dw SURF, BLIZZARD, ATTRACT, RAIN_DANCE
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 13, 15, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db MILTANK
+	dw MILTANK
 	db KINGS_ROCK
-	db EARTHQUAKE, THUNDER, ATTRACT, SURF
+	dw EARTHQUAKE, THUNDER, ATTRACT, SURF
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 15, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db WIGGLYTUFF
+	dw WIGGLYTUFF
 	db SITRUS_BERRY
-	db HYPER_BEAM, BLIZZARD, FIRE_BLAST, ATTRACT
+	dw HYPER_BEAM, BLIZZARD, FIRE_BLAST, ATTRACT
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 6, 12, 7, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 20 ; Level
 
-	db WIGGLYTUFF
+	dw WIGGLYTUFF
 	db PINK_BOW
-	db PSYCHIC_M, SWAGGER, MUD_SLAP, HEADBUTT
+	dw PSYCHIC_M, SWAGGER, MUD_SLAP, HEADBUTT
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 12, 7, 7, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 0 ; Happiness
 	db 20 ; Level
 
-	db NIDOKING
+	dw NIDOKING
 	db ORAN_BERRY
-	db BLIZZARD, EARTHQUAKE, SURF, THUNDERPUNCH
+	dw BLIZZARD, EARTHQUAKE, SURF, THUNDERPUNCH
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 8, 5, 6, 4, 6, 6 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 0 ; Happiness
 	db 20 ; Level
 
-	db QUAGSIRE
+	dw QUAGSIRE
 	db QUICK_CLAW
-	db AMNESIA, EARTHQUAKE, SURF, RAIN_DANCE
+	dw AMNESIA, EARTHQUAKE, SURF, RAIN_DANCE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 5, 5, 4, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, GENDER_MASK ; nature/gender
@@ -390,189 +390,189 @@ BattleTowerMons:
 
 ; BattleTowerMons group 3
 
-	db JOLTEON
+	dw JOLTEON
 	db LUM_BERRY
-	db THUNDERBOLT, THUNDER_WAVE, ROAR, MUD_SLAP
+	dw THUNDERBOLT, THUNDER_WAVE, ROAR, MUD_SLAP
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 11, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db POLIWRATH
+	dw POLIWRATH
 	db BRIGHTPOWDER
-	db DOUBLE_TEAM, SURF, WATER_PULSE, FOCUS_BLAST
+	dw DOUBLE_TEAM, SURF, WATER_PULSE, FOCUS_BLAST
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 13, 15, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db STARMIE
+	dw STARMIE
 	db LEFTOVERS
-	db THUNDER_WAVE, PSYCHIC_M, RECOVER, SURF
+	dw THUNDER_WAVE, PSYCHIC_M, RECOVER, SURF
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 15, 15, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db JYNX
+	dw JYNX
 	db SITRUS_BERRY
-	db BLIZZARD, SING, DREAM_EATER, ATTRACT
+	dw BLIZZARD, SING, DREAM_EATER, ATTRACT
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 12, 15, 11, 14, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db DUGTRIO
+	dw DUGTRIO
 	db KINGS_ROCK
-	db EARTHQUAKE, SLUDGE_BOMB, SLASH, MUD_SLAP
+	dw EARTHQUAKE, SLUDGE_BOMB, SLASH, MUD_SLAP
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 15, 15, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db BELLOSSOM
+	dw BELLOSSOM
 	db BRIGHTPOWDER
-	db GIGA_DRAIN, SUNNY_DAY, SOLARBEAM, DOUBLE_TEAM
+	dw GIGA_DRAIN, SUNNY_DAY, SOLARBEAM, DOUBLE_TEAM
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 15, 13, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db BLISSEY
+	dw BLISSEY
 	db LEFTOVERS
-	db TOXIC, REFLECT, FRESH_SNACK, PROTECT
+	dw TOXIC, REFLECT, FRESH_SNACK, PROTECT
 	db 252, 6, 0, 0, 0, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 11, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CALM, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db HOUNDOOM
+	dw HOUNDOOM
 	db CHARCOAL
-	db FLAMETHROWER, CRUNCH, SHADOW_BALL, DREAM_EATER
+	dw FLAMETHROWER, CRUNCH, SHADOW_BALL, DREAM_EATER
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db MACHAMP
+	dw MACHAMP
 	db LUM_BERRY
-	db CROSS_CHOP, ICE_PUNCH, EARTHQUAKE, FIRE_BLAST
+	dw CROSS_CHOP, ICE_PUNCH, EARTHQUAKE, FIRE_BLAST
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 13, 11, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db CROBAT
+	dw CROBAT
 	db SITRUS_BERRY
-	db ATTRACT, CONFUSE_RAY, TOXIC, WING_ATTACK
+	dw ATTRACT, CONFUSE_RAY, TOXIC, WING_ATTACK
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 6, 14, 15, 13, 12, 12 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db PORYGON2
+	dw PORYGON2
 	db BRIGHTPOWDER
-	db PSYCHIC_M, RECOVER, HYPER_BEAM, TRI_ATTACK
+	dw PSYCHIC_M, RECOVER, HYPER_BEAM, TRI_ATTACK
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 15, 13, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db MAROWAK
+	dw MAROWAK
 	db THICK_CLUB
-	db EARTHQUAKE, RETURN, HYPER_BEAM, BULLDOZE
+	dw EARTHQUAKE, RETURN, HYPER_BEAM, BULLDOZE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 13, 14, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 255 ; Happiness
 	db 30 ; Level
 
-	db ELECTRODE
+	dw ELECTRODE
 	db BRIGHTPOWDER
-	db LIGHT_SCREEN, THUNDERBOLT, PROTECT, THUNDER
+	dw LIGHT_SCREEN, THUNDERBOLT, PROTECT, THUNDER
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 11, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db LAPRAS
+	dw LAPRAS
 	db LEFTOVERS
-	db RAIN_DANCE, WATER_GUN, ICY_WIND, STRENGTH
+	dw RAIN_DANCE, WATER_GUN, ICY_WIND, STRENGTH
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db LANTURN
+	dw LANTURN
 	db SITRUS_BERRY
-	db RAIN_DANCE, THUNDER, SURF, REVERSAL
+	dw RAIN_DANCE, THUNDER, SURF, REVERSAL
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 13, 14, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db ESPEON
+	dw ESPEON
 	db LUM_BERRY
-	db CONFUSION, SWIFT, TOXIC, CALM_MIND
+	dw CONFUSION, SWIFT, TOXIC, CALM_MIND
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 15, 15, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db TENTACRUEL
+	dw TENTACRUEL
 	db KINGS_ROCK
-	db WRAP, TOXIC, SLUDGE_BOMB, BUBBLEBEAM
+	dw WRAP, TOXIC, SLUDGE_BOMB, BUBBLEBEAM
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 10, 15, 14, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db GENGAR
+	dw GENGAR
 	db SITRUS_BERRY
-	db THIEF, LICK, NIGHT_SHADE, GIGA_DRAIN
+	dw THIEF, LICK, NIGHT_SHADE, GIGA_DRAIN
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 7, 15, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 30 ; Level
 
-	db URSARING
+	dw URSARING
 	db SITRUS_BERRY
-	db HEADBUTT, PROTECT, ROAR, LEER
+	dw HEADBUTT, PROTECT, ROAR, LEER
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 7, 7, 4, 5, 5 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, GENDER_MASK ; nature/gender
 	db 0 ; Happiness
 	db 30 ; Level
 
-	db FARFETCH_D
+	dw FARFETCH_D
 	db LEEK
-	db SLASH, POISON_JAB, WING_ATTACK, SWORDS_DANCE
+	dw SLASH, POISON_JAB, WING_ATTACK, SWORDS_DANCE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 6, 7, 7, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, GENDER_MASK ; nature/gender
 	db 0 ; Happiness
 	db 30 ; Level
 
-	db PRIMEAPE
+	dw PRIMEAPE
 	db LUM_BERRY
-	db LOW_KICK, KARATE_CHOP, REVERSAL, FOCUS_ENERGY
+	dw LOW_KICK, KARATE_CHOP, REVERSAL, FOCUS_ENERGY
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 7, 7, 6, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, GENDER_MASK ; nature/gender
@@ -582,189 +582,189 @@ BattleTowerMons:
 
 ; BattleTowerMons group 4
 
-	db TAUROS
+	dw TAUROS
 	db SITRUS_BERRY
-	db RETURN, HYPER_BEAM, EARTHQUAKE, IRON_TAIL
+	dw RETURN, HYPER_BEAM, EARTHQUAKE, IRON_TAIL
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 255 ; Happiness
 	db 40 ; Level
 
-	db KINGDRA
+	dw KINGDRA
 	db LEFTOVERS
-	db SURF, DRAGONBREATH, HYPER_BEAM, BLIZZARD
+	dw SURF, DRAGONBREATH, HYPER_BEAM, BLIZZARD
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db SNORLAX
+	dw SNORLAX
 	db QUICK_CLAW
-	db ATTRACT, BODY_SLAM, BULK_UP, EARTHQUAKE
+	dw ATTRACT, BODY_SLAM, BULK_UP, EARTHQUAKE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 13, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db LAPRAS
+	dw LAPRAS
 	db LEFTOVERS
-	db THUNDERBOLT, ICE_BEAM, CONFUSE_RAY, SURF
+	dw THUNDERBOLT, ICE_BEAM, CONFUSE_RAY, SURF
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db STEELIX
+	dw STEELIX
 	db SITRUS_BERRY
-	db SANDSTORM, IRON_TAIL, EARTHQUAKE, TOXIC
+	dw SANDSTORM, IRON_TAIL, EARTHQUAKE, TOXIC
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 15, 13, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db ALAKAZAM
+	dw ALAKAZAM
 	db KINGS_ROCK
-	db PSYCHIC_M, THUNDERPUNCH, RECOVER, FIRE_PUNCH
+	dw PSYCHIC_M, THUNDERPUNCH, RECOVER, FIRE_PUNCH
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db STARMIE
+	dw STARMIE
 	db LEFTOVERS
-	db BLIZZARD, THUNDERBOLT, SURF, PSYCHIC_M
+	dw BLIZZARD, THUNDERBOLT, SURF, PSYCHIC_M
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 13, 11, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db WOBBUFFET
+	dw WOBBUFFET
 	db SITRUS_BERRY
-	db COUNTER, MIRROR_COAT, SAFEGUARD, DESTINY_BOND
+	dw COUNTER, MIRROR_COAT, SAFEGUARD, DESTINY_BOND
 	db 252, 6, 0, 0, 0, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 11, 15, 14, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CALM, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db GOLEM
+	dw GOLEM
 	db FOCUS_BAND
-	db EXPLOSION, EARTHQUAKE, MEGA_PUNCH, ROCK_SLIDE
+	dw EXPLOSION, EARTHQUAKE, MEGA_PUNCH, ROCK_SLIDE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db SCIZOR
+	dw SCIZOR
 	db SCOPE_LENS
-	db SLASH, STEEL_WING, PURSUIT, HYPER_BEAM
+	dw SLASH, STEEL_WING, PURSUIT, HYPER_BEAM
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 11, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db DUGTRIO
+	dw DUGTRIO
 	db KINGS_ROCK
-	db EARTHQUAKE, HYPER_BEAM, SLUDGE_BOMB, MUD_SLAP
+	dw EARTHQUAKE, HYPER_BEAM, SLUDGE_BOMB, MUD_SLAP
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 15, 14, 11, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db SLOWBRO
+	dw SLOWBRO
 	db LUM_BERRY
-	db SURF, PSYCHIC_M, EARTHQUAKE, BLIZZARD
+	dw SURF, PSYCHIC_M, EARTHQUAKE, BLIZZARD
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 11, 15, 12, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db PORYGON2
+	dw PORYGON2
 	db NO_ITEM
-	db CHARGE_BEAM, CONVERSION, PSYBEAM, THIEF
+	dw CHARGE_BEAM, CONVERSION, PSYBEAM, THIEF
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 9, 11, 12, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db ARCANINE
+	dw ARCANINE
 	db CHARCOAL
-	db FLAME_CHARGE, LEER, BODY_SLAM, ROAR
+	dw FLAME_CHARGE, LEER, BODY_SLAM, ROAR
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 15, 14, 11, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db FORRETRESS
+	dw FORRETRESS
 	db LEFTOVERS
-	db RAPID_SPIN, PROTECT, TOXIC, SANDSTORM
+	dw RAPID_SPIN, PROTECT, TOXIC, SANDSTORM
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 15, 10, 7, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db OMASTAR
+	dw OMASTAR
 	db SITRUS_BERRY
-	db CURSE, WATER_GUN, ANCIENTPOWER, ROCK_SMASH
+	dw CURSE, WATER_GUN, ANCIENTPOWER, ROCK_SMASH
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 15, 15, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db CHARIZARD
+	dw CHARIZARD
 	db KINGS_ROCK
-	db FIRE_SPIN, DRAGON_RAGE, FLY, SLASH
+	dw FIRE_SPIN, DRAGON_RAGE, FLY, SLASH
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 10, 15, 14, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db EXEGGUTOR
+	dw EXEGGUTOR
 	db BRIGHTPOWDER
-	db ENERGY_BALL, STOMP, CALM_MIND, PSYCHIC_M
+	dw ENERGY_BALL, STOMP, CALM_MIND, PSYCHIC_M
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 7, 14, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 40 ; Level
 
-	db HYPNO
+	dw HYPNO
 	db BRIGHTPOWDER
-	db CONFUSION, THUNDERPUNCH, HEADBUTT, DISABLE
+	dw CONFUSION, THUNDERPUNCH, HEADBUTT, DISABLE
 	db 252, 0, 0, 0, 6, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 7, 7, 7, 10, 10 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CAREFUL, GENDER_MASK ; nature/gender
 	db 0 ; Happiness
 	db 40 ; Level
 
-	db MUK
+	dw MUK
 	db QUICK_CLAW
-	db SCREECH, TOXIC, SLUDGE, HARDEN
+	dw SCREECH, TOXIC, SLUDGE, HARDEN
 	db 252, 0, 0, 0, 6, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 7, 5, 6, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CAREFUL, GENDER_MASK ; nature/gender
 	db 0 ; Happiness
 	db 40 ; Level
 
-	db ELECTABUZZ
+	dw ELECTABUZZ
 	db KINGS_ROCK
-	db LIGHT_SCREEN, THUNDERPUNCH, SWIFT, SNORE
+	dw LIGHT_SCREEN, THUNDERPUNCH, SWIFT, SNORE
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 6, 5, 7, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
@@ -774,189 +774,189 @@ BattleTowerMons:
 
 ; BattleTowerMons group 5
 
-	db KINGDRA
+	dw KINGDRA
 	db WISE_GLASSES
-	db SURF, HYPER_BEAM, BLIZZARD, DRAGONBREATH
+	dw SURF, HYPER_BEAM, BLIZZARD, DRAGONBREATH
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 13, 15, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db HOUNDOOM
+	dw HOUNDOOM
 	db LUM_BERRY
-	db REST, CRUNCH, DREAM_EATER, FLAMETHROWER
+	dw REST, CRUNCH, DREAM_EATER, FLAMETHROWER
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 13, 15, 12, 12 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db SHUCKLE
+	dw SHUCKLE
 	db LEFTOVERS
-	db SANDSTORM, REST, TOXIC, WRAP
+	dw SANDSTORM, REST, TOXIC, WRAP
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 12, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db SNORLAX
+	dw SNORLAX
 	db LEFTOVERS
-	db HYPER_BEAM, EARTHQUAKE, SURF, BULK_UP
+	dw HYPER_BEAM, EARTHQUAKE, SURF, BULK_UP
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db LAPRAS
+	dw LAPRAS
 	db SITRUS_BERRY
-	db THUNDERBOLT, SURF, CONFUSE_RAY, BLIZZARD
+	dw THUNDERBOLT, SURF, CONFUSE_RAY, BLIZZARD
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 13, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db JOLTEON
+	dw JOLTEON
 	db KINGS_ROCK
-	db THUNDERBOLT, THUNDER_WAVE, SHADOW_BALL, HIDDEN_POWER
+	dw THUNDERBOLT, THUNDER_WAVE, SHADOW_BALL, HIDDEN_POWER
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 13, 15, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db SCIZOR
+	dw SCIZOR
 	db LEFTOVERS
-	db GIGA_IMPACT, SLASH, AGILITY, METAL_CLAW
+	dw GIGA_IMPACT, SLASH, AGILITY, METAL_CLAW
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 15, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db SLOWKING
+	dw SLOWKING
 	db CHESTO_BERRY
-	db REST, SURF, PSYCHIC_M, AMNESIA
+	dw REST, SURF, PSYCHIC_M, AMNESIA
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 15, 13, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 15 ; Happiness
 	db 50 ; Level
 
-	db MACHAMP
+	dw MACHAMP
 	db SITRUS_BERRY
-	db CROSS_CHOP, EARTHQUAKE, FIRE_BLAST, THUNDERPUNCH
+	dw CROSS_CHOP, EARTHQUAKE, FIRE_BLAST, THUNDERPUNCH
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 12, 15, 15, 14, 12, 12 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 13 ; Happiness
 	db 50 ; Level
 
-	db STARMIE
+	dw STARMIE
 	db SCOPE_LENS
-	db THUNDER_WAVE, RECOVER, THUNDERBOLT, SURF
+	dw THUNDER_WAVE, RECOVER, THUNDERBOLT, SURF
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 15, 15, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db DUGTRIO
+	dw DUGTRIO
 	db KINGS_ROCK
-	db EARTHQUAKE, SLASH, HYPER_BEAM, SLUDGE_BOMB
+	dw EARTHQUAKE, SLASH, HYPER_BEAM, SLUDGE_BOMB
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 7, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db ELECTRODE
+	dw ELECTRODE
 	db LUM_BERRY
-	db THUNDERBOLT, EXPLOSION, MIRROR_COAT, REST
+	dw THUNDERBOLT, EXPLOSION, MIRROR_COAT, REST
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 7, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db AERODACTYL
+	dw AERODACTYL
 	db KINGS_ROCK
-	db GIGA_IMPACT, EARTHQUAKE, ROCK_SLIDE, IRON_TAIL
+	dw GIGA_IMPACT, EARTHQUAKE, ROCK_SLIDE, IRON_TAIL
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 13, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db CROBAT
+	dw CROBAT
 	db LEFTOVERS
-	db CONFUSE_RAY, WING_ATTACK, SLUDGE_BOMB, TOXIC
+	dw CONFUSE_RAY, WING_ATTACK, SLUDGE_BOMB, TOXIC
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 15, 15, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db ZAPDOS
+	dw ZAPDOS
 	db LIFE_ORB
-	db DRILL_PECK, THUNDERBOLT, THUNDER_WAVE, HYPER_BEAM
+	dw DRILL_PECK, THUNDERBOLT, THUNDER_WAVE, HYPER_BEAM
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 13, 13, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db SKARMORY
+	dw SKARMORY
 	db SITRUS_BERRY
-	db SANDSTORM, FLY, STEEL_WING, TOXIC
+	dw SANDSTORM, FLY, STEEL_WING, TOXIC
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 7, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db FORRETRESS
+	dw FORRETRESS
 	db LEFTOVERS
-	db SANDSTORM, TOXIC, EXPLOSION, SWAGGER
+	dw SANDSTORM, TOXIC, EXPLOSION, SWAGGER
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 12, 15, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db STEELIX
+	dw STEELIX
 	db LUM_BERRY
-	db SANDSTORM, IRON_TAIL, REST, EARTHQUAKE
+	dw SANDSTORM, IRON_TAIL, REST, EARTHQUAKE
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 13, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 0 ; Happiness
 	db 50 ; Level
 
-	db GIRAFARIG
+	dw GIRAFARIG
 	db SCOPE_LENS
-	db DREAM_EATER, CRUNCH, PSYCHIC_M, EARTHQUAKE
+	dw DREAM_EATER, CRUNCH, PSYCHIC_M, EARTHQUAKE
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 6, 4, 5, 5, 6, 6 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 50 ; Level
 
-	db GYARADOS
+	dw GYARADOS
 	db MUSCLE_BAND
-	db GIGA_IMPACT, AQUA_TAIL, RAIN_DANCE, OUTRAGE
+	dw GIGA_IMPACT, AQUA_TAIL, RAIN_DANCE, OUTRAGE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 7, 5, 6, 5, 5 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 50 ; Level
 
-	db ARTICUNO
+	dw ARTICUNO
 	db LIFE_ORB
-	db ICE_BEAM, AERIAL_ACE, WATER_PULSE, SIGNAL_BEAM
+	dw ICE_BEAM, AERIAL_ACE, WATER_PULSE, SIGNAL_BEAM
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 6, 4, 5, 5, 6, 6 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
@@ -966,189 +966,189 @@ BattleTowerMons:
 
 ; BattleTowerMons group 6
 
-	db KINGDRA
+	dw KINGDRA
 	db WISE_GLASSES
-	db DRAGON_PULSE, SURF, HYPER_BEAM, BLIZZARD
+	dw DRAGON_PULSE, SURF, HYPER_BEAM, BLIZZARD
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db TYRANITAR
+	dw TYRANITAR
 	db MUSCLE_BAND
-	db CRUNCH, EARTHQUAKE, ROCK_SLIDE, GIGA_IMPACT
+	dw CRUNCH, EARTHQUAKE, ROCK_SLIDE, GIGA_IMPACT
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db HOUNDOOM
+	dw HOUNDOOM
 	db LUM_BERRY
-	db FLAMETHROWER, CRUNCH, DREAM_EATER, REST
+	dw FLAMETHROWER, CRUNCH, DREAM_EATER, REST
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 11, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db PORYGON2
+	dw PORYGON2
 	db LEFTOVERS
-	db HYPER_BEAM, RECOVER, TOXIC, THUNDERBOLT
+	dw HYPER_BEAM, RECOVER, TOXIC, THUNDERBOLT
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 13, 13, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db MACHAMP
+	dw MACHAMP
 	db LIFE_ORB
-	db FIRE_PUNCH, DRAIN_PUNCH, THUNDERPUNCH, EARTHQUAKE
+	dw FIRE_PUNCH, DRAIN_PUNCH, THUNDERPUNCH, EARTHQUAKE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db ZAPDOS
+	dw ZAPDOS
 	db LIFE_ORB
-	db HEAT_WAVE, AIR_SLASH, THUNDERBOLT, THUNDER_WAVE
+	dw HEAT_WAVE, AIR_SLASH, THUNDERBOLT, THUNDER_WAVE
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 13, 15, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db WOBBUFFET
+	dw WOBBUFFET
 	db SITRUS_BERRY
-	db COUNTER, MIRROR_COAT, DESTINY_BOND, SAFEGUARD
+	dw COUNTER, MIRROR_COAT, DESTINY_BOND, SAFEGUARD
 	db 252, 6, 0, 0, 0, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CALM, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db AERODACTYL
+	dw AERODACTYL
 	db LEFTOVERS
-	db GIGA_IMPACT, ROCK_SLIDE, EARTHQUAKE, IRON_BASH
+	dw GIGA_IMPACT, ROCK_SLIDE, EARTHQUAKE, IRON_BASH
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 13, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db DRAGONITE
+	dw DRAGONITE
 	db MUSCLE_BAND
-	db GIGA_IMPACT, ICE_BEAM, THUNDERBOLT, OUTRAGE
+	dw GIGA_IMPACT, ICE_BEAM, THUNDERBOLT, OUTRAGE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 13, 15, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db UMBREON
+	dw UMBREON
 	db SITRUS_BERRY
-	db MUD_SLAP, HEALINGLIGHT, PSYCHIC_M, FEINT_ATTACK
+	dw MUD_SLAP, HEALINGLIGHT, PSYCHIC_M, FEINT_ATTACK
 	db 252, 0, 0, 0, 6, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CAREFUL, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db ARCANINE
+	dw ARCANINE
 	db CHARCOAL
-	db FLAMETHROWER, CRUNCH, EXTREMESPEED, IRON_TAIL
+	dw FLAMETHROWER, CRUNCH, EXTREMESPEED, IRON_TAIL
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db SKARMORY
+	dw SKARMORY
 	db LUM_BERRY
-	db STEEL_WING, FLY, TOXIC, PROTECT
+	dw STEEL_WING, FLY, TOXIC, PROTECT
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 11, 14, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db BLISSEY
+	dw BLISSEY
 	db LEFTOVERS
-	db FRESH_SNACK, TOXIC, PROTECT, PSYCHIC_M
+	dw FRESH_SNACK, TOXIC, PROTECT, PSYCHIC_M
 	db 252, 6, 0, 0, 0, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 11, 12, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CALM, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db SNORLAX
+	dw SNORLAX
 	db LEFTOVERS
-	db ROCK_SLIDE, SURF, BODY_SLAM, EARTHQUAKE
+	dw ROCK_SLIDE, SURF, BODY_SLAM, EARTHQUAKE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 10, 15, 10, 15, 12, 12 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db HERACROSS
+	dw HERACROSS
 	db FOCUS_BAND
-	db REVERSAL, MEGAHORN, EARTHQUAKE, COUNTER
+	dw REVERSAL, MEGAHORN, EARTHQUAKE, COUNTER
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 15, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db JYNX
+	dw JYNX
 	db LUM_BERRY
-	db BLIZZARD, PSYCHIC_M, SHADOW_BALL, DRAIN_KISS
+	dw BLIZZARD, PSYCHIC_M, SHADOW_BALL, DRAIN_KISS
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 15, 14, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db BLASTOISE
+	dw BLASTOISE
 	db SCOPE_LENS
-	db AQUA_TAIL, IRON_BASH, RAPID_SPIN, BLIZZARD
+	dw AQUA_TAIL, IRON_BASH, RAPID_SPIN, BLIZZARD
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 10, 15, 14, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db RHYDON
+	dw RHYDON
 	db QUICK_CLAW
-	db EARTHQUAKE, AQUA_TAIL, IRON_TAIL, ROCK_SLIDE
+	dw EARTHQUAKE, AQUA_TAIL, IRON_TAIL, ROCK_SLIDE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 11, 15, 10, 10 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 60 ; Level
 
-	db SANDSLASH
+	dw SANDSLASH
 	db SCOPE_LENS
-	db EARTHQUAKE, SLASH, POISON_JAB, NIGHT_SLASH
+	dw EARTHQUAKE, SLASH, POISON_JAB, NIGHT_SLASH
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 11, 7, 6, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 0 ; Happiness
 	db 60 ; Level
 
-	db PARASECT
+	dw PARASECT
 	db LIFE_ORB
-	db SPORE, GIGA_DRAIN, HEX, SLUDGE_BOMB
+	dw SPORE, GIGA_DRAIN, HEX, SLUDGE_BOMB
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 3, 6, 6, 5, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, GENDER_MASK ; nature/gender
 	db 0 ; Happiness
 	db 60 ; Level
 
-	db GOLEM
+	dw GOLEM
 	db LIFE_ORB
-	db EXPLOSION, EARTHQUAKE, FIRE_PUNCH, ROCK_TOMB
+	dw EXPLOSION, EARTHQUAKE, FIRE_PUNCH, ROCK_TOMB
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 7, 6, 5, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, GENDER_MASK ; nature/gender
@@ -1158,189 +1158,189 @@ BattleTowerMons:
 
 ; BattleTowerMons group 7
 
-	db JOLTEON
+	dw JOLTEON
 	db LUM_BERRY
-	db THUNDERBOLT, HYPER_BEAM, SHADOW_BALL, ROAR
+	dw THUNDERBOLT, HYPER_BEAM, SHADOW_BALL, ROAR
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 11, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db VAPOREON
+	dw VAPOREON
 	db LEFTOVERS
-	db BLIZZARD, SHADOW_BALL, SURF, MUD_SLAP
+	dw BLIZZARD, SHADOW_BALL, SURF, MUD_SLAP
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 11, 15, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db UMBREON
+	dw UMBREON
 	db SITRUS_BERRY
-	db FEINT_ATTACK, HEALINGLIGHT, MUD_SLAP, TOXIC
+	dw FEINT_ATTACK, HEALINGLIGHT, MUD_SLAP, TOXIC
 	db 252, 0, 0, 0, 6, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 13, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CAREFUL, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db BLISSEY
+	dw BLISSEY
 	db SITRUS_BERRY
-	db COUNTER, FRESH_SNACK, SHADOW_BALL, THUNDERBOLT
+	dw COUNTER, FRESH_SNACK, SHADOW_BALL, THUNDERBOLT
 	db 252, 6, 0, 0, 0, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 15, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CALM, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db SNORLAX
+	dw SNORLAX
 	db LEFTOVERS
-	db ROCK_SLIDE, EARTHQUAKE, ZEN_HEADBUTT, GROWTH_PUNCH
+	dw ROCK_SLIDE, EARTHQUAKE, ZEN_HEADBUTT, GROWTH_PUNCH
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 13, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db HOUNDOOM
+	dw HOUNDOOM
 	db KINGS_ROCK
-	db DARK_PULSE, FLAMETHROWER, SHADOW_BALL, NASTY_PLOT
+	dw DARK_PULSE, FLAMETHROWER, SHADOW_BALL, NASTY_PLOT
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 13, 12, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db TYRANITAR
+	dw TYRANITAR
 	db LEFTOVERS
-	db EARTHQUAKE, CRUNCH, STONE_EDGE, GIGA_IMPACT
+	dw EARTHQUAKE, CRUNCH, STONE_EDGE, GIGA_IMPACT
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 11, 13, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db ZAPDOS
+	dw ZAPDOS
 	db LIFE_ORB
-	db THUNDERBOLT, AIR_SLASH, THUNDER_WAVE, HYPER_BEAM
+	dw THUNDERBOLT, AIR_SLASH, THUNDER_WAVE, HYPER_BEAM
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 11, 13, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db EXEGGUTOR
+	dw EXEGGUTOR
 	db LUM_BERRY
-	db REST, EXPLOSION, PSYCHIC_M, GIGA_DRAIN
+	dw REST, EXPLOSION, PSYCHIC_M, GIGA_DRAIN
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db UMBREON
+	dw UMBREON
 	db SITRUS_BERRY
-	db HEALINGLIGHT, FEINT_ATTACK, PSYCHIC_M, SHADOW_BALL
+	dw HEALINGLIGHT, FEINT_ATTACK, PSYCHIC_M, SHADOW_BALL
 	db 252, 6, 0, 0, 0, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CALM, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db GYARADOS
+	dw GYARADOS
 	db MUSCLE_BAND
-	db AQUA_TAIL, CRUNCH, GIGA_IMPACT, BULLDOZE
+	dw AQUA_TAIL, CRUNCH, GIGA_IMPACT, BULLDOZE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 11, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db QUAGSIRE
+	dw QUAGSIRE
 	db LUM_BERRY
-	db EARTHQUAKE, SURF, SLUDGE_BOMB, IRON_TAIL
+	dw EARTHQUAKE, SURF, SLUDGE_BOMB, IRON_TAIL
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 13, 14, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db URSARING
+	dw URSARING
 	db SCOPE_LENS
-	db SLASH, EARTHQUAKE, HYPER_BEAM, THUNDERPUNCH
+	dw SLASH, EARTHQUAKE, HYPER_BEAM, THUNDERPUNCH
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db MR__MIME
+	dw MR__MIME
 	db KINGS_ROCK
-	db REFLECT, FIRE_PUNCH, PSYCHIC_M, ENCORE
+	dw REFLECT, FIRE_PUNCH, PSYCHIC_M, ENCORE
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 11, 13, 15, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db PRIMEAPE
+	dw PRIMEAPE
 	db QUICK_CLAW
-	db CROSS_CHOP, ICE_PUNCH, THUNDERPUNCH, ROCK_SLIDE
+	dw CROSS_CHOP, ICE_PUNCH, THUNDERPUNCH, ROCK_SLIDE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 11, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db GIRAFARIG
+	dw GIRAFARIG
 	db SITRUS_BERRY
-	db AGILITY, BATON_PASS, CRUNCH, EARTHQUAKE
+	dw AGILITY, BATON_PASS, CRUNCH, EARTHQUAKE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 15, 14, 15, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db HITMONLEE
+	dw HITMONLEE
 	db FOCUS_BAND
-	db REVERSAL, ENDURE, BODY_SLAM, MEGA_KICK
+	dw REVERSAL, ENDURE, BODY_SLAM, MEGA_KICK
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 10, 15, 14, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db HERACROSS
+	dw HERACROSS
 	db BRIGHTPOWDER
-	db REVERSAL, ENDURE, MEGAHORN, EARTHQUAKE
+	dw REVERSAL, ENDURE, MEGAHORN, EARTHQUAKE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 7, 15, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 70 ; Level
 
-	db VENUSAUR
+	dw VENUSAUR
 	db BRIGHTPOWDER
-	db SUNNY_DAY, SOLARBEAM, HEALINGLIGHT, HYPER_BEAM
+	dw SUNNY_DAY, SOLARBEAM, HEALINGLIGHT, HYPER_BEAM
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 8, 7, 6, 4, 4, 4 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 0 ; Happiness
 	db 70 ; Level
 
-	db CHARIZARD
+	dw CHARIZARD
 	db SCOPE_LENS
-	db SLASH, EARTHQUAKE, HYPER_BEAM, FLAMETHROWER
+	dw SLASH, EARTHQUAKE, HYPER_BEAM, FLAMETHROWER
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 8, 5, 6, 4, 4, 4 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 0 ; Happiness
 	db 70 ; Level
 
-	db BLASTOISE
+	dw BLASTOISE
 	db QUICK_CLAW
-	db HYDRO_PUMP, ICE_PUNCH, HYPER_BEAM, IRON_TAIL
+	dw HYDRO_PUMP, ICE_PUNCH, HYPER_BEAM, IRON_TAIL
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 8, 7, 6, 6, 4, 4 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
@@ -1350,189 +1350,189 @@ BattleTowerMons:
 
 ; BattleTowerMons group 8
 
-	db JOLTEON
+	dw JOLTEON
 	db LUM_BERRY
-	db THUNDERBOLT, HYPER_BEAM, SHADOW_BALL, ROAR
+	dw THUNDERBOLT, HYPER_BEAM, SHADOW_BALL, ROAR
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db SNORLAX
+	dw SNORLAX
 	db LEFTOVERS
-	db ZEN_HEADBUTT, BELLY_DRUM, GROWTH_PUNCH, EARTHQUAKE
+	dw ZEN_HEADBUTT, BELLY_DRUM, GROWTH_PUNCH, EARTHQUAKE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 11, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db HOUNDOOM
+	dw HOUNDOOM
 	db CHESTO_BERRY
-	db REST, CRUNCH, FLAMETHROWER, SUNNY_DAY
+	dw REST, CRUNCH, FLAMETHROWER, SUNNY_DAY
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 13, 13, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db TAUROS
+	dw TAUROS
 	db LIFE_ORB
-	db EARTHQUAKE, BODY_SLAM, IRON_TAIL, HYPER_BEAM
+	dw EARTHQUAKE, BODY_SLAM, IRON_TAIL, HYPER_BEAM
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 13, 13, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db LAPRAS
+	dw LAPRAS
 	db CHESTO_BERRY
-	db REST, SURF, CONFUSE_RAY, PSYCHIC_M
+	dw REST, SURF, CONFUSE_RAY, PSYCHIC_M
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 15, 13, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db TYRANITAR
+	dw TYRANITAR
 	db LUM_BERRY
-	db REST, CRUNCH, EARTHQUAKE, ROCK_SLIDE
+	dw REST, CRUNCH, EARTHQUAKE, ROCK_SLIDE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 15, 13, 11, 11 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db GENGAR
+	dw GENGAR
 	db SITRUS_BERRY
-	db THUNDERBOLT, SHADOW_BALL, CONFUSE_RAY, THIEF
+	dw THUNDERBOLT, SHADOW_BALL, CONFUSE_RAY, THIEF
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 13, 14, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db FORRETRESS
+	dw FORRETRESS
 	db LEFTOVERS
-	db IRON_BASH, TOXIC, EARTHQUAKE, SWAGGER
+	dw IRON_BASH, TOXIC, EARTHQUAKE, SWAGGER
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db KINGDRA
+	dw KINGDRA
 	db CHESTO_BERRY
-	db REST, SURF, BLIZZARD, DRAGON_PULSE
+	dw REST, SURF, BLIZZARD, DRAGON_PULSE
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 11, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db DRAGONITE
+	dw DRAGONITE
 	db SITRUS_BERRY
-	db THUNDER_WAVE, AQUA_TAIL, THUNDERBOLT, OUTRAGE
+	dw THUNDER_WAVE, AQUA_TAIL, THUNDERBOLT, OUTRAGE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 13, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db PORYGON2
+	dw PORYGON2
 	db LIFE_ORB
-	db THUNDERBOLT, RECOVER, HYPER_BEAM, TRI_ATTACK
+	dw THUNDERBOLT, RECOVER, HYPER_BEAM, TRI_ATTACK
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 15, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db JYNX
+	dw JYNX
 	db QUICK_CLAW
-	db SING, BLIZZARD, DREAM_EATER, PSYCHIC_M
+	dw SING, BLIZZARD, DREAM_EATER, PSYCHIC_M
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 15, 13, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db MANTINE
+	dw MANTINE
 	db SITRUS_BERRY
-	db SURF, CONFUSE_RAY, BLIZZARD, WING_ATTACK
+	dw SURF, CONFUSE_RAY, BLIZZARD, WING_ATTACK
 	db 252, 6, 0, 0, 0, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 15, 13, 12, 12 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CALM, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db SKARMORY
+	dw SKARMORY
 	db QUICK_CLAW
-	db STEEL_WING, FLY, MUD_SLAP, TOXIC
+	dw STEEL_WING, FLY, MUD_SLAP, TOXIC
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db MOLTRES
+	dw MOLTRES
 	db LIFE_ORB
-	db FLAMETHROWER, HURRICANE, STEEL_WING, HYPER_BEAM
+	dw FLAMETHROWER, HURRICANE, STEEL_WING, HYPER_BEAM
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db AERODACTYL
+	dw AERODACTYL
 	db LUM_BERRY
-	db HYPER_BEAM, REST, EARTHQUAKE, STONE_EDGE
+	dw HYPER_BEAM, REST, EARTHQUAKE, STONE_EDGE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 15, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db ELECTRODE
+	dw ELECTRODE
 	db KINGS_ROCK
-	db THUNDERBOLT, EXPLOSION, MIRROR_COAT, TOXIC
+	dw THUNDERBOLT, EXPLOSION, MIRROR_COAT, TOXIC
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 15, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db DUGTRIO
+	dw DUGTRIO
 	db SITRUS_BERRY
-	db SLASH, EARTHQUAKE, THIEF, MUD_SLAP
+	dw SLASH, EARTHQUAKE, THIEF, MUD_SLAP
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 13, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 80 ; Level
 
-	db VICTREEBEL
+	dw VICTREEBEL
 	db QUICK_CLAW
-	db GIGA_DRAIN, SLUDGE_BOMB, HYPER_BEAM, TOXIC
+	dw GIGA_DRAIN, SLUDGE_BOMB, HYPER_BEAM, TOXIC
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 5, 6, 5, 6, 5, 5 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, GENDER_MASK ; nature/gender
 	db 0 ; Happiness
 	db 80 ; Level
 
-	db PINSIR
+	dw PINSIR
 	db LIFE_ORB
-    db GIGA_IMPACT, X_SCISSOR, STRENGTH, TOXIC
+	dw GIGA_IMPACT, X_SCISSOR, STRENGTH, TOXIC
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 8, 7, 4, 6, 4, 4 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, GENDER_MASK ; nature/gender
 	db 0 ; Happiness
 	db 80 ; Level
 
-	db GRANBULL
+	dw GRANBULL
 	db BRIGHTPOWDER
-	db DRAIN_PUNCH, SHADOW_BALL, GIGA_IMPACT, THUNDERPUNCH
+	dw DRAIN_PUNCH, SHADOW_BALL, GIGA_IMPACT, THUNDERPUNCH
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 7, 6, 5, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, GENDER_MASK ; nature/gender
@@ -1542,189 +1542,189 @@ BattleTowerMons:
 
 ; BattleTowerMons group 9
 
-	db UMBREON
+	dw UMBREON
 	db LEFTOVERS
-	db NIGHT_SLASH, MUD_SLAP, IRON_TAIL, CONFUSE_RAY
+	dw NIGHT_SLASH, MUD_SLAP, IRON_TAIL, CONFUSE_RAY
 	db 252, 0, 0, 0, 6, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CAREFUL, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db DRAGONITE
+	dw DRAGONITE
 	db LIFE_ORB
-	db FIRE_PUNCH, GIGA_IMPACT, OUTRAGE, STEEL_WING
+	dw FIRE_PUNCH, GIGA_IMPACT, OUTRAGE, STEEL_WING
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db STARMIE
+	dw STARMIE
 	db LEFTOVERS
-	db ICE_BEAM, THUNDERBOLT, SURF, PSYCHIC_M
+	dw ICE_BEAM, THUNDERBOLT, SURF, PSYCHIC_M
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 15, 13, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db CLOYSTER
+	dw CLOYSTER
 	db LEFTOVERS
-	db ICICLE_CRASH, POISON_JAB, SURF, BODY_SLAM
+	dw ICICLE_CRASH, POISON_JAB, SURF, BODY_SLAM
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 13, 11, 13, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db CROBAT
+	dw CROBAT
 	db SITRUS_BERRY
-	db SLUDGE_BOMB, ACROBATICS, CONFUSE_RAY, X_SCISSOR
+	dw SLUDGE_BOMB, ACROBATICS, CONFUSE_RAY, X_SCISSOR
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 12, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db PORYGON2
+	dw PORYGON2
 	db QUICK_CLAW
-	db TOXIC, THUNDERBOLT, RECOVER, HYPER_BEAM
+	dw TOXIC, THUNDERBOLT, RECOVER, HYPER_BEAM
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db KINGDRA
+	dw KINGDRA
 	db LEFTOVERS
-	db DRAGON_PULSE, SURF, HYPER_BEAM, BLIZZARD
+	dw DRAGON_PULSE, SURF, HYPER_BEAM, BLIZZARD
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 15, 13, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db TYRANITAR
+	dw TYRANITAR
 	db QUICK_CLAW
-	db GIGA_IMPACT, CRUNCH, EARTHQUAKE, STONE_EDGE
+	dw GIGA_IMPACT, CRUNCH, EARTHQUAKE, STONE_EDGE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 15, 13, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db LAPRAS
+	dw LAPRAS
 	db CHESTO_BERRY
-	db REST, SURF, THUNDERBOLT, ICE_BEAM
+	dw REST, SURF, THUNDERBOLT, ICE_BEAM
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 11, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db ESPEON
+	dw ESPEON
 	db LIFE_ORB
-	db PSYCHIC_M, SHADOW_BALL, DRAIN_KISS, CALM_MIND
+	dw PSYCHIC_M, SHADOW_BALL, DRAIN_KISS, CALM_MIND
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db MACHAMP
+	dw MACHAMP
 	db LIFE_ORB
-	db CROSS_CHOP, DRAIN_PUNCH, STONE_EDGE, EARTHQUAKE
+	dw CROSS_CHOP, DRAIN_PUNCH, STONE_EDGE, EARTHQUAKE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db SNORLAX
+	dw SNORLAX
 	db LIFE_ORB
-	db REST, SNORE, ZEN_HEADBUTT, BODY_SLAM
+	dw REST, SNORE, ZEN_HEADBUTT, BODY_SLAM
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 15, 14, 15, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db ARCANINE
+	dw ARCANINE
 	db CHESTO_BERRY
-	db SUNNY_DAY, FLAMETHROWER, EXTREMESPEED, REST
+	dw SUNNY_DAY, FLAMETHROWER, EXTREMESPEED, REST
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 15, 13, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db BLISSEY
+	dw BLISSEY
 	db LEFTOVERS
-	db SOLARBEAM, SUNNY_DAY, FRESH_SNACK, FIRE_BLAST
+	dw SOLARBEAM, SUNNY_DAY, FRESH_SNACK, FIRE_BLAST
 	db 252, 6, 0, 0, 0, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 11, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CALM, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db HOUNDOOM
+	dw HOUNDOOM
 	db BRIGHTPOWDER
-	db FLAMETHROWER, DARK_PULSE, SUNNY_DAY, SOLARBEAM
+	dw FLAMETHROWER, DARK_PULSE, SUNNY_DAY, SOLARBEAM
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 11, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db SKARMORY
+	dw SKARMORY
 	db QUICK_CLAW
-	db SANDSTORM, STEEL_WING, TOXIC, RETURN
+	dw SANDSTORM, STEEL_WING, TOXIC, RETURN
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 14, 15, 15, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 255 ; Happiness
 	db 90 ; Level
 
-	db SHUCKLE
+	dw SHUCKLE
 	db LEFTOVERS
-	db TOXIC, WRAP, PROTECT, ENCORE
+	dw TOXIC, WRAP, PROTECT, ENCORE
 	db 252, 0, 252, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 10, 15, 14, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db IMPISH, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db FLAREON
+	dw FLAREON
 	db CHESTO_BERRY
-	db FLAME_CHARGE, BODY_SLAM, MUD_SLAP, DOUBLE_TEAM
+	dw FLAME_CHARGE, BODY_SLAM, MUD_SLAP, DOUBLE_TEAM
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 15, 15, 7, 15, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 90 ; Level
 
-	db MILTANK
+	dw MILTANK
 	db LEFTOVERS
-	db FRESH_SNACK, EARTHQUAKE, ATTRACT, BODY_SLAM
+	dw FRESH_SNACK, EARTHQUAKE, ATTRACT, BODY_SLAM
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 4, 7, 5, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, GENDER_MASK ; nature/gender
 	db 0 ; Happiness
 	db 90 ; Level
 
-	db TAUROS
+	dw TAUROS
 	db LIFE_ORB
-	db MEGAHORN, GIGA_IMPACT, OUTRAGE, EARTHQUAKE
+	dw MEGAHORN, GIGA_IMPACT, OUTRAGE, EARTHQUAKE
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 6, 6, 5, 7, 6, 6 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 0 ; Happiness
 	db 90 ; Level
 
-	db MUK
+	dw MUK
 	db QUICK_CLAW
-	db TOXIC, GUNK_SHOT, DRAIN_PUNCH, FEINT_ATTACK
+	dw TOXIC, GUNK_SHOT, DRAIN_PUNCH, FEINT_ATTACK
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 8, 5, 4, 4, 4, 4 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, GENDER_MASK ; nature/gender
@@ -1734,189 +1734,189 @@ BattleTowerMons:
 
 ; BattleTowerMons group 10
 
-	db HOUNDOOM
+	dw HOUNDOOM
 	db CHESTO_BERRY
-	db DARK_PULSE, FLAMETHROWER, NASTY_PLOT, REST
+	dw DARK_PULSE, FLAMETHROWER, NASTY_PLOT, REST
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 13, 13 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db MACHAMP
+	dw MACHAMP
 	db LIFE_ORB
-	db DRAIN_PUNCH, EARTHQUAKE, STONE_EDGE, THIEF
+	dw DRAIN_PUNCH, EARTHQUAKE, STONE_EDGE, THIEF
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db KINGDRA
+	dw KINGDRA
 	db CHOICE_SPECS
-	db SCALD, DRAGON_PULSE, ICE_BEAM, SLUDGE
+	dw SCALD, DRAGON_PULSE, ICE_BEAM, SLUDGE
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 15, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db JOLTEON
+	dw JOLTEON
 	db LUM_BERRY
-	db THUNDERBOLT, HYPER_BEAM, SHADOW_BALL, MUD_SLAP
+	dw THUNDERBOLT, HYPER_BEAM, SHADOW_BALL, MUD_SLAP
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db TAUROS
+	dw TAUROS
 	db LIFE_ORB
-	db GIGA_IMPACT, EARTHQUAKE, IRON_TAIL, ZEN_HEADBUTT
+	dw GIGA_IMPACT, EARTHQUAKE, IRON_TAIL, ZEN_HEADBUTT
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db ARCANINE
+	dw ARCANINE
 	db LEFTOVERS
-	db FLAME_CHARGE, EXTREMESPEED, IRON_TAIL, PLAY_ROUGH
+	dw FLAME_CHARGE, EXTREMESPEED, IRON_TAIL, PLAY_ROUGH
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 13, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db CHARIZARD
+	dw CHARIZARD
 	db SCOPE_LENS
-	db FIRE_BLAST, HURRICANE, ANCIENTPOWER, DRAGON_PULSE
+	dw FIRE_BLAST, HURRICANE, ANCIENTPOWER, DRAGON_PULSE
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 15, 14, 13, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db ELECTRODE
+	dw ELECTRODE
 	db BRIGHTPOWDER
-	db THUNDER_WAVE, THUNDERBOLT, EXPLOSION, MIRROR_COAT
+	dw THUNDER_WAVE, THUNDERBOLT, EXPLOSION, MIRROR_COAT
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 11, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db RHYDON
+	dw RHYDON
 	db MUSCLE_BAND
-	db AQUA_TAIL, EARTHQUAKE, GIGA_IMPACT, STONE_EDGE
+	dw AQUA_TAIL, EARTHQUAKE, GIGA_IMPACT, STONE_EDGE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db STEELIX
+	dw STEELIX
 	db LEFTOVERS
-	db EARTHQUAKE, GIGA_IMPACT, IRON_BASH, STONE_EDGE
+	dw EARTHQUAKE, GIGA_IMPACT, IRON_BASH, STONE_EDGE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 13, 13, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db FARFETCH_D
+	dw FARFETCH_D
 	db LEEK
-	db AERIAL_ACE, SLASH, POISON_JAB, NIGHT_SLASH
+	dw AERIAL_ACE, SLASH, POISON_JAB, NIGHT_SLASH
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 12, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db MISDREAVUS
+	dw MISDREAVUS
 	db FOCUS_BAND
-	db DRAIN_KISS, MEAN_LOOK, PAIN_SPLIT, SHADOW_BALL
+	dw DRAIN_KISS, MEAN_LOOK, PAIN_SPLIT, SHADOW_BALL
 	db 6, 0, 0, 252, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 11, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db TIMID, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db SNEASEL
+	dw SNEASEL
 	db MUSCLE_BAND
-	db NIGHT_SLASH, ICICLE_CRASH, X_SCISSOR, POISON_JAB
+	dw NIGHT_SLASH, ICICLE_CRASH, X_SCISSOR, POISON_JAB
 	db 6, 252, 0, 252, 0, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 14, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db JOLLY, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db SCIZOR
+	dw SCIZOR
 	db QUICK_CLAW
-	db IRON_BASH, X_SCISSOR, SLASH, TOXIC
+	dw IRON_BASH, X_SCISSOR, SLASH, TOXIC
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 15, 11, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db BLISSEY
+	dw BLISSEY
 	db LEFTOVERS
-	db THUNDERBOLT, BLIZZARD, FIRE_BLAST, FRESH_SNACK
+	dw THUNDERBOLT, BLIZZARD, FIRE_BLAST, FRESH_SNACK
 	db 252, 6, 0, 0, 0, 252 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 14, 13, 13, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db CALM, GENDER_MASK ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db PILOSWINE
+	dw PILOSWINE
 	db MUSCLE_BAND
-	db STONE_EDGE, ICICLE_CRASH, GIGA_IMPACT, EARTHQUAKE
+	dw STONE_EDGE, ICICLE_CRASH, GIGA_IMPACT, EARTHQUAKE
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 15, 14, 15, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db EXEGGUTOR
+	dw EXEGGUTOR
 	db WISE_GLASSES
-	db PSYCHIC_M, TOXIC, SLUDGE_BOMB, GIGA_DRAIN
+	dw PSYCHIC_M, TOXIC, SLUDGE_BOMB, GIGA_DRAIN
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 10, 15, 14, 15, 14, 14 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db OMASTAR
+	dw OMASTAR
 	db LEFTOVERS
-	db SURF, ANCIENTPOWER, BLIZZARD, TOXIC
+	dw SURF, ANCIENTPOWER, BLIZZARD, TOXIC
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 11, 14, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, MALE ; nature/gender
 	db 100 ; Happiness
 	db 100 ; Level
 
-	db GOLEM
+	dw GOLEM
 	db MUSCLE_BAND
-	db GROWTH_PUNCH, EARTHQUAKE, STONE_EDGE, FIRE_PUNCH
+	dw GROWTH_PUNCH, EARTHQUAKE, STONE_EDGE, FIRE_PUNCH
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 8, 7, 4, 4, 6, 6 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, GENDER_MASK ; nature/gender
 	db 0 ; Happiness
 	db 100 ; Level
 
-	db HITMONCHAN
+	dw HITMONCHAN
 	db MUSCLE_BAND
-	db DRAIN_PUNCH, FIRE_PUNCH, THUNDERPUNCH, ICE_PUNCH
+	dw DRAIN_PUNCH, FIRE_PUNCH, THUNDERPUNCH, ICE_PUNCH
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 6, 6, 7, 7, 6, 6 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender
 	db 0 ; Happiness
 	db 100 ; Level
 
-	db LANTURN
+	dw LANTURN
 	db SCOPE_LENS
-	db HYDRO_PUMP, RAIN_DANCE, ZAP_CANNON, SIGNAL_BEAM
+	dw HYDRO_PUMP, RAIN_DANCE, ZAP_CANNON, SIGNAL_BEAM
 	db 252, 6, 0, 0, 252, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 11, 7, 6, 5, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db MODEST, GENDER_MASK ; nature/gender

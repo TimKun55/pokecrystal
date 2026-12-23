@@ -20,7 +20,7 @@ BattleCommand_Disable:
 	call GetBattleVar
 	and a
 	jr z, .failed
-	cp STRUGGLE
+	cp_move STRUGGLE
 	jr z, .failed
 
 	ld b, a

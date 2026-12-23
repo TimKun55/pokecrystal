@@ -243,7 +243,7 @@ endr
 	cp EVE_F
 	jr z, .loop2
 
-	ld bc, 4 * NUM_GRASSMON
+	ld bc, WILDMON_LENGTH * NUM_GRASSMON
 	call AddNTimes
 .loop3
 	; Choose one of the middle three Pokemon.
@@ -255,11 +255,13 @@ endr
 	jr nc, .loop3
 	ld e, a
 	ld d, 0
-	add hl, de
-	add hl, de
-	inc hl ; skip level
+	rept WILDMON_LENGTH
+		add hl, de
+	endr
+	inc hl ; skip the encounter chance
 	ld a, BANK(JohtoGrassWildMons)
-	call GetFarByte
+	call GetFarWord
+	get_species_id
 	ld [wNamedObjectIndex], a
 	ldh [hCurPartySpecies], a
 	call GetPokemonName
@@ -645,16 +647,27 @@ PokedexShow1:
 	call StartRadioStation
 .loop
 	call Random
+	ld l, a
+if NUM_POKEMON < $100
 	cp NUM_POKEMON
+	ld h, 0
+else
+	ldh a, [hRandomSub]
+	maskbits HIGH(NUM_POKEMON) + 1
+	ld h, a
+	ld a, l
+	sub LOW(NUM_POKEMON)
+	ld a, h
+	sbc HIGH(NUM_POKEMON)
+endc
 	jr nc, .loop
-	ld c, a
-	push bc
-	ld a, c
+	inc hl
+	get_species_id
+	push af
 	call CheckCaughtMon
 	pop bc
+	ld a, b
 	jr z, .loop
-	inc c
-	ld a, c
 	ldh [hCurPartySpecies], a
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
@@ -664,10 +677,10 @@ PokedexShow1:
 
 PokedexShow2:
 	ldh a, [hCurPartySpecies]
-	dec a
-	ld hl, PokedexDataPointerTable
-	ld c, a
-	ld b, 0
+	get_species_index
+	ld b, h
+	ld c, l
+	ld hl, PokedexDataPointerTable - 3
 	add hl, bc
 	add hl, bc
 	add hl, bc
@@ -1520,7 +1533,9 @@ GetBuenasPassword:
 	assert_table_length NUM_BUENA_FUNCTIONS
 
 .Mon:
-	call .GetTheIndex
+	call .GetTheWord
+	get_species_id
+	ld [wNamedObjectIndex], a
 	jmp GetPokemonName
 
 .Item:
@@ -1528,8 +1543,20 @@ GetBuenasPassword:
 	jmp GetItemName
 
 .Move:
-	call .GetTheIndex
+	call .GetTheWord
+	get_move_id
+	ld [wNamedObjectIndex], a
 	jmp GetMoveName
+
+.GetTheWord:
+	ld h, 0
+	ld l, c
+	add hl, hl
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ret
 
 .GetTheIndex:
 	ld h, 0

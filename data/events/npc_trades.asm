@@ -4,7 +4,8 @@ MACRO npctrade
 ; shiny/nature, gender (MALE/FEMALE), item, OT ID, OT name, gender requested
 ; The personality high byte stores gender as GENDER_MASK for female, 0 for male.
 ; This fork's MALE/FEMALE constants are 0/1, so scale them into that bit here.
-	db \1, \2, \3
+	db \1
+	dw \2, \3
 	dname \4, NAME_LENGTH
 	dn \5, \6, \7, \8, \9, \<10>
 	db \<11>, \<12> * GENDER_MASK

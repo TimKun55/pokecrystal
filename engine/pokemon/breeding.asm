@@ -40,16 +40,16 @@ CheckBreedmonCompatibility:
 .genderless
 	ld c, $0
 	ld a, [wBreedMon1Species]
-	cp DITTO
+	cp_species DITTO
 	jr z, .ditto1
 	ld a, [wBreedMon2Species]
-	cp DITTO
+	cp_species DITTO
 	jr nz, .done
 	jr .compute
 
 .ditto1
 	ld a, [wBreedMon2Species]
-	cp DITTO
+	cp_species DITTO
 	jr z, .done
 
 .compute
@@ -101,7 +101,7 @@ CheckBreedmonCompatibility:
 ; Ditto is automatically compatible with everything.
 ; If not Ditto, load the breeding groups into b/c and d/e.
 	ld a, [wBreedMon2Species]
-	cp DITTO
+	cp_species DITTO
 	jr z, .Compatible
 	ldh [hCurSpecies], a
 	call GetBaseData
@@ -115,7 +115,7 @@ CheckBreedmonCompatibility:
 	ld c, a
 
 	ld a, [wBreedMon1Species]
-	cp DITTO
+	cp_species DITTO
 	jr z, .Compatible
 	ldh [hCurSpecies], a
 	push bc
@@ -211,11 +211,10 @@ HatchEggs:
 	call AddNTimes
 	ld a, [hl]
 	ldh [hCurPartySpecies], a
-	dec a
 	call SetSeenAndCaughtMon
 
 	ldh a, [hCurPartySpecies]
-	cp TOGEPI
+	cp_species TOGEPI
 	jr nz, .nottogepi
 	; set the event flag for hatching togepi
 	ld de, EVENT_TOGEPI_HATCHED
@@ -399,27 +398,41 @@ InitEggMoves:
 GetEggMove:
 	push bc
 	ld a, [wEggMonSpecies]
-	dec a
-	ld c, a
-	ld b, 0
-	ld hl, EggMovePointers
+	get_species_index
+	ld b, h
+	ld c, l
+	ld hl, EggMovePointers - 2
 	add hl, bc
 	add hl, bc
 	ld a, BANK(EggMovePointers)
 	call GetFarWord
-.loop
-	ld a, BANK("Egg Moves")
-	call GetFarByte
-	cp -1
-	jr z, .reached_end
-	ld b, a
+	push hl
 	ld a, [de]
+	get_move_index
+	ld b, h
+	ld c, l
+	pop hl
+.loop
+	push hl
+	ld a, BANK("Egg Moves")
+	call GetFarWord
+	inc h
+	jr z, .reached_end ; -1
+	dec h
+	ld a, h
 	cp b
+	jr nz, .next
+	ld a, l
+	cp c
+.next
+	pop hl
 	jr z, .done_carry
+	inc hl
 	inc hl
 	jr .loop
 
 .reached_end
+	pop hl
 	call GetBreedmonMovePointer
 	ld b, NUM_MOVES
 .loop2
@@ -432,48 +445,11 @@ GetEggMove:
 	jr .loop2
 
 .found_eggmove
-	ld a, [wEggMonSpecies]
-	dec a
-	ld c, a
-	ld b, 0
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	ld a, BANK(EvosAttacksPointers)
-	call GetFarWord
-.loop3
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	inc hl
-	and a
-	jr nz, .loop3
-.loop4
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	and a
-	jr z, .inherit_tmhm
-	inc hl
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	ld b, a
-	ld a, [de]
-	cp b
-	jr z, .done_carry
-	inc hl
-	jr .loop4
+	newfarcall IsLevelUpMove
+	jr c, .done_carry
 
 .inherit_tmhm
-	ld hl, TMHMMoves
-.loop5
-	ld a, BANK(TMHMMoves)
-	call GetFarByte
-	inc hl
-	and a
-	jr z, .done
-	ld b, a
 	ld a, [de]
-	cp b
-	jr nz, .loop5
 	ld [wPutativeTMHMMove], a
 	predef CanLearnTMHMMove
 	ld a, c
@@ -527,10 +503,10 @@ LoadEggMove:
 GetHeritableMoves:
 	ld hl, wBreedMon2Moves
 	ld a, [wBreedMon1Species]
-	cp DITTO
+	cp_species DITTO
 	jr z, .ditto1
 	ld a, [wBreedMon2Species]
-	cp DITTO
+	cp_species DITTO
 	jr z, .ditto2
 	ld a, [wBreedMotherOrNonDitto]
 	and a
@@ -584,10 +560,10 @@ GetHeritableMoves:
 GetBreedmonMovePointer:
 	ld hl, wBreedMon1Moves
 	ld a, [wBreedMon1Species]
-	cp DITTO
+	cp_species DITTO
 	ret z
 	ld a, [wBreedMon2Species]
-	cp DITTO
+	cp_species DITTO
 	jr z, .ditto
 	ld a, [wBreedMotherOrNonDitto]
 	and a

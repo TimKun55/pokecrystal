@@ -48,9 +48,18 @@ RunBattleTowerTrainer:
 	farcall HealParty
 	call ReadBTTrainerParty
 
+; Sketch replaces itself in the party, but the party is reloaded afterwards.
+; Keep its ID until then, as the saved party may still use it.
+	load_move_id SKETCH
+	ld l, LOCKED_MOVE_ID_SKETCH
+	call LockMoveID
+
 	predef StartBattle
 
 	farcall LoadPokemonData
+	xor a
+	ld l, LOCKED_MOVE_ID_SKETCH
+	call LockMoveID
 	farcall HealParty
 	ld a, [wBattleResult]
 	ldh [hScriptVar], a
@@ -591,10 +600,11 @@ CheckBTMonMovesForErrors:
 	ld hl, wBT_OTTempMon1Moves
 .loop
 	push hl
-	ld a, [hl]
-	cp NUM_ATTACKS + 1
+	call .CheckMove
 	jr c, .okay
-	ld a, TACKLE
+	push hl
+	load_move_id TACKLE
+	pop hl
 	ld [hl], a
 
 .okay
@@ -604,7 +614,7 @@ CheckBTMonMovesForErrors:
 	ld a, [hl]
 	and a
 	jr z, .loop3
-	cp NUM_ATTACKS + 1
+	call .CheckMove
 	jr c, .next
 
 .loop3
@@ -626,6 +636,18 @@ CheckBTMonMovesForErrors:
 	add hl, de
 	dec c
 	jr nz, .loop
+	ret
+
+.CheckMove:
+; Return carry if [hl] is a move or 0. Clobbers a.
+	ld a, [hl]
+	push hl
+	get_move_index
+	ld a, l
+	sub LOW(NUM_ATTACKS + 1)
+	ld a, h
+	sbc HIGH(NUM_ATTACKS + 1)
+	pop hl
 	ret
 
 ; The Battle Tower challenge-type menus. Challenge Explanation (with its
@@ -1275,15 +1297,13 @@ BattleTower_UbersCheck:
 .loop
 	push af
 	ld a, [de]
-	cp MEWTWO
-	jr z, .uber
-	cp MEW
-	jr z, .uber
-	cp LUGIA
-	jr c, .next
-	cp NUM_POKEMON + 1
+	push bc
+	push hl
+	ld hl, .UberSpecies
+	call IsSpeciesInArray
+	pop hl
+	pop bc
 	jr nc, .next
-.uber
 	ld a, [hl]
 	cp 70
 	jr c, .uber_under_70
@@ -1298,6 +1318,10 @@ BattleTower_UbersCheck:
 	ldh [rWBK], a
 	and a
 	ret
+
+.UberSpecies:
+	dw MEWTWO, MEW, LUGIA, HO_OH, CELEBI
+	dw -1
 
 .uber_under_70
 	pop af

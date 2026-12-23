@@ -195,6 +195,12 @@ DEF SAVEMON_STRUCT_LENGTH EQU _RS
 assert BOXMON_STRUCT_LENGTH == 33
 assert PARTYMON_STRUCT_LENGTH == 49
 assert SAVEMON_STRUCT_LENGTH == 48
+
+; SAVEMON_ALTSPECIES bit masks. The species and moves themselves hold the low bytes of their indexes.
+DEF SAVEMON_EGG_MASK          EQU %10000000
+DEF SAVEMON_MOVE1_HIGH_F      EQU 3 ; moves 2-4 follow
+DEF SAVEMON_SPECIES_HIGH_MASK EQU %00000111
+assert SAVEMON_EGG_MASK == 1 << (SAVEMON_MOVE1_HIGH_F + NUM_MOVES)
 assert MON_PP == MON_PERSONALITY + 2
 
 DEF NICKNAMED_MON_STRUCT_LENGTH EQU PARTYMON_STRUCT_LENGTH + MON_NAME_LENGTH
@@ -312,9 +318,9 @@ DEF NUM_BOXES       EQU (MONDB_ENTRIES * 2 - MIN_MONDB_SLACK) / MONS_PER_BOX ; 1
 
 ; hall of fame
 ; hof_mon: species, id, dvs, personality, level, nicknames
-DEF HOF_MON_LENGTH EQU 1 + 2 + 3 + 2 + 1 + (MON_NAME_LENGTH - 1) ; $13
+DEF HOF_MON_LENGTH EQU 2 + 2 + 3 + 2 + 1 + (MON_NAME_LENGTH - 1) ; $14
 ; hall_of_fame: win count, party, terminator
-DEF HOF_LENGTH EQU 1 + HOF_MON_LENGTH * PARTY_LENGTH + 1 ; $74
+DEF HOF_LENGTH EQU 1 + HOF_MON_LENGTH * PARTY_LENGTH + 1 ; $7a
 DEF NUM_HOF_TEAMS EQU 29 ; 30 no longer fits in SRAM bank 1 with DVs stored
 
 ; evolution types (used in data/pokemon/evos_attacks.asm)
@@ -344,8 +350,9 @@ DEF NUM_HOF_TEAMS EQU 29 ; 30 no longer fits in SRAM bank 1 with DVs stored
 DEF NUM_GRASSMON EQU 7 ; data/wild/*_grass.asm table size
 DEF NUM_WATERMON EQU 3 ; data/wild/*_water.asm table size
 
-DEF GRASS_WILDDATA_LENGTH EQU 2 + 3 + NUM_GRASSMON * 4 * 3
-DEF WATER_WILDDATA_LENGTH EQU 2 + 1 + NUM_WATERMON * 4
+DEF WILDMON_LENGTH EQU 5 ; db chance, dw species, db min level, max level
+DEF GRASS_WILDDATA_LENGTH EQU 2 + 3 + NUM_GRASSMON * WILDMON_LENGTH * 3
+DEF WATER_WILDDATA_LENGTH EQU 2 + 1 + NUM_WATERMON * WILDMON_LENGTH
 DEF FISHGROUP_ITEM_CHANCE EQU 1 + 2 * 3 ; offset of the item chance byte
 DEF FISHGROUP_DATA_LENGTH EQU FISHGROUP_ITEM_CHANCE + 1
 

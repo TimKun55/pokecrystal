@@ -156,6 +156,7 @@ _ResetWRAM:
 	ld [wSavedAtLeastOnce], a
 
 	newfarcall InitializeBoxes
+	newfarcall ResetIndexTables
 
 	ld hl, wNumItems
 	call .InitList
@@ -627,9 +628,7 @@ else
 endc
 	call CountSetBits
 	pop hl
-	ld de, wNumSetBits
-	lb bc, 1, 3
-	jp PrintNum
+	jmp PrintSetBitCount
 
 Continue_DisplayPokedexNumCaught:
 	ld a, [wStatusFlags]
@@ -640,9 +639,7 @@ Continue_DisplayPokedexNumCaught:
 	ld b, (NUM_POKEMON + 7) / 8
 	call CountSetBits
 	pop hl
-	ld de, wNumSetBits
-	lb bc, 1, 3
-	jp PrintNum
+	jmp PrintSetBitCount
 
 Continue_DisplayGameTime:
 	ld de, wGameTimeHours
@@ -687,7 +684,7 @@ if !DEF(_DEBUG)
 	call FadeToWhite
 	call ClearTilemap
 
-	ld a, WOOPER
+	load_species_id WOOPER
 	ldh [hCurSpecies], a
 	ldh [hCurPartySpecies], a
 	call GetBaseData
@@ -757,7 +754,7 @@ OakText1:
 OakText2:
 	text_far _OakText2
 	text_asm
-	ld a, WOOPER
+	load_species_id WOOPER
 	call PlayMonCry
 	call WaitSFX
 	ld hl, OakText3

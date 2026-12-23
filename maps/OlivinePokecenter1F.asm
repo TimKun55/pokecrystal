@@ -50,21 +50,21 @@ OlivinePokecenter1FTutor:
 	sjump .Refused
 
 .PoisonJab:
-	setval POISON_JAB
+	setmoveval POISON_JAB
 	writetext OlivinePokecenter1FTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 	sjump .TutorLoop
 
 .SilverWind:
-	setval SILVER_WIND
+	setmoveval SILVER_WIND
 	writetext OlivinePokecenter1FTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 	sjump .TutorLoop
 
 .NightSlash:
-	setval NIGHT_SLASH
+	setmoveval NIGHT_SLASH
 	writetext OlivinePokecenter1FTutorMoveText
 	special MoveTutor
 	ifequal FALSE, .TeachMove

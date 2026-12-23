@@ -256,13 +256,6 @@ MoveDescriptions::
 	dw MoonblastDescription
 	dw PlayRoughDescription
 	assert_table_length NUM_ATTACKS
-	dw MoveFFDescription
-	dw Move00Description
-	assert_table_length $100
-
-MoveFFDescription:
-Move00Description:
-	db "?@"
 
 EnergyBallDescription:
 	db   "Draws power from"

@@ -270,6 +270,7 @@ endc
 	ld de, wOTPartyMons
 	ld bc, wOTPartyDataEnd - wOTPartyMons
 	call CopyBytes
+	call Link_ReceiveIndexes
 
 	ld de, MUSIC_NONE
 	call PlayMusic
@@ -542,6 +543,8 @@ Link_PrepPartyData_Gen2:
 	ld bc, PARTY_LENGTH * MON_NAME_LENGTH
 	call CopyBytes
 
+	call Link_SendIndexes
+
 ; Names can contain "7" and "8", which have special meanings during the transfer
 	lb de, SERIAL_PREAMBLE_BYTE, SERIAL_NAME_REPLACEMENT_BYTE
 	ld hl, wLinkSendPartyPlayerName
@@ -624,6 +627,126 @@ Link_PrepPartyData_Gen2:
 	jr nz, .metadata_patch_loop
 	ld a, SERIAL_PATCH_LIST_PART_TERMINATOR
 	ld [de], a
+	ret
+
+; IDs mean nothing to the other game, so the indexes of species and moves are sent
+; instead: the low bytes in the party struct, and the rest in the species list. The
+; bits are laid out in constants/serial_constants.asm.
+
+	assert HIGH(MAX_POKEMON) < 1 << LINK_MOVES_F
+	assert HIGH(MAX_ATTACKS) <= 1
+	assert LINK_MOVES_F + NUM_MOVES == LINK_EGG_F
+	assert MON_MOVES == MON_SPECIES + 2
+
+Link_SendIndexes:
+	ld hl, wLinkSendPartyPartySpecies
+	ld de, wLinkSendPartyPlayerPartyMon1Species
+	ld a, [wPartyCount]
+	and a
+	ret z
+.loop
+	push af
+	push hl
+	ld a, [de]
+	get_species_index
+	ld a, l
+	ld [de], a
+	ld b, h
+	pop hl
+	ld a, [hl]
+	cp EGG
+	jr nz, .not_egg
+	set LINK_EGG_F, b
+.not_egg
+	push hl
+	push de
+	inc de
+	inc de
+	ld c, 1 << LINK_MOVES_F
+.move_loop
+	ld a, [de]
+	get_move_index
+	ld a, l
+	ld [de], a
+	inc de
+	ld a, h
+	and a
+	jr z, .next_move
+	ld a, b
+	or c
+	ld b, a
+.next_move
+	sla c
+	bit LINK_EGG_F, c
+	jr z, .move_loop
+	pop de
+	pop hl
+	ld a, b
+	ld [hli], a
+	call Link_NextPartyStruct
+	pop af
+	dec a
+	jr nz, .loop
+	ret
+
+Link_ReceiveIndexes:
+	ld hl, wOTPartySpecies
+	ld de, wOTPartyMon1Species
+	ld a, [wOTPartyCount]
+	and a
+	ret z
+.loop
+	push af
+	push hl
+	ld b, [hl]
+	ld a, b
+	and (1 << LINK_MOVES_F) - 1
+	ld h, a
+	ld a, [de]
+	ld l, a
+	get_species_id
+	ld [de], a
+	push de
+	inc de
+	inc de
+	ld c, 1 << LINK_MOVES_F
+.move_loop
+	ld a, b
+	and c
+	ld h, 0
+	jr z, .got_high_byte
+	inc h
+.got_high_byte
+	ld a, [de]
+	ld l, a
+	get_move_id
+	ld [de], a
+	inc de
+	sla c
+	bit LINK_EGG_F, c
+	jr z, .move_loop
+	pop de
+	pop hl
+	bit LINK_EGG_F, b
+	jr z, .not_egg
+	ld a, EGG
+	jr .got_species
+.not_egg
+	ld a, [de]
+.got_species
+	ld [hli], a
+	call Link_NextPartyStruct
+	pop af
+	dec a
+	jr nz, .loop
+	ret
+
+Link_NextPartyStruct:
+	ld a, PARTYMON_STRUCT_LENGTH
+	add e
+	ld e, a
+	ret nc
+	inc d
 	ret
 
 Link_ReplacePartyNameBytes:
@@ -1465,17 +1588,17 @@ LinkTrade:
 	ld b, 1
 	pop af
 	ld c, a
-	cp MEW
+	cp_species MEW
 	jr z, .send_checkbyte
 	ldh a, [hCurPartySpecies]
-	cp MEW
+	cp_species MEW
 	jr z, .send_checkbyte
 	ld b, 2
 	ld a, c
-	cp CELEBI
+	cp_species CELEBI
 	jr z, .send_checkbyte
 	ldh a, [hCurPartySpecies]
-	cp CELEBI
+	cp_species CELEBI
 	jr z, .send_checkbyte
 
 ; Send the byte in a loop until the desired byte has been received.
@@ -1748,8 +1871,8 @@ CheckLinkTimeout_Gen2:
 	cp $5
 	jr nz, .timeout
 
-; Another check to increase reliability
-	ld a, $6
+; Another check to increase reliability, and to refuse other versions of the ROM
+	ld a, LINK_VERSION
 	ld [wPlayerLinkAction], a
 	ld hl, wLinkTimeoutFrames
 	vc_patch Wireless_net_delay_9
@@ -1763,7 +1886,7 @@ endc
 	ld [hl], 50
 	call Link_CheckCommunicationError
 	ld a, [wOtherPlayerLinkMode]
-	cp $6
+	cp LINK_VERSION
 	jr z, .exit
 
 .timeout

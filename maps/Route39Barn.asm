@@ -70,7 +70,7 @@ MoomooScript:
 	iftrue .HappyCow
 	opentext
 	writetext MoomooWeakMooText
-	setval MILTANK
+	setmonval MILTANK
 	special PlaySlowCry
 	promptbutton
 	writetext Route39BarnItsCryIsWeakText
@@ -122,7 +122,7 @@ MoomooScript:
 	writetextend Route39BarnRefusedBerryText
 
 .HappyCow:
-	setval MILTANK
+	setmonval MILTANK
 	callstd OverworldMonScript
 	random 5
 	ifequal 4, .Gives3MooMooMilk
@@ -135,7 +135,7 @@ MoomooScript:
 	end
 
 Route39BarnMiltank:
-	setval MILTANK
+	setmonval MILTANK
 	callstd OverworldMonScript
 	random 10
 	ifequal 5, .Gives1MooMooMilk

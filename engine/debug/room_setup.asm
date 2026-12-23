@@ -1,10 +1,7 @@
 DebugRadioSetup::
 	opentext
 	givepoke MEW, 49
-	loadmem wPartyMon1Moves + 0, FLY
-	loadmem wPartyMon1Moves + 1, SURF
-	loadmem wPartyMon1Moves + 2, CUT
-	loadmem wPartyMon1Moves + 3, THUNDERBOLT
+	callasm DebugSetFirstMonMoves
 	loadmem wPartyMon1PP + 0, 40
 	loadmem wPartyMon1PP + 1, 35
 	loadmem wPartyMon1PP + 2, 25
@@ -96,3 +93,23 @@ DebugSelectFollower:
 	ld [wSelectedFollower], a
 	ret
 
+DebugSetFirstMonMoves:
+	ld hl, .Moves
+	ld de, wPartyMon1Moves
+	ld b, NUM_MOVES
+.loop
+	ld a, [hli]
+	push hl
+	ld h, [hl]
+	ld l, a
+	get_move_id
+	pop hl
+	inc hl
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .loop
+	ret
+
+.Moves:
+	dw FLY, SURF, CUT, THUNDERBOLT

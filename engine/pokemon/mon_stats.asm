@@ -327,10 +327,9 @@ GetGenderRatio::
 	push hl
 	push de
 	ld a, c
-	dec a
-	ld hl, BaseData + BASE_GENDER
+	ld hl, BaseData + BASE_GENDER - BASE_DATA_SIZE
 	ld bc, BASE_DATA_SIZE
-	call AddNTimes
+	call AddSpeciesTimes
 	ld a, BANK(BaseData)
 	call GetFarByte
 	pop de
@@ -556,6 +555,14 @@ Unused_PlaceEnemyHPLevel:
 
 ListMoves:
 ; List moves at hl, spaced every [wListMovesLineSpacing] tiles.
+	ld a, [wNamedObjectIndex]
+	push af
+	call .ListMoves
+	pop af
+	ld [wNamedObjectIndex], a
+	ret
+
+.ListMoves:
 	ld de, wListMoves_MoveIndicesBuffer
 	ld b, 0
 .moves_loop
@@ -566,11 +573,8 @@ ListMoves:
 	push de
 	push hl
 	push hl
-	ldh [hCurSpecies], a
-	ld a, MOVE_NAME
-	ld [wNamedObjectType], a
-	call GetName
-	ld de, wStringBuffer1
+	ld [wNamedObjectIndex], a
+	call GetMoveName
 	pop hl
 	push bc
 	call PlaceString

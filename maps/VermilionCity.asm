@@ -29,7 +29,7 @@ VermilionCityGramps:
 	jumptextfaceplayer VermilionCityGrampsText
 
 VermilionCityMachop:
-	setval MACHOP
+	setmonval MACHOP
 	callstd OverworldMonScript
 	earthquake 30
 	jumptext VermilionCityMachopText
@@ -78,7 +78,7 @@ VermilionCityTutorScript:
 	ifequal HAVE_LESS, .NotEnough
 	yesorno
 	iffalse .TutorRefused
-	setval HURRICANE
+	setmoveval HURRICANE
 	special MoveTutor
 	ifequal FALSE, .TeachMove
 .TutorRefused
