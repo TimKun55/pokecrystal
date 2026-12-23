@@ -178,6 +178,7 @@ ROMX $40
 ROMX $41
 	"bank41"
 	"Overworld Weather"
+	"Fade System"
 ROMX $42
 	"Intro Logo"
 	"Pics 21"
@@ -292,7 +293,7 @@ ROMX $72
 ROMX $73
 	"Pokedex Entries 129-192"
 ROMX $74
-	"Pokedex Entries 193-251"
+	"Pokedex Entries 193-265"
 ROMX $75
 	"Pokemon Base Stats"
 ROMX $76

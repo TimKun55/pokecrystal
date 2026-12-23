@@ -5,6 +5,7 @@ AlphabeticalPokedexOrder:
 	table_width 2
 	dw ABRA
 	dw AERODACTYL
+	dw AIPOM
 	dw ALAKAZAM
 	dw AMPHAROS
 	dw ARBOK
@@ -30,6 +31,7 @@ AlphabeticalPokedexOrder:
 	dw CHINCHOU
 	dw CLEFABLE
 	dw CLEFAIRY
+	dw CLEFFA
 	dw CLOYSTER
 	dw CORSOLA
 	dw CROBAT
@@ -54,11 +56,13 @@ AlphabeticalPokedexOrder:
 	dw ELECTABUZZ
 	dw ELECTIVIRE
 	dw ELECTRODE
+	dw ELEKID
 	dw ENTEI
 	dw ESPEON
 	dw EXEGGCUTE
 	dw EXEGGUTOR
 	dw FARFETCH_D
+	dw FEAROW
 	dw FERALIGATR
 	dw FLAAFFY
 	dw FLAREON
@@ -72,6 +76,7 @@ AlphabeticalPokedexOrder:
 	dw GLISCOR
 	dw GLOOM
 	dw GOLBAT
+	dw GOLDEEN
 	dw GOLDUCK
 	dw GOLEM
 	dw GRANBULL
@@ -92,6 +97,7 @@ AlphabeticalPokedexOrder:
 	dw HOUNDOOM
 	dw HOUNDOUR
 	dw HYPNO
+	dw IGGLYBUFF
 	dw IVYSAUR
 	dw JIGGLYPUFF
 	dw JOLTEON
@@ -111,10 +117,12 @@ AlphabeticalPokedexOrder:
 	dw LARVITAR
 	dw LEDIAN
 	dw LEDYBA
+	dw LICKITUNG
 	dw LUGIA
 	dw MACHAMP
 	dw MACHOKE
 	dw MACHOP
+	dw MAGBY
 	dw MAGCARGO
 	dw MAGIKARP
 	dw MAGMAR
@@ -158,6 +166,7 @@ AlphabeticalPokedexOrder:
 	dw PARASECT
 	dw PERSIAN
 	dw PHANPY
+	dw PICHU
 	dw PIDGEOT
 	dw PIDGEOTTO
 	dw PIDGEY
@@ -193,6 +202,7 @@ AlphabeticalPokedexOrder:
 	dw SCIZOR
 	dw SCYTHER
 	dw SEADRA
+	dw SEAKING
 	dw SEEL
 	dw SENTRET
 	dw SHELLDER
@@ -204,11 +214,14 @@ AlphabeticalPokedexOrder:
 	dw SLOWPOKE
 	dw SLUGMA
 	dw SMEARGLE
+	dw SMOOCHUM
 	dw SNEASEL
 	dw SNORLAX
 	dw SNUBBULL
+	dw SPEAROW
 	dw SPINARAK
 	dw SQUIRTLE
+	dw STANTLER
 	dw STARMIE
 	dw STARYU
 	dw STEELIX

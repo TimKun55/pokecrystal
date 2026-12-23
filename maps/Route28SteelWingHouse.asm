@@ -1,6 +1,6 @@
 	object_const_def
 	const ROUTE28STEELWINGHOUSE_CELEBRITY
-	const ROUTE28STEELWINGHOUSE_SKARMORY
+	const ROUTE28STEELWINGHOUSE_FEAROW
 
 Route28SteelWingHouse_MapScripts:
 	def_scene_scripts
@@ -19,8 +19,8 @@ Celebrity:
 .AlreadyGotItem:
 	writetextend CelebrityText2
 
-CelebritysSkarmory:
-	overworldmon SKARMORY
+CelebritysFearow:
+	overworldmon FEAROW
 
 CelebrityHouseBookshelf:
 	jumpstd MagazineBookshelfScript
@@ -62,4 +62,4 @@ Route28SteelWingHouse_MapEvents:
 
 	def_object_events
 	object_event  2,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Celebrity, -1
-	object_event  6,  5, SPRITE_SKARMORY, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_EMOTE_GRAY, OBJECTTYPE_SCRIPT, 0, CelebritysSkarmory, -1
+	object_event  6,  5, SPRITE_FEAROW, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CelebritysFearow, -1

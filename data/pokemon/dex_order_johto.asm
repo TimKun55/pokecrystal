@@ -14,12 +14,15 @@ JohtoPokedexOrder:
 	dw PIDGEY
 	dw PIDGEOTTO
 	dw PIDGEOT
+	dw SPEAROW
+	dw FEAROW
 	dw HOOTHOOT
 	dw NOCTOWL
 	dw RATTATA
 	dw RATICATE
 	dw SENTRET
 	dw FURRET
+	dw PICHU
 	dw PIKACHU
 	dw RAICHU
 	dw CATERPIE
@@ -38,8 +41,10 @@ JohtoPokedexOrder:
 	dw ZUBAT
 	dw GOLBAT
 	dw CROBAT
+	dw CLEFFA
 	dw CLEFAIRY
 	dw CLEFABLE
+	dw IGGLYBUFF
 	dw JIGGLYPUFF
 	dw WIGGLYTUFF
 	dw TOGEPI
@@ -75,6 +80,8 @@ JohtoPokedexOrder:
 	dw POLITOED
 	dw MAGIKARP
 	dw GYARADOS
+	dw GOLDEEN
+	dw SEAKING
 	dw SLOWPOKE
 	dw SLOWBRO
 	dw SLOWKING
@@ -119,12 +126,14 @@ JohtoPokedexOrder:
 	dw MAGNEZONE
 	dw VOLTORB
 	dw ELECTRODE
+	dw AIPOM
 	dw SNUBBULL
 	dw GRANBULL
 	dw VULPIX
 	dw NINETALES
 	dw GROWLITHE
 	dw ARCANINE
+	dw STANTLER
 	dw MARILL
 	dw AZUMARILL
 	dw DIGLETT
@@ -145,9 +154,12 @@ JohtoPokedexOrder:
 	dw GIRAFARIG
 	dw TAUROS
 	dw MILTANK
+	dw MAGBY
 	dw MAGMAR
 	dw MAGMORTAR
+	dw SMOOCHUM
 	dw JYNX
+	dw ELEKID
 	dw ELECTABUZZ
 	dw ELECTIVIRE
 	dw MR__MIME
@@ -172,6 +184,7 @@ JohtoPokedexOrder:
 	dw LANTURN
 	dw SEEL
 	dw DEWGONG
+	dw LICKITUNG
 	dw TANGELA
 	dw TANGROWTH
 	dw EEVEE

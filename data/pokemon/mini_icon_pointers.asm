@@ -38,8 +38,8 @@ MiniIconPointers:
 	mini_icon Pidgeot
 	mini_icon Rattata
 	mini_icon Raticate
-	mini_icon Marill
-	mini_icon Azumarill
+	mini_icon Spearow
+	mini_icon Fearow
 	mini_icon Ekans
 	mini_icon Arbok
 	mini_icon Pikachu
@@ -125,6 +125,7 @@ MiniIconPointers:
 	mini_icon Marowak
 	mini_icon Hitmonlee
 	mini_icon Hitmonchan
+	mini_icon Lickitung
 	mini_icon Koffing
 	mini_icon Weezing
 	mini_icon Rhyhorn
@@ -134,9 +135,8 @@ MiniIconPointers:
 	mini_icon Kangaskhan
 	mini_icon Horsea
 	mini_icon Seadra
-	mini_icon Togepi
-	mini_icon Togetic
-	mini_icon Togekiss
+	mini_icon Goldeen
+	mini_icon Seaking
 	mini_icon Staryu
 	mini_icon Starmie
 	mini_icon MrMime
@@ -189,42 +189,42 @@ MiniIconPointers:
 	mini_icon Crobat
 	mini_icon Chinchou
 	mini_icon Lanturn
-	mini_icon Magnezone
-	mini_icon Rhyperior
-	mini_icon Tangrowth
-	mini_icon Electivire
-	mini_icon Magmortar
+	mini_icon Pichu
+	mini_icon Cleffa
+	mini_icon Igglybuff
+	mini_icon Togepi
+	mini_icon Togetic
 	mini_icon Natu
 	mini_icon Xatu
 	mini_icon Mareep
 	mini_icon Flaaffy
 	mini_icon Ampharos
 	mini_icon Bellossom
+	mini_icon Marill
+	mini_icon Azumarill
 	mini_icon Sudowoodo
 	mini_icon Politoed
-	mini_icon Sunkern
-	mini_icon Sunflora
 	mini_icon Hoppip
 	mini_icon Skiploom
 	mini_icon Jumpluff
+	mini_icon Aipom
+	mini_icon Sunkern
+	mini_icon Sunflora
 	mini_icon Yanma
-	mini_icon Yanmega
-	mini_icon Murkrow
-	mini_icon Honchkrow
 	mini_icon Wooper
 	mini_icon Quagsire
 	mini_icon Espeon
 	mini_icon Umbreon
+	mini_icon Murkrow
 	mini_icon Slowking
 	mini_icon Misdreavus
-	mini_icon Mismagius
 	mini_icon UnownA
 	mini_icon Wobbuffet
 	mini_icon Girafarig
 	mini_icon Pineco
 	mini_icon Forretress
 	mini_icon Dunsparce
-	mini_icon Corsola
+	mini_icon Gligar
 	mini_icon Steelix
 	mini_icon Snubbull
 	mini_icon Granbull
@@ -232,32 +232,32 @@ MiniIconPointers:
 	mini_icon Scizor
 	mini_icon Shuckle
 	mini_icon Heracross
-	mini_icon Delibird
+	mini_icon Sneasel
 	mini_icon Teddiursa
 	mini_icon Ursaring
 	mini_icon Slugma
 	mini_icon Magcargo
 	mini_icon Swinub
 	mini_icon Piloswine
-	mini_icon Mamoswine
+	mini_icon Corsola
 	mini_icon Remoraid
 	mini_icon Octillery
-	mini_icon Phanpy
-	mini_icon Donphan
+	mini_icon Delibird
+	mini_icon Mantine
 	mini_icon Skarmory
 	mini_icon Houndour
 	mini_icon Houndoom
 	mini_icon Kingdra
-	mini_icon Mantine
-	mini_icon Sneasel
-	mini_icon Weavile
-	mini_icon Gligar
-	mini_icon Gliscor
+	mini_icon Phanpy
+	mini_icon Donphan
+	mini_icon Porygon2
+	mini_icon Stantler
 	mini_icon Smeargle
 	mini_icon Tyrogue
 	mini_icon Hitmontop
-	mini_icon Porygon2
-	mini_icon PorygonZ
+	mini_icon Smoochum
+	mini_icon Elekid
+	mini_icon Magby
 	mini_icon Miltank
 	mini_icon Blissey
 	mini_icon Raikou
@@ -269,6 +269,19 @@ MiniIconPointers:
 	mini_icon Lugia
 	mini_icon HoOh
 	mini_icon Celebi
+	mini_icon Mismagius
+	mini_icon Honchkrow
+	mini_icon Weavile
+	mini_icon Magnezone
+	mini_icon Rhyperior
+	mini_icon Tangrowth
+	mini_icon Electivire
+	mini_icon Magmortar
+	mini_icon Togekiss
+	mini_icon Yanmega
+	mini_icon Gliscor
+	mini_icon Mamoswine
+	mini_icon PorygonZ
 	mini_icon Sylveon
 	assert_table_length NUM_POKEMON + 1
 if !SPECIES_USE_ID_TABLES
@@ -340,8 +353,8 @@ MiniMaskPointers:
 	mini_mask Pidgeot
 	mini_mask Rattata
 	mini_mask Raticate
-	mini_mask Marill
-	mini_mask Azumarill
+	mini_mask Spearow
+	mini_mask Fearow
 	mini_mask Ekans
 	mini_mask Arbok
 	mini_mask Pikachu
@@ -427,6 +440,7 @@ MiniMaskPointers:
 	mini_mask Marowak
 	mini_mask Hitmonlee
 	mini_mask Hitmonchan
+	mini_mask Lickitung
 	mini_mask Koffing
 	mini_mask Weezing
 	mini_mask Rhyhorn
@@ -436,9 +450,8 @@ MiniMaskPointers:
 	mini_mask Kangaskhan
 	mini_mask Horsea
 	mini_mask Seadra
-	mini_mask Togepi
-	mini_mask Togetic
-	mini_mask Togekiss
+	mini_mask Goldeen
+	mini_mask Seaking
 	mini_mask Staryu
 	mini_mask Starmie
 	mini_mask MrMime
@@ -491,42 +504,42 @@ MiniMaskPointers:
 	mini_mask Crobat
 	mini_mask Chinchou
 	mini_mask Lanturn
-	mini_mask Magnezone
-	mini_mask Rhyperior
-	mini_mask Tangrowth
-	mini_mask Electivire
-	mini_mask Magmortar
+	mini_mask Pichu
+	mini_mask Cleffa
+	mini_mask Igglybuff
+	mini_mask Togepi
+	mini_mask Togetic
 	mini_mask Natu
 	mini_mask Xatu
 	mini_mask Mareep
 	mini_mask Flaaffy
 	mini_mask Ampharos
 	mini_mask Bellossom
+	mini_mask Marill
+	mini_mask Azumarill
 	mini_mask Sudowoodo
 	mini_mask Politoed
-	mini_mask Sunkern
-	mini_mask Sunflora
 	mini_mask Hoppip
 	mini_mask Skiploom
 	mini_mask Jumpluff
+	mini_mask Aipom
+	mini_mask Sunkern
+	mini_mask Sunflora
 	mini_mask Yanma
-	mini_mask Yanmega
-	mini_mask Murkrow
-	mini_mask Honchkrow
 	mini_mask Wooper
 	mini_mask Quagsire
 	mini_mask Espeon
 	mini_mask Umbreon
+	mini_mask Murkrow
 	mini_mask Slowking
 	mini_mask Misdreavus
-	mini_mask Mismagius
 	mini_mask UnownA
 	mini_mask Wobbuffet
 	mini_mask Girafarig
 	mini_mask Pineco
 	mini_mask Forretress
 	mini_mask Dunsparce
-	mini_mask Corsola
+	mini_mask Gligar
 	mini_mask Steelix
 	mini_mask Snubbull
 	mini_mask Granbull
@@ -534,32 +547,32 @@ MiniMaskPointers:
 	mini_mask Scizor
 	mini_mask Shuckle
 	mini_mask Heracross
-	mini_mask Delibird
+	mini_mask Sneasel
 	mini_mask Teddiursa
 	mini_mask Ursaring
 	mini_mask Slugma
 	mini_mask Magcargo
 	mini_mask Swinub
 	mini_mask Piloswine
-	mini_mask Mamoswine
+	mini_mask Corsola
 	mini_mask Remoraid
 	mini_mask Octillery
-	mini_mask Phanpy
-	mini_mask Donphan
+	mini_mask Delibird
+	mini_mask Mantine
 	mini_mask Skarmory
 	mini_mask Houndour
 	mini_mask Houndoom
 	mini_mask Kingdra
-	mini_mask Mantine
-	mini_mask Sneasel
-	mini_mask Weavile
-	mini_mask Gligar
-	mini_mask Gliscor
+	mini_mask Phanpy
+	mini_mask Donphan
+	mini_mask Porygon2
+	mini_mask Stantler
 	mini_mask Smeargle
 	mini_mask Tyrogue
 	mini_mask Hitmontop
-	mini_mask Porygon2
-	mini_mask PorygonZ
+	mini_mask Smoochum
+	mini_mask Elekid
+	mini_mask Magby
 	mini_mask Miltank
 	mini_mask Blissey
 	mini_mask Raikou
@@ -571,6 +584,19 @@ MiniMaskPointers:
 	mini_mask Lugia
 	mini_mask HoOh
 	mini_mask Celebi
+	mini_mask Mismagius
+	mini_mask Honchkrow
+	mini_mask Weavile
+	mini_mask Magnezone
+	mini_mask Rhyperior
+	mini_mask Tangrowth
+	mini_mask Electivire
+	mini_mask Magmortar
+	mini_mask Togekiss
+	mini_mask Yanmega
+	mini_mask Gliscor
+	mini_mask Mamoswine
+	mini_mask PorygonZ
 	mini_mask Sylveon
 	assert_table_length NUM_POKEMON + 1
 if !SPECIES_USE_ID_TABLES

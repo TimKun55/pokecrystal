@@ -28,8 +28,8 @@ IconPointers:
 	dw PidgeotIcon
 	dw RattataIcon
 	dw RaticateIcon
-	dw MarillIcon
-	dw AzumarillIcon
+	dw SpearowIcon
+	dw FearowIcon
 	dw EkansIcon
 	dw ArbokIcon
 	dw PikachuIcon
@@ -115,6 +115,7 @@ IconPointers:
 	dw MarowakIcon
 	dw HitmonleeIcon
 	dw HitmonchanIcon
+	dw LickitungIcon
 	dw KoffingIcon
 	dw WeezingIcon
 	dw RhyhornIcon
@@ -124,9 +125,8 @@ IconPointers:
 	dw KangaskhanIcon
 	dw HorseaIcon
 	dw SeadraIcon
-	dw TogepiIcon
-	dw TogeticIcon
-	dw TogekissIcon
+	dw GoldeenIcon
+	dw SeakingIcon
 	dw StaryuIcon
 	dw StarmieIcon
 	dw MrMimeIcon
@@ -179,42 +179,42 @@ IconPointers:
 	dw CrobatIcon
 	dw ChinchouIcon
 	dw LanturnIcon
-	dw MagnezoneIcon
-	dw RhyperiorIcon
-	dw TangrowthIcon
-	dw ElectivireIcon
-	dw MagmortarIcon
+	dw PichuIcon
+	dw CleffaIcon
+	dw IgglybuffIcon
+	dw TogepiIcon
+	dw TogeticIcon
 	dw NatuIcon
 	dw XatuIcon
 	dw MareepIcon
 	dw FlaaffyIcon
 	dw AmpharosIcon
 	dw BellossomIcon
+	dw MarillIcon
+	dw AzumarillIcon
 	dw SudowoodoIcon
 	dw PolitoedIcon
-	dw SunkernIcon
-	dw SunfloraIcon	
 	dw HoppipIcon
 	dw SkiploomIcon
 	dw JumpluffIcon
+	dw AipomIcon
+	dw SunkernIcon
+	dw SunfloraIcon	
 	dw YanmaIcon
-	dw YanmegaIcon
-	dw MurkrowIcon
-	dw HonchkrowIcon
 	dw WooperIcon
 	dw QuagsireIcon
 	dw EspeonIcon
 	dw UmbreonIcon
+	dw MurkrowIcon
 	dw SlowkingIcon
 	dw MisdreavusIcon
-	dw MismagiusIcon
 	dw UnownIcon
 	dw WobbuffetIcon
 	dw GirafarigIcon
 	dw PinecoIcon
 	dw ForretressIcon
 	dw DunsparceIcon
-	dw CorsolaIcon
+	dw GligarIcon
 	dw SteelixIcon
 	dw SnubbullIcon
 	dw GranbullIcon
@@ -222,32 +222,32 @@ IconPointers:
 	dw ScizorIcon
 	dw ShuckleIcon
 	dw HeracrossIcon
-	dw DelibirdIcon
+	dw SneaselIcon
 	dw TeddiursaIcon
 	dw UrsaringIcon
 	dw SlugmaIcon
 	dw MagcargoIcon
 	dw SwinubIcon
 	dw PiloswineIcon
-	dw MamoswineIcon
+	dw CorsolaIcon
 	dw RemoraidIcon
 	dw OctilleryIcon
-	dw PhanpyIcon
-	dw DonphanIcon
+	dw DelibirdIcon
+	dw MantineIcon
 	dw SkarmoryIcon
 	dw HoundourIcon
 	dw HoundoomIcon
 	dw KingdraIcon
-	dw MantineIcon
-	dw SneaselIcon
-	dw WeavileIcon
-	dw GligarIcon
-	dw GliscorIcon
+	dw PhanpyIcon
+	dw DonphanIcon
+	dw Porygon2Icon
+	dw StantlerIcon
 	dw SmeargleIcon
 	dw TyrogueIcon
 	dw HitmontopIcon
-	dw Porygon2Icon
-	dw PorygonZIcon
+	dw SmoochumIcon
+	dw ElekidIcon
+	dw MagbyIcon
 	dw MiltankIcon
 	dw BlisseyIcon
 	dw RaikouIcon
@@ -259,6 +259,19 @@ IconPointers:
 	dw LugiaIcon
 	dw HoOhIcon
 	dw CelebiIcon
+	dw MismagiusIcon
+	dw HonchkrowIcon
+	dw WeavileIcon
+	dw MagnezoneIcon
+	dw RhyperiorIcon
+	dw TangrowthIcon
+	dw ElectivireIcon
+	dw MagmortarIcon
+	dw TogekissIcon
+	dw YanmegaIcon
+	dw GliscorIcon
+	dw MamoswineIcon
+	dw PorygonZIcon
 	dw SylveonIcon
 	assert_table_length NUM_POKEMON + 1
 if !SPECIES_USE_ID_TABLES

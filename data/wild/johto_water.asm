@@ -230,7 +230,7 @@ JohtoWaterWildMons:
 	db 4 percent ; encounter rate
 	;   %, species,		 min, max
 	dbwbb 60, CHINCHOU,      22,  24
-	dbwbb 20, CHINCHOU,      23,  26
+	dbwbb 20, GOLDEEN,       23,  26
 	dbwbb 20, LANTURN,       25,  28
 	end_water_wildmons
 

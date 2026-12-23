@@ -51,10 +51,10 @@ PokemonPicPointers::
 	dba RattataBackpic
 	dba RaticateFrontpic
 	dba RaticateBackpic
-	dba MarillFrontpic
-	dba MarillBackpic
-	dba AzumarillFrontpic
-	dba AzumarillBackpic
+	dba SpearowFrontpic
+	dba SpearowBackpic
+	dba FearowFrontpic
+	dba FearowBackpic
 	dba EkansFrontpic
 	dba EkansBackpic
 	dba ArbokFrontpic
@@ -225,6 +225,8 @@ PokemonPicPointers::
 	dba HitmonleeBackpic
 	dba HitmonchanFrontpic
 	dba HitmonchanBackpic
+	dba LickitungFrontpic
+	dba LickitungBackpic
 	dba KoffingFrontpic
 	dba KoffingBackpic
 	dba WeezingFrontpic
@@ -243,12 +245,10 @@ PokemonPicPointers::
 	dba HorseaBackpic
 	dba SeadraFrontpic
 	dba SeadraBackpic
-	dba TogepiFrontpic
-	dba TogepiBackpic
-	dba TogeticFrontpic
-	dba TogeticBackpic
-	dba TogekissFrontpic
-	dba TogekissBackpic
+	dba GoldeenFrontpic
+	dba GoldeenBackpic
+	dba SeakingFrontpic
+	dba SeakingBackpic
 	dba StaryuFrontpic
 	dba StaryuBackpic
 	dba StarmieFrontpic
@@ -353,16 +353,16 @@ PokemonPicPointers::
 	dba ChinchouBackpic
 	dba LanturnFrontpic
 	dba LanturnBackpic
-	dba MagnezoneFrontpic
-	dba MagnezoneBackpic
-	dba RhyperiorFrontpic
-	dba RhyperiorBackpic
-	dba TangrowthFrontpic
-	dba TangrowthBackpic
-	dba ElectivireFrontpic
-	dba ElectivireBackpic
-	dba MagmortarFrontpic
-	dba MagmortarBackpic
+	dba PichuFrontpic
+	dba PichuBackpic
+	dba CleffaFrontpic
+	dba CleffaBackpic
+	dba IgglybuffFrontpic
+	dba IgglybuffBackpic
+	dba TogepiFrontpic
+	dba TogepiBackpic
+	dba TogeticFrontpic
+	dba TogeticBackpic
 	dba NatuFrontpic
 	dba NatuBackpic
 	dba XatuFrontpic
@@ -375,28 +375,28 @@ PokemonPicPointers::
 	dba AmpharosBackpic
 	dba BellossomFrontpic
 	dba BellossomBackpic
+	dba MarillFrontpic
+	dba MarillBackpic
+	dba AzumarillFrontpic
+	dba AzumarillBackpic
 	dba SudowoodoFrontpic
 	dba SudowoodoBackpic
 	dba PolitoedFrontpic
 	dba PolitoedBackpic
-	dba SunkernFrontpic
-	dba SunkernBackpic
-	dba SunfloraFrontpic
-	dba SunfloraBackpic
 	dba HoppipFrontpic
 	dba HoppipBackpic
 	dba SkiploomFrontpic
 	dba SkiploomBackpic
 	dba JumpluffFrontpic
 	dba JumpluffBackpic
+	dba AipomFrontpic
+	dba AipomBackpic
+	dba SunkernFrontpic
+	dba SunkernBackpic
+	dba SunfloraFrontpic
+	dba SunfloraBackpic
 	dba YanmaFrontpic
 	dba YanmaBackpic
-	dba YanmegaFrontpic
-	dba YanmegaBackpic
-	dba MurkrowFrontpic
-	dba MurkrowBackpic
-	dba HonchkrowFrontpic
-	dba HonchkrowBackpic
 	dba WooperFrontpic
 	dba WooperBackpic
 	dba QuagsireFrontpic
@@ -405,12 +405,12 @@ PokemonPicPointers::
 	dba EspeonBackpic
 	dba UmbreonFrontpic
 	dba UmbreonBackpic
+	dba MurkrowFrontpic
+	dba MurkrowBackpic
 	dba SlowkingFrontpic
 	dba SlowkingBackpic
 	dba MisdreavusFrontpic
 	dba MisdreavusBackpic
-	dba MismagiusFrontpic
-	dba MismagiusBackpic
 
 	; Unown pics have their own table. See UnownPicPointers
 	dbw -1, -1
@@ -426,8 +426,8 @@ PokemonPicPointers::
 	dba ForretressBackpic
 	dba DunsparceFrontpic
 	dba DunsparceBackpic
-	dba CorsolaFrontpic
-	dba CorsolaBackpic
+	dba GligarFrontpic
+	dba GligarBackpic
 	dba SteelixFrontpic
 	dba SteelixBackpic
 	dba SnubbullFrontpic
@@ -442,8 +442,8 @@ PokemonPicPointers::
 	dba ShuckleBackpic
 	dba HeracrossFrontpic
 	dba HeracrossBackpic
-	dba DelibirdFrontpic
-	dba DelibirdBackpic
+	dba SneaselFrontpic
+	dba SneaselBackpic
 	dba TeddiursaFrontpic
 	dba TeddiursaBackpic
 	dba UrsaringFrontpic
@@ -456,16 +456,16 @@ PokemonPicPointers::
 	dba SwinubBackpic
 	dba PiloswineFrontpic
 	dba PiloswineBackpic
-	dba MamoswineFrontpic
-	dba MamoswineBackpic
+	dba CorsolaFrontpic
+	dba CorsolaBackpic
 	dba RemoraidFrontpic
 	dba RemoraidBackpic
 	dba OctilleryFrontpic
 	dba OctilleryBackpic
-	dba PhanpyFrontpic
-	dba PhanpyBackpic
-	dba DonphanFrontpic
-	dba DonphanBackpic
+	dba DelibirdFrontpic
+	dba DelibirdBackpic
+	dba MantineFrontpic
+	dba MantineBackpic
 	dba SkarmoryFrontpic
 	dba SkarmoryBackpic
 	dba HoundourFrontpic
@@ -474,26 +474,26 @@ PokemonPicPointers::
 	dba HoundoomBackpic
 	dba KingdraFrontpic
 	dba KingdraBackpic	
-	dba MantineFrontpic
-	dba MantineBackpic
-	dba SneaselFrontpic
-	dba SneaselBackpic
-	dba WeavileFrontpic
-	dba WeavileBackpic
-	dba GligarFrontpic
-	dba GligarBackpic
-	dba GliscorFrontpic
-	dba GliscorBackpic
+	dba PhanpyFrontpic
+	dba PhanpyBackpic
+	dba DonphanFrontpic
+	dba DonphanBackpic
+	dba Porygon2Frontpic
+	dba Porygon2Backpic
+	dba StantlerFrontpic
+	dba StantlerBackpic
 	dba SmeargleFrontpic
 	dba SmeargleBackpic
 	dba TyrogueFrontpic
 	dba TyrogueBackpic
 	dba HitmontopFrontpic
 	dba HitmontopBackpic
-	dba Porygon2Frontpic
-	dba Porygon2Backpic
-	dba PorygonZFrontpic
-	dba PorygonZBackpic
+	dba SmoochumFrontpic
+	dba SmoochumBackpic
+	dba ElekidFrontpic
+	dba ElekidBackpic
+	dba MagbyFrontpic
+	dba MagbyBackpic
 	dba MiltankFrontpic
 	dba MiltankBackpic
 	dba BlisseyFrontpic
@@ -516,6 +516,32 @@ PokemonPicPointers::
 	dba HoOhBackpic
 	dba CelebiFrontpic
 	dba CelebiBackpic
+	dba MismagiusFrontpic
+	dba MismagiusBackpic
+	dba HonchkrowFrontpic
+	dba HonchkrowBackpic
+	dba WeavileFrontpic
+	dba WeavileBackpic
+	dba MagnezoneFrontpic
+	dba MagnezoneBackpic
+	dba RhyperiorFrontpic
+	dba RhyperiorBackpic
+	dba TangrowthFrontpic
+	dba TangrowthBackpic
+	dba ElectivireFrontpic
+	dba ElectivireBackpic
+	dba MagmortarFrontpic
+	dba MagmortarBackpic
+	dba TogekissFrontpic
+	dba TogekissBackpic
+	dba YanmegaFrontpic
+	dba YanmegaBackpic
+	dba GliscorFrontpic
+	dba GliscorBackpic
+	dba MamoswineFrontpic
+	dba MamoswineBackpic
+	dba PorygonZFrontpic
+	dba PorygonZBackpic
 	dba SylveonFrontpic
 	dba SylveonBackpic
 	assert_table_length NUM_POKEMON

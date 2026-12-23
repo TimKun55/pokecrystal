@@ -1,4 +1,4 @@
-	db ELECTIVIRE ; 175
+	db 0 ; ELECTIVIRE, 258
 
 	db  75, 123,  67,  95,  95,  85
 	evs  0,   3,   0,   0,   0,   0

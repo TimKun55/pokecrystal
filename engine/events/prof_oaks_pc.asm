@@ -51,11 +51,9 @@ Rate:
 	call PrintText
 	call JoyWaitAorB
 	ld a, [wTempPokedexCaughtCount]
-	and a
-	ld a, 255 ; the best rating covers all higher counts
-	jr nz, .got_count
+	ld b, a
 	ld a, [wTempPokedexCaughtCount + 1]
-.got_count
+	ld c, a
 	ld hl, OakRatings
 	call FindOakRating
 	push de
@@ -81,13 +79,14 @@ Rate:
 	jmp PrintNum
 
 FindOakRating:
+; bc = number caught
 ; return sound effect in de
 ; return text pointer in hl
-	nop
-	ld c, a
 .loop
 	ld a, [hli]
-	cp c
+	sub c
+	ld a, [hli]
+	sbc b
 	jr nc, .match
 rept 4
 	inc hl

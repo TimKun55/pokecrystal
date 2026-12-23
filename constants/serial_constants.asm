@@ -55,8 +55,8 @@ DEF SERIAL_LINK_BYTE_TIMEOUT EQU $5000
 ; Both games must send the same value (0 to 15) before they can enter a room.
 ; Change it whenever the format of the link data changes, so versions of the ROM
 ; that would misread each other cannot connect. It was 6 before 16-bit species,
-; and 7 before 16-bit moves.
-DEF LINK_VERSION EQU 8
+; 7 before 16-bit moves, and 8 before 46 species changed number.
+DEF LINK_VERSION EQU 9
 
 ; Each byte of the species list that is sent has the high byte of the species in
 ; its low bits, then bit 8 of each move, then a bit that marks an Egg.

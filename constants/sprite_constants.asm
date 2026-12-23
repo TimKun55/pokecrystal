@@ -143,7 +143,7 @@ DEF SPRITE_POKEMON EQU const_value
 	const SPRITE_PIDGEOT ; 86        ; SaffronAviculturalSociety1F
 	const SPRITE_RATTATA ; 87        ; Route30
 	const SPRITE_RATICATE ; 88       ; ViridianNicknameSpeechHouse
-	const SPRITE_FARFETCH_D ; 89     ; ViridianNicknameSpeechHouse
+	const SPRITE_FEAROW ; 89         ; Route28SteelWingHouse, SaffronAviculturalSociety1F, ViridianNicknameSpeechHouse
 	const SPRITE_PIKACHU ; 8a        ; DOLL, PlayersHouse1F, PlayersNeighborsHouse, MtSilverPeak
 	const SPRITE_RAICHU  ; 8b        ; VermilionGym, DOLL
 	const SPRITE_NIDORAN_F ; 8c      ; CeladonMansion1F
@@ -220,7 +220,7 @@ DEF SPRITE_POKEMON EQU const_value
 	const SPRITE_MAGCARGO ; d3       ; NONE
 	const SPRITE_PILOSWINE ; d4      ; MahoganyGym
 	const SPRITE_MAMOSWINE ; d5      ; MahoganyGym, Route23
-	const SPRITE_SKARMORY ; d6       ; Route28SteelWingHouse, SaffronAviculturalSociety2F
+	const SPRITE_SKARMORY ; d6       ; SaffronAviculturalSociety2F
 	const SPRITE_HOUNDOOM ; d7       ; KarensRoom
 	const SPRITE_KINGDRA ; d8        ; BlackthornGym1F, IndigoPlateau
 	const SPRITE_TYROGUE ; d9        ; NONE

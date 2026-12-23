@@ -651,7 +651,7 @@ YoungsterGroup:
 	trainer_mon 12, RATTATA
 	trainer_mon 15, SANDSHREW
 	trainer_mon 13, DODUO
-	trainer_mon 13, PIDGEY
+	trainer_mon 13, SPEAROW
 	db -1 ; end
 
 	; YOUNGSTER (6) (Route 34)
@@ -705,8 +705,8 @@ YoungsterGroup:
 	
 	; YOUNGSTER (15) (Earl's Pokémon Academy)
 	trainer_data "Gabe@", TRAINERTYPE_MOVES
-	trainer_mon 8, ODDISH,   ABSORB, GROWTH, ACID, STUN_SPORE
-	trainer_mon 9, PIKACHU,	THUNDER_WAVE, THUNDERSHOCK, CHARM, TAIL_WHIP
+	trainer_mon 8, ODDISH,  ABSORB, GROWTH, ACID, STUN_SPORE
+	trainer_mon 9, PICHU,    THUNDERSHOCK, CHARM, TAIL_WHIP, THUNDER_WAVE
 	db -1 ; end
 
 	; YOUNGSTER (16) (Mt. Moon B2F)
@@ -777,6 +777,7 @@ SchoolboyGroup:
 
 	; SCHOOLBOY (10) (Route 38)
 	trainer_data "Chad@", TRAINERTYPE_NORMAL
+	trainer_mon 22, SMOOCHUM
 	trainer_mon 24, MR__MIME
 	db -1 ; end
 
@@ -789,6 +790,7 @@ SchoolboyGroup:
 	; SCHOOLBOY (12) (Fast Ship B1F)
 	trainer_data "Ricky@", TRAINERTYPE_NORMAL
 	trainer_mon 50, URSARING
+	trainer_mon 50, AIPOM
 	trainer_mon 50, DITTO
 	db -1 ; end
 
@@ -903,7 +905,7 @@ BirdKeeperGroup:
 	trainer_data "Toby@", TRAINERTYPE_NORMAL
 	trainer_mon 21, DODUO
 	trainer_mon 22, MURKROW
-	trainer_mon 23, PIDGEOTTO
+	trainer_mon 23, SPEAROW
 	db -1 ; end
 
 	; BIRD_KEEPER (6) (Olivine Lighthouse 5F)
@@ -927,7 +929,7 @@ BirdKeeperGroup:
 
 	; BIRD_KEEPER (9) (Route 14)
 	trainer_data "Roy@", TRAINERTYPE_NORMAL
-	trainer_mon 60, PIDGEOT
+	trainer_mon 60, FEAROW
 	trainer_mon 60, XATU
 	db -1 ; end
 
@@ -951,7 +953,7 @@ BirdKeeperGroup:
 	; BIRD_KEEPER (13) (Route 32)
 	trainer_data "Peter@", TRAINERTYPE_NORMAL
 	trainer_mon  8, PIDGEY
-	trainer_mon  8, PIDGEY
+	trainer_mon  8, SPEAROW
 	trainer_mon 10, FARFETCH_D
 	db -1 ; end
 
@@ -969,7 +971,7 @@ BirdKeeperGroup:
 	; BIRD_KEEPER (16) (Route 13)
 	trainer_data "Bret@", TRAINERTYPE_NORMAL
 	trainer_mon 60, PIDGEOT
-	trainer_mon 60, DODRIO
+	trainer_mon 60, FEAROW
 	db -1 ; end
 
 	; BIRD_KEEPER (17) (Route 26, rematch)
@@ -1007,6 +1009,7 @@ LassGroup:
 	; LASS (1) (Goldenrod Gym)
 	trainer_data "Carrie@", TRAINERTYPE_MOVES
 	trainer_mon 18, EEVEE,      DOUBLE_KICK, SWIFT, QUICK_ATTACK, MUD_SLAP
+	trainer_mon 19, STANTLER,  HEADBUTT, HYPNOSIS, LEER, HORN_ATTACK
 	trainer_mon 20, GIRAFARIG,  PSYBEAM, STOMP, PURSUIT, TACKLE
 	db -1 ; end
 
@@ -1014,6 +1017,7 @@ LassGroup:
 	trainer_data "Bridget@", TRAINERTYPE_NORMAL
 	trainer_mon 18, JIGGLYPUFF
 	trainer_mon 18, MEOWTH
+	trainer_mon 18, AIPOM
 	trainer_mon 18, TEDDIURSA
 	db -1 ; end
 
@@ -1479,7 +1483,7 @@ BeautyGroup:
 
 	; BEAUTY (5) (Route 26)
 	trainer_data "Brenda@", TRAINERTYPE_NORMAL
-	trainer_mon 42, PIDGEOT
+	trainer_mon 42, FEAROW
 	trainer_mon 42, TAUROS
 	trainer_mon 42, VICTREEBEL
 	trainer_mon 42, TENTACRUEL
@@ -1568,6 +1572,7 @@ PokemaniacGroup:
 
 	; POKEMANIAC (6) (Route 43)
 	trainer_data "Brent@", TRAINERTYPE_NORMAL
+	trainer_mon 32, LICKITUNG
 	trainer_mon 32, KANGASKHAN
 	db -1 ; end
 
@@ -1585,6 +1590,7 @@ PokemaniacGroup:
 	; POKEMANIAC (9) (Route 43, rematch)
 	trainer_data "Brent@", TRAINERTYPE_NORMAL
 	trainer_mon 35, TAUROS
+	trainer_mon 35, LICKITUNG
 	trainer_mon 37, KANGASKHAN
 	db -1 ; end
 
@@ -1592,11 +1598,13 @@ PokemaniacGroup:
 	trainer_data "Brent@", TRAINERTYPE_MOVES
 	trainer_mon 50, TAUROS,     BODY_SLAM, ZEN_HEADBUTT, MEGAHORN, FOCUS_ENERGY
 	trainer_mon 50, KANGASKHAN, BODY_SLAM, EARTHQUAKE, ROCK_SLIDE, THUNDERPUNCH
+	trainer_mon 50, LICKITUNG,  BODY_SLAM, DEFENSE_CURL, ROLLOUT, ICY_WIND
 	trainer_mon 50, PORYGON2,   RECOVER, PSYBEAM, THUNDERBOLT, TRI_ATTACK
 	db -1 ; end
 
 	; POKEMANIAC (11) (Goldenrod Underground)
 	trainer_data "Issac@", TRAINERTYPE_MOVES
+	trainer_mon 16, LICKITUNG, LICK, SUPERSONIC, CUT, HEADBUTT
 	trainer_mon 16, CHANSEY,  DISARM_VOICE, FRESH_SNACK, FLASH, HEADBUTT
 	db -1 ; end
 
@@ -1613,9 +1621,10 @@ PokemaniacGroup:
 
 	; POKEMANIAC (14) (Route 43, rematch)
 	trainer_data "Brent@", TRAINERTYPE_MOVES
-	trainer_mon 50, TAUROS,     BODY_SLAM, ZEN_HEADBUTT, MEGAHORN, FOCUS_ENERGY
+	trainer_mon 60, TAUROS,     BODY_SLAM, ZEN_HEADBUTT, MEGAHORN, FOCUS_ENERGY
 	trainer_mon 60, KANGASKHAN, BODY_SLAM, EARTHQUAKE, ROCK_SLIDE, THUNDERPUNCH
 	trainer_mon 60, PORYGON_Z,  RECOVER, PSYBEAM, THUNDERBOLT, TRI_ATTACK
+	trainer_mon 60, LICKITUNG,  BODY_SLAM, DEFENSE_CURL, ROLLOUT, ICY_WIND
 	trainer_mon 60, CHANSEY,    ROLLOUT, ATTRACT, BODY_SLAM, FRESH_SNACK
 	db -1 ; end
 
@@ -1830,6 +1839,7 @@ TeacherGroup:
 	; TEACHER (2) (Route 15)
 	trainer_data "Hillary@", TRAINERTYPE_NORMAL
 	trainer_mon 60, FURRET
+	trainer_mon 60, AIPOM
 	trainer_mon 60, MAROWAK
 	db -1 ; end
 
@@ -2004,6 +2014,7 @@ FisherGroup:
 
 	; FISHER (2) (Route 32)
 	trainer_data "Ralph@", TRAINERTYPE_NORMAL
+	trainer_mon 12, GOLDEEN
 	trainer_mon 12, SEEL
 	db -1 ; end
 
@@ -2016,6 +2027,7 @@ FisherGroup:
 	trainer_data "Kyle@", TRAINERTYPE_NORMAL
 	trainer_mon 56, DEWGONG
 	trainer_mon 56, POLIWHIRL
+	trainer_mon 56, SEAKING
 	trainer_mon 58, LANTURN
 	db -1 ; end
 
@@ -2056,6 +2068,7 @@ FisherGroup:
 	trainer_data "Wilton@", TRAINERTYPE_NORMAL
 	trainer_mon 36, QUAGSIRE
 	trainer_mon 36, LANTURN
+	trainer_mon 38, SEAKING
 	trainer_mon 38, AZUMARILL
 	db -1 ; end
 
@@ -2096,12 +2109,14 @@ FisherGroup:
 
 	; FISHER (16) (Route 32, rematch)
 	trainer_data "Ralph@", TRAINERTYPE_NORMAL
+	trainer_mon 25, GOLDEEN
 	trainer_mon 25, SEEL
 	db -1 ; end
 
 	; FISHER (17) (Route 32, rematch)
 	trainer_data "Ralph@", TRAINERTYPE_NORMAL
 	trainer_mon 36, QWILFISH
+	trainer_mon 35, SEAKING
 	trainer_mon 35, DEWGONG
 	db -1 ; end
 
@@ -2121,6 +2136,7 @@ FisherGroup:
 	trainer_data "Wilton@", TRAINERTYPE_NORMAL
 	trainer_mon 47, QUAGSIRE
 	trainer_mon 47, LANTURN
+	trainer_mon 49, SEAKING
 	trainer_mon 49, AZUMARILL
 	db -1 ; end
 
@@ -2135,18 +2151,21 @@ FisherGroup:
 	trainer_data "Wilton@", TRAINERTYPE_NORMAL
 	trainer_mon 56, QUAGSIRE
 	trainer_mon 56, LANTURN
+	trainer_mon 58, SEAKING
 	trainer_mon 58, AZUMARILL
 	db -1 ; end
 
 	; FISHER (23) (Route 32, rematch)
 	trainer_data "Ralph@", TRAINERTYPE_NORMAL
 	trainer_mon 42, QWILFISH
+	trainer_mon 45, SEAKING
 	trainer_mon 45, DEWGONG
 	db -1 ; end
 
 	; FISHER (24) (Route 32, rematch)
 	trainer_data "Ralph@", TRAINERTYPE_NORMAL
 	trainer_mon 55, QWILFISH
+	trainer_mon 55, SEAKING
 	trainer_mon 55, DEWGONG
 	db -1 ; end
 
@@ -2250,6 +2269,7 @@ SwimmerMGroup:
 	trainer_mon 62, SEADRA
 	trainer_mon 58, TENTACOOL
 	trainer_mon 62, TENTACRUEL
+	trainer_mon 58, SEAKING
 	trainer_mon 58, STARMIE
 	db -1 ; end
 
@@ -2371,6 +2391,7 @@ SwimmerFGroup:
 	; SWIMMERF (15) (Cerulean Gym)
 	trainer_data "Briana@", TRAINERTYPE_NORMAL
 	trainer_mon 54, SEADRA
+	trainer_mon 56, SEAKING
 	trainer_mon 56, DEWGONG
 	db -1 ; end
 
@@ -2510,7 +2531,7 @@ SuperNerdGroup:
 
 	; SUPER_NERD (9) (Goldenrod Underground)
 	trainer_data "Teru@", TRAINERTYPE_NORMAL
-	trainer_mon 10, MAGNEMITE
+	trainer_mon 10, ELEKID
 	trainer_mon 14, VOLTORB
 	trainer_mon 10, MAGNEMITE
 	trainer_mon 12, PORYGON
@@ -2943,7 +2964,7 @@ FirebreatherGroup:
 
 	; FIREBREATHER (6) (Route 35)
 	trainer_data "Walt@", TRAINERTYPE_NORMAL
-	trainer_mon 15, MAGMAR
+	trainer_mon 15, MAGBY
 	trainer_mon 18, MAGMAR
 	db -1 ; end
 
@@ -3146,6 +3167,7 @@ PsychicGroup:
 
 	; PSYCHIC_T (5) (Route 37)
 	trainer_data "Greg@", TRAINERTYPE_MOVES
+	trainer_mon 22, SMOOCHUM,   LICK, SWEET_KISS, POWDER_SNOW, CONFUSION
 	trainer_mon 23, DROWZEE,    PSYBEAM, SMOG, THIEF, HEADBUTT
 	db -1 ; end
 
@@ -3236,6 +3258,7 @@ PicnickerGroup:
 
 	; PICNICKER (8) (Fast Ship B1F)
 	trainer_data "Debra@", TRAINERTYPE_NORMAL
+	trainer_mon 51, SEAKING
 	trainer_mon 51, GOLDUCK
 	db -1 ; end
 
@@ -3484,7 +3507,7 @@ CamperGroup:
 
 	; CAMPER (21) (Route 45, scripted)
 	trainer_data "Quentin@", TRAINERTYPE_NORMAL
-	trainer_mon 37, PIDGEOT
+	trainer_mon 37, FEAROW
 	trainer_mon 39, PRIMEAPE
 	trainer_mon 39, TAUROS
 	db -1 ; end
@@ -3996,15 +4019,15 @@ ExBossGroup:
 LadyGroup:
 	; LADY (1) (Route 32)
 	trainer_data "Sue@", TRAINERTYPE_MOVES
-	trainer_mon 8, CLEFAIRY,   TACKLE, CHARM, SWEET_KISS, DISARM_VOICE
-	trainer_mon 8, JIGGLYPUFF, TACKLE, CHARM, FEINT_ATTACK, DISARM_VOICE
+	trainer_mon 8, CLEFFA,     TACKLE, CHARM, ENCORE, SING
+	trainer_mon 8, IGGLYBUFF,  TACKLE, CHARM, SING, DISARM_VOICE
 	trainer_mon 8, TOGEPI,     TACKLE, CHARM, FUTURE_SIGHT, DISARM_VOICE
 	db -1 ; end
 	
 	; LADY (2) (Route 34)
 	trainer_data "Bea@", TRAINERTYPE_MOVES
-	trainer_mon 14, MARILL, 	   DEFENSE_CURL, ROLLOUT, WATER_GUN, DISARM_VOICE
-	trainer_mon 15, JIGGLYPUFF, TACKLE, SWEET_KISS, FEINT_ATTACK, DISARM_VOICE
+	trainer_mon 14, MARILL, 	DEFENSE_CURL, ROLLOUT, WATER_GUN, DISARM_VOICE
+	trainer_mon 15, IGGLYBUFF,  TACKLE, SING, SWEET_KISS, DISARM_VOICE
 	trainer_mon 15, SNUBBULL,   TACKLE, SCARY_FACE, LICK, DISARM_VOICE
 	db -1 ; end
 	

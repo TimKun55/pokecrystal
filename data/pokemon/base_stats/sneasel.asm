@@ -1,4 +1,4 @@
-	db SNEASEL ; 232
+	db SNEASEL ; 215
 
 	db  55,  95,  65, 115,  35,  75
 	evs  0,   0,   0,   1,   0,   0

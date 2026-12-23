@@ -54,16 +54,14 @@ RattataEggMoves:
 	dw REVERSAL
 	dw -1 ; end
 
-MarillEggMoves:
-	dw LIGHT_SCREEN
-	dw PRESENT
-	dw AMNESIA
-	dw FUTURE_SIGHT
-	dw BELLY_DRUM
-	dw SUPERSONIC
-	dw FORESIGHT
-	dw DISARM_VOICE
-	dw AQUA_JET
+SpearowEggMoves:
+	dw FEINT_ATTACK
+	dw FALSE_SWIPE
+	dw SCARY_FACE
+	dw QUICK_ATTACK
+	dw TRI_ATTACK
+	dw HEAT_WAVE
+	dw HURRICANE
 	dw -1 ; end
 
 EkansEggMoves:
@@ -72,16 +70,6 @@ EkansEggMoves:
 	dw SPITE
 	dw BEAT_UP
 	dw CRUNCH
-	dw -1 ; end
-
-PikachuEggMoves:
-	dw REVERSAL
-	dw PRESENT
-	dw ENCORE
-	dw DOUBLESLAP
-	dw DISARM_VOICE
-	dw BIDE
-	dw NASTY_PLOT
 	dw -1 ; end
 
 SandshrewEggMoves:
@@ -112,17 +100,6 @@ NidoranMEggMoves:
 	dw BEAT_UP
 	dw -1 ; end
 
-ClefairyEggMoves:
-	dw AMNESIA
-	dw BELLY_DRUM
-	dw METRONOME
-	dw MIMIC
-	dw PRESENT
-	dw SPLASH
-	dw FRESH_SNACK
-	dw SWEET_KISS
-	dw -1 ; end
-
 VulpixEggMoves:
 	dw FEINT_ATTACK
 	dw HYPNOSIS
@@ -134,14 +111,6 @@ VulpixEggMoves:
 	dw HEAT_WAVE
 	dw ENERGY_BALL
 	dw FLAME_CHARGE
-	dw -1 ; end
-	
-JigglypuffEggMoves:
-	dw FEINT_ATTACK
-	dw MOONBLAST
-	dw PRESENT
-	dw CHARM
-	dw SWEET_KISS
 	dw -1 ; end
 
 ZubatEggMoves:
@@ -376,6 +345,13 @@ CuboneEggMoves:
 	dw IRON_BASH
 	dw -1 ; end
 
+LickitungEggMoves:
+	dw DIZZY_PUNCH
+	dw MAGNITUDE
+	dw MEGA_PUNCH
+	dw SUBSTITUTE
+	dw -1 ; end
+
 KoffingEggMoves:
 	dw SCREECH
 	dw PSYBEAM
@@ -426,14 +402,12 @@ HorseaEggMoves:
 	dw SIGNAL_BEAM
 	dw -1 ; end
 
-TogepiEggMoves:
-	dw PRESENT
-	dw MIRROR_MOVE
-	dw PECK
-	dw FORESIGHT
-	dw FUTURE_SIGHT
-	dw NASTY_PLOT
-	dw CALM_MIND
+GoldeenEggMoves:
+	dw PSYBEAM
+	dw HAZE
+	dw HYDRO_PUMP
+	dw SIGNAL_BEAM
+	dw SCALD
 	dw -1 ; end
 
 MrMimeEggMoves:
@@ -451,28 +425,6 @@ ScytherEggMoves:
 	dw LIGHT_SCREEN
 	dw SILVER_WIND
 	dw -1 ; end
-	
-JynxEggMoves:
-	dw NASTY_PLOT
-	dw -1 ; end
-
-ElectabuzzEggMoves:
-	dw BARRIER
-	dw CROSS_CHOP
-	dw KARATE_CHOP
-	dw BULK_UP
-	dw GROWTH_PUNCH
-	dw -1 ; end
-
-MagmarEggMoves:
-	dw BARRIER
-	dw BELLY_DRUM
-	dw CROSS_CHOP
-	dw FOCUS_ENERGY
-	dw KARATE_CHOP
-	dw MACH_PUNCH
-	dw SCREECH
-	dw -1 ; end	
 
 PinsirEggMoves:
 	dw FURY_STRIKES
@@ -601,7 +553,46 @@ ChinchouEggMoves:
 	dw SCREECH
 	dw WATER_PULSE
 	dw -1 ; end
-	
+
+PichuEggMoves:
+	dw REVERSAL
+	dw PRESENT
+	dw ENCORE
+	dw DOUBLESLAP
+	dw DISARM_VOICE
+	dw BIDE
+	dw NASTY_PLOT
+	dw -1 ; end
+
+CleffaEggMoves:
+	dw AMNESIA
+	dw BELLY_DRUM
+	dw METRONOME
+	dw MIMIC
+	dw PRESENT
+	dw SPLASH
+	dw FRESH_SNACK
+	dw SWEET_KISS
+	dw -1 ; end
+
+IgglybuffEggMoves:
+	dw FEINT_ATTACK
+	dw MOONBLAST
+	dw PRESENT
+	dw CHARM
+	dw SWEET_KISS
+	dw -1 ; end
+
+TogepiEggMoves:
+	dw PRESENT
+	dw MIRROR_MOVE
+	dw PECK
+	dw FORESIGHT
+	dw FUTURE_SIGHT
+	dw NASTY_PLOT
+	dw CALM_MIND
+	dw -1 ; end
+
 NatuEggMoves:
 	dw HAZE
 	dw DRILL_PECK
@@ -622,13 +613,19 @@ MareepEggMoves:
 	dw DRAGON_PULSE
 	dw -1 ; end
 
-SudowoodoEggMoves:
+MarillEggMoves:
+	dw LIGHT_SCREEN
+	dw PRESENT
+	dw AMNESIA
+	dw FUTURE_SIGHT
+	dw BELLY_DRUM
+	dw SUPERSONIC
+	dw FORESIGHT
+	dw DISARM_VOICE
+	dw AQUA_JET
 	dw -1 ; end
 
-SunkernEggMoves:
-	dw STUN_SPORE
-	dw POISONPOWDER
-	dw SLEEP_POWDER
+SudowoodoEggMoves:
 	dw -1 ; end
 
 HoppipEggMoves:
@@ -640,6 +637,23 @@ HoppipEggMoves:
 	dw PAY_DAY
 	dw -1 ; end
 
+AipomEggMoves:
+	dw COUNTER
+	dw SCREECH
+	dw PURSUIT
+	dw AGILITY
+	dw SPITE
+	dw SLAM
+	dw DOUBLESLAP
+	dw BEAT_UP
+	dw -1 ; end
+
+SunkernEggMoves:
+	dw STUN_SPORE
+	dw POISONPOWDER
+	dw SLEEP_POWDER
+	dw -1 ; end
+
 YanmaEggMoves:
 	dw REVERSAL
 	dw LEECH_LIFE
@@ -649,19 +663,19 @@ YanmaEggMoves:
 	dw SIGNAL_BEAM
 	dw -1 ; end
 
+WooperEggMoves:
+	dw BODY_SLAM
+	dw ANCIENTPOWER
+	dw SAFEGUARD
+	dw GROWTH_PUNCH
+	dw -1 ; end
+
 MurkrowEggMoves:
 	dw DRILL_PECK
 	dw QUICK_ATTACK
 	dw MIRROR_MOVE
 	dw WING_ATTACK
 	dw HURRICANE
-	dw -1 ; end
-
-WooperEggMoves:
-	dw BODY_SLAM
-	dw ANCIENTPOWER
-	dw SAFEGUARD
-	dw GROWTH_PUNCH
 	dw -1 ; end
 
 MisdreavusEggMoves:
@@ -697,14 +711,10 @@ DunsparceEggMoves:
 	dw AQUA_TAIL
 	dw -1 ; end
 
-CorsolaEggMoves:
-	dw ROCK_SLIDE
-	dw SAFEGUARD
-	dw SCREECH
-	dw MIST
-	dw AMNESIA
-	dw ICICLE_SPEAR
-	dw WATER_PULSE
+GligarEggMoves:
+	dw METAL_CLAW
+	dw WING_ATTACK
+	dw COUNTER
 	dw -1 ; end
 
 SnubbullEggMoves:
@@ -743,13 +753,14 @@ HeracrossEggMoves:
 	dw FALSE_SWIPE
 	dw -1 ; end
 
-DelibirdEggMoves:
-	dw AURORA_BEAM
-	dw QUICK_ATTACK
-	dw FUTURE_SIGHT
-	dw SPLASH
-	dw RAPID_SPIN
-	dw HURRICANE
+SneaselEggMoves:
+	dw COUNTER
+	dw SPITE
+	dw FORESIGHT
+	dw REFLECT
+	dw BITE
+	dw HEALINGLIGHT
+	dw IRON_BASH
 	dw -1 ; end
 
 TeddiursaEggMoves:
@@ -779,6 +790,16 @@ SwinubEggMoves:
 	dw ICICLE_SPEAR
 	dw -1 ; end
 
+CorsolaEggMoves:
+	dw ROCK_SLIDE
+	dw SAFEGUARD
+	dw SCREECH
+	dw MIST
+	dw AMNESIA
+	dw ICICLE_SPEAR
+	dw WATER_PULSE
+	dw -1 ; end
+
 RemoraidEggMoves:
 	dw AURORA_BEAM
 	dw SUPERSONIC
@@ -788,12 +809,21 @@ RemoraidEggMoves:
 	dw SCALD
 	dw -1 ; end
 
-PhanpyEggMoves:
-	dw FOCUS_ENERGY
-	dw BODY_SLAM
-	dw ANCIENTPOWER
-	dw WATER_GUN
-	dw PLAY_ROUGH
+DelibirdEggMoves:
+	dw AURORA_BEAM
+	dw QUICK_ATTACK
+	dw FUTURE_SIGHT
+	dw SPLASH
+	dw RAPID_SPIN
+	dw HURRICANE
+	dw -1 ; end
+
+MantineEggMoves:
+	dw TWISTER
+	dw HYDRO_PUMP
+	dw HAZE
+	dw SLAM
+	dw SCALD
 	dw -1 ; end
 
 SkarmoryEggMoves:
@@ -814,28 +844,21 @@ HoundourEggMoves:
 	dw NASTY_PLOT
 	dw -1 ; end
 
-MantineEggMoves:
-	dw TWISTER
-	dw HYDRO_PUMP
-	dw HAZE
-	dw SLAM
-	dw SCALD
+PhanpyEggMoves:
+	dw FOCUS_ENERGY
+	dw BODY_SLAM
+	dw ANCIENTPOWER
+	dw WATER_GUN
+	dw PLAY_ROUGH
 	dw -1 ; end
 
-SneaselEggMoves:
-	dw COUNTER
-	dw SPITE
-	dw FORESIGHT
+StantlerEggMoves:
 	dw REFLECT
+	dw SPITE
+	dw DISABLE
+	dw LIGHT_SCREEN
 	dw BITE
-	dw HEALINGLIGHT
-	dw IRON_BASH
-	dw -1 ; end
-
-GligarEggMoves:
-	dw METAL_CLAW
-	dw WING_ATTACK
-	dw COUNTER
+	dw ZEN_HEADBUTT
 	dw -1 ; end
 
 TyrogueEggMoves:
@@ -844,7 +867,29 @@ TyrogueEggMoves:
 	dw MACH_PUNCH
 	dw LOCK_ON
 	dw -1 ; end
-	
+
+SmoochumEggMoves:
+	dw NASTY_PLOT
+	dw -1 ; end
+
+ElekidEggMoves:
+	dw BARRIER
+	dw CROSS_CHOP
+	dw KARATE_CHOP
+	dw BULK_UP
+	dw GROWTH_PUNCH
+	dw -1 ; end
+
+MagbyEggMoves:
+	dw BARRIER
+	dw BELLY_DRUM
+	dw CROSS_CHOP
+	dw FOCUS_ENERGY
+	dw KARATE_CHOP
+	dw MACH_PUNCH
+	dw SCREECH
+	dw -1 ; end
+
 MiltankEggMoves:
 	dw PRESENT
 	dw REVERSAL
@@ -860,6 +905,6 @@ LarvitarEggMoves:
 	dw IRON_BASH
 	dw IRON_DEFENSE
 	dw -1 ; end
-	
+
 NoEggMoves:
 	dw -1 ; end

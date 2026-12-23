@@ -561,9 +561,9 @@ BattleTowerMons:
 	db 0 ; Happiness
 	db 30 ; Level
 
-	dw FARFETCH_D
-	db LEEK
-	dw SLASH, POISON_JAB, WING_ATTACK, SWORDS_DANCE
+	dw FEAROW
+	db BRIGHTPOWDER
+	dw MIRROR_MOVE, PURSUIT, PECK, SWIFT
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 7, 6, 7, 7, 7, 7 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, GENDER_MASK ; nature/gender
@@ -1824,9 +1824,9 @@ BattleTowerMons:
 	db 100 ; Happiness
 	db 100 ; Level
 
-	dw FARFETCH_D
-	db LEEK
-	dw AERIAL_ACE, SLASH, POISON_JAB, NIGHT_SLASH
+	dw FEAROW
+	db KINGS_ROCK
+	dw DRILL_PECK, STEEL_WING, HYPER_BEAM, MUD_SLAP
 	db 252, 252, 0, 0, 6, 0 ; EVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	dn 13, 15, 13, 12, 15, 15 ; DVs: HP, Atk, Def, Spe, Sp.Atk, Sp.Def
 	db ADAMANT, MALE ; nature/gender

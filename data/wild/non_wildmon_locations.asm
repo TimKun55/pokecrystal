@@ -141,7 +141,7 @@ GiftMons::
 ; species, EVENT_FLAG, map_id, blurb string ptr
 	specialencounter SHUCKLE, 	 EVENT_MANIA_TOOK_SHUCKIE_OR_LET_YOU_KEEP_HIM, 	MANIAS_HOUSE, ShuckieEvent_Str ; EVENT_GOT_SHUCKIE / EVENT_MANIA_TOOK_SHUCKIE_OR_LET_YOU_KEEP_HIM
 	specialencounter PORYGON,    EVENT_GOLDENROD_GAME_CORNER_GOT_PORYGON,       GOLDENROD_GAME_CORNER, PorygonEvent_Str
-	specialencounter FARFETCH_D, EVENT_GOT_KENYA, 								ROUTE_35_GOLDENROD_GATE, KenyaEvent_Str
+	specialencounter SPEAROW,    EVENT_GOT_KENYA, 								ROUTE_35_GOLDENROD_GATE, KenyaEvent_Str
 	specialencounter DRATINI, 	 EVENT_GOT_DRATINI, 							DRAGON_SHRINE, ExtremespeedDratini_Str
 	specialencounter EEVEE,	 	 EVENT_GOT_EEVEE, 								BILLS_FAMILYS_HOUSE, BillsEevee_Str
 	specialencounter TYROGUE, 	 EVENT_GOT_TYROGUE_FROM_KIYO, 					MOUNT_MORTAR_1F_OUTSIDE, TyrogueEvent_Str

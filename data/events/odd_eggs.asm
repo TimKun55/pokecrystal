@@ -15,7 +15,7 @@ ENDM
 OddEggProbabilities:
 ; entries correspond to OddEggs pairs (below)
 	table_width 2
-; Pikachu
+; Pichu
 	odd_egg_prob 12
 	odd_egg_prob  2
 ; Chinchou
@@ -42,7 +42,7 @@ OddEggProbabilities:
 OddEggs:
 ; species followed by the four fixed moves
 	table_width ODD_EGG_STRUCT_LENGTH
-	dw PIKACHU
+	dw PICHU
 	dw THUNDERSHOCK, CHARM, SURF, 0
 	dw CHINCHOU
 	dw WATER_GUN, SUPERSONIC, LIGHT_SCREEN, 0

@@ -20,8 +20,8 @@ AnimationIdlePointers:
 	dw PidgeotAnimationIdle
 	dw RattataAnimationIdle
 	dw RaticateAnimationIdle
-	dw MarillAnimationIdle
-	dw AzumarillAnimationIdle
+	dw SpearowAnimationIdle
+	dw FearowAnimationIdle
 	dw EkansAnimationIdle
 	dw ArbokAnimationIdle
 	dw PikachuAnimationIdle
@@ -107,6 +107,7 @@ AnimationIdlePointers:
 	dw MarowakAnimationIdle
 	dw HitmonleeAnimationIdle
 	dw HitmonchanAnimationIdle
+	dw LickitungAnimationIdle
 	dw KoffingAnimationIdle
 	dw WeezingAnimationIdle
 	dw RhyhornAnimationIdle
@@ -116,9 +117,8 @@ AnimationIdlePointers:
 	dw KangaskhanAnimationIdle
 	dw HorseaAnimationIdle
 	dw SeadraAnimationIdle
-	dw TogepiAnimationIdle
-	dw TogeticAnimationIdle
-	dw TogekissAnimationIdle
+	dw GoldeenAnimationIdle
+	dw SeakingAnimationIdle
 	dw StaryuAnimationIdle
 	dw StarmieAnimationIdle
 	dw MrMimeAnimationIdle
@@ -171,42 +171,42 @@ AnimationIdlePointers:
 	dw CrobatAnimationIdle
 	dw ChinchouAnimationIdle
 	dw LanturnAnimationIdle
-	dw MagnezoneAnimationIdle
-	dw RhyperiorAnimationIdle
-	dw TangrowthAnimationIdle
-	dw ElectivireAnimationIdle
-	dw MagmortarAnimationIdle
+	dw PichuAnimationIdle
+	dw CleffaAnimationIdle
+	dw IgglybuffAnimationIdle
+	dw TogepiAnimationIdle
+	dw TogeticAnimationIdle
 	dw NatuAnimationIdle
 	dw XatuAnimationIdle
 	dw MareepAnimationIdle
 	dw FlaaffyAnimationIdle
 	dw AmpharosAnimationIdle
 	dw BellossomAnimationIdle
+	dw MarillAnimationIdle
+	dw AzumarillAnimationIdle
 	dw SudowoodoAnimationIdle
 	dw PolitoedAnimationIdle
-	dw SunkernAnimationIdle
-	dw SunfloraAnimationIdle	
 	dw HoppipAnimationIdle
 	dw SkiploomAnimationIdle
 	dw JumpluffAnimationIdle
+	dw AipomAnimationIdle
+	dw SunkernAnimationIdle
+	dw SunfloraAnimationIdle	
 	dw YanmaAnimationIdle
-	dw YanmegaAnimationIdle
-	dw MurkrowAnimationIdle
-	dw HonchkrowAnimationIdle
 	dw WooperAnimationIdle
 	dw QuagsireAnimationIdle
 	dw EspeonAnimationIdle
 	dw UmbreonAnimationIdle
+	dw MurkrowAnimationIdle
 	dw SlowkingAnimationIdle
 	dw MisdreavusAnimationIdle
-	dw MismagiusAnimationIdle
 	dw UnownAnimationIdle
 	dw WobbuffetAnimationIdle
 	dw GirafarigAnimationIdle
 	dw PinecoAnimationIdle
 	dw ForretressAnimationIdle
 	dw DunsparceAnimationIdle
-	dw CorsolaAnimationIdle
+	dw GligarAnimationIdle
 	dw SteelixAnimationIdle
 	dw SnubbullAnimationIdle
 	dw GranbullAnimationIdle
@@ -214,32 +214,32 @@ AnimationIdlePointers:
 	dw ScizorAnimationIdle
 	dw ShuckleAnimationIdle
 	dw HeracrossAnimationIdle
-	dw DelibirdAnimationIdle
+	dw SneaselAnimationIdle
 	dw TeddiursaAnimationIdle
 	dw UrsaringAnimationIdle
 	dw SlugmaAnimationIdle
 	dw MagcargoAnimationIdle
 	dw SwinubAnimationIdle
 	dw PiloswineAnimationIdle
-	dw MamoswineAnimationIdle
+	dw CorsolaAnimationIdle
 	dw RemoraidAnimationIdle
 	dw OctilleryAnimationIdle
-	dw PhanpyAnimationIdle
-	dw DonphanAnimationIdle
+	dw DelibirdAnimationIdle
+	dw MantineAnimationIdle
 	dw SkarmoryAnimationIdle
 	dw HoundourAnimationIdle
 	dw HoundoomAnimationIdle
 	dw KingdraAnimationIdle
-	dw MantineAnimationIdle
-	dw SneaselAnimationIdle
-	dw WeavileAnimationIdle
-	dw GligarAnimationIdle
-	dw GliscorAnimationIdle
+	dw PhanpyAnimationIdle
+	dw DonphanAnimationIdle
+	dw Porygon2AnimationIdle
+	dw StantlerAnimationIdle
 	dw SmeargleAnimationIdle
 	dw TyrogueAnimationIdle
 	dw HitmontopAnimationIdle
-	dw Porygon2AnimationIdle
-	dw PorygonZAnimationIdle
+	dw SmoochumAnimationIdle
+	dw ElekidAnimationIdle
+	dw MagbyAnimationIdle
 	dw MiltankAnimationIdle
 	dw BlisseyAnimationIdle
 	dw RaikouAnimationIdle
@@ -251,5 +251,18 @@ AnimationIdlePointers:
 	dw LugiaAnimationIdle
 	dw HoOhAnimationIdle
 	dw CelebiAnimationIdle
+	dw MismagiusAnimationIdle
+	dw HonchkrowAnimationIdle
+	dw WeavileAnimationIdle
+	dw MagnezoneAnimationIdle
+	dw RhyperiorAnimationIdle
+	dw TangrowthAnimationIdle
+	dw ElectivireAnimationIdle
+	dw MagmortarAnimationIdle
+	dw TogekissAnimationIdle
+	dw YanmegaAnimationIdle
+	dw GliscorAnimationIdle
+	dw MamoswineAnimationIdle
+	dw PorygonZAnimationIdle
 	dw SylveonAnimationIdle
 	assert_table_length NUM_POKEMON

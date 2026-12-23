@@ -1,4 +1,4 @@
-	db WEAVILE ; 233
+	db WEAVILE ; 254
 
 	db  70, 120,  65, 125,  45,  85
 	evs  0,   1,   0,   1,   0,   0

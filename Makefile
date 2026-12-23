@@ -260,6 +260,7 @@ gfx/followers/%_masked.2bpp: gfx/followers/%.2bpp gfx/followers/%_mask.2bpp
 
 gfx/pokemon/egg/unused_front.2bpp: RGBGFXFLAGS += --columns
 
+gfx/pokemon/spearow/normal.gbcpal: tools/gbcpal += --reverse
 gfx/pokemon/farfetch_d/normal.gbcpal: tools/gbcpal += --reverse
 gfx/pokemon/hitmonlee/normal.gbcpal: tools/gbcpal += --reverse
 gfx/pokemon/scyther/normal.gbcpal: tools/gbcpal += --reverse

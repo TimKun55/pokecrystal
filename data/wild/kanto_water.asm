@@ -46,7 +46,7 @@ KantoWaterWildMons:
 	db 4 percent ; encounter rate
 	;   %, species,		 min, max
 	dbwbb 60, STARYU,        54,  57
-	dbwbb 20, STARYU,        54,  57
+	dbwbb 20, SEAKING,       54,  57
 	dbwbb 20, STARMIE,       58,  60
 	end_water_wildmons
 
@@ -62,7 +62,7 @@ KantoWaterWildMons:
 	db 4 percent ; encounter rate
 	;   %, species,		 min, max
 	dbwbb 60, KRABBY,        47,  49
-	dbwbb 20, KRABBY,        48,  50
+	dbwbb 20, SEAKING,       48,  50
 	dbwbb 20, KINGLER,       52,  55
 	end_water_wildmons
 
@@ -70,7 +70,7 @@ KantoWaterWildMons:
 	db 4 percent ; encounter rate
 	;   %, species,		 min, max
 	dbwbb 60, KRABBY,        47,  49
-	dbwbb 20, KRABBY,        48,  50
+	dbwbb 20, SEAKING,       48,  50
 	dbwbb 20, KINGLER,       52,  55
 	end_water_wildmons
 

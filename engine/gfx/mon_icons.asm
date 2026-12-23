@@ -674,7 +674,17 @@ GetIconBank:
 	pop hl
 	lb bc, BANK("Mon Icons 1"), 8
 	ret c
+	ld a, [wCurIcon]
+	push hl
+	get_species_index
+	ld a, l
+	sub LOW(MISMAGIUS) ; first species in "Mon Icons 3", which also has the Egg
+	ld a, h
+	sbc HIGH(MISMAGIUS)
+	pop hl
 	ld b, BANK("Mon Icons 2")
+	ret c
+	ld b, BANK("Mon Icons 3")
 	ret
 
 GetMiniGFX:

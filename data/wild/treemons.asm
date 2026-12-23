@@ -41,8 +41,8 @@ TreeMonSet_Canyon:
 ; common
 	dbwb 50, PIDGEY,     10
 	dbwb 15, PIDGEY,     10
-	dbwb 15, PIDGEY,     10
-	dbwb 10, MANKEY,     10
+	dbwb 15, SPEAROW,    10
+	dbwb 10, AIPOM,      10
 	dbwb  5, MANKEY,     10
 	dbwb  5, MANKEY,     10
 	db -1
@@ -50,7 +50,7 @@ TreeMonSet_Canyon:
 	dbwb 50, PIDGEY,     10
 	dbwb 15, HERACROSS,  10
 	dbwb 15, HERACROSS,  10
-	dbwb 10, MANKEY,     10
+	dbwb 10, AIPOM,      10
 	dbwb  5, MANKEY,     10
 	dbwb  5, MANKEY,     10
 	db -1
@@ -59,8 +59,8 @@ TreeMonSet_Town:
 ; common
 	dbwb 50, PIDGEY,     10
 	dbwb 15, EKANS,      10
-	dbwb 15, PIDGEY,     10
-	dbwb 10, MANKEY,     10
+	dbwb 15, SPEAROW,    10
+	dbwb 10, AIPOM,      10
 	dbwb  5, MANKEY,     10
 	dbwb  5, MANKEY,     10
 	db -1
@@ -68,7 +68,7 @@ TreeMonSet_Town:
 	dbwb 50, PIDGEY,     10
 	dbwb 15, HERACROSS,  10
 	dbwb 15, HERACROSS,  10
-	dbwb 10, MANKEY,     10
+	dbwb 10, AIPOM,      10
 	dbwb  5, MANKEY,     10
 	dbwb  5, MANKEY,     10
 	db -1

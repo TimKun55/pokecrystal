@@ -1,4 +1,4 @@
-	db RHYPERIOR ; 173
+	db 0 ; RHYPERIOR, 256
 
 	db 115, 140, 130,  40,  55,  55
 	evs  0,   3,   0,   0,   0,   0

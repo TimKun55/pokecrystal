@@ -27,8 +27,8 @@ PokemonNames::
 	dname "Pidgeot"
 	dname "Rattata"
 	dname "Raticate"
-	dname "Marill"			; replaced Spearow
-	dname "Azumarill"		; replaced Fearow
+	dname "Spearow"
+	dname "Fearow"
 	dname "Ekans"		
 	dname "Arbok"
 	dname "Pikachu"
@@ -114,18 +114,18 @@ PokemonNames::
 	dname "Marowak"
 	dname "Hitmonlee"
 	dname "Hitmonchan"
-	dname "Koffing"			; replaced Lickitung
-	dname "Weezing"			; moved Koffing
-	dname "Rhyhorn"			; moved Weezing
-	dname "Rhydon"			; moved Rhyhorn
-	dname "Chansey"			; moved Rhydon
-	dname "Tangela"			; moved Chansey
-	dname "Kangaskhan"		; moved Tangela
-	dname "Horsea"			; moved Kangaskhan
-	dname "Seadra"			; moved Horsea
-	dname "Togepi"			; moved Seadra
-	dname "Togetic"			; replaced Goldeen
-	dname "Togekiss"		; replaced Seaking
+	dname "Lickitung"
+	dname "Koffing"
+	dname "Weezing"
+	dname "Rhyhorn"
+	dname "Rhydon"
+	dname "Chansey"
+	dname "Tangela"
+	dname "Kangaskhan"
+	dname "Horsea"
+	dname "Seadra"
+	dname "Goldeen"
+	dname "Seaking"
 	dname "Staryu"
 	dname "Starmie"
 	dname "Mr. Mime"
@@ -178,42 +178,42 @@ PokemonNames::
 	dname "Crobat"
 	dname "Chinchou"
 	dname "Lanturn"
-	dname "Magnezone"		; replaced Pichu					172
-	dname "Rhyperior"		; replaced Cleffa					173
-	dname "Tangrowth"		; replaced Igglybuff				174
-	dname "Electivire"		; moved Togepi						175
-	dname "Magmortar"		; moved Togetic						176
+	dname "Pichu"
+	dname "Cleffa"
+	dname "Igglybuff"
+	dname "Togepi"
+	dname "Togetic"
 	dname "Natu"
 	dname "Xatu"
 	dname "Mareep"
 	dname "Flaaffy"
 	dname "Ampharos"
 	dname "Bellossom"
-	dname "Sudowoodo"		; moved Marill
-	dname "Politoed"		; moved Azumarill
-	dname "Sunkern"			; moved Sudowoodo
-	dname "Sunflora"		; moved Politoed
+	dname "Marill"
+	dname "Azumarill"
+	dname "Sudowoodo"
+	dname "Politoed"
 	dname "Hoppip"
 	dname "Skiploom"
 	dname "Jumpluff"
-	dname "Yanma"			; removed Aipom
-	dname "Yanmega"			; removed Sunkern
-	dname "Murkrow"			; removed Sunflora
-	dname "Honchkrow"		; removed Yanma
+	dname "Aipom"
+	dname "Sunkern"
+	dname "Sunflora"
+	dname "Yanma"
 	dname "Wooper"
 	dname "Quagsire"
 	dname "Espeon"
 	dname "Umbreon"
-	dname "Slowking"		; moved Murkrow 		198
-	dname "Misdreavus"		; moved Slowking 		199
-	dname "Mismagius"		; moved Misdreavus 		200
+	dname "Murkrow"
+	dname "Slowking"
+	dname "Misdreavus"
 	dname "Unown"
 	dname "Wobbuffet"
 	dname "Girafarig"
 	dname "Pineco"
 	dname "Forretress"
 	dname "Dunsparce"
-	dname "Corsola"			; moved Gligar
+	dname "Gligar"
 	dname "Steelix"
 	dname "Snubbull"
 	dname "Granbull"
@@ -221,32 +221,32 @@ PokemonNames::
 	dname "Scizor"
 	dname "Shuckle"
 	dname "Heracross"
-	dname "Delibird"		; moved Sneasel
+	dname "Sneasel"
 	dname "Teddiursa"
 	dname "Ursaring"
 	dname "Slugma"
 	dname "Magcargo"
 	dname "Swinub"
 	dname "Piloswine"
-	dname "Mamoswine" 		; moved Corsola 			222
+	dname "Corsola"
 	dname "Remoraid"
 	dname "Octillery"
-	dname "Phanpy"			; moved Delibird
-	dname "Donphan"			; moved Mantine
+	dname "Delibird"
+	dname "Mantine"
 	dname "Skarmory"
 	dname "Houndour"
 	dname "Houndoom"
 	dname "Kingdra"
-	dname "Mantine"			; moved Phanpy
-	dname "Sneasel"			; moved Donphan
-	dname "Weavile"			; moved Porygon2 			233
-	dname "Gligar"			; removed Stantler 			234
-	dname "Gliscor"			; moved Smeargle
-	dname "Smeargle"		; moved Tyrogue
-	dname "Tyrogue"			; moved Hitmontop
-	dname "Hitmontop"		; replaced Smoochum					238
-	dname "Porygon2"		; replaced Elekid					239
-	dname "Porygon-Z"		; replaced Magby					240
+	dname "Phanpy"
+	dname "Donphan"
+	dname "Porygon2"
+	dname "Stantler"
+	dname "Smeargle"
+	dname "Tyrogue"
+	dname "Hitmontop"
+	dname "Smoochum"
+	dname "Elekid"
+	dname "Magby"
 	dname "Miltank"
 	dname "Blissey"
 	dname "Raikou"
@@ -258,6 +258,19 @@ PokemonNames::
 	dname "Lugia"
 	dname "Ho-Oh"
 	dname "Celebi"
+	dname "Mismagius"
+	dname "Honchkrow"
+	dname "Weavile"
+	dname "Magnezone"
+	dname "Rhyperior"
+	dname "Tangrowth"
+	dname "Electivire"
+	dname "Magmortar"
+	dname "Togekiss"
+	dname "Yanmega"
+	dname "Gliscor"
+	dname "Mamoswine"
+	dname "Porygon-Z"
 	dname "Sylveon"
 	assert_table_length NUM_POKEMON
 if !SPECIES_USE_ID_TABLES

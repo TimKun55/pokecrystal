@@ -10,7 +10,7 @@ SpriteMons:
 	dw PIDGEOT
 	dw RATTATA
 	dw RATICATE
-	dw FARFETCH_D
+	dw FEAROW
 	dw PIKACHU
 	dw RAICHU
 	dw NIDORAN_F

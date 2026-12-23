@@ -23,9 +23,10 @@ DEF SPECIES_USE_ID_TABLES EQU TRUE
 DEF MOVES_USE_ID_TABLES   EQU TRUE
 
 ; save file corruption check values
-; Change these whenever older saves can no longer be loaded (99 and 127 before 16-bit indexes).
+; Change these whenever older saves can no longer be loaded (99 and 127 before 16-bit indexes,
+; 101 and 126 before the 13 removed species came back and 46 species changed number).
 ; They depend on the switches, as a save with IDs means nothing to a game without them.
-DEF SAVE_CHECK_VALUE_1 EQU 100 + MOVES_USE_ID_TABLES + (1 - SPECIES_USE_ID_TABLES) * 2
+DEF SAVE_CHECK_VALUE_1 EQU 104 + MOVES_USE_ID_TABLES + (1 - SPECIES_USE_ID_TABLES) * 2
 DEF SAVE_CHECK_VALUE_2 EQU 126
 
 ; highest ID a Pokemon can have in RAM

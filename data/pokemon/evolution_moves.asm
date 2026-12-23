@@ -20,8 +20,8 @@ EvolutionMoves::
 	dw NO_MOVE      ; PIDGEOT
 	dw NO_MOVE      ; RATTATA
 	dw SCARY_FACE   ; RATICATE
-	dw NO_MOVE      ; MARILL
-	dw NO_MOVE      ; AZUMARILL
+	dw NO_MOVE      ; SPEAROW
+	dw NO_MOVE      ; FEAROW
 	dw NO_MOVE      ; EKANS
 	dw CRUNCH       ; ARBOK
 	dw NO_MOVE      ; PIKACHU
@@ -107,6 +107,7 @@ EvolutionMoves::
 	dw NO_MOVE      ; MAROWAK
 	dw DOUBLE_KICK  ; HITMONLEE
 	dw GROWTH_PUNCH ; HITMONCHAN
+	dw NO_MOVE      ; LICKITUNG
 	dw NO_MOVE      ; KOFFING
 	dw NO_MOVE      ; WEEZING
 	dw NO_MOVE      ; RHYHORN
@@ -116,9 +117,8 @@ EvolutionMoves::
 	dw NO_MOVE      ; KANGASKHAN
 	dw NO_MOVE      ; HORSEA
 	dw NO_MOVE      ; SEADRA
-	dw NO_MOVE      ; TOGEPI
-	dw WING_ATTACK  ; TOGETIC
-	dw MOONBLAST    ; TOGEKISS
+	dw NO_MOVE      ; GOLDEEN
+	dw POISON_JAB   ; SEAKING
 	dw NO_MOVE      ; STARYU
 	dw PSYBEAM      ; STARMIE
 	dw NO_MOVE      ; MRMIME
@@ -171,42 +171,42 @@ EvolutionMoves::
 	dw X_SCISSOR    ; CROBAT
 	dw NO_MOVE      ; CHINCHOU
 	dw NO_MOVE      ; LANTURN
-	dw THUNDERBOLT  ; MAGNEZONE
-	dw ROCK_BLAST   ; RHYPERIOR
-	dw NO_MOVE      ; TANGROWTH
-	dw NO_MOVE      ; ELECTIVIRE
-	dw NO_MOVE      ; MAGMORTAR
+	dw NO_MOVE      ; PICHU
+	dw NO_MOVE      ; CLEFFA
+	dw NO_MOVE      ; IGGLYBUFF
+	dw NO_MOVE      ; TOGEPI
+	dw WING_ATTACK  ; TOGETIC
 	dw NO_MOVE      ; NATU
 	dw AIR_SLASH    ; XATU
 	dw NO_MOVE      ; MAREEP
 	dw NO_MOVE      ; FLAAFY
 	dw THUNDERPUNCH ; AMPHAROS
 	dw PETAL_DANCE  ; BELLOSSOM
+	dw NO_MOVE      ; MARILL
+	dw NO_MOVE      ; AZUMARILL
 	dw NO_MOVE      ; SUDOWOODO
 	dw SING         ; POLITOED
-	dw NO_MOVE      ; SUNKERN
-	dw EMBER        ; SUNFLORA	
 	dw NO_MOVE      ; HOPPIP
 	dw NO_MOVE      ; SKIPLOOM
 	dw NO_MOVE      ; JUMPLUFF
+	dw NO_MOVE      ; AIPOM
+	dw NO_MOVE      ; SUNKERN
+	dw EMBER        ; SUNFLORA	
 	dw NO_MOVE      ; YANMA
-	dw DRAGONBREATH ; YANMEGA
-	dw NO_MOVE      ; MURKROW
-	dw NIGHT_SLASH  ; HONCHKROW
 	dw NO_MOVE      ; WOOPER
 	dw NO_MOVE      ; QUAGSIRE
 	dw CONFUSION    ; ESPEON
 	dw PURSUIT      ; UMBREON
+	dw NO_MOVE      ; MURKROW
 	dw HARDEN       ; SLOWKING
 	dw NO_MOVE      ; MISDREAVUS
-	dw DRAIN_KISS   ; MISMAGIUS
 	dw NO_MOVE      ; UNOWN
 	dw NO_MOVE      ; WOBBUFFET
 	dw NO_MOVE      ; GIRAFARIG
 	dw NO_MOVE      ; PINECO
 	dw FLASH_CANNON ; FORRETRESS
 	dw NO_MOVE      ; DUNSPARCE
-	dw NO_MOVE      ; CORSOLA
+	dw NO_MOVE      ; GLIGAR
 	dw IRON_TAIL    ; STEELIX
 	dw NO_MOVE      ; SNUBBULL
 	dw KARATE_CHOP  ; GRANBULL
@@ -214,32 +214,32 @@ EvolutionMoves::
 	dw METAL_CLAW   ; SCIZOR
 	dw NO_MOVE      ; SHUCKLE
 	dw NO_MOVE      ; HERACROSS
-	dw NO_MOVE      ; DELIBIRD
+	dw NO_MOVE      ; SNEASEL
 	dw NO_MOVE      ; TEDDIURSA
 	dw MAGNITUDE    ; URSARING
 	dw NO_MOVE      ; SLUGMA
 	dw SANDSTORM    ; MAGCARGO
 	dw NO_MOVE      ; SWINUB
 	dw FURY_STRIKES ; PILOSWINE
-	dw ICICLE_SPEAR ; MAMOSWINE
+	dw NO_MOVE      ; CORSOLA
 	dw NO_MOVE      ; REMORAID
 	dw NO_MOVE      ; OCTILLERY
-	dw NO_MOVE      ; PHANPY
-	dw FURY_STRIKES ; DONPHAN
+	dw NO_MOVE      ; DELIBIRD
+	dw NO_MOVE      ; MANTINE
 	dw NO_MOVE      ; SKARMORY
 	dw NO_MOVE      ; HOUNDOUR
 	dw NO_MOVE      ; HOUNDOOM
 	dw DRAGONBREATH ; KINGDRA
-	dw NO_MOVE      ; MANTINE
-	dw NO_MOVE      ; SNEASEL
-	dw NO_MOVE      ; WEAVILE
-	dw NO_MOVE      ; GLIGAR
-	dw NO_MOVE      ; GLISCOR
+	dw NO_MOVE      ; PHANPY
+	dw FURY_STRIKES ; DONPHAN
+	dw NO_MOVE      ; PORYGON2
+	dw NO_MOVE      ; STANTLER
 	dw NO_MOVE      ; SMEARGLE
 	dw NO_MOVE      ; TYROGUE
 	dw TRIPLE_KICK  ; HITMONTOP
-	dw NO_MOVE      ; PORYGON2
-	dw NO_MOVE      ; PORYGON_Z
+	dw NO_MOVE      ; SMOOCHUM
+	dw NO_MOVE      ; ELEKID
+	dw NO_MOVE      ; MAGBY
 	dw NO_MOVE      ; MILTANK
 	dw NO_MOVE      ; BLISSEY
 	dw NO_MOVE      ; RAIKOU
@@ -251,5 +251,18 @@ EvolutionMoves::
 	dw NO_MOVE      ; LUGIA
 	dw NO_MOVE      ; HOOH
 	dw NO_MOVE      ; CELEBI
+	dw DRAIN_KISS   ; MISMAGIUS
+	dw NIGHT_SLASH  ; HONCHKROW
+	dw NO_MOVE      ; WEAVILE
+	dw THUNDERBOLT  ; MAGNEZONE
+	dw ROCK_BLAST   ; RHYPERIOR
+	dw NO_MOVE      ; TANGROWTH
+	dw NO_MOVE      ; ELECTIVIRE
+	dw NO_MOVE      ; MAGMORTAR
+	dw MOONBLAST    ; TOGEKISS
+	dw DRAGONBREATH ; YANMEGA
+	dw NO_MOVE      ; GLISCOR
+	dw ICICLE_SPEAR ; MAMOSWINE
+	dw NO_MOVE      ; PORYGON_Z
 	dw DISARM_VOICE ; SYLVEON
 	assert_table_length NUM_POKEMON

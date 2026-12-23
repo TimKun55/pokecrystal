@@ -128,7 +128,7 @@ Route31MailRecipientScript:
 .TryGiveKenya:
 	writetext Text_Route31SleepyManGotMail
 	promptbutton
-	checkpokemail ReceivedFarfetchdMailText
+	checkpokemail ReceivedSpearowMailText
 	ifequal POKEMAIL_WRONG_MAIL, .WrongMail
 	ifequal POKEMAIL_REFUSED, .Refused
 	ifequal POKEMAIL_NO_MAIL, .NoMail
@@ -156,8 +156,8 @@ Route31MailRecipientScript:
 .LastMon:
 	writetextend Text_Route31CantTakeLastMon
 
-ReceivedFarfetchdMailText:
-	db   "Dark Cave leads"
+ReceivedSpearowMailText:
+	db   "Dark Cave leads "
 	next "to another road@"
 
 Route31YoungsterScript:

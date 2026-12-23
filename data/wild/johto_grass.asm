@@ -72,7 +72,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      28,  32
 	dbwbb 22, LEDIAN,        28,  32
 	dbwbb 10, SUNFLORA,      28,  32
-	dbwbb  8, GLOOM,         28,  32 
+	dbwbb  8, AIPOM,         28,  32 
 	dbwbb  8, JUMPLUFF,      28,  32 
 	dbwbb  8, EEVEE,         20,  32
 	; day
@@ -81,7 +81,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      28,  32
 	dbwbb 22, LEDIAN,        28,  32
 	dbwbb 10, SUNFLORA,      28,  32
-	dbwbb  8, GLOOM,         28,  32       
+	dbwbb  8, AIPOM,         28,  32       
 	dbwbb  8, JUMPLUFF,      28,  32 
 	dbwbb  8, EEVEE,         20,  32
 	; nite
@@ -90,7 +90,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      28,  32
 	dbwbb 22, LEDIAN,        28,  32
 	dbwbb 10, SUNFLORA,      28,  32
-	dbwbb  8, GLOOM,         28,  32       
+	dbwbb  8, AIPOM,         28,  32       
 	dbwbb  8, JUMPLUFF,      28,  32 
 	dbwbb  8, EEVEE,         20,  32
 	end_grass_wildmons
@@ -103,7 +103,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      32,  36
 	dbwbb 22, LEDIAN,        32,  36
 	dbwbb 10, SUNFLORA,      32,  36
-	dbwbb  8, GLOOM,         32,  36 
+	dbwbb  8, AIPOM,         32,  36 
 	dbwbb  8, JUMPLUFF,      32,  36 
 	dbwbb  8, JOLTEON,       32,  36
 	; day
@@ -112,7 +112,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      32,  36
 	dbwbb 22, LEDIAN,        32,  36
 	dbwbb 10, SUNFLORA,      32,  36
-	dbwbb  8, GLOOM,         32,  36 
+	dbwbb  8, AIPOM,         32,  36 
 	dbwbb  8, JUMPLUFF,      32,  36 
 	dbwbb  8, JOLTEON,       32,  36
 	; nite
@@ -121,7 +121,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      32,  36
 	dbwbb 22, LEDIAN,        32,  36
 	dbwbb 10, SUNFLORA,      32,  36
-	dbwbb  8, GLOOM,         32,  36 
+	dbwbb  8, AIPOM,         32,  36 
 	dbwbb  8, JUMPLUFF,      32,  36 
 	dbwbb  8, JOLTEON,       32,  36
 	end_grass_wildmons
@@ -134,7 +134,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      36,  40
 	dbwbb 22, LEDIAN,        36,  40
 	dbwbb 10, SUNFLORA,      36,  40
-	dbwbb  8, GLOOM,         36,  40
+	dbwbb  8, AIPOM,         36,  40
 	dbwbb  8, JUMPLUFF,      36,  40
 	dbwbb  8, VAPOREON,      36,  40
 	; day
@@ -143,7 +143,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      36,  40
 	dbwbb 22, LEDIAN,        36,  40
 	dbwbb 10, SUNFLORA,      36,  40
-	dbwbb  8, GLOOM,         36,  40
+	dbwbb  8, AIPOM,         36,  40
 	dbwbb  8, JUMPLUFF,      36,  40
 	dbwbb  8, VAPOREON,      36,  40
 	; nite
@@ -152,7 +152,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      36,  40
 	dbwbb 22, LEDIAN,        36,  40
 	dbwbb 10, SUNFLORA,      36,  40
-	dbwbb  8, GLOOM,         36,  40
+	dbwbb  8, AIPOM,         36,  40
 	dbwbb  8, JUMPLUFF,      36,  40
 	dbwbb  8, VAPOREON,      36,  40
 	end_grass_wildmons
@@ -165,7 +165,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      40,  44
 	dbwbb 22, LEDIAN,        40,  44
 	dbwbb 10, SUNFLORA,      40,  44
-	dbwbb  8, GLOOM,         40,  44
+	dbwbb  8, AIPOM,         40,  44
 	dbwbb  8, JUMPLUFF,      40,  44
 	dbwbb  8, FLAREON,       40,  44
 	; day
@@ -174,7 +174,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      40,  44
 	dbwbb 22, LEDIAN,        40,  44
 	dbwbb 10, SUNFLORA,      40,  44
-	dbwbb  8, GLOOM,         40,  44
+	dbwbb  8, AIPOM,         40,  44
 	dbwbb  8, JUMPLUFF,      40,  44
 	dbwbb  8, FLAREON,       40,  44
 	; nite
@@ -183,7 +183,7 @@ JohtoGrassWildMons:
 	dbwbb 22, JUMPLUFF,      40,  44
 	dbwbb 22, LEDIAN,        40,  44
 	dbwbb 10, SUNFLORA,      40,  44
-	dbwbb  8, GLOOM,         40,  44
+	dbwbb  8, AIPOM,         40,  44
 	dbwbb  8, JUMPLUFF,      40,  44
 	dbwbb  8, FLAREON,       40,  44
 	end_grass_wildmons
@@ -1529,7 +1529,7 @@ JohtoGrassWildMons:
 	dbwbb 22, EKANS,          7,   9
 	dbwbb 22, GEODUDE,        7,   9
 	dbwbb 10, HOPPIP,         7,   9
-	dbwbb  8, SUNKERN,        8,  10
+	dbwbb  8, SPEAROW,        8,  10
 	dbwbb  8, HOPPIP,         8,  10
 	dbwbb  8, SUNKERN,        8,  11
 	; day
@@ -1538,7 +1538,7 @@ JohtoGrassWildMons:
 	dbwbb 22, EKANS,          7,   9
 	dbwbb 22, GEODUDE,        7,   9
 	dbwbb 10, HOPPIP,         7,   9
-	dbwbb  8, SUNKERN,        8,  10
+	dbwbb  8, SPEAROW,        8,  10
 	dbwbb  8, HOPPIP,         8,  10
 	dbwbb  8, SUNKERN,        8,  11
 	; nite
@@ -1561,7 +1561,7 @@ JohtoGrassWildMons:
 	dbwbb 22, ABRA,          11,  14
 	dbwbb 11, JIGGLYPUFF,    11,  14
 	dbwbb  5, PORYGON,       13,  16
-	dbwbb  9, MANKEY,        13,  16
+	dbwbb  9, AIPOM,         13,  16
 	dbwbb  9, DITTO,         11,  14
 	; day
 	;   %, species,		 min, max
@@ -1570,7 +1570,7 @@ JohtoGrassWildMons:
 	dbwbb 22, ABRA,          11,  14
 	dbwbb 11, JIGGLYPUFF,    11,  14
 	dbwbb  5, PORYGON,       13,  16
-	dbwbb  9, MANKEY,        13,  16
+	dbwbb  9, AIPOM,         13,  16
 	dbwbb  9, DITTO,         11,  14
 	; nite
 	;   %, species,		 min, max
@@ -1579,7 +1579,7 @@ JohtoGrassWildMons:
 	dbwbb 22, ABRA,          11,  14
 	dbwbb 11, JIGGLYPUFF,    11,  14
 	dbwbb  5, PORYGON,       13,  16
-	dbwbb  9, MANKEY,        13,  16
+	dbwbb  9, AIPOM,         13,  16
 	dbwbb  9, DITTO,         11,  14
 	end_grass_wildmons
 
@@ -1654,7 +1654,7 @@ JohtoGrassWildMons:
 	dbwbb 22, PIDGEY,        14,  17
 	dbwbb 10, GROWLITHE,     17,  20
 	dbwbb  8, PIDGEOTTO,     17,  20
-	dbwbb  8, GROWLITHE,     18,  20
+	dbwbb  8, STANTLER,      18,  20
 	dbwbb  8, LEDIAN,        18,  20
 	; day
 	;   %, species,		 min, max
@@ -1663,14 +1663,14 @@ JohtoGrassWildMons:
 	dbwbb 22, PIDGEY,        14,  17
 	dbwbb 10, GROWLITHE,     17,  20
 	dbwbb  8, PIDGEOTTO,     17,  20
-	dbwbb  8, GROWLITHE,     18,  20
+	dbwbb  8, STANTLER,      18,  20
 	dbwbb  8, LEDIAN,        18,  20
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, SPINARAK,      15,  17
 	dbwbb 22, GASTLY,        15,  18
 	dbwbb 22, HOOTHOOT,      14,  17
-	dbwbb 10, GASTLY,        17,  20
+	dbwbb 10, STANTLER,      17,  20
 	dbwbb  8, NOCTOWL,       17,  20
 	dbwbb  8, ARIADOS,       18,  20
 	dbwbb  8, ARIADOS,       18,  20
@@ -1748,7 +1748,7 @@ JohtoGrassWildMons:
 	dbwbb 10, RATICATE,      28,  30
 	dbwbb  8, GRANBULL,      28,  30
 	dbwbb  8, GRANBULL,      28,  30
-	dbwbb  8, ARBOK,         30,  32
+	dbwbb  8, FEAROW,        30,  32
 	; day
 	;   %, species,		 min, max
 	dbwbb 22, MARILL,        20,  22
@@ -1757,7 +1757,7 @@ JohtoGrassWildMons:
 	dbwbb 10, RATICATE,      28,  30
 	dbwbb  8, GRANBULL,      28,  30
 	dbwbb  8, GRANBULL,      28,  30
-	dbwbb  8, ARBOK,         30,  32
+	dbwbb  8, FEAROW,        30,  32
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, MARILL,        20,  22
@@ -1807,27 +1807,27 @@ JohtoGrassWildMons:
 	dbwbb 22, TANGELA,       34,  36
 	dbwbb 22, WEEPINBELL,    33,  36
 	dbwbb 22, JUMPLUFF,      33,  36
-	dbwbb 10, WEEPINBELL,    31,  34
+	dbwbb 10, LICKITUNG,     31,  34
 	dbwbb  8, GRANBULL,      30,  33
-	dbwbb  8, TANGELA,       30,  32
+	dbwbb  8, LICKITUNG,     30,  32
 	dbwbb  8, GRANBULL,      33,  36	
 	; day
 	;   %, species,		 min, max
 	dbwbb 22, TANGELA,       34,  36
 	dbwbb 22, WEEPINBELL,    33,  36
 	dbwbb 22, JUMPLUFF,      33,  36
-	dbwbb 10, WEEPINBELL,    31,  34
+	dbwbb 10, LICKITUNG,     31,  34
 	dbwbb  8, GRANBULL,      30,  33
-	dbwbb  8, TANGELA,       30,  32
+	dbwbb  8, LICKITUNG,     30,  32
 	dbwbb  8, GRANBULL,      33,  36
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, TANGELA,       34,  36
 	dbwbb 22, WEEPINBELL,    33,  36
 	dbwbb 22, JUMPLUFF,      33,  36
-	dbwbb 10, WEEPINBELL,    31,  34
+	dbwbb 10, LICKITUNG,     31,  34
 	dbwbb  8, GRANBULL,      30,  33
-	dbwbb  8, TANGELA,       30,  32
+	dbwbb  8, LICKITUNG,     30,  32
 	dbwbb  8, GRANBULL,      33,  36
 	end_grass_wildmons
 
@@ -1870,7 +1870,7 @@ JohtoGrassWildMons:
 	dbwbb 22, PHANPY,         2,   3
 	dbwbb 22, RATTATA,        2,   3
 	dbwbb 10, SENTRET,        2,   4
-	dbwbb  8, RATTATA,        3,   4
+	dbwbb  8, SPEAROW,        3,   4
 	dbwbb  8, PHANPY,         3,   4
 	dbwbb  8, GEODUDE,        3,   4
 	; day
@@ -1879,7 +1879,7 @@ JohtoGrassWildMons:
 	dbwbb 22, PHANPY,         2,   3
 	dbwbb 22, RATTATA,        2,   3
 	dbwbb 10, SENTRET,        2,   4
-	dbwbb  8, RATTATA,        3,   4
+	dbwbb  8, SPEAROW,        3,   4
 	dbwbb  8, PHANPY,         3,   4
 	dbwbb  8, GEODUDE,        3,   4
 	; nite

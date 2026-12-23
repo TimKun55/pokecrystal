@@ -20,11 +20,11 @@ EggMovePointers::
 	dw NoEggMoves
 	dw RattataEggMoves
 	dw NoEggMoves
-	dw MarillEggMoves
+	dw SpearowEggMoves
 	dw NoEggMoves
 	dw EkansEggMoves
 	dw NoEggMoves
-	dw PikachuEggMoves
+	dw NoEggMoves
 	dw NoEggMoves
 	dw SandshrewEggMoves
 	dw NoEggMoves
@@ -107,6 +107,7 @@ EggMovePointers::
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
+	dw LickitungEggMoves
 	dw KoffingEggMoves
 	dw NoEggMoves
 	dw RhyhornEggMoves
@@ -116,16 +117,15 @@ EggMovePointers::
 	dw KangaskhanEggMoves
 	dw HorseaEggMoves
 	dw NoEggMoves
-	dw TogepiEggMoves
-	dw NoEggMoves
+	dw GoldeenEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw MrMimeEggMoves
 	dw ScytherEggMoves
-	dw JynxEggMoves
-	dw ElectabuzzEggMoves
-	dw MagmarEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
 	dw PinsirEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
@@ -171,10 +171,10 @@ EggMovePointers::
 	dw NoEggMoves
 	dw ChinchouEggMoves
 	dw NoEggMoves
-	dw NoEggMoves
-	dw NoEggMoves
-	dw NoEggMoves
-	dw NoEggMoves
+	dw PichuEggMoves
+	dw CleffaEggMoves
+	dw IgglybuffEggMoves
+	dw TogepiEggMoves
 	dw NoEggMoves
 	dw NatuEggMoves
 	dw NoEggMoves
@@ -182,31 +182,31 @@ EggMovePointers::
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
-	dw SudowoodoEggMoves
+	dw MarillEggMoves
 	dw NoEggMoves
-	dw SunkernEggMoves
+	dw SudowoodoEggMoves
 	dw NoEggMoves
 	dw HoppipEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
+	dw AipomEggMoves
+	dw SunkernEggMoves
+	dw NoEggMoves
 	dw YanmaEggMoves
-	dw NoEggMoves
-	dw MurkrowEggMoves
-	dw NoEggMoves
 	dw WooperEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
+	dw MurkrowEggMoves
 	dw NoEggMoves
 	dw MisdreavusEggMoves
-	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw GirafarigEggMoves
 	dw PinecoEggMoves
 	dw NoEggMoves
 	dw DunsparceEggMoves
-	dw CorsolaEggMoves
+	dw GligarEggMoves
 	dw NoEggMoves
 	dw SnubbullEggMoves
 	dw NoEggMoves
@@ -214,38 +214,51 @@ EggMovePointers::
 	dw NoEggMoves
 	dw ShuckleEggMoves
 	dw HeracrossEggMoves
-	dw DelibirdEggMoves
+	dw SneaselEggMoves
 	dw TeddiursaEggMoves
 	dw NoEggMoves
 	dw SlugmaEggMoves
 	dw NoEggMoves
 	dw SwinubEggMoves
 	dw NoEggMoves
-	dw NoEggMoves
+	dw CorsolaEggMoves
 	dw RemoraidEggMoves
 	dw NoEggMoves
-	dw PhanpyEggMoves
-	dw NoEggMoves
+	dw DelibirdEggMoves
+	dw MantineEggMoves
 	dw SkarmoryEggMoves
 	dw HoundourEggMoves
 	dw NoEggMoves
 	dw NoEggMoves	
-	dw MantineEggMoves
-	dw SneaselEggMoves
+	dw PhanpyEggMoves
 	dw NoEggMoves
-	dw GligarEggMoves
 	dw NoEggMoves
+	dw StantlerEggMoves
 	dw NoEggMoves
 	dw TyrogueEggMoves
 	dw NoEggMoves
-	dw NoEggMoves
-	dw NoEggMoves
+	dw SmoochumEggMoves
+	dw ElekidEggMoves
+	dw MagbyEggMoves
 	dw MiltankEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw LarvitarEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves

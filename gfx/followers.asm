@@ -840,3 +840,42 @@ Follower_unown_y:: INCBIN "gfx/followers/unown_y_masked.2bpp.lz"
 
 SECTION "Follower unown_z", ROMX
 Follower_unown_z:: INCBIN "gfx/followers/unown_z_masked.2bpp.lz"
+
+SECTION "Follower spearow", ROMX
+Follower_spearow:: INCBIN "gfx/followers/spearow_masked.2bpp.lz"
+
+SECTION "Follower fearow", ROMX
+Follower_fearow:: INCBIN "gfx/followers/fearow_masked.2bpp.lz"
+
+SECTION "Follower lickitung", ROMX
+Follower_lickitung:: INCBIN "gfx/followers/lickitung_masked.2bpp.lz"
+
+SECTION "Follower goldeen", ROMX
+Follower_goldeen:: INCBIN "gfx/followers/goldeen_masked.2bpp.lz"
+
+SECTION "Follower seaking", ROMX
+Follower_seaking:: INCBIN "gfx/followers/seaking_masked.2bpp.lz"
+
+SECTION "Follower pichu", ROMX
+Follower_pichu:: INCBIN "gfx/followers/pichu_masked.2bpp.lz"
+
+SECTION "Follower cleffa", ROMX
+Follower_cleffa:: INCBIN "gfx/followers/cleffa_masked.2bpp.lz"
+
+SECTION "Follower igglybuff", ROMX
+Follower_igglybuff:: INCBIN "gfx/followers/igglybuff_masked.2bpp.lz"
+
+SECTION "Follower aipom", ROMX
+Follower_aipom:: INCBIN "gfx/followers/aipom_masked.2bpp.lz"
+
+SECTION "Follower stantler", ROMX
+Follower_stantler:: INCBIN "gfx/followers/stantler_masked.2bpp.lz"
+
+SECTION "Follower smoochum", ROMX
+Follower_smoochum:: INCBIN "gfx/followers/smoochum_masked.2bpp.lz"
+
+SECTION "Follower elekid", ROMX
+Follower_elekid:: INCBIN "gfx/followers/elekid_masked.2bpp.lz"
+
+SECTION "Follower magby", ROMX
+Follower_magby:: INCBIN "gfx/followers/magby_masked.2bpp.lz"

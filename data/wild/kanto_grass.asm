@@ -879,7 +879,7 @@ KantoGrassWildMons:
 	dbwbb 22, RATICATE,      53,  56
 	dbwbb 10, POLIWHIRL,     53,  56
 	dbwbb  8, PRIMEAPE,      53,  56
-	dbwbb  8, POLIWHIRL,     57,  59
+	dbwbb  8, FEAROW,        57,  59
 	dbwbb  8, PRIMEAPE,      57,  59
 	; day
 	;   %, species,		 min, max
@@ -888,7 +888,7 @@ KantoGrassWildMons:
 	dbwbb 22, RATICATE,      53,  56
 	dbwbb 10, POLIWHIRL,     53,  56
 	dbwbb  8, PRIMEAPE,      53,  56
-	dbwbb  8, POLIWHIRL,     57,  59
+	dbwbb  8, FEAROW,        57,  59
 	dbwbb  8, PRIMEAPE,      57,  59
 	; nite
 	;   %, species,		 min, max
@@ -1066,7 +1066,7 @@ KantoGrassWildMons:
 	dbwbb 10, MUK,           55,  57
 	dbwbb  8, WEEZING,       55,  57
 	dbwbb  8, WEEZING,       58,  60
-	dbwbb  8, MUK,           58,  60
+	dbwbb  8, FEAROW,        58,  60
 	; day
 	;   %, species,		 min, max
 	dbwbb 22, GRIMER,        53,  55
@@ -1075,7 +1075,7 @@ KantoGrassWildMons:
 	dbwbb 10, MUK,           55,  57
 	dbwbb  8, WEEZING,       55,  57
 	dbwbb  8, WEEZING,       58,  60
-	dbwbb  8, MUK,           58,  60
+	dbwbb  8, FEAROW,        58,  60
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, GRIMER,        53,  55
@@ -1095,7 +1095,7 @@ KantoGrassWildMons:
 	dbwbb 22, SLUGMA,        55,  57
 	dbwbb 22, GRIMER,        55,  57
 	dbwbb 10, WEEZING,       58,  60
-	dbwbb  8, SLUGMA,        55,  57
+	dbwbb  8, FEAROW,        55,  57
 	dbwbb  8, MUK,           57,  59
 	dbwbb  8, MUK,           58,  60
 	; day
@@ -1104,7 +1104,7 @@ KantoGrassWildMons:
 	dbwbb 22, SLUGMA,        55,  57
 	dbwbb 22, GRIMER,        55,  57
 	dbwbb 10, WEEZING,       58,  60
-	dbwbb  8, SLUGMA,        55,  57
+	dbwbb  8, FEAROW,        55,  57
 	dbwbb  8, MUK,           57,  59
 	dbwbb  8, MUK,           58,  60
 	; nite
@@ -1124,7 +1124,7 @@ KantoGrassWildMons:
 	;   %, species,		 min, max
 	dbwbb 22, KOFFING,       58,  60
 	dbwbb 22, GRIMER,        55,  57
-	dbwbb 22, GRIMER,        56,  58
+	dbwbb 22, FEAROW,        56,  58
 	dbwbb 10, GRIMER,        57,  59
 	dbwbb  8, GRIMER,        58,  60
 	dbwbb  8, MUK,           58,  60
@@ -1133,7 +1133,7 @@ KantoGrassWildMons:
 	;   %, species,		 min, max
 	dbwbb 22, KOFFING,       58,  60
 	dbwbb 22, GRIMER,        55,  57
-	dbwbb 22, GRIMER,        56,  58
+	dbwbb 22, FEAROW,        56,  58
 	dbwbb 10, GRIMER,        57,  59
 	dbwbb  8, GRIMER,        58,  60
 	dbwbb  8, MUK,           58,  60
@@ -1187,7 +1187,7 @@ KantoGrassWildMons:
 	dbwbb 22, RAPIDASH,      57,  58
 	dbwbb 22, DODRIO,        57,  58
 	dbwbb 22, PRIMEAPE,      57,  58
-	dbwbb 10, DODRIO,        58,  60
+	dbwbb 10, FEAROW,        58,  60
 	dbwbb  8, WIGGLYTUFF,    58,  60
 	dbwbb  8, RAPIDASH,      58,  60
 	dbwbb  8, PRIMEAPE,      58,  60
@@ -1196,7 +1196,7 @@ KantoGrassWildMons:
 	dbwbb 22, RAPIDASH,      57,  58
 	dbwbb 22, DODRIO,        57,  58
 	dbwbb 22, PRIMEAPE,      57,  58
-	dbwbb 10, DODRIO,        58,  60
+	dbwbb 10, FEAROW,        58,  60
 	dbwbb  8, WIGGLYTUFF,    58,  60
 	dbwbb  8, RAPIDASH,      58,  60
 	dbwbb  8, PRIMEAPE,      58,  60

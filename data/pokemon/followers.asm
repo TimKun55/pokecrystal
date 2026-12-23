@@ -20,8 +20,8 @@ FollowerGraphics:
 	dba Follower_pidgeot ; PIDGEOT
 	dba Follower_rattata ; RATTATA
 	dba Follower_raticate ; RATICATE
-	dba Follower_marill ; MARILL
-	dba Follower_azumarill ; AZUMARILL
+	dba Follower_spearow ; SPEAROW
+	dba Follower_fearow ; FEAROW
 	dba Follower_ekans ; EKANS
 	dba Follower_arbok ; ARBOK
 	dba Follower_pikachu ; PIKACHU
@@ -107,6 +107,7 @@ FollowerGraphics:
 	dba Follower_marowak ; MAROWAK
 	dba Follower_hitmonlee ; HITMONLEE
 	dba Follower_hitmonchan ; HITMONCHAN
+	dba Follower_lickitung ; LICKITUNG
 	dba Follower_koffing ; KOFFING
 	dba Follower_weezing ; WEEZING
 	dba Follower_rhyhorn ; RHYHORN
@@ -116,9 +117,8 @@ FollowerGraphics:
 	dba Follower_kangaskhan ; KANGASKHAN
 	dba Follower_horsea ; HORSEA
 	dba Follower_seadra ; SEADRA
-	dba Follower_togepi ; TOGEPI
-	dba Follower_togetic ; TOGETIC
-	dba Follower_togekiss ; TOGEKISS
+	dba Follower_goldeen ; GOLDEEN
+	dba Follower_seaking ; SEAKING
 	dba Follower_staryu ; STARYU
 	dba Follower_starmie ; STARMIE
 	dba Follower_mr_mime ; MR__MIME
@@ -171,42 +171,42 @@ FollowerGraphics:
 	dba Follower_crobat ; CROBAT
 	dba Follower_chinchou ; CHINCHOU
 	dba Follower_lanturn ; LANTURN
-	dba Follower_magnezone ; MAGNEZONE
-	dba Follower_rhyperior ; RHYPERIOR
-	dba Follower_tangrowth ; TANGROWTH
-	dba Follower_electivire ; ELECTIVIRE
-	dba Follower_magmortar ; MAGMORTAR
+	dba Follower_pichu ; PICHU
+	dba Follower_cleffa ; CLEFFA
+	dba Follower_igglybuff ; IGGLYBUFF
+	dba Follower_togepi ; TOGEPI
+	dba Follower_togetic ; TOGETIC
 	dba Follower_natu ; NATU
 	dba Follower_xatu ; XATU
 	dba Follower_mareep ; MAREEP
 	dba Follower_flaaffy ; FLAAFFY
 	dba Follower_ampharos ; AMPHAROS
 	dba Follower_bellossom ; BELLOSSOM
+	dba Follower_marill ; MARILL
+	dba Follower_azumarill ; AZUMARILL
 	dba Follower_sudowoodo ; SUDOWOODO
 	dba Follower_politoed ; POLITOED
-	dba Follower_sunkern ; SUNKERN
-	dba Follower_sunflora ; SUNFLORA
 	dba Follower_hoppip ; HOPPIP
 	dba Follower_skiploom ; SKIPLOOM
 	dba Follower_jumpluff ; JUMPLUFF
+	dba Follower_aipom ; AIPOM
+	dba Follower_sunkern ; SUNKERN
+	dba Follower_sunflora ; SUNFLORA
 	dba Follower_yanma ; YANMA
-	dba Follower_yanmega ; YANMEGA
-	dba Follower_murkrow ; MURKROW
-	dba Follower_honchkrow ; HONCHKROW
 	dba Follower_wooper ; WOOPER
 	dba Follower_quagsire ; QUAGSIRE
 	dba Follower_espeon ; ESPEON
 	dba Follower_umbreon ; UMBREON
+	dba Follower_murkrow ; MURKROW
 	dba Follower_slowking ; SLOWKING
 	dba Follower_misdreavus ; MISDREAVUS
-	dba Follower_mismagius ; MISMAGIUS
 	db 0, 0, 0 ; UNOWN (uses UnownFollowerGraphics)
 	dba Follower_wobbuffet ; WOBBUFFET
 	dba Follower_girafarig ; GIRAFARIG
 	dba Follower_pineco ; PINECO
 	dba Follower_forretress ; FORRETRESS
 	dba Follower_dunsparce ; DUNSPARCE
-	dba Follower_corsola ; CORSOLA
+	dba Follower_gligar ; GLIGAR
 	dba Follower_steelix ; STEELIX
 	dba Follower_snubbull ; SNUBBULL
 	dba Follower_granbull ; GRANBULL
@@ -214,32 +214,32 @@ FollowerGraphics:
 	dba Follower_scizor ; SCIZOR
 	dba Follower_shuckle ; SHUCKLE
 	dba Follower_heracross ; HERACROSS
-	dba Follower_delibird ; DELIBIRD
+	dba Follower_sneasel ; SNEASEL
 	dba Follower_teddiursa ; TEDDIURSA
 	dba Follower_ursaring ; URSARING
 	dba Follower_slugma ; SLUGMA
 	dba Follower_magcargo ; MAGCARGO
 	dba Follower_swinub ; SWINUB
 	dba Follower_piloswine ; PILOSWINE
-	dba Follower_mamoswine ; MAMOSWINE
+	dba Follower_corsola ; CORSOLA
 	dba Follower_remoraid ; REMORAID
 	dba Follower_octillery ; OCTILLERY
-	dba Follower_phanpy ; PHANPY
-	dba Follower_donphan ; DONPHAN
+	dba Follower_delibird ; DELIBIRD
+	dba Follower_mantine ; MANTINE
 	dba Follower_skarmory ; SKARMORY
 	dba Follower_houndour ; HOUNDOUR
 	dba Follower_houndoom ; HOUNDOOM
 	dba Follower_kingdra ; KINGDRA
-	dba Follower_mantine ; MANTINE
-	dba Follower_sneasel ; SNEASEL
-	dba Follower_weavile ; WEAVILE
-	dba Follower_gligar ; GLIGAR
-	dba Follower_gliscor ; GLISCOR
+	dba Follower_phanpy ; PHANPY
+	dba Follower_donphan ; DONPHAN
+	dba Follower_porygon2 ; PORYGON2
+	dba Follower_stantler ; STANTLER
 	dba Follower_smeargle ; SMEARGLE
 	dba Follower_tyrogue ; TYROGUE
 	dba Follower_hitmontop ; HITMONTOP
-	dba Follower_porygon2 ; PORYGON2
-	dba Follower_porygonz ; PORYGON_Z
+	dba Follower_smoochum ; SMOOCHUM
+	dba Follower_elekid ; ELEKID
+	dba Follower_magby ; MAGBY
 	dba Follower_miltank ; MILTANK
 	dba Follower_blissey ; BLISSEY
 	dba Follower_raikou ; RAIKOU
@@ -251,6 +251,19 @@ FollowerGraphics:
 	dba Follower_lugia ; LUGIA
 	dba Follower_ho_oh ; HO_OH
 	dba Follower_celebi ; CELEBI
+	dba Follower_mismagius ; MISMAGIUS
+	dba Follower_honchkrow ; HONCHKROW
+	dba Follower_weavile ; WEAVILE
+	dba Follower_magnezone ; MAGNEZONE
+	dba Follower_rhyperior ; RHYPERIOR
+	dba Follower_tangrowth ; TANGROWTH
+	dba Follower_electivire ; ELECTIVIRE
+	dba Follower_magmortar ; MAGMORTAR
+	dba Follower_togekiss ; TOGEKISS
+	dba Follower_yanmega ; YANMEGA
+	dba Follower_gliscor ; GLISCOR
+	dba Follower_mamoswine ; MAMOSWINE
+	dba Follower_porygonz ; PORYGON_Z
 	dba Follower_sylveon ; SYLVEON
 	assert_table_length NUM_POKEMON
 

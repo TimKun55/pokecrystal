@@ -1,7 +1,6 @@
 MACRO rating
 ; count, sfx, text
-	db \1
-	dw \2, \3
+	dw \1, \2, \3
 ENDM
 
 OakRatings:
@@ -24,5 +23,5 @@ OakRatings:
 	rating 214, SFX_DEX_FANFARE_200_229,      OakRating15
 	rating 229, SFX_DEX_FANFARE_200_229,      OakRating16
 	rating 239, SFX_DEX_FANFARE_230_PLUS,     OakRating17
-	rating 248, SFX_DEX_FANFARE_230_PLUS,     OakRating18
-	rating 255, SFX_DEX_FANFARE_230_PLUS,     OakRating19
+	rating NUM_POKEMON - 3, SFX_DEX_FANFARE_230_PLUS, OakRating18
+	rating NUM_POKEMON, SFX_DEX_FANFARE_230_PLUS,     OakRating19

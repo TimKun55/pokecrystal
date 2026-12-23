@@ -8,10 +8,12 @@ AsleepTreeMonsNite:
 	dw KAKUNA
 	dw BEEDRILL
 	dw PIDGEY
+	dw SPEAROW
 	dw EKANS
 	dw EXEGGCUTE
 	dw LEDYBA
 	dw MANKEY
+	dw AIPOM
 	dw -1 ; end
 
 AsleepTreeMonsDay:

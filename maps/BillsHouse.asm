@@ -27,9 +27,9 @@ BillsGrandpa:
 	iftrue .ShowedStaryu
 	checkevent EVENT_SHOWED_ODDISH_TO_BILLS_GRANDPA
 	iftrue .ShowedOddish
-	checkevent EVENT_SHOWED_KANGASKHAN_TO_BILLS_GRANDPA
-	iftrue .ShowedKangaskhan
-	writetext BillsGrandpaKangaskhanText
+	checkevent EVENT_SHOWED_LICKITUNG_TO_BILLS_GRANDPA
+	iftrue .ShowedLickitung
+	writetext BillsGrandpaLickitungText
 	promptbutton
 	writetext BillsGrandpaAskToSeeMonText
 	yesorno
@@ -37,10 +37,10 @@ BillsGrandpa:
 	scall .ExcitedToSee
 	special BillsGrandfather
 	iffalse .SaidNo
-	ifnotmon KANGASKHAN, .WrongPokemon
+	ifnotmon LICKITUNG, .WrongPokemon
 	scall .CorrectPokemon
-	setevent EVENT_SHOWED_KANGASKHAN_TO_BILLS_GRANDPA
-	sjump .ShowedKangaskhan
+	setevent EVENT_SHOWED_LICKITUNG_TO_BILLS_GRANDPA
+	sjump .ShowedLickitung
 
 .GotEverstone:
 	writetext BillsGrandpaOddishText
@@ -114,7 +114,7 @@ BillsGrandpa:
 	setevent EVENT_SHOWED_MAGNEMITE_TO_BILLS_GRANDPA
 	sjump .ShowedMagnemite
 
-.ShowedKangaskhan:
+.ShowedLickitung:
 	checkevent EVENT_GOT_EVERSTONE_FROM_BILLS_GRANDPA
 	iftrue .GotEverstone
 	scall .ReceiveItem
@@ -296,13 +296,12 @@ BillsGrandpaWrongPokemonText:
 	cont "told about."
 	done
 
-BillsGrandpaKangaskhanText:
+BillsGrandpaLickitungText:
 	text "My grandson Bill"
 	line "told me about a"
 
 	para "#mon that has a"
-	line "pouch for its"
-	cont "young."
+	line "long tongue."
 	done
 
 BillsGrandpaOddishText:

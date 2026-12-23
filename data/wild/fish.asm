@@ -69,11 +69,11 @@ FishGroups:
 
 .Lake_Old:
 	dbwb  70 percent + 1, MAGIKARP,   10
-	dbwb  85 percent + 1, MAGIKARP,   10
+	dbwb  85 percent + 1, GOLDEEN,    10
 	dbwb 100 percent,     CHINCHOU,   10
 .Lake_Good:
 	dbwb  35 percent,     MAGIKARP,   20
-	dbwb  70 percent,     CHINCHOU,   20
+	dbwb  70 percent,     GOLDEEN,    20
 	dbwb  90 percent + 1, CHINCHOU,   20
 	time_fishmon 100 percent,     4
 .Lake_Super:
@@ -227,7 +227,7 @@ TimeFishGroups:
 	time_fishgroup SHELLDER,   20,  SHELLDER,   20 ; 2
 	time_fishgroup SHELLDER,   40,  SHELLDER,   40 ; 3
 	time_fishgroup CHINCHOU,   20,  CHINCHOU,   20 ; 4
-	time_fishgroup CHINCHOU,   40,  CHINCHOU,   40 ; 5
+	time_fishgroup SEAKING,    40,  SEAKING,    40 ; 5
 	time_fishgroup POLIWAG,    20,  POLIWAG,    20 ; 6
 	time_fishgroup POLIWAG,    40,  POLIWAG,    40 ; 7
 	time_fishgroup DRATINI,    20,  DRATINI,    20 ; 8

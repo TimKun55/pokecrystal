@@ -28,8 +28,8 @@ RandyScript:
 	writetext Route35GoldenrodGatePlayerReceivedAMonWithMailText
 	playsound SFX_KEY_ITEM
 	waitsfx
-	givepoke FARFETCH_D, 10, NO_ITEM, GiftFarfetchdName, GiftFarfetchdOTName
-	givepokemail GiftFarfetchdMail
+	givepoke SPEAROW, 10, NO_ITEM, GiftSpearowName, GiftSpearowOTName
+	givepokemail GiftSpearowMail
 	setevent EVENT_GOT_KENYA
 .alreadyhavekenya
 	writetextend Route35GoldenrodGateRandyWeirdTreeBlockingRoadText
@@ -53,15 +53,15 @@ RandyScript:
 	closetext
 	end
 
-GiftFarfetchdMail:
+GiftSpearowMail:
 	db FLOWER_MAIL
 	db   "Dark Cave leads "
 	next "to another road@"
 
-GiftFarfetchdName:
+GiftSpearowName:
 	db "Kenya@"
 
-GiftFarfetchdOTName:
+GiftSpearowOTName:
 	db "Randy@"
 
 	db 0 ; unused
