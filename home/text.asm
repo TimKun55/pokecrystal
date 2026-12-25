@@ -1047,8 +1047,19 @@ TextStartPluralFollows::
 	push hl
 .loop
 	ld a, [hli]
+	assert '<PROMPT>' == '<DONE>' + 1
+	cp '<PROMPT>' + 1
+	jr nc, .loop ; most characters
 	cp '@'
-	jr nz, .loop
+	jr z, .string_end
+	cp '<DONE>'
+	jr c, .loop
+	; the text ends without an '@', so what follows is not part of it
+	and a ; nz
+	pop hl
+	ret
+
+.string_end
 	ld a, [hl]
 	cp TX_PLURAL
 	pop hl
