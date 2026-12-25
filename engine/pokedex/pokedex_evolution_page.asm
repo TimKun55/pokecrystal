@@ -22,6 +22,10 @@ DisplayDexMonEvos:
 	hlcoord 1, 4
 	lb bc, SCREEN_HEIGHT - 6, SCREEN_WIDTH - 2
 	call ClearBox
+; The bottom of the last sprite box shares its row with the button hints.
+	hlcoord 1, 16
+	lb bc, 1, 4
+	call ClearBox
 	ld b, 3
 	farcall _SafeCopyTilemapAtOnce
 	jr .cleared
@@ -116,7 +120,7 @@ ENDC
 	pop hl ; dont need this value, just fix stack
 	pop af ; dont need this value, just fix stack
 	ld a, [wCurDamage] ; page num
-	ld c, 4 ; we want the 4th Evo
+	ld c, 3 ; evos per page
 	call SimpleMultiply
 	call EVO_set_multi_page_ptr
 	ld a, d
@@ -1012,17 +1016,14 @@ EVO_DrawSpriteBox:
 	ret
 
 EVO_set_multi_page_ptr:
+; a = evos on the pages before this one
 	ld c, a
 	ld a, [wCurDamage + 1]
 	; if we're continuing the stage 3 mons,
-	; need to dec a to account for stage 2 mon that wont be in evo list
+	; the stage 2 mon had one of those slots and isn't in the evo list
 	and a
-	jr z, .start
-	ld a, [wCurDamage]
-	ld b, a
-	ld a, c
-	sub b
-	ld c, a
+	jr nz, .start
+	inc c
 .start
 	push bc
 	ldh a, [hCurPartySpecies] ; stage 1 evo
@@ -1034,7 +1035,7 @@ EVO_set_multi_page_ptr:
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarByte ; manner of evo ; if zero, no evos
 	ld d, a
-	pop bc ; 4th entry, 8th entry, etc 
+	pop bc ; 4th entry, 7th entry, etc 
 	dec c
 	ld a, c
 	and a
