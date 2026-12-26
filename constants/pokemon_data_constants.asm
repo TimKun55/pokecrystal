@@ -312,9 +312,13 @@ DEF MONS_PER_BOX EQU 20
 
 ; 48-byte savemon entries no longer fit 174 per $2000 SRAM bank
 ; (174 * 48 = $20A0). 170 is the largest count that fits (170 * 48 = $1FE0).
-DEF MONDB_ENTRIES   EQU 170
-DEF MIN_MONDB_SLACK EQU 10
-DEF NUM_BOXES       EQU (MONDB_ENTRIES * 2 - MIN_MONDB_SLACK) / MONS_PER_BOX ; 16
+DEF MONDB_ENTRIES    EQU 170 ; in each PokeDB bank
+DEF NUM_POKEDB_BANKS EQU 3
+DEF MIN_MONDB_SLACK  EQU 10
+DEF NUM_BOXES        EQU (MONDB_ENTRIES * NUM_POKEDB_BANKS - MIN_MONDB_SLACK) / MONS_PER_BOX ; 25
+; A box slot stores its PokeDB bank - 1 in 2 bits (Banks and BanksHi in newbox).
+assert NUM_POKEDB_BANKS <= 4
+assert NUM_BOXES < 100 ; for the default box names
 
 ; hall of fame
 ; hof_mon: species, id, dvs, personality, level, nicknames

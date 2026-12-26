@@ -886,6 +886,18 @@ INCLUDE "data/pokemon/dex_order_johto.asm"
 INCLUDE "data/pokemon/dex_order_national.asm"
 
 
+SECTION "MBC30 Check", ROMX
+
+INCLUDE "engine/movie/mbc30_check.asm"
+
+
+SECTION "MBC30 Marker", ROMX
+
+; At the start of bank $ff, see CheckMBC30.
+MBC30Marker:
+	dw MBC30_MARKER
+
+
 SECTION "Follower Interactions", ROMX
 
 INCLUDE "engine/events/follower.asm"

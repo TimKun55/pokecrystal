@@ -464,6 +464,9 @@ SafeCopyTilemapAtOnce::
 
 BillsPC_BlankTiles:
 ; Used as input to blank a*4 tiles (mon icons typically use 4 tiles).
+	; Tiles must be aligned for GDMA, or each copy waits a frame.
+	assert LOW(wBillsPC_Blank2bppTiles) & $f == 0
+	assert LOW(wBillsPC_ItemVWF) & $f == 0
 	ld de, wBillsPC_Blank2bppTiles
 	ld bc, 4 tiles
 .loop
@@ -636,10 +639,13 @@ BillsPC_SafeRequest2bppInWRA6::
 
 BillsPC_SafeGet2bpp:
 ; Only copies graphics when doing so wont interfere with hblank palette usage.
-; Otherwise, wait until next frame.
+; Otherwise, wait until VBlank, which is also safe: those palettes are only
+; written from LYC 71 to the end of the screen.
 	ldh a, [rLY]
 	cp $40
 	jp c, Get2bpp
+	cp LY_VBLANK
+	jp nc, Get2bpp
 	call DelayFrame
 	jr BillsPC_SafeGet2bpp
 
@@ -703,18 +709,6 @@ BillsPC_PrintBoxName:
 
 SetPartyIcons:
 ; Writes party list
-	; Blank current list
-	xor a
-	ld hl, wBillsPC_PartyList
-	ld bc, PARTY_LENGTH * 2
-	call ByteFill
-
-	ld hl, vTiles4 tile $00
-	ld a, PARTY_LENGTH
-	call BillsPC_BlankTiles
-
-_SetPartyIcons:
-	; Write party members
 	lb bc, 0, 1
 	ld hl, wBillsPC_PartyList
 	lb de, PARTY_LENGTH, $80
@@ -725,18 +719,7 @@ SetBoxIconsAndName:
 	call BillsPC_PrintBoxName
 	; fallthrough
 SetBoxIcons:
-	; Blank current list
-	xor a
-	ld hl, wBillsPC_BoxList
-	ld bc, MONS_PER_BOX * 2
-	call ByteFill
-
-	ld hl, vTiles4 tile $18
-	ld a, MONS_PER_BOX
-	call BillsPC_BlankTiles
-
-_SetBoxIcons:
-	; Write box members
+; Writes box members
 	ld a, [wCurBox]
 	inc a
 	ld b, a
@@ -745,52 +728,157 @@ _SetBoxIcons:
 	lb de, MONS_PER_BOX, $98
 	; fallthrough
 PCIconLoop:
+; Draw d icons to the tiles from e, for box b from slot c, and write their icon
+; list to hl. First read every mon, then copy all the icons, since a copy has to
+; start outside the lines that use hblank palettes (see BillsPC_SafeGet2bpp).
+; The palettes wait in a buffer, so that the old icons don't get the new ones.
+	push hl
+	push de
+	push bc
+.read_loop
+	call .ReadSlot
+	inc c
+	dec d
+	jr nz, .read_loop
+	pop bc
+	pop de
+	pop hl
+
+.icon_loop
+	push bc
+	push de
+	push hl
+	ld a, [hli]
+	and a
+	jr z, .blank
+	push bc
+	ld b, a
+	ld c, [hl]
+	ld a, e
+	newfarcall GetStorageIcon_a
+	pop bc
+	call .WritePalette
+	jr .next
+
+.blank
+	ld l, e ; no-optimize hl|bc|de = a * 16 (rept)
+	ld h, a
+rept 4
+	add hl, hl
+endr
+	ld de, vTiles0
+	add hl, de
+	ld a, 1
+	call BillsPC_BlankTiles
+
+.next
+	pop hl
+	pop de
+	pop bc
+	inc hl
+	inc hl
+	inc c
+	ld a, e
+	add 4
+	ld e, a
+	dec d
+	jr nz, .icon_loop
+	ret
+
+.ReadSlot:
+; Write the icon list entry of box b slot c to hl, and its palette to the buffer.
+; An entry holds the species index rather than its ID, as IDs in the list could
+; be reused: high byte = form << 3 | bits 8-10 of the index, low byte = the rest.
+; An Egg has all three bits set. The form is never 0, but an empty slot is.
+	assert FORM_MASK == %11111
+	assert NUM_POKEMON < $700
 	; Don't draw mons we're holding.
 	ld a, [wBillsPC_CursorHeldBox]
 	cp b
 	jr nz, .not_holding
 	ld a, [wBillsPC_CursorHeldSlot]
 	cp c
-	jr z, .blank
+	jr z, .empty
 .not_holding
-	call GetStorageBoxMon
-	jr z, .blank
-	ld a, [wBufferMonAltSpecies]
-	ld [wCurIcon], a
-	ld [hli], a
-	push hl
-	push bc
-	ld hl, wBufferMonDVs
-	predef GetUnownLetter
-	ld a, [wUnownLetter]
-	ld [wCurIconForm], a
-	pop bc
-	pop hl
-	ld [hli], a
-	ld a, e
-	push hl
-	push de
-	push bc
-	newfarcall GetStorageIcon_a
-	pop bc
-	pop de
-	pop hl
-	call WriteIconPaletteData
-	jr .next
-
-.blank
-	; Fill storage species slot with a blank species.
+	call GetStorageIconMon
+	jr nz, .not_empty
+.empty
 	xor a
 	ld [hli], a
 	ld [hli], a
+	ret
 
-.next
+.not_empty
+	push de
+	push bc
+	push hl
+	ld hl, wBufferMonDVs
+	predef GetUnownLetter
+	ld a, [wBufferMonAltSpecies]
+	get_species_index
+if !SPECIES_USE_ID_TABLES
+	cp EGG
+	jr nz, .got_index
+	ld h, $ff
+.got_index
+endc
+	ld a, [wUnownLetter]
+	add a
+	add a
+	add a
+	ld b, a
+	ld a, h
+	and %111
+	or b
+	ld e, l
+	pop hl
+	ld [hli], a
 	ld a, e
-	add 4
-	ld e, a
-	inc c
-	dec d
-	jr nz, PCIconLoop
+	ld [hli], a
+	pop bc
+	push bc
+	push hl
+	call .GetPaletteBuffer
+	push hl
+	newfarcall GetStorageMonPalInBCDE
+	pop hl
+	ld a, c
+	ld [hli], a
+	ld a, b
+	ld [hli], a
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	pop hl
+	pop bc
+	pop de
+	ret
+
+.WritePalette:
+; Copy slot c's palette from the buffer to box b, or to the party if b is zero.
+	push bc
+	call .GetPaletteBuffer
+	pop bc
+	ld d, h
+	ld e, l
+	call BillsPC_GetMonPalAddr
+	ld c, 4
+.palette_loop
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec c
+	jr nz, .palette_loop
+	ret
+
+.GetPaletteBuffer:
+; out: hl = the buffer for slot c. Clobbers a and bc.
+	dec c
+	ld b, 0
+	ld hl, wBillsPC_IconPals
+rept 4
+	add hl, bc
+endr
 	ret
 
 BillsPC_GetMonIconAddr:
@@ -856,30 +944,26 @@ BillsPC_GetMonPalAddr:
 	pop de
 	ret
 
-WriteIconPaletteData:
-; Write box slot c's palette data. If b is zero, write party palette instead.
-; (This is the same input as various "box mon data" functions).
-	push hl
-	push de
-	push bc
-	newfarcall GetStorageMonPalInBCDE
-	ld h, b
-	ld l, c
-	pop bc
-	push bc
-	push hl
-	call BillsPC_GetMonPalAddr
-	pop bc
-
-	ld a, c
-	ld [hli], a
+BillsPC_LoadIconListEntry:
+; Load icon list entry bc (see PCIconLoop) into wCurIcon and wCurIconForm.
+; Do this right before using the icon. Clobbers af and hl.
 	ld a, b
-	ld [hli], a
-	ld a, e
-	ld [hli], a
-	ld a, d
-	ld [hld], a
-	jp PopBCDEHL
+	rrca
+	rrca
+	rrca
+	and FORM_MASK
+	ld [wCurIconForm], a
+	ld a, b
+	and %111
+	cp %111
+	jr nz, .got_high_byte
+	ld a, $ff ; Egg
+.got_high_byte
+	ld h, a
+	ld l, c
+	get_species_id
+	ld [wCurIcon], a
+	ret
 
 BillsPC_HideCursorAndMode:
 	call BillsPC_HideCursor
@@ -1745,17 +1829,18 @@ BillsPC_CursorPick2:
 	ret ; [hl] is now PCANIM_ANIMATE.
 
 BillsPC_SetIcon:
-; Writes icon tiles to hl depending on species data in de. Assumes vbk1.
+; Writes icon tiles to hl depending on the icon list entry in de. Assumes vbk1.
 ; If b is -1 (held or quick slot), also writes the silhouette mask after the mini.
-	ld a, [de]
-	inc de
-	ld [wCurIcon], a
-	ld a, [de]
-	ld [wCurIconForm], a
 	push bc
 	push hl
+	push de
 	call BillsPC_SetPals
 	call DelayFrame
+	pop hl
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	call BillsPC_LoadIconListEntry
 	pop hl
 	pop bc
 

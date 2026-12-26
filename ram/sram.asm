@@ -126,8 +126,6 @@ sBackupNewBoxEnd::
 
 sWritingBackup:: db ; 1 if we're saving, anything else if not.
 
-	ds $51
-
 
 SECTION "Link Battle Data", SRAM
 
@@ -192,14 +190,11 @@ sBTMonPrevPrevTrainer{d:n}:: dw ; species index
 endr
 
 
-SECTION "PokeDB Bank 1", SRAM
+for n, 1, NUM_POKEDB_BANKS + 1
+SECTION "PokeDB Bank {d:n}", SRAM
 
-sNewBoxMons1:: pokedb sNewBoxMons1, MONDB_ENTRIES
-
-
-SECTION "PokeDB Bank 2", SRAM
-
-sNewBoxMons2:: pokedb sNewBoxMons2, MONDB_ENTRIES
+sNewBoxMons{d:n}:: pokedb sNewBoxMons{d:n}, MONDB_ENTRIES
+endr
 
 
 ENDSECTION

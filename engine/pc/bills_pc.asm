@@ -428,7 +428,7 @@ NewStoragePointer:
 	jr nz, .inner_loop
 	inc d
 	ld a, d
-	cp 3
+	cp NUM_POKEDB_BANKS + 1
 	ccf
 	jr nc, .outer_loop
 	ret
@@ -478,7 +478,8 @@ FlushStorageSystem:
 	jp PopBCDEHL
 
 GetStorageBoxPointer:
-; Returns the pokedb bank+entry in de for box b, slot c.
+; Returns the pokedb bank+entry in de for box b, slot c. An empty slot is e = 0,
+; with no meaning in d.
 	; Ensure that we're dealing with an actual box and not a partymon.
 	ld a, b
 	and a
@@ -502,20 +503,57 @@ GetStorageBoxPointer:
 	add hl, bc
 	ld e, [hl]
 	pop hl
-	ld c, sNewBox1Banks - sNewBox1Entries
+	inc e
+	dec e
+	jr z, .done
+
+	; Read both bits of the bank here, as this runs for every slot when flushing.
+	call GetBoxBankFlags
+	ld d, [hl]
+	ld bc, sNewBox1BanksHi - sNewBox1Banks
 	add hl, bc
-	pop bc
-	push bc
-	dec c
-	ld d, 1 ; will cause a useless bankswitch in flag checking, but that's OK
-	ld b, CHECK_FLAG
-	predef SmallFarFlagAction
-	pop bc
+	ld b, [hl]
+	and a
+	jr z, .shifted
+.shift_loop
+	srl d
+	srl b
+	dec a
+	jr nz, .shift_loop
+.shifted
+	ld a, d
+	and 1
+	inc a
+	bit 0, b
 	jr z, .got_bank
-	inc d
+	add 2
 .got_bank
+	ld d, a
+
+	; Backup boxes that were never saved can hold a bank past the last one.
+	cp NUM_POKEDB_BANKS + 1
+	jr c, .done
+	ld e, 0
+.done
+	pop bc
 	pop hl
 	jp CloseSRAM
+
+GetBoxBankFlags:
+; in: hl = a box, bc = slot - 1
+; out: hl = the slot's byte in Banks, a = its bit
+; clobbers bc
+	ld a, c
+	push af
+	srl a
+	srl a
+	srl a
+	add sNewBox1Banks - sNewBox1Entries
+	ld c, a
+	add hl, bc
+	pop af
+	and 7
+	ret
 
 UpdateStorageBoxMonFromTemp:
 ; Updates storage pointed to by wBufferMonBox+wBufferMonSlot with content in
@@ -594,18 +632,37 @@ SetStorageBoxPointer:
 	ld [hl], e
 	pop hl
 
-	; Write the db bank.
-	ld a, c
-	ld c, sNewBox1Banks - sNewBox1Entries
-	add hl, bc
-	ld c, a
-	ld b, RESET_FLAG
+	; Write the db bank - 1: bit 0 to Banks and bit 1 to BanksHi.
+	call GetBoxBankFlags
+	ld b, 1
+	inc a
+.mask_loop
+	dec a
+	jr z, .got_mask
+	sla b
+	jr .mask_loop
+.got_mask
 	dec d
-	jr z, .got_flag_action
-	ld b, SET_FLAG
-.got_flag_action
-	predef SmallFarFlagAction
+	call .WriteBankBit
+	ld a, sNewBox1BanksHi - sNewBox1Banks
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	call .WriteBankBit
 	jr .done
+
+.WriteBankBit:
+; Moves the lowest bit of d to bit mask b of [hl].
+	ld a, [hl]
+	or b
+	srl d
+	jr c, .got_flags
+	xor b
+.got_flags
+	ld [hl], a
+	ret
 
 .party
 	; Get the mon from the pokedb for party writing.
@@ -752,11 +809,13 @@ OpenPokeDB:
 ; Opens pokedb bank and sets hl to relevant entry in de.
 	push bc
 	ld a, d
-	dec a
-	ld hl, .Bank1Pointers
-	jr z, .got_bank
-	ld hl, .Bank2Pointers
-.got_bank
+	add a
+	add a ; the size of a pokedb_section
+	add LOW(.BankPointers - 4)
+	ld l, a
+	adc HIGH(.BankPointers - 4)
+	sub l
+	ld h, a
 	ld a, e
 	dec a
 .loop
@@ -787,10 +846,10 @@ MACRO pokedb_section
 	dba \1
 ENDM
 
-.Bank1Pointers:
-	pokedb_section sNewBoxMons1
-.Bank2Pointers:
-	pokedb_section sNewBoxMons2
+.BankPointers:
+for n, 1, NUM_POKEDB_BANKS + 1
+	pokedb_section sNewBoxMons{d:n}
+endr
 
 EncodeBufferMonIndexes:
 ; Replace the species and moves with the low bytes of their indexes. Gather the
@@ -932,18 +991,40 @@ ChecksumBufferMon:
 ; Calculate and write a checksum and to BufferMon. Use a nonzero baseline to
 ; avoid a complete null content from having 0 as a checksum.
 ; Returns z if an existing checksum is identical to the written checksum.
-	; savemon struct except for nickname
-	ld bc, wEncodedBufferMon
+; The checksum is 127 plus each byte times its position. Positions count from 1
+; and skip one before the nickname (originally a mistake, but fixing it would
+; needlessly break saves). Going backwards, this is a sum of running sums.
+	assert HIGH(wEncodedBufferMon - 1) == HIGH(wEncodedBufferMonEnd)
 	ld hl, 127
-	lb de, SAVEMON_NICKNAME, 0
-	call .DoChecksum
-
-	; nickname + OT. This skips one CRC multiplier due to a double-increase.
-	; Counterintuitive but harmless (originally a mistake, but fixing would
-	; needlessly break saves...).
-	ld bc, wEncodedBufferMonNickname
-	ld d, $80 | (SAVEMON_STRUCT_LENGTH - SAVEMON_NICKNAME)
-	call .DoChecksum
+	ld de, 0 ; running sum
+	ld bc, wEncodedBufferMonEnd - 1
+.name_loop
+	; nickname + OT. The high bits are for the checksum.
+	ld a, [bc]
+	and %01111111
+	add e
+	ld e, a
+	jr nc, .name_no_carry
+	inc d
+.name_no_carry
+	add hl, de
+	dec bc
+	ld a, c
+	cp LOW(wEncodedBufferMonNickname - 1)
+	jr nz, .name_loop
+	add hl, de ; the skipped position
+.struct_loop
+	ld a, [bc]
+	add e
+	ld e, a
+	jr nc, .struct_no_carry
+	inc d
+.struct_no_carry
+	add hl, de
+	dec bc
+	ld a, c
+	cp LOW(wEncodedBufferMon - 1)
+	jr nz, .struct_loop
 
 	; Compare and write the result
 	ld d, h
@@ -972,25 +1053,6 @@ ChecksumBufferMon:
 	ld a, b
 	and a
 	ret
-
-.DoChecksum:
-	inc e
-	dec d
-	bit 6, d
-	ret nz
-	ld a, [bc]
-	inc bc
-	bit 7, d
-	jr z, .not_7bit
-	and %01111111
-.not_7bit
-	push bc
-	ld b, 0
-	ld c, a
-	ld a, e
-	call AddNTimes
-	pop bc
-	jr .DoChecksum
 
 DecodeBufferMon:
 ; Decodes BufferMon. Returns nz. Sets carry in case of invalid checksum.
@@ -1171,7 +1233,7 @@ EnsureStorageSpace:
 
 CheckFreeDatabaseEntries:
 ; Returns amount of unused database entries left, or 255 if 255+. We don't
-; really care if we have 255 or 314 entries left, only if we're running low.
+; really care if we have 255 or 510 entries left, only if we're running low.
 	; Flush the storage system of duplicate entries.
 	call FlushStorageSystem
 	; fallthrough
@@ -1191,23 +1253,38 @@ _CheckFreeDatabaseEntries:
 	ret
 
 .Function:
-	ld hl, wPokeDB1UsedEntries
-	call .CountEntries
-	push bc
-	ld hl, wPokeDB2UsedEntries
-	call .CountEntries
-	pop bc
-	add c
-	ret nc
-	ld a, 255
+	push hl
+	push de
+	ld e, 0
+for n, 1, NUM_POKEDB_BANKS + 1
+	ld hl, wPokeDB{d:n}UsedEntries
+	call .AddFreeEntries
+endr
+	ld a, e
+	pop de
+	pop hl
 	ret
 
-.CountEntries:
-	ld b, (MONDB_ENTRIES + 7) / 8
-	call CountSetBits
-	cpl
-	add MONDB_ENTRIES + 1
-	ld c, a
+.AddFreeEntries:
+; Adds the unused entries in hl to e, up to 255. CountSetBits can't be used, as
+; it writes to WRAM bank 1, and another bank is loaded here.
+	lb bc, (MONDB_ENTRIES + 7) / 8, MONDB_ENTRIES
+.byte_loop
+	ld a, [hli]
+.bit_loop
+	srl a
+	jr nc, .not_set
+	dec c ; may cost one more pass with a = 0, or give z once all are counted
+.not_set
+	jr nz, .bit_loop
+	dec b
+	jr nz, .byte_loop
+	ld a, c
+	add e
+	jr nc, .got_total
+	ld a, 255
+.got_total
+	ld e, a
 	ret
 
 InitializeBoxes:
@@ -1230,12 +1307,19 @@ InitializeBoxes:
 	pop de
 	ld a, NUM_BOXES + 1
 	sub e
+	ld d, '0' - 1
+.tens_loop
+	inc d
 	sub 10
-	jr c, .next
-	ld [hl], '1'
-	inc hl
-	sub 10
-.next
+	jr nc, .tens_loop
+	assert '0' == 256 - 10 ; so a is already the last digit
+	ld e, a
+	ld a, d
+	cp '0'
+	jr z, .last_digit
+	ld [hli], a
+.last_digit
+	ld a, e
 	ld [hli], a
 	ld [hl], '@'
 	pop hl
@@ -1467,6 +1551,56 @@ GetStorageBoxMon:
 	or 1
 	jp PopBCDEHL
 
+GetStorageIconMon:
+; Like GetStorageBoxMon, but for a box it only fills in what an icon needs:
+; wBufferMonAltSpecies and the DVs to the form. Skipping the names, moves and
+; stats makes it much faster to draw a whole box.
+	ld a, b
+	and $7f
+	jr z, GetStorageBoxMon
+	ld a, b
+	ld [wBufferMonBox], a
+	xor a
+	ld [wBufferMonSlot], a ; the rest of wBufferMon isn't valid
+	push hl
+	push de
+	push bc
+	call GetStorageBoxPointer
+	call IsStorageUsed
+	jr z, .done
+
+	call OpenPokeDB
+	ld de, wEncodedBufferMon
+	ld bc, SAVEMON_STRUCT_LENGTH
+	call CopyBytes
+	call CloseSRAM
+	call ChecksumBufferMon
+	jr nz, .bad_egg
+
+	assert wEncodedBufferMonDVs == wBufferMonDVs
+	assert SAVEMON_EGG_MASK == 1 << 7
+	ld a, [wEncodedBufferMonAltSpecies]
+	add a
+	ld a, EGG
+	jr c, .got_alt_species
+	ld a, [wEncodedBufferMonAltSpecies]
+	and SAVEMON_SPECIES_HIGH_MASK
+	ld h, a
+	ld a, [wEncodedBufferMonSpecies]
+	ld l, a
+	get_species_id
+.got_alt_species
+	ld [wBufferMonAltSpecies], a
+	or 1
+.done
+	jp PopBCDEHL
+
+.bad_egg
+	pop bc
+	pop de
+	pop hl
+	jmp GetStorageBoxMon
+
 GetStorageMon:
 ; Reads storage bank d, entry e and put it in wBufferMon.
 ; If there is a checksum error, put Bad Egg data in wBufferMon instead.
@@ -1543,15 +1677,16 @@ StorageFlagAction:
 	ret
 
 .Function:
-	ld a, d
-	dec a
-	ld hl, wPokeDB1UsedEntries
-	jr z, .got_entries
-	ld hl, wPokeDB2UsedEntries
-.got_entries
 	ld c, e
 	dec c
-	ld d, 0
+	ld a, d
+	ld hl, wPokeDB1UsedEntries - (wPokeDB2UsedEntries - wPokeDB1UsedEntries)
+	ld de, wPokeDB2UsedEntries - wPokeDB1UsedEntries
+.bank_loop
+	add hl, de
+	dec a
+	jr nz, .bank_loop
+	ld d, a ; 0
 	predef_jump SmallFarFlagAction
 
 Special_CurBoxFullCheck:

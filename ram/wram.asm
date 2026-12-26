@@ -926,7 +926,7 @@ wBillsPC_MonPals4:: ds 2 * 2 * 4
 wBillsPC_PartyPals5:: ds 2 * 2 * 2
 wBillsPC_MonPals5:: ds 2 * 2 * 4
 
-; Species lists
+; Icon lists (see PCIconLoop)
 wBillsPC_PartyList:: ds 6 * 2
 wBillsPC_BoxList:: ds 20 * 2
 
@@ -965,6 +965,8 @@ wBillsPC_Blank2bppTiles::
 ; Since we need GDMA for fast blank copy, reserve blank tiles here.
 	ds 4 tiles
 wBillsPC_ItemVWF:: ds 10 tiles
+
+wBillsPC_IconPals:: ds 2 * 2 * MONS_PER_BOX ; 2 bytes per color, 2 colors; used while drawing icons
 
 
 SECTION UNION "Overworld Map", WRAM0
@@ -3708,8 +3710,9 @@ wLYOverridesBackupEnd::
 SECTION "Used Storage", WRAMX
 
 wPokeDBUsedEntries::
-wPokeDB1UsedEntries:: flag_array MONDB_ENTRIES
-wPokeDB2UsedEntries:: flag_array MONDB_ENTRIES
+for n, 1, NUM_POKEDB_BANKS + 1
+wPokeDB{d:n}UsedEntries:: flag_array MONDB_ENTRIES
+endr
 wPokeDBUsedEntriesEnd::
 
 

@@ -306,6 +306,7 @@ ROMX $78
 	"Debug Room"
 ROMX $79
 	"The End"
+	"MBC30 Check"
 	"Map Scripts 26"
 ROMX $7a
 	"Map Scripts 27"
@@ -321,6 +322,8 @@ ROMX $7e
 	"Crystal Events"
 ROMX $7f
 	"Voltorb Flip"
+ROMX $ff
+	"MBC30 Marker"
 ROMX $8f
 	"Movedex"
 	"Movedex Descriptions"
@@ -387,7 +390,6 @@ SRAM $00
 	"Backup Save"
 SRAM $01
 	"Save"
-	"Box Metadata"
 	"Link Battle Data"
 	"SRAM Hall of Fame"
 	"SRAM Crystal Data"
@@ -396,6 +398,11 @@ SRAM $02
 	"PokeDB Bank 1"
 SRAM $03
 	"PokeDB Bank 2"
+; SRAM banks $04-$07 need an MBC30. $06 and $07 are free.
+SRAM $04
+	"PokeDB Bank 3"
+SRAM $05
+	"Box Metadata"
 HRAM
 	"OAM DMA"
 	"HRAM"

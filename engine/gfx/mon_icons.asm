@@ -779,7 +779,8 @@ endr
 	ret
 
 GetStorageIcon_a:
-; Load frame 1 icon graphics into VRAM starting from tile a
+; Load frame 1 of the icon for icon list entry bc (see PCIconLoop) into VRAM
+; starting from tile a
 	ld l, a ; no-optimize hl|bc|de = a * 16 (rept)
 	ld h, 0
 rept 4
@@ -787,8 +788,45 @@ rept 4
 endr
 	ld de, vTiles0
 	add hl, de
-	; fallthrough
+	push hl
+	call .GetMini
+	pop hl
+	farjp BillsPC_SafeGet2bpp
+
+.GetMini:
+	ld a, b
+	and %111
+	ld h, a
+	ld l, c
+	cp %111
+	jr z, .egg
+	cp HIGH(UNOWN)
+	jr nz, .not_unown
+	ld a, c
+	cp LOW(UNOWN)
+	jr nz, .not_unown
+	ld a, b
+	rrca
+	rrca
+	rrca
+	and FORM_MASK
+	ld l, a
+	ld h, 0
+	ld de, MiniUnownPointers
+	jr LoadStorageMini.got_index
+
+.egg
+if SPECIES_USE_ID_TABLES
+	ld h, $ff
+else
+	ld h, 0
+endc
+.not_unown
+	ld de, MiniIconPointers
+	jr LoadStorageMini.got_index
+
 GetStorageIcon:
+; Load frame 1 of the icon for wCurIcon into VRAM at hl
 	push hl
 	call LoadStorageMini
 	pop hl
