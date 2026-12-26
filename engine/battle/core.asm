@@ -2401,6 +2401,19 @@ ForcePlayerMonChoice:
 	or [hl]
 	jr nz, .send_out_pokemon
 
+; Both fainted. Only close the menu: DoubleSwitch sends out both sides.
+	call ClearSprites
+	call ClearBGPalettes
+	call _LoadHPBar
+	call ExitMenu
+	call LoadTilemapToTempTilemap
+	call WaitBGMap
+	call GetMemCGBLayout
+	call SetDefaultBGPAndOBP
+	xor a
+	ld c, a
+	ret
+
 .send_out_pokemon
 	call ClearSprites
 	ld a, [wCurBattleMon]
@@ -2416,14 +2429,7 @@ ForcePlayerMonChoice:
 	call CloseWindow
 	call GetMemCGBLayout
 	call SetDefaultBGPAndOBP
-	call SendOutMonText
-	call NewBattleMonStatus
-	call BreakAttraction
-	call SendOutPlayerMon
-	call EmptyBattleTextbox
-	call LoadTilemapToTempTilemap
-	call SetPlayerTurn
-	call SpikesDamage
+	call PlayerPartyMonEntrance.send_out
 	ld a, $1
 	and a
 	ld c, a
@@ -2437,6 +2443,7 @@ PlayerPartyMonEntrance:
 	call AddBattleParticipant
 	call InitBattleMon
 	call ResetPlayerStatLevels
+.send_out
 	call SendOutMonText
 	call NewBattleMonStatus
 	call BreakAttraction
