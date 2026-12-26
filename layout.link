@@ -307,6 +307,7 @@ ROMX $78
 ROMX $79
 	"The End"
 	"MBC30 Check"
+	"Predef" ; used by CheckMBC30
 	"Map Scripts 26"
 ROMX $7a
 	"Map Scripts 27"
