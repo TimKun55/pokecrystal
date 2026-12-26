@@ -31,7 +31,6 @@ ROM0
 	"Home"
 ROMX $01
 	"bank1"
-	"Egg Moves"
 ROMX $02
 	"bank2"
 ROMX $03
@@ -150,7 +149,6 @@ ROMX $35
 	"Pic Animations 2"
 ROMX $36
 	"Font Inversed"
-	"Pic Animations 3"
 ROMX $37
 	"Tileset Data 6"
 ROMX $38
@@ -198,7 +196,6 @@ ROMX $47
 	"Battle Tower"
 ROMX $48
 	"Pic Pointers"
-	"Pics 1"
 ROMX $49
 	"Unown Pic Pointers"
 	"Pics 2"
@@ -282,6 +279,7 @@ ROMX $6d
 	"Special Phone Text"
 ROMX $6e
 	"Pokedex Entries 065-128"
+	"Battle Tower Text"
 ROMX $6f
 	"Text 1"
 ROMX $70
@@ -292,8 +290,9 @@ ROMX $72
 	"Miscellaneous Text"
 ROMX $73
 	"Pokedex Entries 129-192"
+	"Pokedex1"
 ROMX $74
-	"Pokedex Entries 193-265"
+	"Pokedex Entries 193-295"
 ROMX $75
 	"Pokemon Base Stats"
 ROMX $76
@@ -311,12 +310,13 @@ ROMX $79
 ROMX $7a
 	"Map Scripts 27"
 ROMX $7b
-	"Battle Tower Text"
 	"Pokedex2"
 ROMX $7c
 	"Battle Tower Trainer Data"
 ROMX $7d
 	"Tileset Data 9"
+	"Learnset Engine"
+	"Learnsets"
 ROMX $7e
 	"Crystal Events"
 ROMX $7f

@@ -1,0 +1,20 @@
+	db 0 ; DUSCLOPS, 258
+
+	db  40,  70, 130,  25,  60, 130
+	evs   0,   0,   1,   0,   0,   1
+	;   hp  atk  def  spd  sat  sdf
+
+	db GHOST, GHOST ; type
+	db 90 ; catch rate
+	db 159 ; base exp
+	db NO_ITEM, SPELL_TAG ; items
+	db GENDER_F50 ; gender ratio
+	db 2 ; step cycles to hatch
+	INCBIN "gfx/pokemon/dusclops/front.dimensions"
+	dw NULL, NULL ; unused (beta front/back pics)
+	db GROWTH_FAST ; growth rate
+	dn EGG_INDETERMINATE, EGG_INDETERMINATE ; egg groups
+
+	; tm/hm learnset
+	tmhm CURSE, TOXIC, HIDDEN_POWER, SNORE, PROTECT, ENDURE, RETURN, DOUBLE_TEAM, SWAGGER, SLEEP_TALK, REST, SUNNY_DAY, RAIN_DANCE, ATTRACT, HEADBUTT, SHADOW_BALL, NIGHTMARE, DREAM_EATER, THIEF, ICE_BEAM, BLIZZARD, ICY_WIND, PSYCHIC_M, CALM_MIND, FLASH, DARK_PULSE, DYNAMICPUNCH, ICE_PUNCH, FIRE_PUNCH, THUNDERPUNCH, ROCK_SMASH, MUD_SLAP, STRENGTH, BODY_SLAM, EARTHQUAKE, BULLDOZE, ROCK_TOMB, HYPER_BEAM, GIGA_IMPACT, GROWTH_PUNCH, DRAIN_PUNCH, FOCUS_BLAST, HEX
+	; end

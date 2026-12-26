@@ -516,14 +516,60 @@ PokemonPicPointers::
 	dba HoOhBackpic
 	dba CelebiFrontpic
 	dba CelebiBackpic
+	dba AzurillFrontpic
+	dba AzurillBackpic
+	dba SableyeFrontpic
+	dba SableyeBackpic
+	dba AronFrontpic
+	dba AronBackpic
+	dba LaironFrontpic
+	dba LaironBackpic
+	dba AggronFrontpic
+	dba AggronBackpic
+	dba DuskullFrontpic
+	dba DuskullBackpic
+	dba DusclopsFrontpic
+	dba DusclopsBackpic
+	dba WynautFrontpic
+	dba WynautBackpic
+	dba BagonFrontpic
+	dba BagonBackpic
+	dba ShelgonFrontpic
+	dba ShelgonBackpic
+	dba SalamenceFrontpic
+	dba SalamenceBackpic
+	dba AmbipomFrontpic
+	dba AmbipomBackpic
 	dba MismagiusFrontpic
 	dba MismagiusBackpic
 	dba HonchkrowFrontpic
 	dba HonchkrowBackpic
+	dba BonslyFrontpic
+	dba BonslyBackpic
+	dba MimeJrFrontpic
+	dba MimeJrBackpic
+	dba HappinyFrontpic
+	dba HappinyBackpic
+	dba GibleFrontpic
+	dba GibleBackpic
+	dba GabiteFrontpic
+	dba GabiteBackpic
+	dba GarchompFrontpic
+	dba GarchompBackpic
+	dba MunchlaxFrontpic
+	dba MunchlaxBackpic
+	dba RioluFrontpic
+	dba RioluBackpic
+	dba LucarioFrontpic
+	dba LucarioBackpic
+	dba MantykeFrontpic
+	dba MantykeBackpic
 	dba WeavileFrontpic
 	dba WeavileBackpic
 	dba MagnezoneFrontpic
 	dba MagnezoneBackpic
+	dba LickilickyFrontpic
+	dba LickilickyBackpic
 	dba RhyperiorFrontpic
 	dba RhyperiorBackpic
 	dba TangrowthFrontpic
@@ -536,14 +582,158 @@ PokemonPicPointers::
 	dba TogekissBackpic
 	dba YanmegaFrontpic
 	dba YanmegaBackpic
+	dba LeafeonFrontpic
+	dba LeafeonBackpic
+	dba GlaceonFrontpic
+	dba GlaceonBackpic
 	dba GliscorFrontpic
 	dba GliscorBackpic
 	dba MamoswineFrontpic
 	dba MamoswineBackpic
 	dba PorygonZFrontpic
 	dba PorygonZBackpic
+	dba DusknoirFrontpic
+	dba DusknoirBackpic
+	dba FerroseedFrontpic
+	dba FerroseedBackpic
+	dba FerrothornFrontpic
+	dba FerrothornBackpic
+	dba GolettFrontpic
+	dba GolettBackpic
+	dba GolurkFrontpic
+	dba GolurkBackpic
 	dba SylveonFrontpic
 	dba SylveonBackpic
+	dba RattataAlolanFrontpic
+	dba RattataAlolanBackpic
+	dba RaticateAlolanFrontpic
+	dba RaticateAlolanBackpic
+	dba RaichuAlolanFrontpic
+	dba RaichuAlolanBackpic
+	dba SandshrewAlolanFrontpic
+	dba SandshrewAlolanBackpic
+	dba SandslashAlolanFrontpic
+	dba SandslashAlolanBackpic
+	dba VulpixAlolanFrontpic
+	dba VulpixAlolanBackpic
+	dba NinetalesAlolanFrontpic
+	dba NinetalesAlolanBackpic
+	dba DiglettAlolanFrontpic
+	dba DiglettAlolanBackpic
+	dba DugtrioAlolanFrontpic
+	dba DugtrioAlolanBackpic
+	dba MeowthAlolanFrontpic
+	dba MeowthAlolanBackpic
+	dba PersianAlolanFrontpic
+	dba PersianAlolanBackpic
+	dba GeodudeAlolanFrontpic
+	dba GeodudeAlolanBackpic
+	dba GravelerAlolanFrontpic
+	dba GravelerAlolanBackpic
+	dba GolemAlolanFrontpic
+	dba GolemAlolanBackpic
+	dba GrimerAlolanFrontpic
+	dba GrimerAlolanBackpic
+	dba MukAlolanFrontpic
+	dba MukAlolanBackpic
+	dba ExeggutorAlolanFrontpic
+	dba ExeggutorAlolanBackpic
+	dba MarowakAlolanFrontpic
+	dba MarowakAlolanBackpic
+	dba MeowthGalarianFrontpic
+	dba MeowthGalarianBackpic
+	dba PonytaGalarianFrontpic
+	dba PonytaGalarianBackpic
+	dba RapidashGalarianFrontpic
+	dba RapidashGalarianBackpic
+	dba SlowpokeGalarianFrontpic
+	dba SlowpokeGalarianBackpic
+	dba SlowbroGalarianFrontpic
+	dba SlowbroGalarianBackpic
+	dba FarfetchDGalarianFrontpic
+	dba FarfetchDGalarianBackpic
+	dba WeezingGalarianFrontpic
+	dba WeezingGalarianBackpic
+	dba MrMimeGalarianFrontpic
+	dba MrMimeGalarianBackpic
+	dba ArticunoGalarianFrontpic
+	dba ArticunoGalarianBackpic
+	dba ZapdosGalarianFrontpic
+	dba ZapdosGalarianBackpic
+	dba MoltresGalarianFrontpic
+	dba MoltresGalarianBackpic
+	dba SlowkingGalarianFrontpic
+	dba SlowkingGalarianBackpic
+	dba CorsolaGalarianFrontpic
+	dba CorsolaGalarianBackpic
+	dba PerrserkerFrontpic
+	dba PerrserkerBackpic
+	dba CursolaFrontpic
+	dba CursolaBackpic
+	dba SirfetchDFrontpic
+	dba SirfetchDBackpic
+	dba MrRimeFrontpic
+	dba MrRimeBackpic
+	dba GrowlitheHisuianFrontpic
+	dba GrowlitheHisuianBackpic
+	dba ArcanineHisuianFrontpic
+	dba ArcanineHisuianBackpic
+	dba VoltorbHisuianFrontpic
+	dba VoltorbHisuianBackpic
+	dba ElectrodeHisuianFrontpic
+	dba ElectrodeHisuianBackpic
+	dba TyphlosionHisuianFrontpic
+	dba TyphlosionHisuianBackpic
+	dba QwilfishHisuianFrontpic
+	dba QwilfishHisuianBackpic
+	dba SneaselHisuianFrontpic
+	dba SneaselHisuianBackpic
+	dba WyrdeerFrontpic
+	dba WyrdeerBackpic
+	dba KleavorFrontpic
+	dba KleavorBackpic
+	dba UrsalunaFrontpic
+	dba UrsalunaBackpic
+	dba SneaslerFrontpic
+	dba SneaslerBackpic
+	dba OverqwilFrontpic
+	dba OverqwilBackpic
+	dba TaurosPaldeanFrontpic
+	dba TaurosPaldeanBackpic
+	dba TaurosPaldeanFireFrontpic
+	dba TaurosPaldeanFireBackpic
+	dba TaurosPaldeanWaterFrontpic
+	dba TaurosPaldeanWaterBackpic
+	dba WooperPaldeanFrontpic
+	dba WooperPaldeanBackpic
+	dba AnnihilapeFrontpic
+	dba AnnihilapeBackpic
+	dba ClodsireFrontpic
+	dba ClodsireBackpic
+	dba FarigirafFrontpic
+	dba FarigirafBackpic
+	dba DudunsparceFrontpic
+	dba DudunsparceBackpic
+	dba SwabluFrontpic
+	dba SwabluBackpic
+	dba AltariaFrontpic
+	dba AltariaBackpic
+	dba SnoruntFrontpic
+	dba SnoruntBackpic
+	dba GlalieFrontpic
+	dba GlalieBackpic
+	dba FroslassFrontpic
+	dba FroslassBackpic
+	dba AxewFrontpic
+	dba AxewBackpic
+	dba FraxureFrontpic
+	dba FraxureBackpic
+	dba HaxorusFrontpic
+	dba HaxorusBackpic
+	dba LarvestaFrontpic
+	dba LarvestaBackpic
+	dba VolcaronaFrontpic
+	dba VolcaronaBackpic
 	assert_table_length NUM_POKEMON
 if !SPECIES_USE_ID_TABLES
 	dba EggPic

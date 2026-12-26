@@ -23,5 +23,5 @@ OakRatings:
 	rating 214, SFX_DEX_FANFARE_200_229,      OakRating15
 	rating 229, SFX_DEX_FANFARE_200_229,      OakRating16
 	rating 239, SFX_DEX_FANFARE_230_PLUS,     OakRating17
-	rating NUM_POKEMON - 3, SFX_DEX_FANFARE_230_PLUS, OakRating18
+	rating NUM_POKEMON - 3 - 51, SFX_DEX_FANFARE_230_PLUS, OakRating18
 	rating NUM_POKEMON, SFX_DEX_FANFARE_230_PLUS,     OakRating19

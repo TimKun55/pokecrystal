@@ -61,7 +61,7 @@ FalknerGroup:
 	trainer_mon 75, SKARMORY,   QUICK_CLAW,   STEEL_WING, HURRICANE, SPIKES, MUD_SLAP	
 	trainer_mon 75, FARFETCH_D, SITRUS_BERRY, SWORDS_DANCE, SLASH, ACROBATICS, NIGHT_SLASH
 	trainer_mon 76, GLISCOR,    BERRY_JUICE,  EARTHQUAKE, ACROBATICS, SWORDS_DANCE, SLUDGE_BOMB
-	trainer_mon 76, MANTINE,    BERRY_JUICE,  BULLDOZE, ACROBATICS, SCALD, ICE_BEAM
+	trainer_mon 76, ALTARIA,    BERRY_JUICE, DRAGON_PULSE, HURRICANE, FLAMETHROWER, ICE_BEAM
 	trainer_mon 77, PIDGEOT,    SHARP_BEAK,   HURRICANE, MUD_SLAP, SWIFT, STEEL_WING
 	trainer_mon 77, NOCTOWL,    WISE_GLASSES, OMINOUS_WIND, PSYCHIC_M, HURRICANE, MUD_SLAP
 	db -1 ; end
@@ -76,8 +76,8 @@ WhitneyGroup:
 	
 	; WHITNEY (2)
 	trainer_data "Whitney@", TRAINERTYPE_SHINY | TRAINERTYPE_ITEM_MOVES
-	trainer_mon 46, DUNSPARCE, MUSCLE_BAND, ANCIENTPOWER, DRAGONBREATH, POISON_JAB, EARTHQUAKE, TRUE
-	trainer_mon 47, URSARING,  PINK_BOW,    BODY_SLAM, CURSE, ROAR, BULLDOZE, 0
+	trainer_mon 46, DUDUNSPARCE, MUSCLE_BAND, ANCIENTPOWER, DRAGONBREATH, POISON_JAB, EARTHQUAKE, TRUE
+	trainer_mon 47, URSARING,  PINK_BOW,    BODY_SLAM, CURSE, ROAR, CRUNCH, 0
 	trainer_mon 47, BLISSEY,   LEFTOVERS,   REFLECT, HEAL_BELL, TOXIC, FLAMETHROWER, 0
 	trainer_mon 48, CLEFABLE,  BERRY_JUICE, MOONBLAST, COUNTER, ICE_BEAM, THUNDERBOLT, 0
 	trainer_mon 48, MILTANK,   PINK_BOW,    BODY_SLAM, ZEN_HEADBUTT, FRESH_SNACK, EARTHQUAKE, 0
@@ -85,8 +85,8 @@ WhitneyGroup:
 	
 	; WHITNEY (3)
 	trainer_data "Whitney@", TRAINERTYPE_SHINY | TRAINERTYPE_ITEM_MOVES
-	trainer_mon 75, DUNSPARCE, MUSCLE_BAND,  ANCIENTPOWER, DRAGON_PULSE, POISON_JAB, EARTHQUAKE, TRUE
-	trainer_mon 75, URSARING,  QUICK_CLAW,   BODY_SLAM, CURSE, ROAR, EARTHQUAKE, 0
+	trainer_mon 75, DUDUNSPARCE, MUSCLE_BAND,  ANCIENTPOWER, DRAGON_PULSE, POISON_JAB, EARTHQUAKE, TRUE
+	trainer_mon 75, URSALUNA,  QUICK_CLAW,   BODY_SLAM, CURSE, ROAR, EARTHQUAKE, 0
 	trainer_mon 76, BLISSEY,   LEFTOVERS,    REFLECT, HEAL_BELL, TOXIC, FLAMETHROWER, 0
 	trainer_mon 76, TAUROS,    LUM_BERRY,    EARTHQUAKE, OUTRAGE, THRASH, STONE_EDGE, 0
 	trainer_mon 77, CLEFABLE,  BERRY_JUICE,  MOONBLAST, COUNTER, ICE_BEAM, THUNDERBOLT, 0
@@ -144,7 +144,7 @@ MortyGroup:
 	trainer_mon 75, NINETALES,  BRIGHTPOWDER,  FLAMETHROWER, HEX, DARK_PULSE, WILL_O_WISP
 	trainer_mon 76, MISMAGIUS,  LUM_BERRY,     TOXIC, DRAIN_KISS, PAIN_SPLIT, SHADOW_BALL
 	trainer_mon 76, NOCTOWL,    LEFTOVERS,     SHADOW_BALL, HURRICANE, HYPNOSIS, REFLECT
-	trainer_mon 77, TYPHLOSION, SPELL_TAG,     EARTHQUAKE, FLAMETHROWER, SHADOW_BALL, DOUBLE_TEAM
+	trainer_mon 77, DUSKNOIR,  SPELL_TAG,     WILL_O_WISP, HEX, DRAIN_PUNCH, EARTHQUAKE
 	trainer_mon 77, GENGAR,     WISE_GLASSES,  SHADOW_BALL, ICE_BEAM, THUNDERBOLT, SLUDGE_BOMB
 	db -1 ; end
 
@@ -170,7 +170,7 @@ PryceGroup:
 	trainer_data "Pryce@", TRAINERTYPE_ITEM_MOVES
 	trainer_mon 75, DELIBIRD,   NEVERMELTICE,  ICE_BEAM, HURRICANE, SPIKES, TOXIC
 	trainer_mon 75, CLOYSTER,   BERRY_JUICE,   SURF, ICICLE_CRASH, ICE_BEAM, SPIKES
-	trainer_mon 76, LAPRAS,     LUM_BERRY,     SURF, ICE_BEAM, THUNDERBOLT, REST
+	trainer_mon 76, SANDSLASH_ALOLAN, LUM_BERRY, ICICLE_CRASH, IRON_TAIL, EARTHQUAKE, X_SCISSOR
 	trainer_mon 76, DEWGONG,    LUM_BERRY,     WATERFALL, ICE_BEAM, REST, SLEEP_TALK
 	trainer_mon 77, WEAVILE,    MUSCLE_BAND,   STRENGTH, ICICLE_CRASH, NIGHT_SLASH, CUT
 	trainer_mon 77, MAMOSWINE,  LEFTOVERS,     BLIZZARD, EARTHQUAKE, ANCIENTPOWER, BULLDOZE
@@ -227,36 +227,36 @@ ChuckGroup:
 	trainer_mon 76, GRANBULL,     LEFTOVERS,     PLAY_ROUGH, FOCUS_BLAST, CRUNCH, STONE_EDGE
 	trainer_mon 75, DODRIO,       SITRUS_BERRY,  HI_JUMP_KICK, ACROBATICS, TRI_ATTACK, BULLDOZE
 	trainer_mon 76, HITMONTOP,    CHESTO_BERRY,  CURSE, COUNTER, HI_JUMP_KICK, REST
-	trainer_mon 76, PRIMEAPE,     BERRY_JUICE,   GROWTH_PUNCH, CROSS_CHOP, ROCK_SLIDE, SUBSTITUTE
-	trainer_mon 77, HERACROSS,    MUSCLE_BAND,   NIGHT_SLASH, MEGAHORN, AERIAL_ACE, CROSS_CHOP
+	trainer_mon 76, ANNIHILAPE,   BERRY_JUICE,   GROWTH_PUNCH, CROSS_CHOP, ROCK_SLIDE, SUBSTITUTE
+	trainer_mon 77, LUCARIO,   LUM_BERRY,     CALM_MIND, FOCUS_BLAST, FLASH_CANNON, DARK_PULSE
 	trainer_mon 77, POLIWRATH,    BERRY_JUICE,   BELLY_DRUM, SCALD, BODY_SLAM, STRENGTH
 	db -1 ; end
 
 ClairGroup:
 	; CLAIR (1)
 	trainer_data "Clair@", TRAINERTYPE_ITEM_MOVES
-	trainer_mon 41, DUNSPARCE, DRAGON_FANG,   DRAGON_PULSE, BODY_SLAM, GLARE, SCREECH
-	trainer_mon 42, DRAGONAIR, MYSTIC_WATER,  THUNDER_WAVE, SURF, SLAM, DRAGONBREATH
-	trainer_mon 42, DRAGONAIR, MAGNET,        THUNDER_WAVE, THUNDERBOLT, SLAM, DRAGONBREATH
-	trainer_mon 42, DRAGONAIR, NEVERMELTICE,  THUNDER_WAVE, ICE_BEAM, SLAM, DRAGONBREATH
+	trainer_mon 41, DUDUNSPARCE, DRAGON_FANG,   DRAGON_PULSE, BODY_SLAM, GLARE, SCREECH
+	trainer_mon 42, GYARADOS,  MYSTIC_WATER,  WATERFALL, BITE, BODY_SLAM, DRAGONBREATH
+	trainer_mon 42, GABITE,    SOFT_SAND,     DIG, DRAGONBREATH, SLASH, ROCK_TOMB
+	trainer_mon 42, DRAGONAIR, MAGNET,        THUNDERBOLT, ICE_BEAM, SLAM, DRAGONBREATH
 	trainer_mon 44, KINGDRA,   DRAGON_FANG,   SMOKESCREEN, SURF, HYPER_BEAM, DRAGON_PULSE
 	db -1 ; end
 	
 	; CLAIR (2)
 	trainer_data "Clair@", TRAINERTYPE_ITEM_MOVES
-	trainer_mon 46, DUNSPARCE, LEFTOVERS,     DRAGON_PULSE, BODY_SLAM, GLARE, SCREECH
+	trainer_mon 46, DUDUNSPARCE, LEFTOVERS,     DRAGON_PULSE, BODY_SLAM, GLARE, SCREECH
 	trainer_mon 47, GYARADOS,  MYSTIC_WATER,  BULLDOZE, WATERFALL, BODY_SLAM, OUTRAGE
 	trainer_mon 47, DRAGONAIR, BERRY_JUICE,   ICY_WIND, DRAGONBREATH, BODY_SLAM, THUNDERBOLT
-	trainer_mon 48, DRAGONAIR, EVIOLITE,      SCALD, THUNDERBOLT, BODY_SLAM, DRAGON_PULSE
+	trainer_mon 47, GABITE,    EVIOLITE,      EARTHQUAKE, DRAGONBREATH, STONE_EDGE, SLASH
 	trainer_mon 48, KINGDRA,   WISE_GLASSES,  AQUA_TAIL, ICE_BEAM, SCALD, DRAGON_PULSE
 	db -1 ; end
 
 	; CLAIR (3)
 	trainer_data "Clair@", TRAINERTYPE_ITEM_MOVES
-	trainer_mon 75, DUNSPARCE, LEFTOVERS,     DRAGON_PULSE, BODY_SLAM, GLARE, SCREECH
+	trainer_mon 75, DUDUNSPARCE, LEFTOVERS,     DRAGON_PULSE, BODY_SLAM, GLARE, SCREECH
 	trainer_mon 75, GYARADOS,  DRAGON_FANG,   BULLDOZE, WATERFALL, BODY_SLAM, OUTRAGE
-	trainer_mon 76, AMPHAROS,  DRAGON_FANG,   THUNDERBOLT, DRAGON_PULSE, IRON_TAIL, BULLDOZE
-	trainer_mon 76, CHARIZARD, BERRY_JUICE,   FLAMETHROWER, DRAGON_PULSE, BODY_SLAM, HURRICANE
+	trainer_mon 76, HAXORUS,   DRAGON_FANG, OUTRAGE, EARTHQUAKE, POISON_JAB, SWORDS_DANCE
+	trainer_mon 76, GARCHOMP,  SOFT_SAND,     EARTHQUAKE, OUTRAGE, STONE_EDGE, CRUNCH
 	trainer_mon 77, DRAGONITE, DRAGON_FANG,   EXTREMESPEED, EARTHQUAKE, STEEL_WING, OUTRAGE
 	trainer_mon 77, KINGDRA,   WISE_GLASSES,  AQUA_TAIL, ICE_BEAM, SCALD, DRAGON_PULSE
 	db -1 ; end
@@ -393,19 +393,19 @@ PokemonProfGroup:
 WillGroup:
 	; WILL (1)
 	trainer_data "Will@", TRAINERTYPE_ITEM_MOVES
-	trainer_mon 51, GIRAFARIG, SITRUS_BERRY,   PSYCHIC_M, ROCK_SMASH, NASTY_PLOT, BATON_PASS
+	trainer_mon 51, FARIGIRAF, SITRUS_BERRY,   PSYCHIC_M, ROCK_SMASH, NASTY_PLOT, BATON_PASS
 	trainer_mon 51, ESPEON,    BERRY_JUICE,    PSYCHIC_M, DOUBLE_TEAM, REFLECT, SHADOW_BALL
 	trainer_mon 52, WOBBUFFET, BERRY_JUICE,    COUNTER, MIRROR_COAT, SAFEGUARD, DESTINY_BOND
-	trainer_mon 52, SLOWKING,  QUICK_CLAW,     ICY_WIND, SCALD, HEADBUTT, PSYCHIC_M
+	trainer_mon 52, SLOWKING_GALARIAN, QUICK_CLAW, ICY_WIND, SCALD, SLUDGE_BOMB, PSYCHIC_M
 	trainer_mon 53, XATU,      TWISTEDSPOON,   DRILL_PECK, FUTURE_SIGHT, CONFUSE_RAY, PSYCHIC_M
 	db -1 ; end
 	
 	; WILL (2)
 	trainer_data "Will@", TRAINERTYPE_ITEM_MOVES
-	trainer_mon 78, GIRAFARIG, BERRY_JUICE,    PSYCHIC_M, DAZZLINGLEAM, NASTY_PLOT, BATON_PASS
+	trainer_mon 78, FARIGIRAF, BERRY_JUICE,    PSYCHIC_M, DAZZLINGLEAM, NASTY_PLOT, BATON_PASS
 	trainer_mon 78, ESPEON,    TWISTEDSPOON,   PSYCHIC_M, NASTY_PLOT, REFLECT, SHADOW_BALL
 	trainer_mon 79, WOBBUFFET, BERRY_JUICE,    COUNTER, MIRROR_COAT, SAFEGUARD, DESTINY_BOND
-	trainer_mon 79, SLOWKING,  QUICK_CLAW,     THUNDER_WAVE, SURF, EARTHQUAKE, PSYCHIC_M
+	trainer_mon 79, SLOWKING_GALARIAN, QUICK_CLAW, SLUDGE_BOMB, SURF, EARTHQUAKE, PSYCHIC_M
 	trainer_mon 80, EXEGGUTOR, WISE_GLASSES,   SLEEP_POWDER, PSYCHIC_M, GIGA_DRAIN, DRAGONBREATH
 	trainer_mon 80, XATU,      TWISTEDSPOON,   HURRICANE, FUTURE_SIGHT, CONFUSE_RAY, PSYCHIC_M
 	db -1 ; end
@@ -477,7 +477,7 @@ KogaGroup:
 	trainer_mon 52, FORRETRESS, BRIGHTPOWDER,  FLASH_CANNON, TOXIC, BUG_BUZZ, SPIKES
 	trainer_mon 52, ARIADOS,    SILVERPOWDER,  NIGHT_SLASH, X_SCISSOR, SWORDS_DANCE, GIGA_DRAIN
 	trainer_mon 53, VENOMOTH,   WISE_GLASSES,  SILVER_WIND, AERIAL_ACE, PSYCHIC_M, SLEEP_POWDER
-	trainer_mon 53, MUK,        POISON_BARB,   FEINT_ATTACK, BARRIER, GUNK_SHOT, TOXIC
+	trainer_mon 53, MUK_ALOLAN, POISON_BARB, FEINT_ATTACK, SCREECH, GUNK_SHOT, TOXIC
 	trainer_mon 54, CROBAT,     SITRUS_BERRY,  DOUBLE_TEAM, CONFUSE_RAY, ACROBATICS, SLUDGE_BOMB
 	db -1 ; end
 
@@ -486,7 +486,7 @@ KogaGroup:
 	trainer_mon 78, FORRETRESS, BRIGHTPOWDER,  FLASH_CANNON, TOXIC, BUG_BUZZ, SPIKES
 	trainer_mon 78, ARIADOS,    QUICK_CLAW,    SLUDGE_BOMB, NIGHT_SLASH, X_SCISSOR, SWORDS_DANCE
 	trainer_mon 79, VENOMOTH,   SILVERPOWDER,  BUG_BUZZ, SLUDGE_BOMB, PSYCHIC_M, SLEEP_POWDER
-	trainer_mon 79, MUK,        BLACKGLASSES,  DARK_PULSE, BARRIER, GUNK_SHOT, CURSE
+	trainer_mon 79, MUK_ALOLAN, BLACKGLASSES, CRUNCH, FIRE_PUNCH, GUNK_SHOT, CURSE
 	trainer_mon 80, TENTACRUEL, LEFTOVERS,     SWORDS_DANCE, SLUDGE_BOMB, SCALD, SUBSTITUTE
 	trainer_mon 80, CROBAT,     BERRY_JUICE,   DOUBLE_TEAM, THIEF, HURRICANE, SLUDGE_BOMB
 	db -1 ; end
@@ -506,7 +506,7 @@ ChampionGroup:
 	trainer_data "Lance@", TRAINERTYPE_ITEM_MOVES
 	trainer_mon 80, GYARADOS,   DRAGON_FANG,   OUTRAGE, RAIN_DANCE, WATERFALL, GIGA_IMPACT
 	trainer_mon 80, AMPHAROS,   BERRY_JUICE,   TOXIC, DRAGON_PULSE, THUNDERBOLT, HYPER_BEAM
-	trainer_mon 81, DRAGONITE,  MUSCLE_BAND,   ICE_PUNCH, OUTRAGE, THUNDERPUNCH, GIGA_IMPACT
+	trainer_mon 81, SALAMENCE,  MUSCLE_BAND,   OUTRAGE, EARTHQUAKE, CRUNCH, GIGA_IMPACT
 	trainer_mon 81, AERODACTYL, HARD_STONE,    HURRICANE, STONE_EDGE, EARTHQUAKE, GIGA_IMPACT
 	trainer_mon 82, CHARIZARD,  WISE_GLASSES,  FLAMETHROWER, HURRICANE, STEEL_WING, HYPER_BEAM
 	trainer_mon 82, DRAGONITE,  LIFE_ORB,      STEEL_WING, SAFEGUARD, OUTRAGE, GIGA_IMPACT
@@ -516,16 +516,16 @@ BrockGroup:
 	; BROCK (1)
 	trainer_data "Brock@", TRAINERTYPE_ITEM_MOVES
 	trainer_mon 63, GOLEM,     QUICK_CLAW,   SANDSTORM, STONE_EDGE, MEGA_PUNCH, EARTHQUAKE
-	trainer_mon 63, RHYPERIOR, KINGS_ROCK,   STRENGTH, STONE_EDGE, EARTHQUAKE, THUNDERPUNCH
 	trainer_mon 64, OMASTAR,   SITRUS_BERRY, BITE, SURF, ANCIENTPOWER, ICICLE_SPEAR
 	trainer_mon 64, KABUTOPS,  HARD_STONE,   SLASH, SURF, ANCIENTPOWER, GIGA_DRAIN
+	trainer_mon 64, AGGRON,    METAL_COAT,    IRON_BASH, STONE_EDGE, ICE_PUNCH, THUNDERPUNCH
 	trainer_mon 65, ONIX,      EVIOLITE,     EARTHQUAKE, STONE_EDGE, IRON_TAIL, SANDSTORM
 	db -1 ; end
 
 	; BROCK (2)
 	trainer_data "Brock@", TRAINERTYPE_ITEM_MOVES
 	trainer_mon 75, GOLEM,      QUICK_CLAW,   SANDSTORM, STONE_EDGE, MEGA_PUNCH, EARTHQUAKE
-	trainer_mon 75, RHYPERIOR,  KINGS_ROCK,   STRENGTH, STONE_EDGE, EARTHQUAKE, MEGAHORN
+	trainer_mon 75, AGGRON,     METAL_COAT,   IRON_BASH, STONE_EDGE, ICE_PUNCH, THUNDERPUNCH
 	trainer_mon 76, OMASTAR,    BERRY_JUICE,  CRUNCH, SURF, ANCIENTPOWER, ICICLE_SPEAR
 	trainer_mon 76, KABUTOPS,   WISE_GLASSES, SLASH, WATERFALL, ANCIENTPOWER, GIGA_DRAIN
 	trainer_mon 77, AERODACTYL, BERRY_JUICE,  STONE_EDGE, EARTHQUAKE, ACROBATICS, IRON_BASH
@@ -555,7 +555,7 @@ MistyGroup:
 LtSurgeGroup:
 	; LT_SURGE (1)
 	trainer_data "Lt.Surge@", TRAINERTYPE_ITEM_MOVES
-	trainer_mon 53, ELECTRODE,  SITRUS_BERRY,  REFLECT, CHARGE_BEAM, HEADBUTT, THUNDERBOLT
+	trainer_mon 53, ELECTRODE_HISUIAN, SITRUS_BERRY, LIGHT_SCREEN, ENERGY_BALL, SIGNAL_BEAM, THUNDERBOLT
 	trainer_mon 53, MAGNEZONE,  BRIGHTPOWDER,  FLASH_CANNON, DOUBLE_TEAM, TRI_ATTACK, THUNDERBOLT
 	trainer_mon 54, AMPHAROS,   QUICK_CLAW,    THUNDERBOLT, IRON_TAIL, BODY_SLAM, COTTON_SPORE
 	trainer_mon 54, ELECTABUZZ, MUSCLE_BAND,   GROWTH_PUNCH, ICE_PUNCH, REFLECT, THUNDERBOLT
@@ -564,7 +564,7 @@ LtSurgeGroup:
 
 	; LT_SURGE (2)
 	trainer_data "Lt.Surge@", TRAINERTYPE_ITEM_MOVES
-	trainer_mon 75, ELECTRODE,  BERRY_JUICE,  REFLECT, CHARGE_BEAM, HEADBUTT, THUNDERBOLT
+	trainer_mon 75, ELECTRODE_HISUIAN, BERRY_JUICE, LIGHT_SCREEN, ENERGY_BALL, SIGNAL_BEAM, THUNDERBOLT
 	trainer_mon 75, LANTURN,    SITRUS_BERRY, THUNDER, HYDRO_PUMP, BLIZZARD, SIGNAL_BEAM
 	trainer_mon 76, AMPHAROS,   QUICK_CLAW,   THUNDERBOLT, IRON_TAIL, BODY_SLAM, DRAGON_PULSE
 	trainer_mon 76, ELECTIVIRE, MUSCLE_BAND,  CROSS_CHOP, ICE_PUNCH, REFLECT, THUNDERBOLT
@@ -619,7 +619,7 @@ ErikaGroup:
 	trainer_mon 75, JUMPLUFF,   MIRACLE_SEED, SLEEP_POWDER, LEECH_SEED, HURRICANE, GIGA_DRAIN
 	trainer_mon 76, VICTREEBEL, POISON_BARB,  SUNNY_DAY, HEALINGLIGHT, SLUDGE_BOMB, SOLARBEAM
 	trainer_mon 76, SUNFLORA,   CHARCOAL,     SUNNY_DAY, FIRE_BLAST, ENERGY_BALL, HEALINGLIGHT
-	trainer_mon 77, VENUSAUR,   BERRY_JUICE,  LIGHT_SCREEN, SLUDGE_BOMB, EARTHQUAKE, ENERGY_BALL
+	trainer_mon 77, LEAFEON,    BERRY_JUICE, RAZOR_LEAF, X_SCISSOR, SWORDS_DANCE, HEALINGLIGHT
 	trainer_mon 77, BELLOSSOM,  WISE_GLASSES, DOUBLE_TEAM, MOONBLAST, DRAIN_PUNCH, GIGA_DRAIN
 	db -1 ; end
 
@@ -644,6 +644,7 @@ YoungsterGroup:
 	; YOUNGSTER (4) (Route 32)
 	trainer_data "Gordon@", TRAINERTYPE_NORMAL
 	trainer_mon 12, WOOPER
+	trainer_mon 12, WOOPER_PALDEAN
 	db -1 ; end
 
 	; YOUNGSTER (5) (Route 34)
@@ -790,7 +791,7 @@ SchoolboyGroup:
 	; SCHOOLBOY (12) (Fast Ship B1F)
 	trainer_data "Ricky@", TRAINERTYPE_NORMAL
 	trainer_mon 50, URSARING
-	trainer_mon 50, AIPOM
+	trainer_mon 50, AMBIPOM
 	trainer_mon 50, DITTO
 	db -1 ; end
 
@@ -822,12 +823,14 @@ SchoolboyGroup:
 
 	; SCHOOLBOY (17) (Route 38, rematch)
 	trainer_data "Chad@", TRAINERTYPE_NORMAL
+	trainer_mon 34, JYNX
 	trainer_mon 35, MR__MIME
 	trainer_mon 35, MAGNEMITE
 	db -1 ; end
 
 	; SCHOOLBOY (18) (Route 38, rematch)
 	trainer_data "Chad@", TRAINERTYPE_NORMAL
+	trainer_mon 38, JYNX
 	trainer_mon 39, MR__MIME
 	trainer_mon 39, MAGNETON
 	db -1 ; end
@@ -863,13 +866,15 @@ SchoolboyGroup:
 	db -1 ; end
 
 	; SCHOOLBOY (23) (Route 38, rematch)
-	trainer_data "Chad@", TRAINERTYPE_NORMAL
-	trainer_mon 49, MR__MIME
-	trainer_mon 49, MAGNETON
+	trainer_data "Chad@", TRAINERTYPE_MOVES
+	trainer_mon 48, JYNX,       PSYBEAM, BODY_SLAM, ICE_PUNCH, NASTY_PLOT
+	trainer_mon 49, MR__MIME,   ZEN_HEADBUTT, BATON_PASS, SAFEGUARD, MOONBLAST
+	trainer_mon 49, MAGNETON,   AGILITY, THUNDERBOLT, LOCK_ON, IRON_BASH
 	db -1 ; end
 
 	; SCHOOLBOY (24) (Route 38, rematch)
 	trainer_data "Chad@", TRAINERTYPE_MOVES
+	trainer_mon 57, JYNX,       HAIL, NASTY_PLOT, PSYCHIC_M, BLIZZARD
 	trainer_mon 58, MR__MIME,   PSYCHIC_M, LIGHT_SCREEN, REFLECT, DRAIN_KISS
 	trainer_mon 58, MAGNETON,   CHARGE_BEAM, FLASH_CANNON, SCREECH, SWIFT
 	db -1 ; end
@@ -902,10 +907,11 @@ BirdKeeperGroup:
 	db -1 ; end
 
 	; BIRD_KEEPER (5) (Route 38)
-	trainer_data "Toby@", TRAINERTYPE_NORMAL
-	trainer_mon 21, DODUO
-	trainer_mon 22, MURKROW
-	trainer_mon 23, SPEAROW
+	trainer_data "Toby@", TRAINERTYPE_MOVES
+	trainer_mon 21, DODUO, RAGE, FURY_STRIKES, PURSUIT, BATON_PASS
+	trainer_mon 22, MURKROW, GUST, HAZE, NIGHT_SHADE, AERIAL_ACE
+	trainer_mon 23, SPEAROW, FURY_STRIKES, AERIAL_ACE, MIRROR_MOVE, TAKE_DOWN
+	trainer_mon 22, SWABLU, AERIAL_ACE, DISARM_VOICE, MIST, SWIFT
 	db -1 ; end
 
 	; BIRD_KEEPER (6) (Olivine Lighthouse 5F)
@@ -916,9 +922,10 @@ BirdKeeperGroup:
 	db -1 ; end
 
 	; BIRD_KEEPER (7) (Route 44)
-	trainer_data "Vance@", TRAINERTYPE_NORMAL
-	trainer_mon 37, NOCTOWL
-	trainer_mon 37, PIDGEOTTO
+	trainer_data "Vance@", TRAINERTYPE_MOVES
+	trainer_mon 37, NOCTOWL, REFLECT, TAKE_DOWN, AIR_SLASH, PSYCHIC_M
+	trainer_mon 37, PIDGEOTTO, AERIAL_ACE, SWIFT, AGILITY, WING_ATTACK
+	trainer_mon 38, ALTARIA, AERIAL_ACE, DRAGONBREATH, COTTON_SPORE, TAKE_DOWN
 	db -1 ; end
 
 	; BIRD_KEEPER (8) (Route 4)
@@ -943,6 +950,7 @@ BirdKeeperGroup:
 	; BIRD_KEEPER (11) (Route 18)
 	trainer_data "Bob@", TRAINERTYPE_NORMAL
 	trainer_mon 62, NOCTOWL
+	trainer_mon 62, ALTARIA
 	db -1 ; end
 
 	; BIRD_KEEPER (12) (Route 26)
@@ -980,15 +988,17 @@ BirdKeeperGroup:
 	db -1 ; end
 
 	; BIRD_KEEPER (18) (Route 44, rematch)
-	trainer_data "Vance@", TRAINERTYPE_NORMAL
-	trainer_mon 49, NOCTOWL
-	trainer_mon 49, PIDGEOTTO
+	trainer_data "Vance@", TRAINERTYPE_MOVES
+	trainer_mon 49, NOCTOWL, PSYCHIC_M, WING_ATTACK, DREAM_EATER, OMINOUS_WIND
+	trainer_mon 49, PIDGEOTTO, AGILITY, WING_ATTACK, STEEL_WING, MIRROR_MOVE
+	trainer_mon 50, ALTARIA, FLY, DRAGON_PULSE, COTTON_SPORE, TAKE_DOWN
 	db -1 ; end
 
 	; BIRD_KEEPER (19) (Route 44, rematch)
 	trainer_data "Vance@", TRAINERTYPE_MOVES
 	trainer_mon 58, NOCTOWL,    MOONBLAST, OMINOUS_WIND, HYPNOSIS, HURRICANE
 	trainer_mon 58, PIDGEOT,    SWIFT, PROTECT, STEEL_WING, FLY
+	trainer_mon 59, ALTARIA, DRAGON_PULSE, FLAMETHROWER, HURRICANE, COTTON_SPORE
 	db -1 ; end
 
 	; BIRD_KEEPER (20) (Route 12)
@@ -1112,6 +1122,7 @@ LassGroup:
 	; LASS (17) (Celadon Gym)
 	trainer_data "Sandy@", TRAINERTYPE_NORMAL
 	trainer_mon 56, SUNFLORA
+	trainer_mon 57, FERROTHORN
 	trainer_mon 57, VENUSAUR
 	db -1 ; end
 	
@@ -1134,7 +1145,7 @@ JanineGroup:
 	; JANINE (2)
 	trainer_data "Janine@", TRAINERTYPE_ITEM_MOVES
 	trainer_mon 75, NIDOQUEEN,  SOFT_SAND,    SURF, SHADOW_BALL, EARTHQUAKE, GUNK_SHOT
-	trainer_mon 75, MUK, 	   BERRY_JUICE,  DARK_PULSE, DRAIN_PUNCH, ICE_PUNCH, SLUDGE_BOMB
+	trainer_mon 75, SNEASLER, BERRY_JUICE, CROSS_CHOP, GUNK_SHOT, X_SCISSOR, SWORDS_DANCE
 	trainer_mon 76, TENTACRUEL, WISE_GLASSES, SURF, SLUDGE_BOMB, GIGA_DRAIN, ICY_WIND
 	trainer_mon 76, BEEDRILL,   SILVERPOWDER, DOUBLE_TEAM, GIGA_DRAIN, BUG_BUZZ, SLUDGE_BOMB
 	trainer_mon 77, ARBOK,      POISON_BARB,  GLARE, SCREECH, SLUDGE_BOMB, EARTHQUAKE
@@ -1158,7 +1169,7 @@ CooltrainerMGroup:
 
 	; COOLTRAINERM (3) (Blackthorn Gym 1F)
 	trainer_data "Paul@", TRAINERTYPE_NORMAL
-	trainer_mon 37, DRATINI
+	trainer_mon 37, AXEW
 	trainer_mon 38, DRATINI
 	trainer_mon 39, DRATINI
 	db -1 ; end
@@ -1171,6 +1182,7 @@ CooltrainerMGroup:
 
 	; COOLTRAINERM (5) (Blackthorn Gym 1F)
 	trainer_data "Mike@", TRAINERTYPE_NORMAL
+	trainer_mon 41, GABITE
 	trainer_mon 42, DRAGONAIR
 	db -1 ; end
 
@@ -1224,12 +1236,13 @@ CooltrainerMGroup:
 	trainer_mon 67, SUNFLORA,   SUNNY_DAY, LEECH_SEED, FIRE_BLAST, GIGA_DRAIN
 	trainer_mon 67, FLAREON,    FIRE_BLAST, BITE, MUD_SLAP, SUNNY_DAY
 	trainer_mon 67, MAGCARGO,   FIRE_BLAST, ROCK_SLIDE, ANCIENTPOWER, BODY_SLAM 
+	trainer_mon 67, SALAMENCE,  SUNNY_DAY, FLAMETHROWER, DRAGON_PULSE, AERIAL_ACE
 	db -1 ; end
 
 	; COOLTRAINERM (14) (Olivine Gym)
 	trainer_data "Andy@", TRAINERTYPE_MOVES
 	trainer_mon 31, MAGNEMITE,     CHARGE_BEAM, SWIFT, FLASH, SONICBOOM
-	trainer_mon 31, MAGNEMITE,     CHARGE_BEAM, SWIFT, FLASH, SONICBOOM
+	trainer_mon 32, LAIRON,     METAL_CLAW, ROCK_TOMB, HEADBUTT, IRON_DEFENSE
 	trainer_mon 32, MAGNETON,      CHARGE_BEAM, SWIFT, FLASH, TRI_ATTACK
 	db -1 ; end
 
@@ -1277,7 +1290,9 @@ CooltrainerMGroup:
 
 	; COOLTRAINERM (20) (Dragon's Den B1F)
 	trainer_data "Darin@", TRAINERTYPE_MOVES
+	trainer_mon 42, SHELGON,    DRAGONBREATH, ZEN_HEADBUTT, HEADBUTT, PROTECT
 	trainer_mon 42, DRAGONAIR,  WRAP, SURF, DRAGON_RAGE, SLAM
+	trainer_mon 42, FRAXURE, DRAGONBREATH, SLASH, IRON_TAIL, SCARY_FACE
 	db -1 ; end
 	
 	; COOLTRAINERM (21) (Earl's Pokémon Academy B1F, scripted)
@@ -1313,7 +1328,7 @@ CooltrainerFGroup:
 	; COOLTRAINERF (4) (Blackthorn Gym 1F)
 	trainer_data "Lola@", TRAINERTYPE_NORMAL
 	trainer_mon 38, DRATINI
-	trainer_mon 41, DRAGONAIR
+	trainer_mon 41, FRAXURE
 	db -1 ; end
 
 	; COOLTRAINERF (5) (Route 34)
@@ -1386,6 +1401,7 @@ CooltrainerFGroup:
 
 	; COOLTRAINERF (16) (Route 44)
 	trainer_data "Cybil@", TRAINERTYPE_MOVES
+	trainer_mon 36, FERROSEED,  LEECH_SEED, METAL_CLAW, PIN_MISSILE, IRON_DEFENSE
 	trainer_mon 37, BUTTERFREE, CONFUSION, SLEEP_POWDER, AERIAL_ACE, SILVER_WIND
 	trainer_mon 37, BELLOSSOM,  DRAIN_KISS, STUN_SPORE, ACID, ENERGY_BALL
 	db -1 ; end
@@ -1551,11 +1567,12 @@ PokemaniacGroup:
 	; POKEMANIAC (2) (Union Cave B1F)
 	trainer_data "Andrew@", TRAINERTYPE_NORMAL
 	trainer_mon 24, MAROWAK
-	trainer_mon 24, MAROWAK
+	trainer_mon 24, MAROWAK_ALOLAN
 	db -1 ; end
 
 	; POKEMANIAC (3) (Union Cave B1F)
 	trainer_data "Calvin@", TRAINERTYPE_NORMAL
+	trainer_mon 23, GIBLE
 	trainer_mon 26, KANGASKHAN
 	db -1 ; end
 
@@ -1598,7 +1615,7 @@ PokemaniacGroup:
 	trainer_data "Brent@", TRAINERTYPE_MOVES
 	trainer_mon 50, TAUROS,     BODY_SLAM, ZEN_HEADBUTT, MEGAHORN, FOCUS_ENERGY
 	trainer_mon 50, KANGASKHAN, BODY_SLAM, EARTHQUAKE, ROCK_SLIDE, THUNDERPUNCH
-	trainer_mon 50, LICKITUNG,  BODY_SLAM, DEFENSE_CURL, ROLLOUT, ICY_WIND
+	trainer_mon 50, LICKILICKY, BODY_SLAM, DEFENSE_CURL, ROLLOUT, ICY_WIND
 	trainer_mon 50, PORYGON2,   RECOVER, PSYBEAM, THUNDERBOLT, TRI_ATTACK
 	db -1 ; end
 
@@ -1611,7 +1628,7 @@ PokemaniacGroup:
 	; POKEMANIAC (12) (Goldenrod Underground)
 	trainer_data "Donald@", TRAINERTYPE_NORMAL
 	trainer_mon 14, SLOWPOKE
-	trainer_mon 16, SLOWPOKE
+	trainer_mon 16, SLOWPOKE_GALARIAN
 	db -1 ; end
 
 	; POKEMANIAC (13) (Route 44)
@@ -1624,7 +1641,7 @@ PokemaniacGroup:
 	trainer_mon 60, TAUROS,     BODY_SLAM, ZEN_HEADBUTT, MEGAHORN, FOCUS_ENERGY
 	trainer_mon 60, KANGASKHAN, BODY_SLAM, EARTHQUAKE, ROCK_SLIDE, THUNDERPUNCH
 	trainer_mon 60, PORYGON_Z,  RECOVER, PSYBEAM, THUNDERBOLT, TRI_ATTACK
-	trainer_mon 60, LICKITUNG,  BODY_SLAM, DEFENSE_CURL, ROLLOUT, ICY_WIND
+	trainer_mon 60, LICKILICKY, BODY_SLAM, DEFENSE_CURL, ROLLOUT, ICY_WIND
 	trainer_mon 60, CHANSEY,    ROLLOUT, ATTRACT, BODY_SLAM, FRESH_SNACK
 	db -1 ; end
 
@@ -1661,7 +1678,7 @@ GruntMGroup:
 	trainer_mon 31, NIDORAN_M
 	trainer_mon 33, RATTATA
 	trainer_mon 33, NIDORAN_F
-	trainer_mon 33, RATTATA
+	trainer_mon 33, RATTATA_ALOLAN
 	db -1 ; end
 
 	; GRUNTM (5) (Radio Tower 2F)
@@ -1711,7 +1728,7 @@ GruntMGroup:
 
 	; GRUNTM (12) (Goldenrod Underground Warehouse)
 	trainer_data "Grunt@", TRAINERTYPE_NORMAL
-	trainer_mon 35, RATICATE
+	trainer_mon 35, RATICATE_ALOLAN
 	trainer_mon 35, GOLBAT
 	db -1 ; end
 
@@ -1723,9 +1740,9 @@ GruntMGroup:
 
 	; GRUNTM (14) (Team Rocket Base B1F)
 	trainer_data "Grunt@", TRAINERTYPE_NORMAL
-	trainer_mon 27, RATTATA
+	trainer_mon 27, MEOWTH_ALOLAN
 	trainer_mon 27, SENTRET
-	trainer_mon 28, RATICATE
+	trainer_mon 28, PERSIAN_ALOLAN
 	trainer_mon 28, FURRET
 	db -1 ; end
 
@@ -1817,16 +1834,19 @@ SkierGroup:
 	; SKIER (1) (Mahogany Gym)
 	trainer_data "Roxanne@", TRAINERTYPE_NORMAL
 	trainer_mon 34, JYNX
+	trainer_mon 34, VULPIX_ALOLAN
 	db -1 ; end
 
 	; SKIER (2) (Mahogany Gym)
 	trainer_data "Clarissa@", TRAINERTYPE_NORMAL
 	trainer_mon 36, DEWGONG
+	trainer_mon 35, SNORUNT
 	db -1 ; end
 
 	; SKIER (3) (Seafoam Islands B2F)
 	trainer_data "Cady@", TRAINERTYPE_NORMAL
 	trainer_mon 60, DELIBIRD
+	trainer_mon 61, FROSLASS
 	db -1 ; end
 
 TeacherGroup:
@@ -1839,7 +1859,7 @@ TeacherGroup:
 	; TEACHER (2) (Route 15)
 	trainer_data "Hillary@", TRAINERTYPE_NORMAL
 	trainer_mon 60, FURRET
-	trainer_mon 60, AIPOM
+	trainer_mon 60, AMBIPOM
 	trainer_mon 60, MAROWAK
 	db -1 ; end
 
@@ -2035,6 +2055,7 @@ FisherGroup:
 	trainer_data "Henry@", TRAINERTYPE_NORMAL
 	trainer_mon 10, POLIWAG
 	trainer_mon 10, CHINCHOU
+	trainer_mon 10, MANTYKE
 	db -1 ; end
 
 	; FISHER (6) (Route 43)
@@ -2289,7 +2310,7 @@ SwimmerMGroup:
 	trainer_data "Seth@", TRAINERTYPE_NORMAL
 	trainer_mon 61, QUAGSIRE
 	trainer_mon 62, OCTILLERY
-	trainer_mon 61, QUAGSIRE
+	trainer_mon 61, TAUROS_PALDEAN_WATER
 	db -1 ; end
 
 	; SWIMMERM (18) (Cerulean Gym)
@@ -2481,7 +2502,7 @@ SuperNerdGroup:
 	; SUPER_NERD (1) (Goldenrod Underground)
 	trainer_data "Eric@", TRAINERTYPE_NORMAL
 	trainer_mon 15, GRIMER
-	trainer_mon 15, GRIMER
+	trainer_mon 15, GRIMER_ALOLAN
 	db -1 ; end
 
 	; SUPER_NERD (2) (Route 5)
@@ -2553,6 +2574,7 @@ SuperNerdGroup:
 
 	; SUPER_NERD (12) (Mt. Mortar 2F Inside)
 	trainer_data "Hugh@", TRAINERTYPE_MOVES
+	trainer_mon 38, SABLEYE,    NIGHT_SHADE, FEINT_ATTACK, DIG, FURY_STRIKES
 	trainer_mon 39, SEADRA,     SMOKESCREEN, FOCUS_ENERGY, DRAGONBREATH, SCALD
 	db -1 ; end
 
@@ -2569,7 +2591,7 @@ SuperNerdGroup:
 
 	; SUPER_NERD (15) (Ruins of Alph)
 	trainer_data "Stan@", TRAINERTYPE_NORMAL
-	trainer_mon 27, GRIMER
+	trainer_mon 27, GOLETT
 	trainer_mon 27, OMANYTE
 	trainer_mon 28, SUDOWOODO
 	db -1 ; end
@@ -2659,8 +2681,8 @@ HikerGroup:
 	; HIKER (2) (Union Cave 1F)
 	trainer_data "Russell@", TRAINERTYPE_NORMAL
 	trainer_mon  6, GEODUDE
-	trainer_mon  8, GEODUDE
-	trainer_mon 10, GEODUDE
+	trainer_mon  8, ARON
+	trainer_mon 10, GEODUDE_ALOLAN
 	db -1 ; end
 
 	; HIKER (3) (Union Cave B1F)
@@ -2698,8 +2720,8 @@ HikerGroup:
 
 	; HIKER (8) (Route 45)
 	trainer_data "Michael@", TRAINERTYPE_NORMAL
-	trainer_mon 34, GEODUDE
-	trainer_mon 37, GRAVELER
+	trainer_mon 34, ONIX
+	trainer_mon 37, LAIRON
 	trainer_mon 42, GOLEM
 	db -1 ; end
 
@@ -2718,8 +2740,8 @@ HikerGroup:
 	trainer_data "Bailey@", TRAINERTYPE_NORMAL
 	trainer_mon 34, GEODUDE
 	trainer_mon 36, GRAVELER
-	trainer_mon 38, GRAVELER
-	trainer_mon 40, GRAVELER
+	trainer_mon 38, GRAVELER_ALOLAN
+	trainer_mon 40, GOLEM_ALOLAN
 	trainer_mon 42, GOLEM
 	db -1 ; end
 
@@ -2734,19 +2756,21 @@ HikerGroup:
 	trainer_data "Tim@", TRAINERTYPE_NORMAL
 	trainer_mon 52, GRAVELER
 	trainer_mon 54, GOLEM
-	trainer_mon 54, GOLEM
+	trainer_mon 54, GOLEM_ALOLAN
 	db -1 ; end
 
 	; HIKER (14) (Fast Ship Cabins NNW/NNE/NE)
 	trainer_data "Noland@", TRAINERTYPE_NORMAL
 	trainer_mon 45, SANDSLASH
+	trainer_mon 46, AGGRON
 	trainer_mon 47, GOLEM
 	db -1 ; end
 
 	; HIKER (15) (Route 9)
 	trainer_data "Sidney@", TRAINERTYPE_NORMAL
-	trainer_mon 54, DUGTRIO
+	trainer_mon 54, DUGTRIO_ALOLAN
 	trainer_mon 54, ONIX
+	trainer_mon 54, AGGRON
 	db -1 ; end
 
 	; HIKER (16) (Route 13)
@@ -2760,12 +2784,14 @@ HikerGroup:
 	; HIKER (17) (Route 10 South)
 	trainer_data "Jim@", TRAINERTYPE_NORMAL
 	trainer_mon 54, MACHAMP
+	trainer_mon 54, GOLURK
 	db -1 ; end
 
 	; HIKER (18) (Union Cave 1F)
 	trainer_data "Daniel@", TRAINERTYPE_NORMAL
 	trainer_mon 13, TYROGUE
 	trainer_mon 13, ONIX
+	trainer_mon 13, BONSLY
 	db -1 ; end
 
 	; HIKER (19) (Route 45, rematch)
@@ -2798,6 +2824,7 @@ HikerGroup:
 	; HIKER (23) (Mt. Moon 1F)
 	trainer_data "Dan@", TRAINERTYPE_NORMAL
 	trainer_mon 62, GOLEM
+	trainer_mon 62, AGGRON
 	db -1 ; end
 
 	; HIKER (24) (Mt. Moon 1F)
@@ -2832,6 +2859,7 @@ BikerGroup:
 	; BIKER (4) (Route 8)
 	trainer_data "Harris@", TRAINERTYPE_NORMAL
 	trainer_mon 54, FLAREON
+	trainer_mon 54, LARVESTA
 	db -1 ; end
 
 	; BIKER (5) (Route 8)
@@ -2890,7 +2918,7 @@ BlaineGroup:
 	; BLAINE (1)
 	trainer_data "Blaine@", TRAINERTYPE_ITEM_MOVES
 	trainer_mon 66, NINETALES, SITRUS_BERRY, OMINOUS_WIND, DOUBLE_TEAM, FLAMETHROWER, SUNNY_DAY
-	trainer_mon 66, FLAREON,   BERRY_JUICE,  FLAMETHROWER, IRON_TAIL, SHADOW_BALL, BITE
+	trainer_mon 66, VOLCARONA, BERRY_JUICE, HEAT_WAVE, SIGNAL_BEAM, GIGA_DRAIN, PSYCHIC_M
 	trainer_mon 67, MAGCARGO,  HARD_STONE,   CURSE, SMOG, FLAMETHROWER, STONE_EDGE
 	trainer_mon 67, RAPIDASH,  CHARCOAL,     POISON_JAB, MEGAHORN, FLAMETHROWER, EXTREMESPEED
 	trainer_mon 68, MAGMAR,    MAGNET,       THUNDERPUNCH, FLAMETHROWER, SLUDGE_BOMB, CONFUSE_RAY
@@ -2899,7 +2927,7 @@ BlaineGroup:
 	; BLAINE (2)
 	trainer_data "Blaine@", TRAINERTYPE_ITEM_MOVES
 	trainer_mon 75, NINETALES, WISE_GLASSES, SHADOW_BALL, DOUBLE_TEAM, FLAMETHROWER, SUNNY_DAY
-	trainer_mon 75, FLAREON,   BERRY_JUICE,  FLAMETHROWER, IRON_TAIL, SHADOW_BALL, CRUNCH
+	trainer_mon 75, VOLCARONA, BERRY_JUICE, HEAT_WAVE, BUG_BUZZ, GIGA_DRAIN, PSYCHIC_M
 	trainer_mon 76, SUNFLORA,  MIRACLE_SEED, GIGA_DRAIN, FLAMETHROWER, ENERGY_BALL, LEECH_SEED
 	trainer_mon 76, MAGCARGO,  HARD_STONE,   CURSE, SMOG, FLAMETHROWER, STONE_EDGE
 	trainer_mon 77, RAPIDASH,  CHARCOAL,     POISON_JAB, MEGAHORN, HEAT_WAVE, EXTREMESPEED
@@ -2910,8 +2938,8 @@ BurglarGroup:
 	; BURGLAR (1) (Goldenrod Underground Switch Room)
 	trainer_data "Duncan@", TRAINERTYPE_NORMAL
 	trainer_mon 33, KOFFING
+	trainer_mon 34, SABLEYE
 	trainer_mon 36, MAGMAR
-	trainer_mon 33, KOFFING
 	db -1 ; end
 
 	; BURGLAR (2) (Goldenrod Underground Switch Room)
@@ -2933,7 +2961,7 @@ FirebreatherGroup:
 	trainer_data "Otis@", TRAINERTYPE_NORMAL
 	trainer_mon 62, MAGMAR
 	trainer_mon 62, WEEZING
-	trainer_mon 62, MAGMAR
+	trainer_mon 62, TAUROS_PALDEAN_FIRE
 	db -1 ; end
 
 	; FIREBREATHER (2) (Seafoam Gym)
@@ -2945,7 +2973,7 @@ FirebreatherGroup:
 
 	; FIREBREATHER (3) (Seafoam Gym)
 	trainer_data "Ned@", TRAINERTYPE_NORMAL
-	trainer_mon 65, ARCANINE
+	trainer_mon 65, ARCANINE_HISUIAN
 	trainer_mon 62, NINETALES
 	trainer_mon 64, SUNFLORA
 	db -1 ; end
@@ -2977,13 +3005,13 @@ FirebreatherGroup:
 	trainer_data "Lyle@", TRAINERTYPE_NORMAL
 	trainer_mon 50, KOFFING
 	trainer_mon 49, FLAREON
-	trainer_mon 50, KOFFING
+	trainer_mon 50, LARVESTA
 	db -1 ; end
 
 JugglerGroup:
 	; JUGGLER (1) (Route 35)
 	trainer_data "Irwin@", TRAINERTYPE_NORMAL
-	trainer_mon 12, VOLTORB
+	trainer_mon 14, MIME_JR_
 	trainer_mon 14, VOLTORB
 	trainer_mon 16, VOLTORB
 	trainer_mon 18, VOLTORB
@@ -3014,8 +3042,8 @@ JugglerGroup:
 	trainer_data "Angus@", TRAINERTYPE_NORMAL
 	trainer_mon 58, WEEZING
 	trainer_mon 58, ELECTRODE
-	trainer_mon 60, WEEZING
-	trainer_mon 60, ELECTRODE
+	trainer_mon 60, WEEZING_GALARIAN
+	trainer_mon 60, ELECTRODE_HISUIAN
 	db -1 ; end
 
 BlackbeltGroup:
@@ -3023,7 +3051,7 @@ BlackbeltGroup:
 	trainer_data "Kenji@", TRAINERTYPE_NORMAL
 	trainer_mon 38, ONIX
 	trainer_mon 42, HITMONLEE
-	trainer_mon 38, ONIX
+	trainer_mon 38, TAUROS_PALDEAN
 	trainer_mon 43, MACHOKE
 	db -1 ; end
 
@@ -3062,7 +3090,7 @@ BlackbeltGroup:
 	; BLACKBELT_T (7) (Cianwood Gym)
 	trainer_data "Lung@", TRAINERTYPE_NORMAL
 	trainer_mon 28, MANKEY
-	trainer_mon 28, MANKEY
+	trainer_mon 28, FARFETCH_D_GALARIAN
 	trainer_mon 31, PRIMEAPE
 	db -1 ; end
 
@@ -3080,7 +3108,8 @@ BlackbeltGroup:
 	trainer_data "Wai@", TRAINERTYPE_NORMAL
 	trainer_mon 46, MACHOKE
 	trainer_mon 48, MACHOKE
-	trainer_mon 50, MACHOKE
+	trainer_mon 48, TAUROS_PALDEAN
+	trainer_mon 50, SIRFETCH_D
 	db -1 ; end
 	
 	; BLACKBELT_T (10) (Fighting Dojo, scripted)
@@ -3179,7 +3208,7 @@ PsychicGroup:
 
 	; PSYCHIC_T (7) (Route 36)
 	trainer_data "Mark@", TRAINERTYPE_MOVES
-	trainer_mon 15, ABRA,       TELEPORT, FLASH, CHARGE_BEAM, NO_MOVE
+	trainer_mon 14, WYNAUT,     ENCORE, COUNTER, MIRROR_COAT, DESTINY_BOND
 	trainer_mon 15, ABRA,       TELEPORT, FLASH, CHARGE_BEAM, NO_MOVE
 	trainer_mon 19, KADABRA,    CHARGE_BEAM, DISABLE, CONFUSION, FLASH
 	db -1 ; end
@@ -3320,7 +3349,7 @@ PicnickerGroup:
 	; PICNICKER (18) (Route 46, rematch)
 	trainer_data "Erin@", TRAINERTYPE_NORMAL
 	trainer_mon 50, PONYTA
-	trainer_mon 50, PONYTA
+	trainer_mon 50, PONYTA_GALARIAN
 	db -1 ; end
 
 	; PICNICKER (19) (Celadon Gym)
@@ -3338,7 +3367,7 @@ PicnickerGroup:
 	trainer_data "Erin@", TRAINERTYPE_MOVES
 	trainer_mon 58, RAPIDASH,     FLAMETHROWER, DOUBLE_KICK, MEGAHORN, SUNNY_DAY
 	trainer_mon 58, RAICHU,       SWIFT, MUD_SLAP, QUICK_ATTACK, THUNDERBOLT
-	trainer_mon 60, RAPIDASH,     FLAMETHROWER, DOUBLE_KICK, MEGAHORN, SUNNY_DAY
+	trainer_mon 60, RAPIDASH_GALARIAN, ZEN_HEADBUTT, PLAY_ROUGH, MEGAHORN, EXTREMESPEED
 	db -1 ; end
 
 	; PICNICKER (22) (Route 32, rematch)
@@ -3382,6 +3411,7 @@ CamperGroup:
 
 	; CAMPER (2) (Route 34)
 	trainer_data "Todd@", TRAINERTYPE_NORMAL
+	trainer_mon 15, HAPPINY
 	trainer_mon 17, PSYDUCK
 	db -1 ; end
 
@@ -3389,7 +3419,7 @@ CamperGroup:
 	trainer_data "Ivan@", TRAINERTYPE_NORMAL
 	trainer_mon 16, DIGLETT
 	trainer_mon 16, ZUBAT
-	trainer_mon 18, DIGLETT
+	trainer_mon 18, DIGLETT_ALOLAN
 	db -1 ; end
 
 	; CAMPER (4) (Route 35)
@@ -3439,14 +3469,14 @@ CamperGroup:
 
 	; CAMPER (12) (Route 34, rematch)
 	trainer_data "Todd@", TRAINERTYPE_NORMAL
-	trainer_mon 27, GEODUDE
+	trainer_mon 27, CHANSEY
 	trainer_mon 28, GRAVELER
 	trainer_mon 30, PSYDUCK
 	db -1 ; end
 
 	; CAMPER (13) (Route 34, rematch)
 	trainer_data "Todd@", TRAINERTYPE_NORMAL
-	trainer_mon 36, GRAVELER
+	trainer_mon 36, CHANSEY
 	trainer_mon 36, GRAVELER
 	trainer_mon 38, GOLDUCK
 	db -1 ; end
@@ -3491,7 +3521,7 @@ CamperGroup:
 
 	; CAMPER (19) (Route 34, rematch)
 	trainer_data "Todd@", TRAINERTYPE_NORMAL
-	trainer_mon 47, GRAVELER
+	trainer_mon 47, BLISSEY
 	trainer_mon 47, GRAVELER
 	trainer_mon 48, MAGCARGO
 	trainer_mon 49, GOLDUCK
@@ -3499,7 +3529,7 @@ CamperGroup:
 
 	; CAMPER (20) (Route 34, rematch)
 	trainer_data "Todd@", TRAINERTYPE_MOVES
-	trainer_mon 54, GOLEM,      RAPID_SPIN, ROCK_BLAST, ROLLOUT, BULLDOZE
+	trainer_mon 54, BLISSEY,    BODY_SLAM, DAZZLINGLEAM, SING, FRESH_SNACK
 	trainer_mon 54, GOLEM,      RAPID_SPIN, ROCK_BLAST, ROLLOUT, BULLDOZE
 	trainer_mon 56, MAGCARGO,   ROCK_SLIDE, ANCIENTPOWER, AMNESIA, FLAMETHROWER
 	trainer_mon 56, GOLDUCK,    DISABLE, PSYCHIC_M, SURF, SLASH
@@ -3564,6 +3594,7 @@ SageGroup:
 
 	; SAGE (5) (Ecruteak Gym, scripted)
 	trainer_data "Jeffrey@", TRAINERTYPE_NORMAL
+	trainer_mon 22, DUSKULL
 	trainer_mon 23, HAUNTER
 	db -1 ; end
 
@@ -3624,14 +3655,16 @@ HexManiacGroup:
 	; HEX_MANIAC (2) (Ecruteak Gym, scripted)
 	trainer_data "Grace@", TRAINERTYPE_NORMAL
 	trainer_mon 22, HAUNTER
-	trainer_mon 22, HAUNTER
+	trainer_mon 22, CORSOLA_GALARIAN
 	db -1 ; end
 
 	; HEX_MANIAC (3) (Mt. Moon B2F)
 	trainer_data "Bethany@", TRAINERTYPE_NORMAL
 	trainer_mon 62, SLOWBRO
 	trainer_mon 62, WIGGLYTUFF
+	trainer_mon 62, DUSKNOIR
 	trainer_mon 62, GENGAR
+	trainer_mon 62, FROSLASS
 	db -1 ; end
 
 	; HEX_MANIAC (4) (Viridian Gym)
@@ -3639,6 +3672,8 @@ HexManiacGroup:
 	trainer_mon 67, PARASECT,   SPORE, HEX, X_SCISSOR, ENERGY_BALL 
 	trainer_mon 67, GENGAR,     SLUDGE_BOMB, SHADOW_BALL, DARK_PULSE, THUNDERBOLT
 	trainer_mon 67, MISMAGIUS,  MOONBLAST, SHADOW_BALL, NASTY_PLOT, FLAMETHROWER
+	trainer_mon 67, CURSOLA, SHADOW_BALL, GIGA_DRAIN, HYDRO_PUMP, DESTINY_BOND
+	trainer_mon 67, FROSLASS, SHADOW_BALL, ICE_BEAM, THUNDERBOLT, CONFUSE_RAY
 	db -1 ; end
 
 	; HEX_MANIAC (5) (Saffron Gym)
@@ -3651,6 +3686,7 @@ HexManiacGroup:
 	trainer_data "Doris@", TRAINERTYPE_NORMAL
 	trainer_mon 51, SLOWPOKE
 	trainer_mon 53, SLOWBRO
+	trainer_mon 53, SLOWBRO_GALARIAN
 	db -1 ; end
 
 BoarderGroup:
@@ -3658,32 +3694,34 @@ BoarderGroup:
 	trainer_data "Ronald@", TRAINERTYPE_NORMAL
 	trainer_mon 31, SEEL
 	trainer_mon 34, DEWGONG
-	trainer_mon 31, SEEL
+	trainer_mon 31, MR__MIME_GALARIAN
 	db -1 ; end
 
 	; BOARDER (2) (Mahogany Gym)
 	trainer_data "Brad@", TRAINERTYPE_NORMAL
 	trainer_mon 32, SWINUB
-	trainer_mon 34, SWINUB
+	trainer_mon 34, SANDSHREW_ALOLAN
 	db -1 ; end
 
 	; BOARDER (3) (Mahogany Gym)
 	trainer_data "Douglas@", TRAINERTYPE_NORMAL
 	trainer_mon 32, SHELLDER
 	trainer_mon 35, CLOYSTER
-	trainer_mon 32, SHELLDER
+	trainer_mon 32, SNORUNT
 	db -1 ; end
 
 	; BOARDER (4) (Seafoam Islands B2F)
 	trainer_data "Shaun@", TRAINERTYPE_NORMAL
 	trainer_mon 60, CLOYSTER
 	trainer_mon 62, DEWGONG
+	trainer_mon 62, MR__RIME
 	db -1 ; end
 
 	; BOARDER (5) (Seafoam Islands B2F)
 	trainer_data "Bryce@", TRAINERTYPE_NORMAL
 	trainer_mon 60, DEWGONG
 	trainer_mon 62, LAPRAS
+	trainer_mon 61, GLALIE
 	db -1 ; end
 
 PokefanMGroup:
@@ -3701,6 +3739,7 @@ PokefanMGroup:
 	; POKEFANM (3) (Route 10 South)
 	trainer_data "Robert@", TRAINERTYPE_ITEM
 	trainer_mon 54, QUAGSIRE,   ORAN_BERRY
+	trainer_mon 54, CLODSIRE, ORAN_BERRY
 	db -1 ; end
 
 	; POKEFANM (4) (Route 13)
@@ -3710,7 +3749,7 @@ PokefanMGroup:
 	trainer_mon 59, PIKACHU,    SITRUS_BERRY
 	trainer_mon 59, RAICHU,     SITRUS_BERRY
 	trainer_mon 60, RAICHU,     BERRY_JUICE
-	trainer_mon 60, RAICHU,     BERRY_JUICE
+	trainer_mon 60, RAICHU_ALOLAN, BERRY_JUICE
 	db -1 ; end
 
 	; POKEFANM (5) (Route 14)
@@ -3730,14 +3769,15 @@ PokefanMGroup:
 
 	; POKEFANM (7) (Route 34)
 	trainer_data "Brandon@", TRAINERTYPE_ITEM
+	trainer_mon 16, MUNCHLAX,   ORAN_BERRY
 	trainer_mon 17, SNUBBULL,   ORAN_BERRY
 	db -1 ; end
 
 	; POKEFANM (8) (Fast Ship Cabins SE/SSE/Captain's Cabin)
 	trainer_data "Jeremy@", TRAINERTYPE_ITEM
 	trainer_mon 48, PERSIAN,     ORAN_BERRY
-	trainer_mon 49, PERSIAN,     SITRUS_BERRY
-	trainer_mon 50, PERSIAN,     SITRUS_BERRY
+	trainer_mon 49, PERSIAN_ALOLAN, SITRUS_BERRY
+	trainer_mon 50, PERRSERKER,  SITRUS_BERRY
 	db -1 ; end
 
 	; POKEFANM (9) (Fast Ship Cabins SE/SSE/Captain's Cabin)
@@ -3758,6 +3798,7 @@ PokefanMGroup:
 	trainer_mon 67, MACHAMP,     CROSS_CHOP, STONE_EDGE, THUNDERPUNCH, DRAIN_PUNCH 
 	trainer_mon 67, GRANBULL,    DRAIN_PUNCH, DRAIN_KISS, PLAY_ROUGH, BULK_UP
 	trainer_mon 67, HITMONCHAN,  ICE_PUNCH, THUNDERPUNCH, DRAIN_PUNCH, GROWTH_PUNCH
+	trainer_mon 67, LUCARIO,    EXTREMESPEED, DRAIN_PUNCH, FLASH_CANNON, DRAGON_PULSE
 	db -1 ; end
 
 	; POKEFANM (12) (Route 13)
@@ -3902,6 +3943,7 @@ PokefanFGroup:
 	; POKEFANF (4) (Route 39, scripted)
 	trainer_data "Jaime@", TRAINERTYPE_ITEM
 	trainer_mon 23, MEOWTH,     ORAN_BERRY
+	trainer_mon 23, MEOWTH_GALARIAN, ORAN_BERRY
 	db -1 ; end
 
 RedGroup:
@@ -3932,7 +3974,7 @@ BlueGroup:
 	trainer_mon 68, ALAKAZAM,  TWISTEDSPOON,  CHARGE_BEAM, RECOVER, PSYCHIC_M, REFLECT
 	trainer_mon 69, RHYPERIOR, SOFT_SAND,     STRENGTH, SANDSTORM, STONE_EDGE, EARTHQUAKE
 	trainer_mon 69, GYARADOS,  MYSTIC_WATER,  DRAGON_PULSE, HYDRO_PUMP, RAIN_DANCE, HURRICANE
-	trainer_mon 70, EXEGGUTOR, MIRACLE_SEED,  SUNNY_DAY, LEECH_SEED, PSYCHIC_M, SOLARBEAM
+	trainer_mon 70, EXEGGUTOR_ALOLAN, MIRACLE_SEED, SUNNY_DAY, DRAGON_PULSE, PSYCHIC_M, SOLARBEAM
 	trainer_mon 70, ARCANINE,  CHARCOAL,      CRUNCH, WILL_O_WISP, FLAMETHROWER, EXTREMESPEED
 	db -1 ; end
 	
@@ -3942,7 +3984,7 @@ BlueGroup:
 	trainer_mon 75, ALAKAZAM,  WISE_GLASSES,  CHARGE_BEAM, SHADOW_BALL, PSYCHIC_M, REFLECT
 	trainer_mon 76, MACHAMP,   LIFE_ORB,      POISON_JAB, DRAIN_PUNCH, STONE_EDGE, EARTHQUAKE
 	trainer_mon 76, GYARADOS,  MYSTIC_WATER,  DRAGON_PULSE, HYDRO_PUMP, RAIN_DANCE, HURRICANE
-	trainer_mon 77, EXEGGUTOR, MIRACLE_SEED,  SUNNY_DAY, LEECH_SEED, PSYCHIC_M, SOLARBEAM
+	trainer_mon 77, EXEGGUTOR_ALOLAN, MIRACLE_SEED, SUNNY_DAY, DRAGON_PULSE, PSYCHIC_M, SOLARBEAM
 	trainer_mon 77, ARCANINE,  CHARCOAL,      CRUNCH, WILL_O_WISP, FLAMETHROWER, EXTREMESPEED
 	db -1 ; end
 
@@ -4022,6 +4064,7 @@ LadyGroup:
 	trainer_mon 8, CLEFFA,     TACKLE, CHARM, ENCORE, SING
 	trainer_mon 8, IGGLYBUFF,  TACKLE, CHARM, SING, DISARM_VOICE
 	trainer_mon 8, TOGEPI,     TACKLE, CHARM, FUTURE_SIGHT, DISARM_VOICE
+	trainer_mon 8, AZURILL,    WATER_GUN, DEFENSE_CURL, TAIL_WHIP, SPLASH
 	db -1 ; end
 	
 	; LADY (2) (Route 34)
@@ -4110,19 +4153,19 @@ AgathaGroup:
 	; AGATHA (1) (GUARDIAN)
 	trainer_data "Agatha@", TRAINERTYPE_ITEM_MOVES
 	trainer_mon 66, MISMAGIUS,  SPELL_TAG,     MOONBLAST, SHADOW_BALL, PSYCHIC_M, CHARGE_BEAM
-	trainer_mon 66, WEEZING,    BERRY_JUICE,   SLUDGE_BOMB, FLAMETHROWER, SHADOW_BALL, THUNDERBOLT
+	trainer_mon 66, WEEZING_GALARIAN, BERRY_JUICE, SLUDGE_BOMB, FLAMETHROWER, MOONBLAST, THUNDERBOLT
 	trainer_mon 67, CROBAT,     SITRUS_BERRY,  CONFUSE_RAY, NIGHT_SLASH, GUNK_SHOT, ACROBATICS
 	trainer_mon 67, ARBOK,      BLACKGLASSES,  GUNK_SHOT, CRUNCH, DOUBLE_TEAM, EARTHQUAKE
-	trainer_mon 68, VILEPLUME,  POISON_BARB,   GIGA_DRAIN, SLUDGE_BOMB, SLEEP_POWDER, MOONBLAST
+	trainer_mon 68, TYPHLOSION_HISUIAN, CHARCOAL, FLAMETHROWER, SHADOW_BALL, DARK_PULSE, WILL_O_WISP
 	trainer_mon 68, GENGAR,     SPELL_TAG,     SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, PSYCHIC_M
 	db -1 ; end
 
 	; AGATHA (2)
 	trainer_data "Agatha@", TRAINERTYPE_ITEM_MOVES
 	trainer_mon 73, MISMAGIUS,  SPELL_TAG,     MOONBLAST, SHADOW_BALL, PSYCHIC_M, CHARGE_BEAM
-	trainer_mon 73, WEEZING,    BERRY_JUICE,   SLUDGE_BOMB, FLAMETHROWER, SHADOW_BALL, THUNDERBOLT
+	trainer_mon 73, WEEZING_GALARIAN, BERRY_JUICE, SLUDGE_BOMB, FLAMETHROWER, MOONBLAST, THUNDERBOLT
 	trainer_mon 73, CROBAT,     SITRUS_BERRY,  CONFUSE_RAY, NIGHT_SLASH, GUNK_SHOT, ACROBATICS
-	trainer_mon 74, VILEPLUME,  POISON_BARB,   GIGA_DRAIN, SLUDGE_BOMB, SLEEP_POWDER, MOONBLAST
+	trainer_mon 74, TYPHLOSION_HISUIAN, CHARCOAL, FLAMETHROWER, SHADOW_BALL, DARK_PULSE, WILL_O_WISP
 	trainer_mon 74, ARBOK,      BLACKGLASSES,  GUNK_SHOT, CRUNCH, DOUBLE_TEAM, EARTHQUAKE
 	trainer_mon 75, GENGAR,     CHOICE_SPECS,  SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, PSYCHIC_M
 	db -1 ; end
@@ -4130,9 +4173,9 @@ AgathaGroup:
 LoreleiGroup:
 	; LORELEI (1) (GUARDIAN)
 	trainer_data "Lorelei@", TRAINERTYPE_ITEM_MOVES
-	trainer_mon 66, CLOYSTER,  BERRY_JUICE,   POISON_JAB, ICICLE_CRASH, SPIKES, SURF
-	trainer_mon 66, DEWGONG,   NEVERMELTICE,  ICE_BEAM, HEADBUTT, WATERFALL, DOUBLE_TEAM
-	trainer_mon 67, JYNX,      TWISTEDSPOON,  SING, ICE_BEAM, PSYCHIC_M, HAIL
+	trainer_mon 66, NINETALES_ALOLAN, BERRY_JUICE, ICE_BEAM, DAZZLINGLEAM, DARK_PULSE, NASTY_PLOT
+	trainer_mon 66, GLACEON,   NEVERMELTICE, ICE_BEAM, SHADOW_BALL, WATER_PULSE, BARRIER
+	trainer_mon 67, FROSLASS,  SPELL_TAG, SHADOW_BALL, ICE_BEAM, THUNDERBOLT, DESTINY_BOND
 	trainer_mon 67, SLOWBRO,   MYSTIC_WATER,  SCALD, ICE_BEAM, PSYCHIC_M, FLAMETHROWER
 	trainer_mon 68, SNEASEL,   BERRY_JUICE,   NIGHT_SLASH, X_SCISSOR, ICICLE_CRASH, METAL_CLAW
 	trainer_mon 68, LAPRAS,    LEFTOVERS,     ICE_BEAM, SCALD, THUNDERBOLT, DRAGON_PULSE
@@ -4140,9 +4183,9 @@ LoreleiGroup:
 	
 	; LORELEI (2)
 	trainer_data "Lorelei@", TRAINERTYPE_ITEM_MOVES
-	trainer_mon 73, CLOYSTER,  BERRY_JUICE,   POISON_JAB, ICICLE_CRASH, SPIKES, SURF
-	trainer_mon 73, DEWGONG,   NEVERMELTICE,  ICE_BEAM, HEADBUTT, WATERFALL, DOUBLE_TEAM
-	trainer_mon 74, JYNX,      TWISTEDSPOON,  SING, ICE_BEAM, PSYCHIC_M, HAIL
+	trainer_mon 73, NINETALES_ALOLAN, BERRY_JUICE, ICE_BEAM, DAZZLINGLEAM, DARK_PULSE, NASTY_PLOT
+	trainer_mon 73, GLACEON,   NEVERMELTICE, ICE_BEAM, SHADOW_BALL, WATER_PULSE, BARRIER
+	trainer_mon 74, FROSLASS,  SPELL_TAG, SHADOW_BALL, ICE_BEAM, THUNDERBOLT, DESTINY_BOND
 	trainer_mon 74, SNEASEL,   CHOICE_BAND,   NIGHT_SLASH, X_SCISSOR, ICICLE_CRASH, METAL_CLAW
 	trainer_mon 75, SLOWBRO,   MYSTIC_WATER,  SCALD, ICE_BEAM, PSYCHIC_M, FLAMETHROWER
 	trainer_mon 75, LAPRAS,    LEFTOVERS,     ICE_BEAM, SCALD, THUNDERBOLT, DRAGON_PULSE
@@ -4189,7 +4232,7 @@ PetrelGroup:
 	
 	; PETREL (3)
 	trainer_data "Petrel@", TRAINERTYPE_MOVES
-	trainer_mon 60, MUK,        SLUDGE_BOMB, GIGA_DRAIN, BODY_SLAM, DARK_PULSE
+	trainer_mon 60, OVERQWIL,   CRUNCH, POISON_JAB, AQUA_TAIL, DESTINY_BOND
 	trainer_mon 61, RATICATE,   BODY_SLAM, STRENGTH, IRON_TAIL, THIEF
 	trainer_mon 61, CROBAT,     SLUDGE_BOMB, HURRICANE, CONFUSE_RAY, THIEF
 	trainer_mon 62, WEEZING,    HEAT_WAVE, BODY_SLAM, GUNK_SHOT, THIEF
@@ -4220,6 +4263,7 @@ BugManiacGroup:
 	trainer_mon 22, LEDIAN
 	trainer_mon 22, ARIADOS
 	trainer_mon 23, HERACROSS
+	trainer_mon 22, LARVESTA
 	db -1 ; end
 	
 	; BUG_MANIAC (5) (Route 44)
@@ -4232,7 +4276,7 @@ BugManiacGroup:
 	trainer_data "Neville@", TRAINERTYPE_NORMAL
 	trainer_mon 43, YANMA
 	trainer_mon 43, VENOMOTH
-	trainer_mon 43, SCYTHER
+	trainer_mon 43, KLEAVOR
 	db -1 ; end
 	
 	; BUG_MANIAC (7) (Route 7)
@@ -4337,7 +4381,7 @@ Lyra1Group:
 	; LYRA1 (10)
 	trainer_data "Lyra@", TRAINERTYPE_NICKNAME | TRAINERTYPE_ITEM
 	trainer_mon 44, PIDGEOT,    "Flappy@",  SHARP_BEAK
-	trainer_mon 43, GIRAFARIG,  "Riki@",    TWISTEDSPOON
+	trainer_mon 43, FARIGIRAF,  "Riki@",    TWISTEDSPOON
 	trainer_mon 45, ARCANINE,   "Wan@",     CHARCOAL
 	trainer_mon 45, AZUMARILL,  "Ruri@",    MYSTIC_WATER
 	trainer_mon 46, AMPHAROS,   "Meep@",    MAGNET
@@ -4347,7 +4391,7 @@ Lyra1Group:
 	; LYRA1 (11)
 	trainer_data "Lyra@", TRAINERTYPE_NICKNAME | TRAINERTYPE_ITEM
 	trainer_mon 44, PIDGEOT,    "Flappy@",  SHARP_BEAK
-	trainer_mon 43, GIRAFARIG,  "Riki@",    TWISTEDSPOON
+	trainer_mon 43, FARIGIRAF,  "Riki@",    TWISTEDSPOON
 	trainer_mon 45, SUNFLORA,   "Sola@",    MIRACLE_SEED
 	trainer_mon 45, AZUMARILL,  "Ruri@",    MYSTIC_WATER
 	trainer_mon 46, AMPHAROS,   "Meep@",    MAGNET
@@ -4357,7 +4401,7 @@ Lyra1Group:
 	; LYRA1 (12)
 	trainer_data "Lyra@", TRAINERTYPE_NICKNAME | TRAINERTYPE_ITEM
 	trainer_mon 44, PIDGEOT,    "Flappy@", SHARP_BEAK
-	trainer_mon 43, GIRAFARIG,  "Riki@",   TWISTEDSPOON
+	trainer_mon 43, FARIGIRAF,  "Riki@",   TWISTEDSPOON
 	trainer_mon 45, SUNFLORA,   "Sola@",   MIRACLE_SEED
 	trainer_mon 45, ARCANINE,   "Wan@",    CHARCOAL
 	trainer_mon 46, AMPHAROS,   "Meep@",   MAGNET
@@ -4371,7 +4415,7 @@ Lyra2Group:
 	trainer_mon 70, ARCANINE,  "Wan@",    CHARCOAL
 	trainer_mon 70, AZUMARILL, "Ruri@",   MYSTIC_WATER
 	trainer_mon 71, AMPHAROS,  "Meep@",   MAGNET
-	trainer_mon 68, GIRAFARIG, "Riki@",   TWISTEDSPOON
+	trainer_mon 68, FARIGIRAF, "Riki@",   TWISTEDSPOON
 	trainer_mon 72, MEGANIUM,  "Chicory@", BERRY_JUICE
 	db -1 ; end
 
@@ -4381,7 +4425,7 @@ Lyra2Group:
 	trainer_mon 70, SUNFLORA,   "Sola@",   MIRACLE_SEED
 	trainer_mon 70, AZUMARILL,  "Ruri@",   MYSTIC_WATER
 	trainer_mon 71, AMPHAROS,   "Meep@",   MAGNET
-	trainer_mon 68, GIRAFARIG,  "Riki@",   TWISTEDSPOON
+	trainer_mon 68, FARIGIRAF,  "Riki@",   TWISTEDSPOON
 	trainer_mon 72, TYPHLOSION, "Cinder@", BERRY_JUICE
 	db -1 ; end
 
@@ -4391,7 +4435,7 @@ Lyra2Group:
 	trainer_mon 70, SUNFLORA,   "Sola@",   MIRACLE_SEED
 	trainer_mon 70, ARCANINE,   "Wan@",    CHARCOAL
 	trainer_mon 71, AMPHAROS,   "Meep@",   MAGNET
-	trainer_mon 68, GIRAFARIG,  "Riki@",   TWISTEDSPOON
+	trainer_mon 68, FARIGIRAF,  "Riki@",   TWISTEDSPOON
 	trainer_mon 72, FERALIGATR, "Toto@",   BERRY_JUICE
 	db -1 ; end
 
@@ -4401,7 +4445,7 @@ BlaineGGroup:
 	trainer_mon 66, NINETALES,  WISE_GLASSES,  OMINOUS_WIND, DOUBLE_TEAM, FLAMETHROWER, SUNNY_DAY
 	trainer_mon 66, MAGCARGO,   CHARCOAL,      CURSE, SUNNY_DAY, FLAMETHROWER, STONE_EDGE
 	trainer_mon 67, SUNFLORA,   MIRACLE_SEED,  GIGA_DRAIN, FLAMETHROWER, SUNNY_DAY, SOLARBEAM
-	trainer_mon 67, FLAREON,    BERRY_JUICE,   FLAMETHROWER, IRON_TAIL, SHADOW_BALL, CRUNCH
+	trainer_mon 67, VOLCARONA,  BERRY_JUICE, HEAT_WAVE, SIGNAL_BEAM, GIGA_DRAIN, PSYCHIC_M
 	trainer_mon 68, RAPIDASH,   CHARCOAL,      POISON_JAB, MEGAHORN, FLAMETHROWER, EXTREMESPEED
 	trainer_mon 68, MAGMORTAR,  MAGNET,        THUNDERPUNCH, CONFUSE_RAY, FLAMETHROWER, GUNK_SHOT
 	db -1 ; end

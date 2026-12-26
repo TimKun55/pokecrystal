@@ -251,20 +251,115 @@ FollowerGraphics:
 	dba Follower_lugia ; LUGIA
 	dba Follower_ho_oh ; HO_OH
 	dba Follower_celebi ; CELEBI
+	dba Follower_azurill ; AZURILL
+	dba Follower_sableye ; SABLEYE
+	dba Follower_aron ; ARON
+	dba Follower_lairon ; LAIRON
+	dba Follower_aggron ; AGGRON
+	dba Follower_duskull ; DUSKULL
+	dba Follower_dusclops ; DUSCLOPS
+	dba Follower_wynaut ; WYNAUT
+	dba Follower_bagon ; BAGON
+	dba Follower_shelgon ; SHELGON
+	dba Follower_salamence ; SALAMENCE
+	dba Follower_ambipom ; AMBIPOM
 	dba Follower_mismagius ; MISMAGIUS
 	dba Follower_honchkrow ; HONCHKROW
+	dba Follower_bonsly ; BONSLY
+	dba Follower_mime_jr_ ; MIME_JR_
+	dba Follower_happiny ; HAPPINY
+	dba Follower_gible ; GIBLE
+	dba Follower_gabite ; GABITE
+	dba Follower_garchomp ; GARCHOMP
+	dba Follower_munchlax ; MUNCHLAX
+	dba Follower_riolu ; RIOLU
+	dba Follower_lucario ; LUCARIO
+	dba Follower_mantyke ; MANTYKE
 	dba Follower_weavile ; WEAVILE
 	dba Follower_magnezone ; MAGNEZONE
+	dba Follower_lickilicky ; LICKILICKY
 	dba Follower_rhyperior ; RHYPERIOR
 	dba Follower_tangrowth ; TANGROWTH
 	dba Follower_electivire ; ELECTIVIRE
 	dba Follower_magmortar ; MAGMORTAR
 	dba Follower_togekiss ; TOGEKISS
 	dba Follower_yanmega ; YANMEGA
+	dba Follower_leafeon ; LEAFEON
+	dba Follower_glaceon ; GLACEON
 	dba Follower_gliscor ; GLISCOR
 	dba Follower_mamoswine ; MAMOSWINE
 	dba Follower_porygonz ; PORYGON_Z
+	dba Follower_dusknoir ; DUSKNOIR
+	dba Follower_ferroseed ; FERROSEED
+	dba Follower_ferrothorn ; FERROTHORN
+	dba Follower_golett ; GOLETT
+	dba Follower_golurk ; GOLURK
 	dba Follower_sylveon ; SYLVEON
+	dba Follower_rattata_alolan ; RATTATA_ALOLAN
+	dba Follower_raticate_alolan ; RATICATE_ALOLAN
+	dba Follower_raichu_alolan ; RAICHU_ALOLAN
+	dba Follower_sandshrew_alolan ; SANDSHREW_ALOLAN
+	dba Follower_sandslash_alolan ; SANDSLASH_ALOLAN
+	dba Follower_vulpix_alolan ; VULPIX_ALOLAN
+	dba Follower_ninetales_alolan ; NINETALES_ALOLAN
+	dba Follower_diglett_alolan ; DIGLETT_ALOLAN
+	dba Follower_dugtrio_alolan ; DUGTRIO_ALOLAN
+	dba Follower_meowth_alolan ; MEOWTH_ALOLAN
+	dba Follower_persian_alolan ; PERSIAN_ALOLAN
+	dba Follower_geodude_alolan ; GEODUDE_ALOLAN
+	dba Follower_graveler_alolan ; GRAVELER_ALOLAN
+	dba Follower_golem_alolan ; GOLEM_ALOLAN
+	dba Follower_grimer_alolan ; GRIMER_ALOLAN
+	dba Follower_muk_alolan ; MUK_ALOLAN
+	dba Follower_exeggutor_alolan ; EXEGGUTOR_ALOLAN
+	dba Follower_marowak_alolan ; MAROWAK_ALOLAN
+	dba Follower_meowth_galarian ; MEOWTH_GALARIAN
+	dba Follower_ponyta_galarian ; PONYTA_GALARIAN
+	dba Follower_rapidash_galarian ; RAPIDASH_GALARIAN
+	dba Follower_slowpoke_galarian ; SLOWPOKE_GALARIAN
+	dba Follower_slowbro_galarian ; SLOWBRO_GALARIAN
+	dba Follower_farfetch_d_galarian ; FARFETCH_D_GALARIAN
+	dba Follower_weezing_galarian ; WEEZING_GALARIAN
+	dba Follower_mr__mime_galarian ; MR__MIME_GALARIAN
+	dba Follower_articuno_galarian ; ARTICUNO_GALARIAN
+	dba Follower_zapdos_galarian ; ZAPDOS_GALARIAN
+	dba Follower_moltres_galarian ; MOLTRES_GALARIAN
+	dba Follower_slowking_galarian ; SLOWKING_GALARIAN
+	dba Follower_corsola_galarian ; CORSOLA_GALARIAN
+	dba Follower_perrserker ; PERRSERKER
+	dba Follower_cursola ; CURSOLA
+	dba Follower_sirfetch_d ; SIRFETCH_D
+	dba Follower_mr__rime ; MR__RIME
+	dba Follower_growlithe_hisuian ; GROWLITHE_HISUIAN
+	dba Follower_arcanine_hisuian ; ARCANINE_HISUIAN
+	dba Follower_voltorb_hisuian ; VOLTORB_HISUIAN
+	dba Follower_electrode_hisuian ; ELECTRODE_HISUIAN
+	dba Follower_typhlosion_hisuian ; TYPHLOSION_HISUIAN
+	dba Follower_qwilfish_hisuian ; QWILFISH_HISUIAN
+	dba Follower_sneasel_hisuian ; SNEASEL_HISUIAN
+	dba Follower_wyrdeer ; WYRDEER
+	dba Follower_kleavor ; KLEAVOR
+	dba Follower_ursaluna ; URSALUNA
+	dba Follower_sneasler ; SNEASLER
+	dba Follower_overqwil ; OVERQWIL
+	dba Follower_tauros_paldean ; TAUROS_PALDEAN
+	dba Follower_tauros_paldean_fire ; TAUROS_PALDEAN_FIRE
+	dba Follower_tauros_paldean_water ; TAUROS_PALDEAN_WATER
+	dba Follower_wooper_paldean ; WOOPER_PALDEAN
+	dba Follower_annihilape ; ANNIHILAPE
+	dba Follower_clodsire ; CLODSIRE
+	dba Follower_farigiraf ; FARIGIRAF
+	dba Follower_dudunsparce ; DUDUNSPARCE
+	dba Follower_swablu ; SWABLU
+	dba Follower_altaria ; ALTARIA
+	dba Follower_snorunt ; SNORUNT
+	dba Follower_glalie ; GLALIE
+	dba Follower_froslass ; FROSLASS
+	dba Follower_axew ; AXEW
+	dba Follower_fraxure ; FRAXURE
+	dba Follower_haxorus ; HAXORUS
+	dba Follower_larvesta ; LARVESTA
+	dba Follower_volcarona ; VOLCARONA
 	assert_table_length NUM_POKEMON
 
 ; Indexed by the form in MON_FORM - 1.

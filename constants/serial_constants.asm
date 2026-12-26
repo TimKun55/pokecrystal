@@ -55,8 +55,12 @@ DEF SERIAL_LINK_BYTE_TIMEOUT EQU $5000
 ; Both games must send the same value (0 to 15) before they can enter a room.
 ; Change it whenever the format of the link data changes, so versions of the ROM
 ; that would misread each other cannot connect. It was 6 before 16-bit species,
-; 7 before 16-bit moves, and 8 before 46 species changed number.
-DEF LINK_VERSION EQU 9
+; 7 before 16-bit moves, 8 before 46 species changed number, 9 before the 7 baby
+; species were added, 10 before Ambipom, Lickilicky, Leafeon and Glaceon were,
+; 11 before the 19 species from Sableye to Golurk were, 12 before the Alolan forms
+; were, 13 before the Galarian forms were, and 14 before the Hisuian and Paldean
+; forms and the 10 species from Swablu to Volcarona were.
+DEF LINK_VERSION EQU 15
 
 ; Each byte of the species list that is sent has the high byte of the species in
 ; its low bits, then bit 8 of each move, then a bit that marks an Egg.

@@ -370,7 +370,7 @@ RhyhornEggMoves:
 	dw MAGNITUDE
 	dw -1 ; end
 
-ChanseyEggMoves:
+HappinyEggMoves:
 	dw PRESENT
 	dw METRONOME
 	dw HEAL_BELL
@@ -410,7 +410,7 @@ GoldeenEggMoves:
 	dw SCALD
 	dw -1 ; end
 
-MrMimeEggMoves:
+MimeJrEggMoves:
 	dw FUTURE_SIGHT
 	dw HYPNOSIS
 	dw MIMIC
@@ -468,7 +468,7 @@ AerodactylEggMoves:
 	dw HURRICANE
 	dw -1 ; end
 
-SnorlaxEggMoves:
+MunchlaxEggMoves:
 	dw LICK
 	dw GROWTH_PUNCH
 	dw -1 ; end
@@ -613,7 +613,7 @@ MareepEggMoves:
 	dw DRAGON_PULSE
 	dw -1 ; end
 
-MarillEggMoves:
+AzurillEggMoves:
 	dw LIGHT_SCREEN
 	dw PRESENT
 	dw AMNESIA
@@ -623,9 +623,6 @@ MarillEggMoves:
 	dw FORESIGHT
 	dw DISARM_VOICE
 	dw AQUA_JET
-	dw -1 ; end
-
-SudowoodoEggMoves:
 	dw -1 ; end
 
 HoppipEggMoves:
@@ -818,7 +815,7 @@ DelibirdEggMoves:
 	dw HURRICANE
 	dw -1 ; end
 
-MantineEggMoves:
+MantykeEggMoves:
 	dw TWISTER
 	dw HYDRO_PUMP
 	dw HAZE
@@ -904,6 +901,219 @@ LarvitarEggMoves:
 	dw ANCIENTPOWER
 	dw IRON_BASH
 	dw IRON_DEFENSE
+	dw -1 ; end
+
+SableyeEggMoves:
+	dw RECOVER
+	dw HEALINGLIGHT
+	dw NASTY_PLOT
+	dw METAL_CLAW
+	dw -1 ; end
+
+AronEggMoves:
+	dw BODY_SLAM
+	dw STOMP
+	dw REVERSAL
+	dw CURSE
+	dw -1 ; end
+
+DuskullEggMoves:
+	dw DESTINY_BOND
+	dw PAIN_SPLIT
+	dw FEINT_ATTACK
+	dw OMINOUS_WIND
+	dw HAZE
+	dw -1 ; end
+
+BagonEggMoves:
+	dw HYDRO_PUMP
+	dw THRASH
+	dw TWISTER
+	dw DRAGON_RAGE
+	dw DEFENSE_CURL
+	dw -1 ; end
+
+GibleEggMoves:
+	dw TWISTER
+	dw SCARY_FACE
+	dw BODY_SLAM
+	dw THRASH
+	dw METAL_CLAW
+	dw IRON_TAIL
+	dw -1 ; end
+
+RioluEggMoves:
+	dw CROSS_CHOP
+	dw HI_JUMP_KICK
+	dw BITE
+	dw AGILITY
+	dw IRON_DEFENSE
+	dw -1 ; end
+
+FerroseedEggMoves:
+	dw SPIKES
+	dw ACID
+	dw STUN_SPORE
+	dw -1 ; end
+
+RattataAlolanEggMoves:
+	dw FURY_STRIKES
+	dw REVERSAL
+	dw SCREECH
+	dw BITE
+	dw COUNTER
+	dw -1 ; end
+
+SandshrewAlolanEggMoves:
+	dw AMNESIA
+	dw RAPID_SPIN
+	dw SAFEGUARD
+	dw REVERSAL
+	dw ICICLE_CRASH
+	dw ICICLE_SPEAR
+	dw NIGHT_SLASH
+	dw -1 ; end
+
+VulpixAlolanEggMoves:
+	dw DISABLE
+	dw BLIZZARD
+	dw HYPNOSIS
+	dw FEINT_ATTACK
+	dw PSYBEAM
+	dw CHARM
+	dw ICE_BEAM
+	dw ROAR
+	dw -1 ; end
+
+DiglettAlolanEggMoves:
+	dw ANCIENTPOWER
+	dw FEINT_ATTACK
+	dw HEADBUTT
+	dw PURSUIT
+	dw REVERSAL
+	dw SCREECH
+	dw -1 ; end
+
+MeowthAlolanEggMoves:
+	dw CHARM
+	dw HYPNOSIS
+	dw AMNESIA
+	dw LEER
+	dw NIGHT_SLASH
+	dw -1 ; end
+
+GeodudeAlolanEggMoves:
+	dw ROCK_SLIDE
+	dw -1 ; end
+
+GrimerAlolanEggMoves:
+	dw HAZE
+	dw LICK
+	dw MEAN_LOOK
+	dw SCARY_FACE
+	dw PURSUIT
+	dw -1 ; end
+
+MeowthGalarianEggMoves:
+	dw CHARM
+	dw HYPNOSIS
+	dw AMNESIA
+	dw LEER
+	dw NIGHT_SLASH
+	dw -1 ; end
+
+PonytaGalarianEggMoves:
+	dw CHARM
+	dw DOUBLE_KICK
+	dw HYPNOSIS
+	dw HEALINGLIGHT
+	dw THRASH
+	dw QUICK_ATTACK
+	dw PSYBEAM
+	dw PSYCHIC_M
+	dw EXTREMESPEED
+	dw PLAY_ROUGH
+	dw -1 ; end
+
+SlowpokeGalarianEggMoves:
+	dw BELLY_DRUM
+	dw FUTURE_SIGHT
+	dw STOMP
+	dw SAFEGUARD
+	dw ZEN_HEADBUTT
+	dw -1 ; end
+
+FarfetchDGalarianEggMoves:
+	dw COUNTER
+	dw FORESIGHT
+	dw GUST
+	dw QUICK_ATTACK
+	dw STEEL_WING
+	dw NIGHT_SLASH
+	dw -1 ; end
+
+CorsolaGalarianEggMoves:
+	dw BARRIER
+	dw CONFUSE_RAY
+	dw HAZE
+	dw AMNESIA
+	dw SCREECH
+	dw ROCK_SLIDE
+	dw SAFEGUARD
+	dw CALM_MIND
+	dw WATER_PULSE
+	dw ICICLE_SPEAR
+	dw -1 ; end
+
+GrowlitheHisuianEggMoves:
+	dw DOUBLE_KICK
+	dw FIRE_SPIN
+	dw HEALINGLIGHT
+	dw THRASH
+	dw CRUNCH
+	dw FIRE_PUNCH
+	dw BODY_SLAM
+	dw SAFEGUARD
+	dw CROSS_CHOP
+	dw -1 ; end
+
+WooperPaldeanEggMoves:
+	dw COUNTER
+	dw DOUBLE_KICK
+	dw ENCORE
+	dw RECOVER
+	dw BODY_SLAM
+	dw ANCIENTPOWER
+	dw SAFEGUARD
+	dw -1 ; end
+
+SwabluEggMoves:
+	dw AGILITY
+	dw HAZE
+	dw PURSUIT
+	dw RAGE
+	dw -1 ; end
+
+SnoruntEggMoves:
+	dw SPIKES
+	dw DISABLE
+	dw BIDE
+	dw HEX
+	dw -1 ; end
+
+AxewEggMoves:
+	dw COUNTER
+	dw FOCUS_ENERGY
+	dw REVERSAL
+	dw NIGHT_SLASH
+	dw HARDEN
+	dw -1 ; end
+
+LarvestaEggMoves:
+	dw HARDEN
+	dw FORESIGHT
+	dw HEALINGLIGHT
+	dw ZEN_HEADBUTT
 	dw -1 ; end
 
 NoEggMoves:

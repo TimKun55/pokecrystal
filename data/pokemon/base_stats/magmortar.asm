@@ -1,4 +1,4 @@
-	db 0 ; MAGMORTAR, 259
+	db 0 ; MAGMORTAR, 282
 
 	db  75,  95,  67,  83, 125,  95
 	evs  0,   0,   0,   0,   3,   0

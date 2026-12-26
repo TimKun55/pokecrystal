@@ -254,18 +254,113 @@ EvosAttacksPointers::
 	dw LugiaEvosAttacks
 	dw HoOhEvosAttacks
 	dw CelebiEvosAttacks
+	dw AzurillEvosAttacks
+	dw SableyeEvosAttacks
+	dw AronEvosAttacks
+	dw LaironEvosAttacks
+	dw AggronEvosAttacks
+	dw DuskullEvosAttacks
+	dw DusclopsEvosAttacks
+	dw WynautEvosAttacks
+	dw BagonEvosAttacks
+	dw ShelgonEvosAttacks
+	dw SalamenceEvosAttacks
+	dw AmbipomEvosAttacks
 	dw MismagiusEvosAttacks
 	dw HonchkrowEvosAttacks
+	dw BonslyEvosAttacks
+	dw MimeJrEvosAttacks
+	dw HappinyEvosAttacks
+	dw GibleEvosAttacks
+	dw GabiteEvosAttacks
+	dw GarchompEvosAttacks
+	dw MunchlaxEvosAttacks
+	dw RioluEvosAttacks
+	dw LucarioEvosAttacks
+	dw MantykeEvosAttacks
 	dw WeavileEvosAttacks
 	dw MagnezoneEvosAttacks
+	dw LickilickyEvosAttacks
 	dw RhyperiorEvosAttacks
 	dw TangrowthEvosAttacks
 	dw ElectivireEvosAttacks
 	dw MagmortarEvosAttacks
 	dw TogekissEvosAttacks
 	dw YanmegaEvosAttacks
+	dw LeafeonEvosAttacks
+	dw GlaceonEvosAttacks
 	dw GliscorEvosAttacks
 	dw MamoswineEvosAttacks
 	dw PorygonZEvosAttacks
+	dw DusknoirEvosAttacks
+	dw FerroseedEvosAttacks
+	dw FerrothornEvosAttacks
+	dw GolettEvosAttacks
+	dw GolurkEvosAttacks
 	dw SylveonEvosAttacks
+	dw RattataAlolanEvosAttacks
+	dw RaticateAlolanEvosAttacks
+	dw RaichuAlolanEvosAttacks
+	dw SandshrewAlolanEvosAttacks
+	dw SandslashAlolanEvosAttacks
+	dw VulpixAlolanEvosAttacks
+	dw NinetalesAlolanEvosAttacks
+	dw DiglettAlolanEvosAttacks
+	dw DugtrioAlolanEvosAttacks
+	dw MeowthAlolanEvosAttacks
+	dw PersianAlolanEvosAttacks
+	dw GeodudeAlolanEvosAttacks
+	dw GravelerAlolanEvosAttacks
+	dw GolemAlolanEvosAttacks
+	dw GrimerAlolanEvosAttacks
+	dw MukAlolanEvosAttacks
+	dw ExeggutorAlolanEvosAttacks
+	dw MarowakAlolanEvosAttacks
+	dw MeowthGalarianEvosAttacks
+	dw PonytaGalarianEvosAttacks
+	dw RapidashGalarianEvosAttacks
+	dw SlowpokeGalarianEvosAttacks
+	dw SlowbroGalarianEvosAttacks
+	dw FarfetchDGalarianEvosAttacks
+	dw WeezingGalarianEvosAttacks
+	dw MrMimeGalarianEvosAttacks
+	dw ArticunoGalarianEvosAttacks
+	dw ZapdosGalarianEvosAttacks
+	dw MoltresGalarianEvosAttacks
+	dw SlowkingGalarianEvosAttacks
+	dw CorsolaGalarianEvosAttacks
+	dw PerrserkerEvosAttacks
+	dw CursolaEvosAttacks
+	dw SirfetchDEvosAttacks
+	dw MrRimeEvosAttacks
+	dw GrowlitheHisuianEvosAttacks
+	dw ArcanineHisuianEvosAttacks
+	dw VoltorbHisuianEvosAttacks
+	dw ElectrodeHisuianEvosAttacks
+	dw TyphlosionHisuianEvosAttacks
+	dw QwilfishHisuianEvosAttacks
+	dw SneaselHisuianEvosAttacks
+	dw WyrdeerEvosAttacks
+	dw KleavorEvosAttacks
+	dw UrsalunaEvosAttacks
+	dw SneaslerEvosAttacks
+	dw OverqwilEvosAttacks
+	dw TaurosPaldeanEvosAttacks
+	dw TaurosPaldeanFireEvosAttacks
+	dw TaurosPaldeanWaterEvosAttacks
+	dw WooperPaldeanEvosAttacks
+	dw AnnihilapeEvosAttacks
+	dw ClodsireEvosAttacks
+	dw FarigirafEvosAttacks
+	dw DudunsparceEvosAttacks
+	dw SwabluEvosAttacks
+	dw AltariaEvosAttacks
+	dw SnoruntEvosAttacks
+	dw GlalieEvosAttacks
+	dw FroslassEvosAttacks
+	dw AxewEvosAttacks
+	dw FraxureEvosAttacks
+	dw HaxorusEvosAttacks
+	dw LarvestaEvosAttacks
+	dw VolcaronaEvosAttacks
 	assert_table_length NUM_POKEMON

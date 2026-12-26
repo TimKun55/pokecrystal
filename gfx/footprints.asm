@@ -253,18 +253,113 @@ INCBIN "gfx/footprints/tyranitar.1bpp"
 INCBIN "gfx/footprints/lugia.1bpp"
 INCBIN "gfx/footprints/ho_oh.1bpp"
 INCBIN "gfx/footprints/celebi.1bpp"
+INCBIN "gfx/footprints/azurill.1bpp"
+INCBIN "gfx/footprints/sableye.1bpp"
+INCBIN "gfx/footprints/aron.1bpp"
+INCBIN "gfx/footprints/lairon.1bpp"
+INCBIN "gfx/footprints/aggron.1bpp"
+INCBIN "gfx/footprints/duskull.1bpp"
+INCBIN "gfx/footprints/dusclops.1bpp"
+INCBIN "gfx/footprints/wynaut.1bpp"
+INCBIN "gfx/footprints/bagon.1bpp"
+INCBIN "gfx/footprints/shelgon.1bpp"
+INCBIN "gfx/footprints/salamence.1bpp"
+INCBIN "gfx/footprints/ambipom.1bpp"
 INCBIN "gfx/footprints/mismagius.1bpp"
 INCBIN "gfx/footprints/honchkrow.1bpp"
+INCBIN "gfx/footprints/bonsly.1bpp"
+INCBIN "gfx/footprints/mime_jr_.1bpp"
+INCBIN "gfx/footprints/happiny.1bpp"
+INCBIN "gfx/footprints/gible.1bpp"
+INCBIN "gfx/footprints/gabite.1bpp"
+INCBIN "gfx/footprints/garchomp.1bpp"
+INCBIN "gfx/footprints/munchlax.1bpp"
+INCBIN "gfx/footprints/riolu.1bpp"
+INCBIN "gfx/footprints/lucario.1bpp"
+INCBIN "gfx/footprints/mantyke.1bpp"
 INCBIN "gfx/footprints/weavile.1bpp"
 INCBIN "gfx/footprints/magnezone.1bpp"
+INCBIN "gfx/footprints/lickilicky.1bpp"
 INCBIN "gfx/footprints/rhyperior.1bpp"
 INCBIN "gfx/footprints/tangrowth.1bpp"
 INCBIN "gfx/footprints/electivire.1bpp"
 INCBIN "gfx/footprints/magmortar.1bpp"
 INCBIN "gfx/footprints/togekiss.1bpp"
 INCBIN "gfx/footprints/yanmega.1bpp"
+INCBIN "gfx/footprints/leafeon.1bpp"
+INCBIN "gfx/footprints/glaceon.1bpp"
 INCBIN "gfx/footprints/gliscor.1bpp"
 INCBIN "gfx/footprints/mamoswine.1bpp"
 INCBIN "gfx/footprints/porygon_z.1bpp"
+INCBIN "gfx/footprints/dusknoir.1bpp"
+INCBIN "gfx/footprints/ferroseed.1bpp"
+INCBIN "gfx/footprints/ferrothorn.1bpp"
+INCBIN "gfx/footprints/golett.1bpp"
+INCBIN "gfx/footprints/golurk.1bpp"
 INCBIN "gfx/footprints/sylveon.1bpp"
+INCBIN "gfx/footprints/rattata.1bpp" ; RATTATA_ALOLAN
+INCBIN "gfx/footprints/raticate.1bpp" ; RATICATE_ALOLAN
+INCBIN "gfx/footprints/raichu.1bpp" ; RAICHU_ALOLAN
+INCBIN "gfx/footprints/sandshrew.1bpp" ; SANDSHREW_ALOLAN
+INCBIN "gfx/footprints/sandslash.1bpp" ; SANDSLASH_ALOLAN
+INCBIN "gfx/footprints/vulpix.1bpp" ; VULPIX_ALOLAN
+INCBIN "gfx/footprints/ninetales.1bpp" ; NINETALES_ALOLAN
+INCBIN "gfx/footprints/diglett.1bpp" ; DIGLETT_ALOLAN
+INCBIN "gfx/footprints/dugtrio.1bpp" ; DUGTRIO_ALOLAN
+INCBIN "gfx/footprints/meowth.1bpp" ; MEOWTH_ALOLAN
+INCBIN "gfx/footprints/persian.1bpp" ; PERSIAN_ALOLAN
+INCBIN "gfx/footprints/geodude.1bpp" ; GEODUDE_ALOLAN
+INCBIN "gfx/footprints/graveler.1bpp" ; GRAVELER_ALOLAN
+INCBIN "gfx/footprints/golem.1bpp" ; GOLEM_ALOLAN
+INCBIN "gfx/footprints/grimer.1bpp" ; GRIMER_ALOLAN
+INCBIN "gfx/footprints/muk.1bpp" ; MUK_ALOLAN
+INCBIN "gfx/footprints/exeggutor.1bpp" ; EXEGGUTOR_ALOLAN
+INCBIN "gfx/footprints/marowak.1bpp" ; MAROWAK_ALOLAN
+INCBIN "gfx/footprints/meowth.1bpp" ; MEOWTH_GALARIAN
+INCBIN "gfx/footprints/ponyta.1bpp" ; PONYTA_GALARIAN
+INCBIN "gfx/footprints/rapidash.1bpp" ; RAPIDASH_GALARIAN
+INCBIN "gfx/footprints/slowpoke.1bpp" ; SLOWPOKE_GALARIAN
+INCBIN "gfx/footprints/slowbro.1bpp" ; SLOWBRO_GALARIAN
+INCBIN "gfx/footprints/farfetch_d.1bpp" ; FARFETCH_D_GALARIAN
+INCBIN "gfx/footprints/weezing.1bpp" ; WEEZING_GALARIAN
+INCBIN "gfx/footprints/mr__mime.1bpp" ; MR__MIME_GALARIAN
+INCBIN "gfx/footprints/articuno.1bpp" ; ARTICUNO_GALARIAN
+INCBIN "gfx/footprints/zapdos.1bpp" ; ZAPDOS_GALARIAN
+INCBIN "gfx/footprints/moltres.1bpp" ; MOLTRES_GALARIAN
+INCBIN "gfx/footprints/slowking.1bpp" ; SLOWKING_GALARIAN
+INCBIN "gfx/footprints/corsola.1bpp" ; CORSOLA_GALARIAN
+INCBIN "gfx/footprints/perrserker.1bpp"
+INCBIN "gfx/footprints/corsola.1bpp" ; CURSOLA
+INCBIN "gfx/footprints/sirfetch_d.1bpp"
+INCBIN "gfx/footprints/mr__rime.1bpp"
+INCBIN "gfx/footprints/growlithe.1bpp" ; GROWLITHE_HISUIAN
+INCBIN "gfx/footprints/arcanine.1bpp" ; ARCANINE_HISUIAN
+INCBIN "gfx/footprints/voltorb.1bpp" ; VOLTORB_HISUIAN
+INCBIN "gfx/footprints/electrode.1bpp" ; ELECTRODE_HISUIAN
+INCBIN "gfx/footprints/typhlosion.1bpp" ; TYPHLOSION_HISUIAN
+INCBIN "gfx/footprints/qwilfish.1bpp" ; QWILFISH_HISUIAN
+INCBIN "gfx/footprints/sneasel.1bpp" ; SNEASEL_HISUIAN
+INCBIN "gfx/footprints/wyrdeer.1bpp"
+INCBIN "gfx/footprints/kleavor.1bpp"
+INCBIN "gfx/footprints/ursaluna.1bpp"
+INCBIN "gfx/footprints/sneasler.1bpp"
+INCBIN "gfx/footprints/qwilfish.1bpp" ; OVERQWIL
+INCBIN "gfx/footprints/tauros.1bpp" ; TAUROS_PALDEAN
+INCBIN "gfx/footprints/tauros.1bpp" ; TAUROS_PALDEAN_FIRE
+INCBIN "gfx/footprints/tauros.1bpp" ; TAUROS_PALDEAN_WATER
+INCBIN "gfx/footprints/wooper.1bpp" ; WOOPER_PALDEAN
+INCBIN "gfx/footprints/annihilape.1bpp"
+INCBIN "gfx/footprints/clodsire.1bpp"
+INCBIN "gfx/footprints/farigiraf.1bpp"
+INCBIN "gfx/footprints/dunsparce.1bpp" ; DUDUNSPARCE
+INCBIN "gfx/footprints/swablu.1bpp"
+INCBIN "gfx/footprints/altaria.1bpp"
+INCBIN "gfx/footprints/snorunt.1bpp"
+INCBIN "gfx/footprints/glalie.1bpp"
+INCBIN "gfx/footprints/froslass.1bpp"
+INCBIN "gfx/footprints/axew.1bpp"
+INCBIN "gfx/footprints/fraxure.1bpp"
+INCBIN "gfx/footprints/haxorus.1bpp"
+INCBIN "gfx/footprints/larvesta.1bpp"
+INCBIN "gfx/footprints/volcarona.1bpp"
 	assert_table_length NUM_POKEMON

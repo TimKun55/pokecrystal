@@ -671,20 +671,17 @@ GetIconBank:
 	sub LOW(MAGIKARP) ; first species in "Mon Icons 2"
 	ld a, h
 	sbc HIGH(MAGIKARP)
-	pop hl
 	lb bc, BANK("Mon Icons 1"), 8
-	ret c
-	ld a, [wCurIcon]
-	push hl
-	get_species_index
+	jr c, .done
 	ld a, l
-	sub LOW(MISMAGIUS) ; first species in "Mon Icons 3", which also has the Egg
+	sub LOW(AZURILL) ; first species in "Mon Icons 3", which also has the Egg
 	ld a, h
-	sbc HIGH(MISMAGIUS)
-	pop hl
+	sbc HIGH(AZURILL)
 	ld b, BANK("Mon Icons 2")
-	ret c
+	jr c, .done
 	ld b, BANK("Mon Icons 3")
+.done
+	pop hl
 	ret
 
 GetMiniGFX:

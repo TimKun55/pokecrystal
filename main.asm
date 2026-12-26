@@ -219,6 +219,11 @@ SECTION "bank10", ROMX
 INCLUDE "engine/pokemon/evolve.asm"
 
 
+SECTION "Learnset Engine", ROMX
+
+INCLUDE "engine/pokemon/learnsets.asm"
+
+
 SECTION "bank11", ROMX
 
 INCLUDE "engine/events/fruit_trees.asm"
@@ -481,6 +486,11 @@ SECTION "Pic Animations 3", ROMX
 INCLUDE "gfx/pokemon/johto_frames.asm"
 INCLUDE "gfx/pokemon/unown_frame_pointers.asm"
 INCLUDE "gfx/pokemon/unown_frames.asm"
+
+
+SECTION "Pic Animations 5", ROMX
+
+INCLUDE "gfx/pokemon/regional_frames.asm"
 
 
 SECTION "Pic Animations 4", ROMX

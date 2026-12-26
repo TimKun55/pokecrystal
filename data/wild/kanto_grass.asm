@@ -42,7 +42,7 @@ KantoGrassWildMons:
 	dbwbb 22, SANDSLASH,     55,  58
 	dbwbb 10, CROBAT,        55,  58
 	dbwbb  8, PARASECT,      55,  58
-	dbwbb  8, GOLEM,         55,  58
+	dbwbb  8, FRAXURE,       55,  58
 	dbwbb  8, CLEFABLE,      55,  58
 	; day
 	;   %, species,		 min, max
@@ -51,7 +51,7 @@ KantoGrassWildMons:
 	dbwbb 22, SANDSLASH,     55,  58
 	dbwbb 10, CROBAT,        55,  58
 	dbwbb  8, PARASECT,      55,  58
-	dbwbb  8, GOLEM,         55,  58
+	dbwbb  8, FRAXURE,       55,  58
 	dbwbb  8, CLEFABLE,      55,  58
 	; nite
 	;   %, species,		 min, max
@@ -60,7 +60,7 @@ KantoGrassWildMons:
 	dbwbb 22, SANDSLASH,     55,  58
 	dbwbb 10, CROBAT,        55,  58
 	dbwbb  8, PARASECT,      55,  58
-	dbwbb  8, GOLEM,         55,  58
+	dbwbb  8, FRAXURE,       55,  58
 	dbwbb  8, CLEFABLE,      55,  58
 	end_grass_wildmons
 
@@ -133,7 +133,7 @@ KantoGrassWildMons:
 	dbwbb 22, PIKACHU,       52,  55
 	dbwbb 22, BUTTERFREE,    55,  58
 	dbwbb 22, BEEDRILL,      55,  58
-	dbwbb 11, VENOMOTH,      55,  58
+	dbwbb 11, FERROTHORN,    55,  58
 	dbwbb  9, HERACROSS,     55,  58
 	dbwbb  9, FORRETRESS,    55,  58
 	dbwbb  5, YANMEGA,       55,  58
@@ -142,7 +142,7 @@ KantoGrassWildMons:
 	dbwbb 22, PIKACHU,       52,  55
 	dbwbb 22, BUTTERFREE,    55,  58
 	dbwbb 22, BEEDRILL,      55,  58
-	dbwbb 11, VENOMOTH,      55,  58
+	dbwbb 11, FERROTHORN,    55,  58
 	dbwbb  9, HERACROSS,     55,  58
 	dbwbb  9, FORRETRESS,    55,  58
 	dbwbb  5, YANMEGA,       55,  58
@@ -151,7 +151,7 @@ KantoGrassWildMons:
 	dbwbb 22, PIKACHU,       52,  55
 	dbwbb 22, BUTTERFREE,    55,  58
 	dbwbb 22, BEEDRILL,      55,  58
-	dbwbb 11, VENOMOTH,      55,  58
+	dbwbb 11, FERROTHORN,    55,  58
 	dbwbb  9, HERACROSS,     55,  58
 	dbwbb  9, FORRETRESS,    55,  58
 	dbwbb  5, YANMEGA,       55,  58
@@ -161,28 +161,28 @@ KantoGrassWildMons:
 	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
 	; morn
 	;   %, species,		 min, max
-	dbwbb 22, GOLBAT,        47,  50
+	dbwbb 34, GOLBAT,        47,  53
 	dbwbb 22, GRAVELER,      50,  53
-	dbwbb 22, GOLBAT,        50,  53
-	dbwbb 10, GOLBAT,        52,  55
+	dbwbb 10, AGGRON,        52,  55
+	dbwbb 10, GOLURK,        52,  55
 	dbwbb  8, MAROWAK,       52,  55
 	dbwbb  8, MACHOKE,       52,  55
 	dbwbb  8, HAUNTER,       52,  55
 	; day
 	;   %, species,		 min, max
-	dbwbb 22, GOLBAT,        47,  50
+	dbwbb 34, GOLBAT,        47,  53
 	dbwbb 22, GRAVELER,      50,  53
-	dbwbb 22, GOLBAT,        50,  53
-	dbwbb 10, GOLBAT,        52,  55
+	dbwbb 10, AGGRON,        52,  55
+	dbwbb 10, GOLURK,        52,  55
 	dbwbb  8, MAROWAK,       52,  55
 	dbwbb  8, MACHOKE,       52,  55
 	dbwbb  8, HAUNTER,       52,  55
 	; nite
 	;   %, species,		 min, max
-	dbwbb 22, GOLBAT,        47,  50
+	dbwbb 34, GOLBAT,        47,  53
 	dbwbb 22, GRAVELER,      50,  53
-	dbwbb 22, GOLBAT,        50,  53
-	dbwbb 10, GOLBAT,        52,  55
+	dbwbb 10, AGGRON,        52,  55
+	dbwbb 10, GOLURK,        52,  55
 	dbwbb  8, MAROWAK,       52,  55
 	dbwbb  8, MACHOKE,       52,  55
 	dbwbb  8, HAUNTER,       52,  55
@@ -198,7 +198,7 @@ KantoGrassWildMons:
 	dbwbb 10, GOLBAT,        52,  55
 	dbwbb  8, MAROWAK,       52,  55
 	dbwbb  8, KANGASKHAN,    52,  55
-	dbwbb  8, KANGASKHAN,    52,  55
+	dbwbb  8, DUSKNOIR,      52,  55
 	; day
 	;   %, species,		 min, max
 	dbwbb 22, MAROWAK,       52,  55
@@ -207,7 +207,7 @@ KantoGrassWildMons:
 	dbwbb 10, GOLBAT,        52,  55
 	dbwbb  8, MAROWAK,       52,  55
 	dbwbb  8, KANGASKHAN,    52,  55
-	dbwbb  8, KANGASKHAN,    52,  55
+	dbwbb  8, DUSKNOIR,      52,  55
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, MAROWAK,       52,  55
@@ -216,7 +216,7 @@ KantoGrassWildMons:
 	dbwbb 10, GOLBAT,        52,  55
 	dbwbb  8, GENGAR,        52,  55
 	dbwbb  8, KANGASKHAN,    52,  55
-	dbwbb  8, KANGASKHAN,    52,  55
+	dbwbb  8, DUSKNOIR,      52,  55
 	end_grass_wildmons
 
 	def_grass_wildmons VICTORY_ROAD_1F
@@ -227,7 +227,7 @@ KantoGrassWildMons:
 	dbwbb 22, RHYHORN,       35,  38
 	dbwbb 22, ONIX,          37,  40
 	dbwbb 10, GOLBAT,        35,  38
-	dbwbb  8, SANDSLASH,     37,  40
+	dbwbb  8, LAIRON,        37,  40
 	dbwbb  8, PUPITAR,       37,  40
 	dbwbb  8, MAGCARGO,      37,  40
 	; day
@@ -236,7 +236,7 @@ KantoGrassWildMons:
 	dbwbb 22, RHYHORN,       35,  38
 	dbwbb 22, ONIX,          37,  40
 	dbwbb 10, GOLBAT,        35,  38
-	dbwbb  8, SANDSLASH,     37,  40
+	dbwbb  8, LAIRON,        37,  40
 	dbwbb  8, PUPITAR,       37,  40
 	dbwbb  8, MAGCARGO,      37,  40
 	; nite
@@ -245,7 +245,7 @@ KantoGrassWildMons:
 	dbwbb 22, RHYHORN,       35,  38
 	dbwbb 22, ONIX,          37,  40
 	dbwbb 10, GOLBAT,        35,  38
-	dbwbb  8, SANDSLASH,     37,  40
+	dbwbb  8, LAIRON,        37,  40
 	dbwbb  8, PUPITAR,       37,  40
 	dbwbb  8, MAGCARGO,      37,  40
 	end_grass_wildmons
@@ -258,27 +258,27 @@ KantoGrassWildMons:
 	dbwbb 22, RHYHORN,       35,  38
 	dbwbb 22, ONIX,          37,  40
 	dbwbb 10, GOLBAT,        35,  38
-	dbwbb  8, SANDSLASH,     37,  40
+	dbwbb  8, LAIRON,        37,  40
 	dbwbb  8, PUPITAR,       37,  40
-	dbwbb  8, MAGCARGO,      37,  40
+	dbwbb  8, GABITE,        37,  40
 	; day
 	;   %, species,		 min, max
 	dbwbb 22, GOLEM,         37,  40
 	dbwbb 22, RHYHORN,       35,  38
 	dbwbb 22, ONIX,          37,  40
 	dbwbb 10, GOLBAT,        35,  38
-	dbwbb  8, SANDSLASH,     37,  40
+	dbwbb  8, LAIRON,        37,  40
 	dbwbb  8, PUPITAR,       37,  40
-	dbwbb  8, MAGCARGO,      37,  40
+	dbwbb  8, GABITE,        37,  40
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, GOLEM,         37,  40
 	dbwbb 22, RHYHORN,       35,  38
 	dbwbb 22, ONIX,          37,  40
 	dbwbb 10, GOLBAT,        35,  38
-	dbwbb  8, SANDSLASH,     37,  40
+	dbwbb  8, LAIRON,        37,  40
 	dbwbb  8, PUPITAR,       37,  40
-	dbwbb  8, MAGCARGO,      37,  40
+	dbwbb  8, GABITE,        37,  40
 	end_grass_wildmons
 
 	def_grass_wildmons VICTORY_ROAD_3F
@@ -291,7 +291,7 @@ KantoGrassWildMons:
 	dbwbb 10, GOLBAT,        35,  38
 	dbwbb  8, SANDSLASH,     37,  40
 	dbwbb  8, PUPITAR,       37,  40
-	dbwbb  8, MAGCARGO,      37,  40
+	dbwbb  8, GABITE,        37,  40
 	; day
 	;   %, species,		 min, max
 	dbwbb 22, GOLEM,         37,  40
@@ -300,16 +300,16 @@ KantoGrassWildMons:
 	dbwbb 10, GOLBAT,        35,  38
 	dbwbb  8, SANDSLASH,     37,  40
 	dbwbb  8, PUPITAR,       37,  40
-	dbwbb  8, MAGCARGO,      37,  40
+	dbwbb  8, GABITE,        37,  40
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, GOLEM,         37,  40
 	dbwbb 22, RHYHORN,       35,  38
 	dbwbb 22, ONIX,          37,  40
-	dbwbb 10, GOLBAT,        35,  38
+	dbwbb 10, DUSCLOPS,      37,  40
 	dbwbb  8, SANDSLASH,     37,  40
 	dbwbb  8, PUPITAR,       37,  40
-	dbwbb  8, MAGCARGO,      37,  40
+	dbwbb  8, GABITE,        37,  40
 	end_grass_wildmons
 
 	def_grass_wildmons TOHJO_FALLS
@@ -320,27 +320,27 @@ KantoGrassWildMons:
 	dbwbb 22, RATICATE,      31,  34
 	dbwbb 22, GOLBAT,        31,  34
 	dbwbb 10, QUAGSIRE,      28,  30
-	dbwbb  8, FURRET,        31,  34
+	dbwbb  8, SHELGON,       31,  34
 	dbwbb  8, QUAGSIRE,      30,  32
-	dbwbb  8, QUAGSIRE,      31,  34
+	dbwbb  8, LUCARIO,       31,  34
 	; day
 	;   %, species,		 min, max
 	dbwbb 22, FURRET,        27,  30
 	dbwbb 22, RATICATE,      31,  34
 	dbwbb 22, GOLBAT,        31,  34
 	dbwbb 10, QUAGSIRE,      28,  30
-	dbwbb  8, FURRET,        31,  34
+	dbwbb  8, SHELGON,       31,  34
 	dbwbb  8, QUAGSIRE,      30,  32
-	dbwbb  8, QUAGSIRE,      31,  34
+	dbwbb  8, LUCARIO,       31,  34
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, FURRET,        27,  30
 	dbwbb 22, RATICATE,      31,  34
 	dbwbb 22, GOLBAT,        31,  34
 	dbwbb 10, QUAGSIRE,      28,  30
-	dbwbb  8, FURRET,        31,  34
+	dbwbb  8, SHELGON,       31,  34
 	dbwbb  8, QUAGSIRE,      30,  32
-	dbwbb  8, QUAGSIRE,      31,  34
+	dbwbb  8, LUCARIO,       31,  34
 	end_grass_wildmons
 
 	def_grass_wildmons CERULEAN_CAVE_1F
@@ -382,7 +382,7 @@ KantoGrassWildMons:
 	dbwbb 22, CROBAT,        60,  63
 	dbwbb 22, MAGNETON,      60,  63
 	dbwbb 10, ELECTRODE,     60,  63
-	dbwbb  8, WOBBUFFET,     60,  63
+	dbwbb  8, SABLEYE,       60,  63
 	dbwbb  8, ALAKAZAM,      60,  63
 	dbwbb  8, DITTO,         60,  63
 	; day
@@ -391,7 +391,7 @@ KantoGrassWildMons:
 	dbwbb 22, CROBAT,        60,  63
 	dbwbb 22, MAGNETON,      60,  63
 	dbwbb 10, ELECTRODE,     60,  63
-	dbwbb  8, WOBBUFFET,     60,  63
+	dbwbb  8, SABLEYE,       60,  63
 	dbwbb  8, ALAKAZAM,      60,  63
 	dbwbb  8, DITTO,         60,  63
 	; nite
@@ -400,7 +400,7 @@ KantoGrassWildMons:
 	dbwbb 22, CROBAT,        60,  63
 	dbwbb 22, MAGNETON,      60,  63
 	dbwbb 10, ELECTRODE,     60,  63
-	dbwbb  8, WOBBUFFET,     60,  63
+	dbwbb  8, SABLEYE,       60,  63
 	dbwbb  8, ALAKAZAM,      60,  63
 	dbwbb  8, DITTO,         60,  63
 	end_grass_wildmons
@@ -506,27 +506,27 @@ KantoGrassWildMons:
 	dbwbb 22, GOLBAT,        55,  58
 	dbwbb 22, GOLDUCK,       55,  58
 	dbwbb 10, DEWGONG,       55,  58
-	dbwbb  8, ZUBAT,         54,  57
+	dbwbb  8, GLALIE,        55,  58
 	dbwbb  8, JYNX,          55,  58
-	dbwbb  8, PSYDUCK,       54,  57
+	dbwbb  8, FROSLASS,      55,  58
 	; day
 	;   %, species,		 min, max
 	dbwbb 22, SEEL,          54,  57
 	dbwbb 22, GOLBAT,        55,  58
 	dbwbb 22, GOLDUCK,       55,  58
 	dbwbb 10, DEWGONG,       55,  58
-	dbwbb  8, ZUBAT,         54,  57
+	dbwbb  8, GLALIE,        55,  58
 	dbwbb  8, JYNX,          55,  58
-	dbwbb  8, PSYDUCK,       54,  57
+	dbwbb  8, FROSLASS,      55,  58
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, SEEL,          54,  57
 	dbwbb 22, GOLBAT,        55,  58
 	dbwbb 22, GOLDUCK,       55,  58
 	dbwbb 10, DEWGONG,       55,  58
-	dbwbb  8, ZUBAT,         54,  57
+	dbwbb  8, GLALIE,        55,  58
 	dbwbb  8, JYNX,          55,  58
-	dbwbb  8, PSYDUCK,       54,  57
+	dbwbb  8, FROSLASS,      55,  58
 	end_grass_wildmons
 
 	def_grass_wildmons SEAFOAM_ISLANDS_B4F
@@ -537,27 +537,27 @@ KantoGrassWildMons:
 	dbwbb 22, GOLBAT,        55,  58
 	dbwbb 22, GOLDUCK,       55,  58
 	dbwbb 10, DEWGONG,       55,  58
-	dbwbb  8, ZUBAT,         54,  57
+	dbwbb  8, GLALIE,        55,  58
 	dbwbb  8, JYNX,          55,  58
-	dbwbb  8, PSYDUCK,       54,  57
+	dbwbb  8, FROSLASS,      55,  58
 	; day
 	;   %, species,		 min, max
 	dbwbb 22, SEEL,          54,  57
 	dbwbb 22, GOLBAT,        55,  58
 	dbwbb 22, GOLDUCK,       55,  58
 	dbwbb 10, DEWGONG,       55,  58
-	dbwbb  8, ZUBAT,         54,  57
+	dbwbb  8, GLALIE,        55,  58
 	dbwbb  8, JYNX,          55,  58
-	dbwbb  8, PSYDUCK,       54,  57
+	dbwbb  8, FROSLASS,      55,  58
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, SEEL,          54,  57
 	dbwbb 22, GOLBAT,        55,  58
 	dbwbb 22, GOLDUCK,       55,  58
 	dbwbb 10, DEWGONG,       55,  58
-	dbwbb  8, ZUBAT,         54,  57
+	dbwbb  8, GLALIE,        55,  58
 	dbwbb  8, JYNX,          55,  58
-	dbwbb  8, PSYDUCK,       54,  57
+	dbwbb  8, FROSLASS,      55,  58
 	end_grass_wildmons
 
 	def_grass_wildmons CINNABAR_VOLCANO_1F
@@ -942,7 +942,7 @@ KantoGrassWildMons:
 	dbwbb 10, DROWZEE,       50,  52
 	dbwbb  8, HYPNO,         56,  58
 	dbwbb  8, HERACROSS,     56,  58
-	dbwbb  8, HERACROSS,     56,  58
+	dbwbb  8, FERROTHORN,    56,  58
 	; day
 	;   %, species,		 min, max
 	dbwbb 22, RATICATE,      53,  55
@@ -951,7 +951,7 @@ KantoGrassWildMons:
 	dbwbb 10, DROWZEE,       50,  52
 	dbwbb  8, HYPNO,         56,  58
 	dbwbb  8, HERACROSS,     56,  58
-	dbwbb  8, HERACROSS,     56,  58
+	dbwbb  8, FERROTHORN,    56,  58
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, RATICATE,      53,  55
@@ -960,7 +960,7 @@ KantoGrassWildMons:
 	dbwbb 10, DROWZEE,       50,  52
 	dbwbb  8, HYPNO,         56,  58
 	dbwbb  8, HERACROSS,     56,  58
-	dbwbb  8, HERACROSS,     56,  58
+	dbwbb  8, FERROTHORN,    56,  58
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_13
@@ -1003,7 +1003,7 @@ KantoGrassWildMons:
 	dbwbb 22, PIDGEOT,       56,  58
 	dbwbb 10, SKIPLOOM,      53,  55
 	dbwbb  8, JUMPLUFF,      56,  58
-	dbwbb  8, JUMPLUFF,      56,  58
+	dbwbb  8, ALTARIA,       56,  58
 	dbwbb  8, CHANSEY,       56,  59
 	; day
 	;   %, species,		 min, max
@@ -1012,7 +1012,7 @@ KantoGrassWildMons:
 	dbwbb 22, PIDGEOT,       56,  58
 	dbwbb 10, SKIPLOOM,      53,  55
 	dbwbb  8, JUMPLUFF,      56,  58
-	dbwbb  8, JUMPLUFF,      56,  58
+	dbwbb  8, ALTARIA,       56,  58
 	dbwbb  8, CHANSEY,       56,  59
 	; nite
 	;   %, species,		 min, max
@@ -1158,7 +1158,7 @@ KantoGrassWildMons:
 	dbwbb 22, RATICATE,      58,  60
 	dbwbb 10, TANGELA,       59,  60
 	dbwbb  8, MR__MIME,      57,  58
-	dbwbb  8, MR__MIME,      58,  59
+	dbwbb  8, LICKILICKY,    57,  60
 	dbwbb  8, MR__MIME,      59,  60
 	; day
 	;   %, species,		 min, max
@@ -1167,7 +1167,7 @@ KantoGrassWildMons:
 	dbwbb 22, RATICATE,      58,  60
 	dbwbb 10, TANGELA,       59,  60
 	dbwbb  8, MR__MIME,      57,  58
-	dbwbb  8, MR__MIME,      58,  59
+	dbwbb  8, LICKILICKY,    57,  60
 	dbwbb  8, MR__MIME,      59,  60
 	; nite
 	;   %, species,		 min, max
@@ -1176,7 +1176,7 @@ KantoGrassWildMons:
 	dbwbb 22, RATICATE,      58,  60
 	dbwbb 10, TANGELA,       59,  60
 	dbwbb  8, MR__MIME,      57,  58
-	dbwbb  8, MR__MIME,      58,  59
+	dbwbb  8, LICKILICKY,    57,  60
 	dbwbb  8, MR__MIME,      59,  60
 	end_grass_wildmons
 

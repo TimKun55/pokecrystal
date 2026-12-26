@@ -1121,23 +1121,29 @@ BattleCommand_Critical:
 .Item:
 	ld c, 0
 
-	cp_species CHANSEY
-	jr nz, .Farfetchd
+; The item is checked first, as comparing species is slower.
+	ld b, a
 	ld a, [hl]
+	cp LEEK
+	jr z, .Leek
 	cp LUCKY_PUNCH
 	jr nz, .FocusEnergy
 
-; +2 critical level
-	ld c, 2
-	jr .Tally
+	ld a, b
+	cp_species CHANSEY
+	jr nz, .FocusEnergy
+	jr .SpeciesItem
 
-.Farfetchd:
+.Leek:
+	ld a, b
 	cp_species FARFETCH_D
-	jr nz, .FocusEnergy
-	ld a, [hl]
-	cp LEEK
+	jr z, .SpeciesItem
+	cp_species FARFETCH_D_GALARIAN
+	jr z, .SpeciesItem
+	cp_species SIRFETCH_D
 	jr nz, .FocusEnergy
 
+.SpeciesItem:
 ; +2 critical level
 	ld c, 2
 	jr .Tally

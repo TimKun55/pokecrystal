@@ -1,0 +1,20 @@
+	db 0 ; GOLEM_ALOLAN, 309
+
+	db  80, 120, 130,  45,  55,  65
+	evs   0,   0,   3,   0,   0,   0
+	;   hp  atk  def  spd  sat  sdf
+
+	db ROCK, ELECTRIC ; type
+	db 45 ; catch rate
+	db 177 ; base exp
+	db HARD_STONE, EVERSTONE ; items
+	db GENDER_F50 ; gender ratio
+	db 1 ; step cycles to hatch
+	INCBIN "gfx/pokemon/golem_alolan/front.dimensions"
+	dw NULL, NULL ; unused (beta front/back pics)
+	db GROWTH_MEDIUM_SLOW ; growth rate
+	dn EGG_MINERAL, EGG_MINERAL ; egg groups
+
+	; tm/hm learnset
+	tmhm DYNAMICPUNCH, CURSE, ROAR, TOXIC, HIDDEN_POWER, SUNNY_DAY, HYPER_BEAM, PROTECT, BULLDOZE, THUNDERBOLT, THUNDER, EARTHQUAKE, RETURN, DIG, ROCK_SMASH, DOUBLE_TEAM, FLAMETHROWER, SANDSTORM, FIRE_BLAST, REST, ATTRACT, FOCUS_BLAST, GIGA_IMPACT, STONE_EDGE, STRENGTH, BODY_SLAM, DEFENSE_CURL, ENDURE, FIRE_PUNCH, HEADBUTT, ROLLOUT, SLEEP_TALK, SWAGGER, THUNDERPUNCH, SNORE, ROCK_TOMB, FURY_CUTTER, ROCK_BLAST, GROWTH_PUNCH, IRON_DEFENSE
+	; end

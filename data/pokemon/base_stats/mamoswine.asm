@@ -1,4 +1,4 @@
-	db 0 ; MAMOSWINE, 263
+	db 0 ; MAMOSWINE, 288
 
 	db 110, 130,  80,  80,  70,  60
 	evs  0,   3,   0,   0,   0,   0

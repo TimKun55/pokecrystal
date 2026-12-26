@@ -73,6 +73,7 @@ ItemTypeOrder:
 	; Evolution Items
 	db DRAGON_SCALE ; 97
 	db FIRE_STONE   ; 16
+	db ICE_STONE    ; c1
 	db LEAF_STONE   ; 22
 	db MOON_STONE   ; 08
 	db SUN_STONE    ; a9
@@ -248,7 +249,7 @@ ItemTypeOrder:
 	; Unused Items
 ;	db ITEM_B3      ; b3
 
-	; 192 items total
+	; 193 items total
 
 ;REPT 22
 ; 	db $FF ; fill with empty bytes to reach NUM_ITEMS + 1

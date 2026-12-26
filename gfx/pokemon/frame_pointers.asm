@@ -251,18 +251,113 @@ FramesPointers:
 	dw LugiaFrames
 	dw HoOhFrames
 	dw CelebiFrames
+	dw AzurillFrames
+	dw SableyeFrames
+	dw AronFrames
+	dw LaironFrames
+	dw AggronFrames
+	dw DuskullFrames
+	dw DusclopsFrames
+	dw WynautFrames
+	dw BagonFrames
+	dw ShelgonFrames
+	dw SalamenceFrames
+	dw AmbipomFrames
 	dw MismagiusFrames
 	dw HonchkrowFrames
+	dw BonslyFrames
+	dw MimeJrFrames
+	dw HappinyFrames
+	dw GibleFrames
+	dw GabiteFrames
+	dw GarchompFrames
+	dw MunchlaxFrames
+	dw RioluFrames
+	dw LucarioFrames
+	dw MantykeFrames
 	dw WeavileFrames
 	dw MagnezoneFrames
+	dw LickilickyFrames
 	dw RhyperiorFrames
 	dw TangrowthFrames
 	dw ElectivireFrames
 	dw MagmortarFrames
 	dw TogekissFrames
 	dw YanmegaFrames
+	dw LeafeonFrames
+	dw GlaceonFrames
 	dw GliscorFrames
 	dw MamoswineFrames
 	dw PorygonZFrames
+	dw DusknoirFrames
+	dw FerroseedFrames
+	dw FerrothornFrames
+	dw GolettFrames
+	dw GolurkFrames
 	dw SylveonFrames
+	dw RattataAlolanFrames
+	dw RaticateAlolanFrames
+	dw RaichuAlolanFrames
+	dw SandshrewAlolanFrames
+	dw SandslashAlolanFrames
+	dw VulpixAlolanFrames
+	dw NinetalesAlolanFrames
+	dw DiglettAlolanFrames
+	dw DugtrioAlolanFrames
+	dw MeowthAlolanFrames
+	dw PersianAlolanFrames
+	dw GeodudeAlolanFrames
+	dw GravelerAlolanFrames
+	dw GolemAlolanFrames
+	dw GrimerAlolanFrames
+	dw MukAlolanFrames
+	dw ExeggutorAlolanFrames
+	dw MarowakAlolanFrames
+	dw MeowthGalarianFrames
+	dw PonytaGalarianFrames
+	dw RapidashGalarianFrames
+	dw SlowpokeGalarianFrames
+	dw SlowbroGalarianFrames
+	dw FarfetchDGalarianFrames
+	dw WeezingGalarianFrames
+	dw MrMimeGalarianFrames
+	dw ArticunoGalarianFrames
+	dw ZapdosGalarianFrames
+	dw MoltresGalarianFrames
+	dw SlowkingGalarianFrames
+	dw CorsolaGalarianFrames
+	dw PerrserkerFrames
+	dw CursolaFrames
+	dw SirfetchDFrames
+	dw MrRimeFrames
+	dw GrowlitheHisuianFrames
+	dw ArcanineHisuianFrames
+	dw VoltorbHisuianFrames
+	dw ElectrodeHisuianFrames
+	dw TyphlosionHisuianFrames
+	dw QwilfishHisuianFrames
+	dw SneaselHisuianFrames
+	dw WyrdeerFrames
+	dw KleavorFrames
+	dw UrsalunaFrames
+	dw SneaslerFrames
+	dw OverqwilFrames
+	dw TaurosPaldeanFrames
+	dw TaurosPaldeanFireFrames
+	dw TaurosPaldeanWaterFrames
+	dw WooperPaldeanFrames
+	dw AnnihilapeFrames
+	dw ClodsireFrames
+	dw FarigirafFrames
+	dw DudunsparceFrames
+	dw SwabluFrames
+	dw AltariaFrames
+	dw SnoruntFrames
+	dw GlalieFrames
+	dw FroslassFrames
+	dw AxewFrames
+	dw FraxureFrames
+	dw HaxorusFrames
+	dw LarvestaFrames
+	dw VolcaronaFrames
 	assert_table_length NUM_POKEMON

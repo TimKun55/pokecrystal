@@ -73,6 +73,7 @@ ItemNameOrder:
 	db HP_UP
 	db HYPER_POTION
 	db ICE_HEAL
+	db ICE_STONE
 	db IRON
 	db ITEMFINDER
 	db KELPSY_BERRY

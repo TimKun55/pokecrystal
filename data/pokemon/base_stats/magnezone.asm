@@ -1,4 +1,4 @@
-	db MAGNEZONE ; 255
+	db 0 ; MAGNEZONE, 277
 
 	db  70,  70, 115,  60, 130,  90
 	evs  0,   0,   0,   0,   3,   0

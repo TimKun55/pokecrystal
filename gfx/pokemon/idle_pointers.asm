@@ -251,18 +251,113 @@ AnimationIdlePointers:
 	dw LugiaAnimationIdle
 	dw HoOhAnimationIdle
 	dw CelebiAnimationIdle
+	dw AzurillAnimationIdle
+	dw SableyeAnimationIdle
+	dw AronAnimationIdle
+	dw LaironAnimationIdle
+	dw AggronAnimationIdle
+	dw DuskullAnimationIdle
+	dw DusclopsAnimationIdle
+	dw WynautAnimationIdle
+	dw BagonAnimationIdle
+	dw ShelgonAnimationIdle
+	dw SalamenceAnimationIdle
+	dw AmbipomAnimationIdle
 	dw MismagiusAnimationIdle
 	dw HonchkrowAnimationIdle
+	dw BonslyAnimationIdle
+	dw MimeJrAnimationIdle
+	dw HappinyAnimationIdle
+	dw GibleAnimationIdle
+	dw GabiteAnimationIdle
+	dw GarchompAnimationIdle
+	dw MunchlaxAnimationIdle
+	dw RioluAnimationIdle
+	dw LucarioAnimationIdle
+	dw MantykeAnimationIdle
 	dw WeavileAnimationIdle
 	dw MagnezoneAnimationIdle
+	dw LickilickyAnimationIdle
 	dw RhyperiorAnimationIdle
 	dw TangrowthAnimationIdle
 	dw ElectivireAnimationIdle
 	dw MagmortarAnimationIdle
 	dw TogekissAnimationIdle
 	dw YanmegaAnimationIdle
+	dw LeafeonAnimationIdle
+	dw GlaceonAnimationIdle
 	dw GliscorAnimationIdle
 	dw MamoswineAnimationIdle
 	dw PorygonZAnimationIdle
+	dw DusknoirAnimationIdle
+	dw FerroseedAnimationIdle
+	dw FerrothornAnimationIdle
+	dw GolettAnimationIdle
+	dw GolurkAnimationIdle
 	dw SylveonAnimationIdle
+	dw RattataAlolanAnimationIdle
+	dw RaticateAlolanAnimationIdle
+	dw RaichuAlolanAnimationIdle
+	dw SandshrewAlolanAnimationIdle
+	dw SandslashAlolanAnimationIdle
+	dw VulpixAlolanAnimationIdle
+	dw NinetalesAlolanAnimationIdle
+	dw DiglettAlolanAnimationIdle
+	dw DugtrioAlolanAnimationIdle
+	dw MeowthAlolanAnimationIdle
+	dw PersianAlolanAnimationIdle
+	dw GeodudeAlolanAnimationIdle
+	dw GravelerAlolanAnimationIdle
+	dw GolemAlolanAnimationIdle
+	dw GrimerAlolanAnimationIdle
+	dw MukAlolanAnimationIdle
+	dw ExeggutorAlolanAnimationIdle
+	dw MarowakAlolanAnimationIdle
+	dw MeowthGalarianAnimationIdle
+	dw PonytaGalarianAnimationIdle
+	dw RapidashGalarianAnimationIdle
+	dw SlowpokeGalarianAnimationIdle
+	dw SlowbroGalarianAnimationIdle
+	dw FarfetchDGalarianAnimationIdle
+	dw WeezingGalarianAnimationIdle
+	dw MrMimeGalarianAnimationIdle
+	dw ArticunoGalarianAnimationIdle
+	dw ZapdosGalarianAnimationIdle
+	dw MoltresGalarianAnimationIdle
+	dw SlowkingGalarianAnimationIdle
+	dw CorsolaGalarianAnimationIdle
+	dw PerrserkerAnimationIdle
+	dw CursolaAnimationIdle
+	dw SirfetchDAnimationIdle
+	dw MrRimeAnimationIdle
+	dw GrowlitheHisuianAnimationIdle
+	dw ArcanineHisuianAnimationIdle
+	dw VoltorbHisuianAnimationIdle
+	dw ElectrodeHisuianAnimationIdle
+	dw TyphlosionHisuianAnimationIdle
+	dw QwilfishHisuianAnimationIdle
+	dw SneaselHisuianAnimationIdle
+	dw WyrdeerAnimationIdle
+	dw KleavorAnimationIdle
+	dw UrsalunaAnimationIdle
+	dw SneaslerAnimationIdle
+	dw OverqwilAnimationIdle
+	dw TaurosPaldeanAnimationIdle
+	dw TaurosPaldeanFireAnimationIdle
+	dw TaurosPaldeanWaterAnimationIdle
+	dw WooperPaldeanAnimationIdle
+	dw AnnihilapeAnimationIdle
+	dw ClodsireAnimationIdle
+	dw FarigirafAnimationIdle
+	dw DudunsparceAnimationIdle
+	dw SwabluAnimationIdle
+	dw AltariaAnimationIdle
+	dw SnoruntAnimationIdle
+	dw GlalieAnimationIdle
+	dw FroslassAnimationIdle
+	dw AxewAnimationIdle
+	dw FraxureAnimationIdle
+	dw HaxorusAnimationIdle
+	dw LarvestaAnimationIdle
+	dw VolcaronaAnimationIdle
 	assert_table_length NUM_POKEMON

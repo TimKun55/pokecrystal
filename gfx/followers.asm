@@ -879,3 +879,288 @@ Follower_elekid:: INCBIN "gfx/followers/elekid_masked.2bpp.lz"
 
 SECTION "Follower magby", ROMX
 Follower_magby:: INCBIN "gfx/followers/magby_masked.2bpp.lz"
+
+SECTION "Follower azurill", ROMX
+Follower_azurill:: INCBIN "gfx/followers/azurill_masked.2bpp.lz"
+
+SECTION "Follower wynaut", ROMX
+Follower_wynaut:: INCBIN "gfx/followers/wynaut_masked.2bpp.lz"
+
+SECTION "Follower bonsly", ROMX
+Follower_bonsly:: INCBIN "gfx/followers/bonsly_masked.2bpp.lz"
+
+SECTION "Follower mime_jr_", ROMX
+Follower_mime_jr_:: INCBIN "gfx/followers/mime_jr__masked.2bpp.lz"
+
+SECTION "Follower happiny", ROMX
+Follower_happiny:: INCBIN "gfx/followers/happiny_masked.2bpp.lz"
+
+SECTION "Follower munchlax", ROMX
+Follower_munchlax:: INCBIN "gfx/followers/munchlax_masked.2bpp.lz"
+
+SECTION "Follower mantyke", ROMX
+Follower_mantyke:: INCBIN "gfx/followers/mantyke_masked.2bpp.lz"
+
+SECTION "Follower ambipom", ROMX
+Follower_ambipom:: INCBIN "gfx/followers/ambipom_masked.2bpp.lz"
+
+SECTION "Follower lickilicky", ROMX
+Follower_lickilicky:: INCBIN "gfx/followers/lickilicky_masked.2bpp.lz"
+
+SECTION "Follower leafeon", ROMX
+Follower_leafeon:: INCBIN "gfx/followers/leafeon_masked.2bpp.lz"
+
+SECTION "Follower glaceon", ROMX
+Follower_glaceon:: INCBIN "gfx/followers/glaceon_masked.2bpp.lz"
+
+SECTION "Follower sableye", ROMX
+Follower_sableye:: INCBIN "gfx/followers/sableye_masked.2bpp.lz"
+
+SECTION "Follower aron", ROMX
+Follower_aron:: INCBIN "gfx/followers/aron_masked.2bpp.lz"
+
+SECTION "Follower lairon", ROMX
+Follower_lairon:: INCBIN "gfx/followers/lairon_masked.2bpp.lz"
+
+SECTION "Follower aggron", ROMX
+Follower_aggron:: INCBIN "gfx/followers/aggron_masked.2bpp.lz"
+
+SECTION "Follower duskull", ROMX
+Follower_duskull:: INCBIN "gfx/followers/duskull_masked.2bpp.lz"
+
+SECTION "Follower dusclops", ROMX
+Follower_dusclops:: INCBIN "gfx/followers/dusclops_masked.2bpp.lz"
+
+SECTION "Follower bagon", ROMX
+Follower_bagon:: INCBIN "gfx/followers/bagon_masked.2bpp.lz"
+
+SECTION "Follower shelgon", ROMX
+Follower_shelgon:: INCBIN "gfx/followers/shelgon_masked.2bpp.lz"
+
+SECTION "Follower salamence", ROMX
+Follower_salamence:: INCBIN "gfx/followers/salamence_masked.2bpp.lz"
+
+SECTION "Follower gible", ROMX
+Follower_gible:: INCBIN "gfx/followers/gible_masked.2bpp.lz"
+
+SECTION "Follower gabite", ROMX
+Follower_gabite:: INCBIN "gfx/followers/gabite_masked.2bpp.lz"
+
+SECTION "Follower garchomp", ROMX
+Follower_garchomp:: INCBIN "gfx/followers/garchomp_masked.2bpp.lz"
+
+SECTION "Follower riolu", ROMX
+Follower_riolu:: INCBIN "gfx/followers/riolu_masked.2bpp.lz"
+
+SECTION "Follower lucario", ROMX
+Follower_lucario:: INCBIN "gfx/followers/lucario_masked.2bpp.lz"
+
+SECTION "Follower dusknoir", ROMX
+Follower_dusknoir:: INCBIN "gfx/followers/dusknoir_masked.2bpp.lz"
+
+SECTION "Follower ferroseed", ROMX
+Follower_ferroseed:: INCBIN "gfx/followers/ferroseed_masked.2bpp.lz"
+
+SECTION "Follower ferrothorn", ROMX
+Follower_ferrothorn:: INCBIN "gfx/followers/ferrothorn_masked.2bpp.lz"
+
+SECTION "Follower golett", ROMX
+Follower_golett:: INCBIN "gfx/followers/golett_masked.2bpp.lz"
+
+SECTION "Follower golurk", ROMX
+Follower_golurk:: INCBIN "gfx/followers/golurk_masked.2bpp.lz"
+
+SECTION "Follower rattata_alolan", ROMX
+Follower_rattata_alolan:: INCBIN "gfx/followers/rattata_alolan_masked.2bpp.lz"
+
+SECTION "Follower raticate_alolan", ROMX
+Follower_raticate_alolan:: INCBIN "gfx/followers/raticate_alolan_masked.2bpp.lz"
+
+SECTION "Follower raichu_alolan", ROMX
+Follower_raichu_alolan:: INCBIN "gfx/followers/raichu_alolan_masked.2bpp.lz"
+
+SECTION "Follower sandshrew_alolan", ROMX
+Follower_sandshrew_alolan:: INCBIN "gfx/followers/sandshrew_alolan_masked.2bpp.lz"
+
+SECTION "Follower sandslash_alolan", ROMX
+Follower_sandslash_alolan:: INCBIN "gfx/followers/sandslash_alolan_masked.2bpp.lz"
+
+SECTION "Follower vulpix_alolan", ROMX
+Follower_vulpix_alolan:: INCBIN "gfx/followers/vulpix_alolan_masked.2bpp.lz"
+
+SECTION "Follower ninetales_alolan", ROMX
+Follower_ninetales_alolan:: INCBIN "gfx/followers/ninetales_alolan_masked.2bpp.lz"
+
+SECTION "Follower diglett_alolan", ROMX
+Follower_diglett_alolan:: INCBIN "gfx/followers/diglett_alolan_masked.2bpp.lz"
+
+SECTION "Follower dugtrio_alolan", ROMX
+Follower_dugtrio_alolan:: INCBIN "gfx/followers/dugtrio_alolan_masked.2bpp.lz"
+
+SECTION "Follower meowth_alolan", ROMX
+Follower_meowth_alolan:: INCBIN "gfx/followers/meowth_alolan_masked.2bpp.lz"
+
+SECTION "Follower persian_alolan", ROMX
+Follower_persian_alolan:: INCBIN "gfx/followers/persian_alolan_masked.2bpp.lz"
+
+SECTION "Follower geodude_alolan", ROMX
+Follower_geodude_alolan:: INCBIN "gfx/followers/geodude_alolan_masked.2bpp.lz"
+
+SECTION "Follower graveler_alolan", ROMX
+Follower_graveler_alolan:: INCBIN "gfx/followers/graveler_alolan_masked.2bpp.lz"
+
+SECTION "Follower golem_alolan", ROMX
+Follower_golem_alolan:: INCBIN "gfx/followers/golem_alolan_masked.2bpp.lz"
+
+SECTION "Follower grimer_alolan", ROMX
+Follower_grimer_alolan:: INCBIN "gfx/followers/grimer_alolan_masked.2bpp.lz"
+
+SECTION "Follower muk_alolan", ROMX
+Follower_muk_alolan:: INCBIN "gfx/followers/muk_alolan_masked.2bpp.lz"
+
+SECTION "Follower exeggutor_alolan", ROMX
+Follower_exeggutor_alolan:: INCBIN "gfx/followers/exeggutor_alolan_masked.2bpp.lz"
+
+SECTION "Follower marowak_alolan", ROMX
+Follower_marowak_alolan:: INCBIN "gfx/followers/marowak_alolan_masked.2bpp.lz"
+
+SECTION "Follower meowth_galarian", ROMX
+Follower_meowth_galarian:: INCBIN "gfx/followers/meowth_galarian_masked.2bpp.lz"
+
+SECTION "Follower ponyta_galarian", ROMX
+Follower_ponyta_galarian:: INCBIN "gfx/followers/ponyta_galarian_masked.2bpp.lz"
+
+SECTION "Follower rapidash_galarian", ROMX
+Follower_rapidash_galarian:: INCBIN "gfx/followers/rapidash_galarian_masked.2bpp.lz"
+
+SECTION "Follower slowpoke_galarian", ROMX
+Follower_slowpoke_galarian:: INCBIN "gfx/followers/slowpoke_galarian_masked.2bpp.lz"
+
+SECTION "Follower slowbro_galarian", ROMX
+Follower_slowbro_galarian:: INCBIN "gfx/followers/slowbro_galarian_masked.2bpp.lz"
+
+SECTION "Follower farfetch_d_galarian", ROMX
+Follower_farfetch_d_galarian:: INCBIN "gfx/followers/farfetch_d_galarian_masked.2bpp.lz"
+
+SECTION "Follower weezing_galarian", ROMX
+Follower_weezing_galarian:: INCBIN "gfx/followers/weezing_galarian_masked.2bpp.lz"
+
+SECTION "Follower mr__mime_galarian", ROMX
+Follower_mr__mime_galarian:: INCBIN "gfx/followers/mr__mime_galarian_masked.2bpp.lz"
+
+SECTION "Follower articuno_galarian", ROMX
+Follower_articuno_galarian:: INCBIN "gfx/followers/articuno_galarian_masked.2bpp.lz"
+
+SECTION "Follower zapdos_galarian", ROMX
+Follower_zapdos_galarian:: INCBIN "gfx/followers/zapdos_galarian_masked.2bpp.lz"
+
+SECTION "Follower moltres_galarian", ROMX
+Follower_moltres_galarian:: INCBIN "gfx/followers/moltres_galarian_masked.2bpp.lz"
+
+SECTION "Follower slowking_galarian", ROMX
+Follower_slowking_galarian:: INCBIN "gfx/followers/slowking_galarian_masked.2bpp.lz"
+
+SECTION "Follower corsola_galarian", ROMX
+Follower_corsola_galarian:: INCBIN "gfx/followers/corsola_galarian_masked.2bpp.lz"
+
+SECTION "Follower perrserker", ROMX
+Follower_perrserker:: INCBIN "gfx/followers/perrserker_masked.2bpp.lz"
+
+SECTION "Follower cursola", ROMX
+Follower_cursola:: INCBIN "gfx/followers/cursola_masked.2bpp.lz"
+
+SECTION "Follower sirfetch_d", ROMX
+Follower_sirfetch_d:: INCBIN "gfx/followers/sirfetch_d_masked.2bpp.lz"
+
+SECTION "Follower mr__rime", ROMX
+Follower_mr__rime:: INCBIN "gfx/followers/mr__rime_masked.2bpp.lz"
+
+SECTION "Follower growlithe_hisuian", ROMX
+Follower_growlithe_hisuian:: INCBIN "gfx/followers/growlithe_hisuian_masked.2bpp.lz"
+
+SECTION "Follower arcanine_hisuian", ROMX
+Follower_arcanine_hisuian:: INCBIN "gfx/followers/arcanine_hisuian_masked.2bpp.lz"
+
+SECTION "Follower voltorb_hisuian", ROMX
+Follower_voltorb_hisuian:: INCBIN "gfx/followers/voltorb_hisuian_masked.2bpp.lz"
+
+SECTION "Follower electrode_hisuian", ROMX
+Follower_electrode_hisuian:: INCBIN "gfx/followers/electrode_hisuian_masked.2bpp.lz"
+
+SECTION "Follower typhlosion_hisuian", ROMX
+Follower_typhlosion_hisuian:: INCBIN "gfx/followers/typhlosion_hisuian_masked.2bpp.lz"
+
+SECTION "Follower qwilfish_hisuian", ROMX
+Follower_qwilfish_hisuian:: INCBIN "gfx/followers/qwilfish_hisuian_masked.2bpp.lz"
+
+SECTION "Follower sneasel_hisuian", ROMX
+Follower_sneasel_hisuian:: INCBIN "gfx/followers/sneasel_hisuian_masked.2bpp.lz"
+
+SECTION "Follower kleavor", ROMX
+Follower_kleavor:: INCBIN "gfx/followers/kleavor_masked.2bpp.lz"
+
+SECTION "Follower ursaluna", ROMX
+Follower_ursaluna:: INCBIN "gfx/followers/ursaluna_masked.2bpp.lz"
+
+SECTION "Follower sneasler", ROMX
+Follower_sneasler:: INCBIN "gfx/followers/sneasler_masked.2bpp.lz"
+
+SECTION "Follower overqwil", ROMX
+Follower_overqwil:: INCBIN "gfx/followers/overqwil_masked.2bpp.lz"
+
+SECTION "Follower tauros_paldean", ROMX
+Follower_tauros_paldean:: INCBIN "gfx/followers/tauros_paldean_masked.2bpp.lz"
+
+SECTION "Follower tauros_paldean_fire", ROMX
+Follower_tauros_paldean_fire:: INCBIN "gfx/followers/tauros_paldean_fire_masked.2bpp.lz"
+
+SECTION "Follower tauros_paldean_water", ROMX
+Follower_tauros_paldean_water:: INCBIN "gfx/followers/tauros_paldean_water_masked.2bpp.lz"
+
+SECTION "Follower wooper_paldean", ROMX
+Follower_wooper_paldean:: INCBIN "gfx/followers/wooper_paldean_masked.2bpp.lz"
+
+SECTION "Follower clodsire", ROMX
+Follower_clodsire:: INCBIN "gfx/followers/clodsire_masked.2bpp.lz"
+
+SECTION "Follower wyrdeer", ROMX
+Follower_wyrdeer:: INCBIN "gfx/followers/wyrdeer_masked.2bpp.lz"
+
+SECTION "Follower annihilape", ROMX
+Follower_annihilape:: INCBIN "gfx/followers/annihilape_masked.2bpp.lz"
+
+SECTION "Follower farigiraf", ROMX
+Follower_farigiraf:: INCBIN "gfx/followers/farigiraf_masked.2bpp.lz"
+
+SECTION "Follower dudunsparce", ROMX
+Follower_dudunsparce:: INCBIN "gfx/followers/dudunsparce_masked.2bpp.lz"
+
+SECTION "Follower swablu", ROMX
+Follower_swablu:: INCBIN "gfx/followers/swablu_masked.2bpp.lz"
+
+SECTION "Follower altaria", ROMX
+Follower_altaria:: INCBIN "gfx/followers/altaria_masked.2bpp.lz"
+
+SECTION "Follower snorunt", ROMX
+Follower_snorunt:: INCBIN "gfx/followers/snorunt_masked.2bpp.lz"
+
+SECTION "Follower glalie", ROMX
+Follower_glalie:: INCBIN "gfx/followers/glalie_masked.2bpp.lz"
+
+SECTION "Follower froslass", ROMX
+Follower_froslass:: INCBIN "gfx/followers/froslass_masked.2bpp.lz"
+
+SECTION "Follower axew", ROMX
+Follower_axew:: INCBIN "gfx/followers/axew_masked.2bpp.lz"
+
+SECTION "Follower fraxure", ROMX
+Follower_fraxure:: INCBIN "gfx/followers/fraxure_masked.2bpp.lz"
+
+SECTION "Follower haxorus", ROMX
+Follower_haxorus:: INCBIN "gfx/followers/haxorus_masked.2bpp.lz"
+
+SECTION "Follower larvesta", ROMX
+Follower_larvesta:: INCBIN "gfx/followers/larvesta_masked.2bpp.lz"
+
+SECTION "Follower volcarona", ROMX
+Follower_volcarona:: INCBIN "gfx/followers/volcarona_masked.2bpp.lz"

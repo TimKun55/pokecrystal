@@ -112,7 +112,7 @@ EggMovePointers::
 	dw NoEggMoves
 	dw RhyhornEggMoves
 	dw NoEggMoves
-	dw ChanseyEggMoves
+	dw NoEggMoves
 	dw TangelaEggMoves
 	dw KangaskhanEggMoves
 	dw HorseaEggMoves
@@ -121,7 +121,7 @@ EggMovePointers::
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
-	dw MrMimeEggMoves
+	dw NoEggMoves
 	dw ScytherEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
@@ -142,7 +142,7 @@ EggMovePointers::
 	dw KabutoEggMoves
 	dw NoEggMoves
 	dw AerodactylEggMoves
-	dw SnorlaxEggMoves
+	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
@@ -182,9 +182,9 @@ EggMovePointers::
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
-	dw MarillEggMoves
 	dw NoEggMoves
-	dw SudowoodoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
 	dw NoEggMoves
 	dw HoppipEggMoves
 	dw NoEggMoves
@@ -225,7 +225,7 @@ EggMovePointers::
 	dw RemoraidEggMoves
 	dw NoEggMoves
 	dw DelibirdEggMoves
-	dw MantineEggMoves
+	dw NoEggMoves
 	dw SkarmoryEggMoves
 	dw HoundourEggMoves
 	dw NoEggMoves
@@ -251,6 +251,30 @@ EggMovePointers::
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
+	dw AzurillEggMoves
+	dw SableyeEggMoves
+	dw AronEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw DuskullEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw BagonEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw MimeJrEggMoves
+	dw HappinyEggMoves
+	dw GibleEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw MunchlaxEggMoves
+	dw RioluEggMoves
+	dw NoEggMoves
+	dw MantykeEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
@@ -264,5 +288,76 @@ EggMovePointers::
 	dw NoEggMoves
 	dw NoEggMoves
 	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw FerroseedEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw RattataAlolanEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw SandshrewAlolanEggMoves
+	dw NoEggMoves
+	dw VulpixAlolanEggMoves
+	dw NoEggMoves
+	dw DiglettAlolanEggMoves
+	dw NoEggMoves
+	dw MeowthAlolanEggMoves
+	dw NoEggMoves
+	dw GeodudeAlolanEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw GrimerAlolanEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw MeowthGalarianEggMoves
+	dw PonytaGalarianEggMoves
+	dw NoEggMoves
+	dw SlowpokeGalarianEggMoves
+	dw NoEggMoves
+	dw FarfetchDGalarianEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw CorsolaGalarianEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw GrowlitheHisuianEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw WooperPaldeanEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw SwabluEggMoves
+	dw NoEggMoves
+	dw SnoruntEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw AxewEggMoves
+	dw NoEggMoves
+	dw NoEggMoves
+	dw LarvestaEggMoves
 	dw NoEggMoves
 	assert_table_length NUM_POKEMON

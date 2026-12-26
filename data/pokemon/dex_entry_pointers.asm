@@ -252,18 +252,113 @@ PokedexDataPointerTable::
 	dba LugiaPokedexEntry
 	dba HoOhPokedexEntry
 	dba CelebiPokedexEntry
+	dba AzurillPokedexEntry
+	dba SableyePokedexEntry
+	dba AronPokedexEntry
+	dba LaironPokedexEntry
+	dba AggronPokedexEntry
+	dba DuskullPokedexEntry
+	dba DusclopsPokedexEntry
+	dba WynautPokedexEntry
+	dba BagonPokedexEntry
+	dba ShelgonPokedexEntry
+	dba SalamencePokedexEntry
+	dba AmbipomPokedexEntry
 	dba MismagiusPokedexEntry
 	dba HonchkrowPokedexEntry
+	dba BonslyPokedexEntry
+	dba MimeJrPokedexEntry
+	dba HappinyPokedexEntry
+	dba GiblePokedexEntry
+	dba GabitePokedexEntry
+	dba GarchompPokedexEntry
+	dba MunchlaxPokedexEntry
+	dba RioluPokedexEntry
+	dba LucarioPokedexEntry
+	dba MantykePokedexEntry
 	dba WeavilePokedexEntry
 	dba MagnezonePokedexEntry
+	dba LickilickyPokedexEntry
 	dba RhyperiorPokedexEntry
 	dba TangrowthPokedexEntry
 	dba ElectivirePokedexEntry
 	dba MagmortarPokedexEntry
 	dba TogekissPokedexEntry
 	dba YanmegaPokedexEntry
+	dba LeafeonPokedexEntry
+	dba GlaceonPokedexEntry
 	dba GliscorPokedexEntry
 	dba MamoswinePokedexEntry
 	dba PorygonZPokedexEntry
+	dba DusknoirPokedexEntry
+	dba FerroseedPokedexEntry
+	dba FerrothornPokedexEntry
+	dba GolettPokedexEntry
+	dba GolurkPokedexEntry
 	dba SylveonPokedexEntry
+	dba RattataAlolanPokedexEntry
+	dba RaticateAlolanPokedexEntry
+	dba RaichuAlolanPokedexEntry
+	dba SandshrewAlolanPokedexEntry
+	dba SandslashAlolanPokedexEntry
+	dba VulpixAlolanPokedexEntry
+	dba NinetalesAlolanPokedexEntry
+	dba DiglettAlolanPokedexEntry
+	dba DugtrioAlolanPokedexEntry
+	dba MeowthAlolanPokedexEntry
+	dba PersianAlolanPokedexEntry
+	dba GeodudeAlolanPokedexEntry
+	dba GravelerAlolanPokedexEntry
+	dba GolemAlolanPokedexEntry
+	dba GrimerAlolanPokedexEntry
+	dba MukAlolanPokedexEntry
+	dba ExeggutorAlolanPokedexEntry
+	dba MarowakAlolanPokedexEntry
+	dba MeowthGalarianPokedexEntry
+	dba PonytaGalarianPokedexEntry
+	dba RapidashGalarianPokedexEntry
+	dba SlowpokeGalarianPokedexEntry
+	dba SlowbroGalarianPokedexEntry
+	dba FarfetchDGalarianPokedexEntry
+	dba WeezingGalarianPokedexEntry
+	dba MrMimeGalarianPokedexEntry
+	dba ArticunoGalarianPokedexEntry
+	dba ZapdosGalarianPokedexEntry
+	dba MoltresGalarianPokedexEntry
+	dba SlowkingGalarianPokedexEntry
+	dba CorsolaGalarianPokedexEntry
+	dba PerrserkerPokedexEntry
+	dba CursolaPokedexEntry
+	dba SirfetchDPokedexEntry
+	dba MrRimePokedexEntry
+	dba GrowlitheHisuianPokedexEntry
+	dba ArcanineHisuianPokedexEntry
+	dba VoltorbHisuianPokedexEntry
+	dba ElectrodeHisuianPokedexEntry
+	dba TyphlosionHisuianPokedexEntry
+	dba QwilfishHisuianPokedexEntry
+	dba SneaselHisuianPokedexEntry
+	dba WyrdeerPokedexEntry
+	dba KleavorPokedexEntry
+	dba UrsalunaPokedexEntry
+	dba SneaslerPokedexEntry
+	dba OverqwilPokedexEntry
+	dba TaurosPaldeanPokedexEntry
+	dba TaurosPaldeanFirePokedexEntry
+	dba TaurosPaldeanWaterPokedexEntry
+	dba WooperPaldeanPokedexEntry
+	dba AnnihilapePokedexEntry
+	dba ClodsirePokedexEntry
+	dba FarigirafPokedexEntry
+	dba DudunsparcePokedexEntry
+	dba SwabluPokedexEntry
+	dba AltariaPokedexEntry
+	dba SnoruntPokedexEntry
+	dba GlaliePokedexEntry
+	dba FroslassPokedexEntry
+	dba AxewPokedexEntry
+	dba FraxurePokedexEntry
+	dba HaxorusPokedexEntry
+	dba LarvestaPokedexEntry
+	dba VolcaronaPokedexEntry
 	assert_table_length NUM_POKEMON

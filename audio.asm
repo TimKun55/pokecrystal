@@ -191,3 +191,28 @@ INCLUDE "data/pokemon/cries.asm"
 SECTION "Cries", ROMX
 
 INCLUDE "audio/cries.asm"
+
+
+SECTION "Cries 2", ROMX
+
+INCLUDE "audio/cries_2.asm"
+
+
+SECTION "Cries 3", ROMX
+
+INCLUDE "audio/cries_3.asm"
+
+
+SECTION "Cries 4", ROMX
+
+INCLUDE "audio/cries_4.asm"
+
+
+SECTION "Cries 5", ROMX
+
+INCLUDE "audio/cries_5.asm"
+
+
+SECTION "Cries 6", ROMX
+
+INCLUDE "audio/cries_6.asm"

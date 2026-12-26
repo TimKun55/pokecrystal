@@ -251,18 +251,113 @@ AnimationPointers:
 	dw LugiaAnimation
 	dw HoOhAnimation
 	dw CelebiAnimation
+	dw AzurillAnimation
+	dw SableyeAnimation
+	dw AronAnimation
+	dw LaironAnimation
+	dw AggronAnimation
+	dw DuskullAnimation
+	dw DusclopsAnimation
+	dw WynautAnimation
+	dw BagonAnimation
+	dw ShelgonAnimation
+	dw SalamenceAnimation
+	dw AmbipomAnimation
 	dw MismagiusAnimation
 	dw HonchkrowAnimation
+	dw BonslyAnimation
+	dw MimeJrAnimation
+	dw HappinyAnimation
+	dw GibleAnimation
+	dw GabiteAnimation
+	dw GarchompAnimation
+	dw MunchlaxAnimation
+	dw RioluAnimation
+	dw LucarioAnimation
+	dw MantykeAnimation
 	dw WeavileAnimation
 	dw MagnezoneAnimation
+	dw LickilickyAnimation
 	dw RhyperiorAnimation
 	dw TangrowthAnimation
 	dw ElectivireAnimation
 	dw MagmortarAnimation
 	dw TogekissAnimation
 	dw YanmegaAnimation
+	dw LeafeonAnimation
+	dw GlaceonAnimation
 	dw GliscorAnimation
 	dw MamoswineAnimation
 	dw PorygonZAnimation
+	dw DusknoirAnimation
+	dw FerroseedAnimation
+	dw FerrothornAnimation
+	dw GolettAnimation
+	dw GolurkAnimation
 	dw SylveonAnimation
+	dw RattataAlolanAnimation
+	dw RaticateAlolanAnimation
+	dw RaichuAlolanAnimation
+	dw SandshrewAlolanAnimation
+	dw SandslashAlolanAnimation
+	dw VulpixAlolanAnimation
+	dw NinetalesAlolanAnimation
+	dw DiglettAlolanAnimation
+	dw DugtrioAlolanAnimation
+	dw MeowthAlolanAnimation
+	dw PersianAlolanAnimation
+	dw GeodudeAlolanAnimation
+	dw GravelerAlolanAnimation
+	dw GolemAlolanAnimation
+	dw GrimerAlolanAnimation
+	dw MukAlolanAnimation
+	dw ExeggutorAlolanAnimation
+	dw MarowakAlolanAnimation
+	dw MeowthGalarianAnimation
+	dw PonytaGalarianAnimation
+	dw RapidashGalarianAnimation
+	dw SlowpokeGalarianAnimation
+	dw SlowbroGalarianAnimation
+	dw FarfetchDGalarianAnimation
+	dw WeezingGalarianAnimation
+	dw MrMimeGalarianAnimation
+	dw ArticunoGalarianAnimation
+	dw ZapdosGalarianAnimation
+	dw MoltresGalarianAnimation
+	dw SlowkingGalarianAnimation
+	dw CorsolaGalarianAnimation
+	dw PerrserkerAnimation
+	dw CursolaAnimation
+	dw SirfetchDAnimation
+	dw MrRimeAnimation
+	dw GrowlitheHisuianAnimation
+	dw ArcanineHisuianAnimation
+	dw VoltorbHisuianAnimation
+	dw ElectrodeHisuianAnimation
+	dw TyphlosionHisuianAnimation
+	dw QwilfishHisuianAnimation
+	dw SneaselHisuianAnimation
+	dw WyrdeerAnimation
+	dw KleavorAnimation
+	dw UrsalunaAnimation
+	dw SneaslerAnimation
+	dw OverqwilAnimation
+	dw TaurosPaldeanAnimation
+	dw TaurosPaldeanFireAnimation
+	dw TaurosPaldeanWaterAnimation
+	dw WooperPaldeanAnimation
+	dw AnnihilapeAnimation
+	dw ClodsireAnimation
+	dw FarigirafAnimation
+	dw DudunsparceAnimation
+	dw SwabluAnimation
+	dw AltariaAnimation
+	dw SnoruntAnimation
+	dw GlalieAnimation
+	dw FroslassAnimation
+	dw AxewAnimation
+	dw FraxureAnimation
+	dw HaxorusAnimation
+	dw LarvestaAnimation
+	dw VolcaronaAnimation
 	assert_table_length NUM_POKEMON

@@ -264,20 +264,115 @@ MonMenuIconPals:
 	icon_pals BLUE,   RED    ; LUGIA
 	icon_pals RED,    BROWN  ; HO_OH
 	icon_pals GREEN,  PINK   ; CELEBI
+	icon_pals BLUE,   GREEN  ; AZURILL
+	icon_pals PURPLE, YELLOW ; SABLEYE
+	icon_pals GRAY,   GREEN  ; ARON
+	icon_pals GRAY,   GREEN  ; LAIRON
+	icon_pals GRAY,   GREEN  ; AGGRON
+	icon_pals GRAY,   RED    ; DUSKULL
+	icon_pals PURPLE, RED    ; DUSCLOPS
+	icon_pals BLUE,   PURPLE ; WYNAUT
+	icon_pals BLUE,   GREEN  ; BAGON
+	icon_pals GRAY,   GREEN  ; SHELGON
+	icon_pals BLUE,   GREEN  ; SALAMENCE
+	icon_pals PURPLE, PINK   ; AMBIPOM
 	icon_pals PURPLE, YELLOW ; MISMAGIUS
 	icon_pals BLUE,   PURPLE ; HONCHKROW
+	icon_pals GREEN,  RED    ; BONSLY
+	icon_pals BLUE,   GREEN  ; MIME_JR_
+	icon_pals PINK,   PURPLE ; HAPPINY
+	icon_pals BLUE,   PURPLE ; GIBLE
+	icon_pals BLUE,   PURPLE ; GABITE
+	icon_pals BLUE,   PURPLE ; GARCHOMP
+	icon_pals BLUE,   BLUE   ; MUNCHLAX
+	icon_pals BLUE,   YELLOW ; RIOLU
+	icon_pals BLUE,   YELLOW ; LUCARIO
+	icon_pals BLUE,   GREEN  ; MANTYKE
 	icon_pals PURPLE, PINK   ; WEAVILE
 	icon_pals GRAY,   BROWN  ; MAGNEZONE
+	icon_pals RED,    YELLOW ; LICKILICKY
 	icon_pals GRAY,   RED    ; RHYPERIOR
 	icon_pals BLUE,   GREEN  ; TANGROWTH
 	icon_pals YELLOW, BROWN  ; ELECTIVIRE
 	icon_pals RED,    PINK   ; MAGMORTAR
 	icon_pals RED,    BLUE   ; TOGEKISS
 	icon_pals GREEN,  BLUE   ; YANMEGA
+	icon_pals GREEN,  BROWN  ; LEAFEON
+	icon_pals BLUE,   BLUE   ; GLACEON
 	icon_pals PURPLE, BLUE   ; GLISCOR
 	icon_pals BROWN,  GREEN  ; MAMOSWINE
 	icon_pals RED,    BLUE   ; PORYGON_Z
+	icon_pals PURPLE, BLUE   ; DUSKNOIR
+	icon_pals GREEN,  YELLOW ; FERROSEED
+	icon_pals GREEN,  YELLOW ; FERROTHORN
+	icon_pals GREEN,  GRAY   ; GOLETT
+	icon_pals GREEN,  GRAY   ; GOLURK
 	icon_pals PINK,   BLUE   ; SYLVEON
+	icon_pals GRAY,   RED    ; RATTATA_ALOLAN
+	icon_pals GRAY,   RED    ; RATICATE_ALOLAN
+	icon_pals YELLOW, BROWN  ; RAICHU_ALOLAN
+	icon_pals BLUE,   GREEN  ; SANDSHREW_ALOLAN
+	icon_pals BLUE,   GREEN  ; SANDSLASH_ALOLAN
+	icon_pals BLUE,   PINK   ; VULPIX_ALOLAN
+	icon_pals BLUE,   PINK   ; NINETALES_ALOLAN
+	icon_pals BROWN,  RED    ; DIGLETT_ALOLAN
+	icon_pals BROWN,  RED    ; DUGTRIO_ALOLAN
+	icon_pals GRAY,   BLUE   ; MEOWTH_ALOLAN
+	icon_pals GRAY,   BLUE   ; PERSIAN_ALOLAN
+	icon_pals GRAY,   BROWN  ; GEODUDE_ALOLAN
+	icon_pals GRAY,   BROWN  ; GRAVELER_ALOLAN
+	icon_pals GRAY,   BROWN  ; GOLEM_ALOLAN
+	icon_pals GREEN,  PURPLE ; GRIMER_ALOLAN
+	icon_pals GREEN,  PURPLE ; MUK_ALOLAN
+	icon_pals GREEN,  RED    ; EXEGGUTOR_ALOLAN
+	icon_pals PURPLE, GREEN  ; MAROWAK_ALOLAN
+	icon_pals GRAY,   YELLOW ; MEOWTH_GALARIAN
+	icon_pals PURPLE, BLUE   ; PONYTA_GALARIAN
+	icon_pals PURPLE, BLUE   ; RAPIDASH_GALARIAN
+	icon_pals PINK,   YELLOW ; SLOWPOKE_GALARIAN
+	icon_pals PINK,   YELLOW ; SLOWBRO_GALARIAN
+	icon_pals BROWN,  GREEN  ; FARFETCH_D_GALARIAN
+	icon_pals GRAY,   RED    ; WEEZING_GALARIAN
+	icon_pals BLUE,   GRAY   ; MR__MIME_GALARIAN
+	icon_pals PURPLE, BLUE   ; ARTICUNO_GALARIAN
+	icon_pals RED,    YELLOW ; ZAPDOS_GALARIAN
+	icon_pals RED,    YELLOW ; MOLTRES_GALARIAN
+	icon_pals PURPLE, BLUE   ; SLOWKING_GALARIAN
+	icon_pals GRAY,   PURPLE ; CORSOLA_GALARIAN
+	icon_pals GRAY,   BROWN  ; PERRSERKER
+	icon_pals PINK,   GRAY   ; CURSOLA
+	icon_pals GRAY,   GREEN  ; SIRFETCH_D
+	icon_pals BLUE,   GRAY   ; MR__RIME
+	icon_pals RED,    YELLOW ; GROWLITHE_HISUIAN
+	icon_pals RED,    YELLOW ; ARCANINE_HISUIAN
+	icon_pals RED,    GRAY   ; VOLTORB_HISUIAN
+	icon_pals RED,    GRAY   ; ELECTRODE_HISUIAN
+	icon_pals PURPLE, BLUE   ; TYPHLOSION_HISUIAN
+	icon_pals GRAY,   PURPLE ; QWILFISH_HISUIAN
+	icon_pals PURPLE, YELLOW ; SNEASEL_HISUIAN
+	icon_pals GRAY,   GREEN  ; WYRDEER
+	icon_pals BROWN,  GREEN  ; KLEAVOR
+	icon_pals BROWN,  RED    ; URSALUNA
+	icon_pals PURPLE, YELLOW ; SNEASLER
+	icon_pals GRAY,   PURPLE ; OVERQWIL
+	icon_pals GRAY,   GRAY   ; TAUROS_PALDEAN
+	icon_pals GRAY,   RED    ; TAUROS_PALDEAN_FIRE
+	icon_pals GRAY,   BLUE   ; TAUROS_PALDEAN_WATER
+	icon_pals BROWN,  PURPLE ; WOOPER_PALDEAN
+	icon_pals GRAY,   PURPLE ; ANNIHILAPE
+	icon_pals BROWN,  BLUE   ; CLODSIRE
+	icon_pals BROWN,  RED    ; FARIGIRAF
+	icon_pals BLUE,   PINK   ; DUDUNSPARCE
+	icon_pals BLUE,   YELLOW ; SWABLU
+	icon_pals BLUE,   YELLOW ; ALTARIA
+	icon_pals YELLOW, BLUE   ; SNORUNT
+	icon_pals BLUE,   RED    ; GLALIE
+	icon_pals BLUE,   PURPLE ; FROSLASS
+	icon_pals GREEN,  BROWN  ; AXEW
+	icon_pals GREEN,  BLUE   ; FRAXURE
+	icon_pals RED,    GRAY   ; HAXORUS
+	icon_pals RED,    YELLOW ; LARVESTA
+	icon_pals RED,    YELLOW ; VOLCARONA
 	assert_table_length NUM_POKEMON
 if !SPECIES_USE_ID_TABLES
 	icon_pals GREEN,  BLUE   ; EGG

@@ -956,9 +956,16 @@ GetMonFramesPointer:
 	sbc HIGH(JOHTO_POKEMON)
 	ld b, BANK(FramesPointers)
 	ld c, BANK(KantoFrames)
-	ld hl, FramesPointers
-	jr c, .got_frames
+	jr c, .got_bank
 	ld c, BANK(JohtoFrames)
+	ld a, l
+	sub LOW(REGIONAL_POKEMON)
+	ld a, h
+	sbc HIGH(REGIONAL_POKEMON)
+	jr c, .got_bank
+	ld c, BANK(RegionalFrames)
+.got_bank
+	ld hl, FramesPointers
 .got_frames
 	ld a, c
 	ld [wPokeAnimFramesBank], a

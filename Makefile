@@ -180,11 +180,9 @@ pokecrystal11_vc.gbc:    RGBFIXFLAGS += -i BYTE -n 1
 
 ### LZ compression rules
 
-# Delete this line if you don't care about matching and just want optimal compression.
-include gfx/lz.mk
-
+# Optimal compression. gfx/lz.mk has the flags that match the original game's data.
 %.lz: %
-	tools/lzcompress $(LZFLAGS) -- $< $@
+	tools/lzcompress -- $< $@
 
 
 ### Pokemon pic animation rules
@@ -249,9 +247,7 @@ gfx/pokemon/unown/normal.gbcpal: $(subst .png,.gbcpal,$(unown_pngs))
 
 ### Follower sprite rules
 
-# Compress each follower's sprite and mask together. They aren't in the original
-# game, so they don't need --matching.
-gfx/followers/%.lz: LZFLAGS =
+# Compress each follower's sprite and mask together.
 gfx/followers/%_masked.2bpp: gfx/followers/%.2bpp gfx/followers/%_mask.2bpp
 	cat $^ > $@
 
@@ -266,6 +262,10 @@ gfx/pokemon/hitmonlee/normal.gbcpal: tools/gbcpal += --reverse
 gfx/pokemon/scyther/normal.gbcpal: tools/gbcpal += --reverse
 gfx/pokemon/porygon/normal.gbcpal: tools/gbcpal += --reverse
 gfx/pokemon/porygon2/normal.gbcpal: tools/gbcpal += --reverse
+gfx/pokemon/fearow/normal.gbcpal: tools/gbcpal += --reverse
+gfx/pokemon/muk_alolan/normal.gbcpal: tools/gbcpal += --reverse
+gfx/pokemon/slowpoke_galarian/normal.gbcpal: tools/gbcpal += --reverse
+gfx/pokemon/tauros_paldean_water/normal.gbcpal: tools/gbcpal += --reverse
 
 gfx/trainers/swimmer_m.gbcpal: tools/gbcpal += --reverse
 

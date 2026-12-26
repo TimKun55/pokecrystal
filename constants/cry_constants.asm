@@ -73,4 +73,68 @@
 	const CRY_DUNSPARCE
 	const CRY_DONPHAN
 
+; gen 3 to 6
+	const CRY_AZURILL
+	const CRY_WYNAUT
+	const CRY_BONSLY
+	const CRY_MIME_JR_
+	const CRY_HAPPINY
+	const CRY_MUNCHLAX
+	const CRY_MANTYKE
+	const CRY_AMBIPOM
+	const CRY_LICKILICKY
+	const CRY_LEAFEON
+	const CRY_GLACEON
+	const CRY_SABLEYE
+	const CRY_ARON
+	const CRY_LAIRON
+	const CRY_AGGRON
+	const CRY_DUSKULL
+	const CRY_DUSCLOPS
+	const CRY_BAGON
+	const CRY_SHELGON
+	const CRY_SALAMENCE
+	const CRY_GIBLE
+	const CRY_GABITE
+	const CRY_GARCHOMP
+	const CRY_RIOLU
+	const CRY_LUCARIO
+	const CRY_DUSKNOIR
+	const CRY_FERROSEED
+	const CRY_FERROTHORN
+	const CRY_GOLETT
+	const CRY_GOLURK
+	const CRY_WEAVILE
+	const CRY_MAGNEZONE
+	const CRY_RHYPERIOR
+	const CRY_TANGROWTH
+	const CRY_MAGMORTAR
+	const CRY_GLISCOR
+	const CRY_PORYGON_Z
+	const CRY_SYLVEON
+	const CRY_TOGEKISS
+	const CRY_MAMOSWINE
+	const CRY_CURSOLA
+	const CRY_SIRFETCH_D
+	const CRY_MR__RIME
+	const CRY_WYRDEER
+	const CRY_KLEAVOR
+	const CRY_URSALUNA
+	const CRY_SNEASLER
+	const CRY_OVERQWIL
+	const CRY_ANNIHILAPE
+	const CRY_CLODSIRE
+	const CRY_FARIGIRAF
+	const CRY_DUDUNSPARCE
+	const CRY_SWABLU
+	const CRY_ALTARIA
+	const CRY_SNORUNT
+	const CRY_GLALIE
+	const CRY_FROSLASS
+	const CRY_AXEW
+	const CRY_FRAXURE
+	const CRY_HAXORUS
+	const CRY_LARVESTA
+	const CRY_VOLCARONA
+
 DEF NUM_CRIES EQU const_value

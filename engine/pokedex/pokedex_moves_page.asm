@@ -131,7 +131,7 @@ Pokedex_Print_NextLvlMoves:
 	ld b, 0
 	ld c, 0 ; our move counter, max of MAX_NUM_MOVES
 .learnset_loop
-	ld a, BANK("Evolutions and Attacks")
+	ld a, BANK("Learnsets")
 	call GetFarByte
 	and a
 	jr z, .FoundEnd
@@ -150,7 +150,7 @@ Pokedex_Print_NextLvlMoves:
 	pop hl
 	inc hl
 	push hl
-	ld a, BANK("Evolutions and Attacks")
+	ld a, BANK("Learnsets")
 	call GetFarWord
 	get_move_id
 	ld [wNamedObjectIndex], a
@@ -170,7 +170,7 @@ Pokedex_Print_NextLvlMoves:
 	jr .MaxedPage
 .MaxedPage ; Printed MAX_NUM_MOVES moves. Moves are still left. Inc the Page counter
 	; check to see if really any moves left, we dont want a blank page
-	ld a, BANK("Evolutions and Attacks")
+	ld a, BANK("Learnsets")
 	call GetFarByte
 	and a
 	jr z, .FoundEnd

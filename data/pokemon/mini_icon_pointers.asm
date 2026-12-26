@@ -269,20 +269,115 @@ MiniIconPointers:
 	mini_icon Lugia
 	mini_icon HoOh
 	mini_icon Celebi
+	mini_icon Azurill
+	mini_icon Sableye
+	mini_icon Aron
+	mini_icon Lairon
+	mini_icon Aggron
+	mini_icon Duskull
+	mini_icon Dusclops
+	mini_icon Wynaut
+	mini_icon Bagon
+	mini_icon Shelgon
+	mini_icon Salamence
+	mini_icon Ambipom
 	mini_icon Mismagius
 	mini_icon Honchkrow
+	mini_icon Bonsly
+	mini_icon MimeJr
+	mini_icon Happiny
+	mini_icon Gible
+	mini_icon Gabite
+	mini_icon Garchomp
+	mini_icon Munchlax
+	mini_icon Riolu
+	mini_icon Lucario
+	mini_icon Mantyke
 	mini_icon Weavile
 	mini_icon Magnezone
+	mini_icon Lickilicky
 	mini_icon Rhyperior
 	mini_icon Tangrowth
 	mini_icon Electivire
 	mini_icon Magmortar
 	mini_icon Togekiss
 	mini_icon Yanmega
+	mini_icon Leafeon
+	mini_icon Glaceon
 	mini_icon Gliscor
 	mini_icon Mamoswine
 	mini_icon PorygonZ
+	mini_icon Dusknoir
+	mini_icon Ferroseed
+	mini_icon Ferrothorn
+	mini_icon Golett
+	mini_icon Golurk
 	mini_icon Sylveon
+	mini_icon RattataAlolan
+	mini_icon RaticateAlolan
+	mini_icon RaichuAlolan
+	mini_icon SandshrewAlolan
+	mini_icon SandslashAlolan
+	mini_icon VulpixAlolan
+	mini_icon NinetalesAlolan
+	mini_icon DiglettAlolan
+	mini_icon DugtrioAlolan
+	mini_icon MeowthAlolan
+	mini_icon PersianAlolan
+	mini_icon GeodudeAlolan
+	mini_icon GravelerAlolan
+	mini_icon GolemAlolan
+	mini_icon GrimerAlolan
+	mini_icon MukAlolan
+	mini_icon ExeggutorAlolan
+	mini_icon MarowakAlolan
+	mini_icon MeowthGalarian
+	mini_icon PonytaGalarian
+	mini_icon RapidashGalarian
+	mini_icon SlowpokeGalarian
+	mini_icon SlowbroGalarian
+	mini_icon FarfetchDGalarian
+	mini_icon WeezingGalarian
+	mini_icon MrMimeGalarian
+	mini_icon ArticunoGalarian
+	mini_icon ZapdosGalarian
+	mini_icon MoltresGalarian
+	mini_icon SlowkingGalarian
+	mini_icon CorsolaGalarian
+	mini_icon Perrserker
+	mini_icon Cursola
+	mini_icon SirfetchD
+	mini_icon MrRime
+	mini_icon GrowlitheHisuian
+	mini_icon ArcanineHisuian
+	mini_icon VoltorbHisuian
+	mini_icon ElectrodeHisuian
+	mini_icon TyphlosionHisuian
+	mini_icon QwilfishHisuian
+	mini_icon SneaselHisuian
+	mini_icon Wyrdeer
+	mini_icon Kleavor
+	mini_icon Ursaluna
+	mini_icon Sneasler
+	mini_icon Overqwil
+	mini_icon TaurosPaldean
+	mini_icon TaurosPaldeanFire
+	mini_icon TaurosPaldeanWater
+	mini_icon WooperPaldean
+	mini_icon Annihilape
+	mini_icon Clodsire
+	mini_icon Farigiraf
+	mini_icon Dudunsparce
+	mini_icon Swablu
+	mini_icon Altaria
+	mini_icon Snorunt
+	mini_icon Glalie
+	mini_icon Froslass
+	mini_icon Axew
+	mini_icon Fraxure
+	mini_icon Haxorus
+	mini_icon Larvesta
+	mini_icon Volcarona
 	assert_table_length NUM_POKEMON + 1
 if !SPECIES_USE_ID_TABLES
 	mini_icon Egg
@@ -584,20 +679,115 @@ MiniMaskPointers:
 	mini_mask Lugia
 	mini_mask HoOh
 	mini_mask Celebi
+	mini_mask Azurill
+	mini_mask Sableye
+	mini_mask Aron
+	mini_mask Lairon
+	mini_mask Aggron
+	mini_mask Duskull
+	mini_mask Dusclops
+	mini_mask Wynaut
+	mini_mask Bagon
+	mini_mask Shelgon
+	mini_mask Salamence
+	mini_mask Ambipom
 	mini_mask Mismagius
 	mini_mask Honchkrow
+	mini_mask Bonsly
+	mini_mask MimeJr
+	mini_mask Happiny
+	mini_mask Gible
+	mini_mask Gabite
+	mini_mask Garchomp
+	mini_mask Munchlax
+	mini_mask Riolu
+	mini_mask Lucario
+	mini_mask Mantyke
 	mini_mask Weavile
 	mini_mask Magnezone
+	mini_mask Lickilicky
 	mini_mask Rhyperior
 	mini_mask Tangrowth
 	mini_mask Electivire
 	mini_mask Magmortar
 	mini_mask Togekiss
 	mini_mask Yanmega
+	mini_mask Leafeon
+	mini_mask Glaceon
 	mini_mask Gliscor
 	mini_mask Mamoswine
 	mini_mask PorygonZ
+	mini_mask Dusknoir
+	mini_mask Ferroseed
+	mini_mask Ferrothorn
+	mini_mask Golett
+	mini_mask Golurk
 	mini_mask Sylveon
+	mini_mask RattataAlolan
+	mini_mask RaticateAlolan
+	mini_mask RaichuAlolan
+	mini_mask SandshrewAlolan
+	mini_mask SandslashAlolan
+	mini_mask VulpixAlolan
+	mini_mask NinetalesAlolan
+	mini_mask DiglettAlolan
+	mini_mask DugtrioAlolan
+	mini_mask MeowthAlolan
+	mini_mask PersianAlolan
+	mini_mask GeodudeAlolan
+	mini_mask GravelerAlolan
+	mini_mask GolemAlolan
+	mini_mask GrimerAlolan
+	mini_mask MukAlolan
+	mini_mask ExeggutorAlolan
+	mini_mask MarowakAlolan
+	mini_mask MeowthGalarian
+	mini_mask PonytaGalarian
+	mini_mask RapidashGalarian
+	mini_mask SlowpokeGalarian
+	mini_mask SlowbroGalarian
+	mini_mask FarfetchDGalarian
+	mini_mask WeezingGalarian
+	mini_mask MrMimeGalarian
+	mini_mask ArticunoGalarian
+	mini_mask ZapdosGalarian
+	mini_mask MoltresGalarian
+	mini_mask SlowkingGalarian
+	mini_mask CorsolaGalarian
+	mini_mask Perrserker
+	mini_mask Cursola
+	mini_mask SirfetchD
+	mini_mask MrRime
+	mini_mask GrowlitheHisuian
+	mini_mask ArcanineHisuian
+	mini_mask VoltorbHisuian
+	mini_mask ElectrodeHisuian
+	mini_mask TyphlosionHisuian
+	mini_mask QwilfishHisuian
+	mini_mask SneaselHisuian
+	mini_mask Wyrdeer
+	mini_mask Kleavor
+	mini_mask Ursaluna
+	mini_mask Sneasler
+	mini_mask Overqwil
+	mini_mask TaurosPaldean
+	mini_mask TaurosPaldeanFire
+	mini_mask TaurosPaldeanWater
+	mini_mask WooperPaldean
+	mini_mask Annihilape
+	mini_mask Clodsire
+	mini_mask Farigiraf
+	mini_mask Dudunsparce
+	mini_mask Swablu
+	mini_mask Altaria
+	mini_mask Snorunt
+	mini_mask Glalie
+	mini_mask Froslass
+	mini_mask Axew
+	mini_mask Fraxure
+	mini_mask Haxorus
+	mini_mask Larvesta
+	mini_mask Volcarona
 	assert_table_length NUM_POKEMON + 1
 if !SPECIES_USE_ID_TABLES
 	mini_mask Egg

@@ -1,4 +1,4 @@
-	db 0 ; TOGEKISS, 260
+	db 0 ; TOGEKISS, 283
 
 	db  85,  50,  95,  80, 120, 115
 	evs  0,   0,   0,   0,   2,   1

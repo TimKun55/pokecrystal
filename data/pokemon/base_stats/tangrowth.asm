@@ -1,4 +1,4 @@
-	db 0 ; TANGROWTH, 257
+	db 0 ; TANGROWTH, 280
 
 	db 105, 100, 125,  50, 110,  50
 	evs  0,   0,   2,   0,   0,   0

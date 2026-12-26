@@ -193,8 +193,8 @@ ItemDescriptions:
 	dw BottleCapDesc
 	dw GoldBottleCapDesc
 	dw MintLeafDesc
+	dw IceStoneDesc
 	assert_table_length NUM_ITEMS
-	dw TeruSama26Desc
 	dw TeruSama26Desc
 	dw TeruSama26Desc
 	dw TeruSama26Desc
@@ -1014,6 +1014,10 @@ BottleCapDesc:
 GoldBottleCapDesc:
 	db   "A special shiny,"
 	next "rare bottle cap.@"
+
+IceStoneDesc:
+	db   "Evolves certain"
+	next "kinds of #mon.@"
 
 MintLeafDesc:
 	db   "A fragrant sprig"

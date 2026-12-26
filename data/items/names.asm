@@ -192,4 +192,5 @@ ItemNames::
 	li "Bottle Cap"
 	li "Gold Cap"
 	li "Mint Leaf"
+	li "Ice Stone"
 	assert_list_length NUM_ITEMS

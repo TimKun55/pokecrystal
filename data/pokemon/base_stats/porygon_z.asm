@@ -1,4 +1,4 @@
-	db 0 ; PORYGON_Z, 264
+	db 0 ; PORYGON_Z, 289
 
 	db  85,  80,  70,  90, 135,  75
 	evs  0,   0,   0,   0,   3,   0

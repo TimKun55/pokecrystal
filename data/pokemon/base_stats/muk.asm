@@ -4,7 +4,7 @@
 	evs  1,   1,   0,   0,   0,   0
 	;   hp  atk  def  spd  sat  sdf
 
-	db POISON, DARK ; type
+	db POISON, POISON ; type
 	db 75 ; catch rate
 	db 157 ; base exp
 	db NUGGET, BIG_NUGGET ; items

@@ -143,11 +143,12 @@ MartGoldenrod4F:
 	db -1 ; end
 
 MartGoldenrod5F:
-	db 5 ; # items
+	db 6 ; # items
 	db FIRE_STONE
 	db WATER_STONE
 	db LEAF_STONE
 	db THUNDERSTONE
+	db ICE_STONE
 	db SUN_STONE
 	db -1 ; end
 
@@ -323,11 +324,12 @@ MartCeladon2F2:
 	db -1 ; end
 
 MartCeladon3F:
-	db 5 ; # items
+	db 6 ; # items
 	db FIRE_STONE
 	db WATER_STONE
 	db LEAF_STONE
 	db THUNDERSTONE
+	db ICE_STONE
 	db MOON_STONE
 	db -1 ; end
 

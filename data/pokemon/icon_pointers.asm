@@ -259,20 +259,115 @@ IconPointers:
 	dw LugiaIcon
 	dw HoOhIcon
 	dw CelebiIcon
+	dw AzurillIcon
+	dw SableyeIcon
+	dw AronIcon
+	dw LaironIcon
+	dw AggronIcon
+	dw DuskullIcon
+	dw DusclopsIcon
+	dw WynautIcon
+	dw BagonIcon
+	dw ShelgonIcon
+	dw SalamenceIcon
+	dw AmbipomIcon
 	dw MismagiusIcon
 	dw HonchkrowIcon
+	dw BonslyIcon
+	dw MimeJrIcon
+	dw HappinyIcon
+	dw GibleIcon
+	dw GabiteIcon
+	dw GarchompIcon
+	dw MunchlaxIcon
+	dw RioluIcon
+	dw LucarioIcon
+	dw MantykeIcon
 	dw WeavileIcon
 	dw MagnezoneIcon
+	dw LickilickyIcon
 	dw RhyperiorIcon
 	dw TangrowthIcon
 	dw ElectivireIcon
 	dw MagmortarIcon
 	dw TogekissIcon
 	dw YanmegaIcon
+	dw LeafeonIcon
+	dw GlaceonIcon
 	dw GliscorIcon
 	dw MamoswineIcon
 	dw PorygonZIcon
+	dw DusknoirIcon
+	dw FerroseedIcon
+	dw FerrothornIcon
+	dw GolettIcon
+	dw GolurkIcon
 	dw SylveonIcon
+	dw RattataAlolanIcon
+	dw RaticateAlolanIcon
+	dw RaichuAlolanIcon
+	dw SandshrewAlolanIcon
+	dw SandslashAlolanIcon
+	dw VulpixAlolanIcon
+	dw NinetalesAlolanIcon
+	dw DiglettAlolanIcon
+	dw DugtrioAlolanIcon
+	dw MeowthAlolanIcon
+	dw PersianAlolanIcon
+	dw GeodudeAlolanIcon
+	dw GravelerAlolanIcon
+	dw GolemAlolanIcon
+	dw GrimerAlolanIcon
+	dw MukAlolanIcon
+	dw ExeggutorAlolanIcon
+	dw MarowakAlolanIcon
+	dw MeowthGalarianIcon
+	dw PonytaGalarianIcon
+	dw RapidashGalarianIcon
+	dw SlowpokeGalarianIcon
+	dw SlowbroGalarianIcon
+	dw FarfetchDGalarianIcon
+	dw WeezingGalarianIcon
+	dw MrMimeGalarianIcon
+	dw ArticunoGalarianIcon
+	dw ZapdosGalarianIcon
+	dw MoltresGalarianIcon
+	dw SlowkingGalarianIcon
+	dw CorsolaGalarianIcon
+	dw PerrserkerIcon
+	dw CursolaIcon
+	dw SirfetchDIcon
+	dw MrRimeIcon
+	dw GrowlitheHisuianIcon
+	dw ArcanineHisuianIcon
+	dw VoltorbHisuianIcon
+	dw ElectrodeHisuianIcon
+	dw TyphlosionHisuianIcon
+	dw QwilfishHisuianIcon
+	dw SneaselHisuianIcon
+	dw WyrdeerIcon
+	dw KleavorIcon
+	dw UrsalunaIcon
+	dw SneaslerIcon
+	dw OverqwilIcon
+	dw TaurosPaldeanIcon
+	dw TaurosPaldeanFireIcon
+	dw TaurosPaldeanWaterIcon
+	dw WooperPaldeanIcon
+	dw AnnihilapeIcon
+	dw ClodsireIcon
+	dw FarigirafIcon
+	dw DudunsparceIcon
+	dw SwabluIcon
+	dw AltariaIcon
+	dw SnoruntIcon
+	dw GlalieIcon
+	dw FroslassIcon
+	dw AxewIcon
+	dw FraxureIcon
+	dw HaxorusIcon
+	dw LarvestaIcon
+	dw VolcaronaIcon
 	assert_table_length NUM_POKEMON + 1
 if !SPECIES_USE_ID_TABLES
 	dw EggIcon

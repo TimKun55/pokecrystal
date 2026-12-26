@@ -251,18 +251,113 @@ BitmasksPointers:
 	dw LugiaBitmasks
 	dw HoOhBitmasks
 	dw CelebiBitmasks
+	dw AzurillBitmasks
+	dw SableyeBitmasks
+	dw AronBitmasks
+	dw LaironBitmasks
+	dw AggronBitmasks
+	dw DuskullBitmasks
+	dw DusclopsBitmasks
+	dw WynautBitmasks
+	dw BagonBitmasks
+	dw ShelgonBitmasks
+	dw SalamenceBitmasks
+	dw AmbipomBitmasks
 	dw MismagiusBitmasks
 	dw HonchkrowBitmasks
+	dw BonslyBitmasks
+	dw MimeJrBitmasks
+	dw HappinyBitmasks
+	dw GibleBitmasks
+	dw GabiteBitmasks
+	dw GarchompBitmasks
+	dw MunchlaxBitmasks
+	dw RioluBitmasks
+	dw LucarioBitmasks
+	dw MantykeBitmasks
 	dw WeavileBitmasks
 	dw MagnezoneBitmasks
+	dw LickilickyBitmasks
 	dw RhyperiorBitmasks
 	dw TangrowthBitmasks
 	dw ElectivireBitmasks
 	dw MagmortarBitmasks
 	dw TogekissBitmasks
 	dw YanmegaBitmasks
+	dw LeafeonBitmasks
+	dw GlaceonBitmasks
 	dw GliscorBitmasks
 	dw MamoswineBitmasks
 	dw PorygonZBitmasks
+	dw DusknoirBitmasks
+	dw FerroseedBitmasks
+	dw FerrothornBitmasks
+	dw GolettBitmasks
+	dw GolurkBitmasks
 	dw SylveonBitmasks
+	dw RattataAlolanBitmasks
+	dw RaticateAlolanBitmasks
+	dw RaichuAlolanBitmasks
+	dw SandshrewAlolanBitmasks
+	dw SandslashAlolanBitmasks
+	dw VulpixAlolanBitmasks
+	dw NinetalesAlolanBitmasks
+	dw DiglettAlolanBitmasks
+	dw DugtrioAlolanBitmasks
+	dw MeowthAlolanBitmasks
+	dw PersianAlolanBitmasks
+	dw GeodudeAlolanBitmasks
+	dw GravelerAlolanBitmasks
+	dw GolemAlolanBitmasks
+	dw GrimerAlolanBitmasks
+	dw MukAlolanBitmasks
+	dw ExeggutorAlolanBitmasks
+	dw MarowakAlolanBitmasks
+	dw MeowthGalarianBitmasks
+	dw PonytaGalarianBitmasks
+	dw RapidashGalarianBitmasks
+	dw SlowpokeGalarianBitmasks
+	dw SlowbroGalarianBitmasks
+	dw FarfetchDGalarianBitmasks
+	dw WeezingGalarianBitmasks
+	dw MrMimeGalarianBitmasks
+	dw ArticunoGalarianBitmasks
+	dw ZapdosGalarianBitmasks
+	dw MoltresGalarianBitmasks
+	dw SlowkingGalarianBitmasks
+	dw CorsolaGalarianBitmasks
+	dw PerrserkerBitmasks
+	dw CursolaBitmasks
+	dw SirfetchDBitmasks
+	dw MrRimeBitmasks
+	dw GrowlitheHisuianBitmasks
+	dw ArcanineHisuianBitmasks
+	dw VoltorbHisuianBitmasks
+	dw ElectrodeHisuianBitmasks
+	dw TyphlosionHisuianBitmasks
+	dw QwilfishHisuianBitmasks
+	dw SneaselHisuianBitmasks
+	dw WyrdeerBitmasks
+	dw KleavorBitmasks
+	dw UrsalunaBitmasks
+	dw SneaslerBitmasks
+	dw OverqwilBitmasks
+	dw TaurosPaldeanBitmasks
+	dw TaurosPaldeanFireBitmasks
+	dw TaurosPaldeanWaterBitmasks
+	dw WooperPaldeanBitmasks
+	dw AnnihilapeBitmasks
+	dw ClodsireBitmasks
+	dw FarigirafBitmasks
+	dw DudunsparceBitmasks
+	dw SwabluBitmasks
+	dw AltariaBitmasks
+	dw SnoruntBitmasks
+	dw GlalieBitmasks
+	dw FroslassBitmasks
+	dw AxewBitmasks
+	dw FraxureBitmasks
+	dw HaxorusBitmasks
+	dw LarvestaBitmasks
+	dw VolcaronaBitmasks
 	assert_table_length NUM_POKEMON

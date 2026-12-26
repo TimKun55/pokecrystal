@@ -227,21 +227,21 @@ GetRemindableMoves:
 ; Loops through the move list until it reaches
 ; the end of the "EvosAttacksPointers" table
 ; for the currently selected Pokémon. This is
-; "db 0 ; no more level-up moves".
+; "end_learnset".
 
 ; It then compares the currently selected Pokémon's
 ; level with the level the move is learned at and
 ; if the Pokémon's level is higher, it will
 ; attempt to add the move to the move list.
 .loop_moves
-	ld a, BANK("Evolutions and Attacks")
+	ld a, BANK("Learnsets")
 	call GetFarByte
 	inc hl
 	and a
 	jr z, .done
 	ld c, a
 	push hl
-	ld a, BANK("Evolutions and Attacks")
+	ld a, BANK("Learnsets")
 	call GetFarWord
 	ldh a, [hCurPartyLevel]
 	cp c
