@@ -3476,7 +3476,7 @@ BattleAnim_Disable:
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PURPLE
 	anim_bgp $1b
 	anim_sound 0, 1, SFX_FORESIGHT
-	anim_obj BATTLE_ANIM_OBJ_FORESIGHT, 72, 72, $0
+	anim_obj BATTLE_ANIM_OBJ_DISABLE_STAR, 72, 72, $0
 	anim_wait 24
 	anim_sound 0, 1, SFX_BIND
 	anim_obj BATTLE_ANIM_OBJ_DISABLE, 132, 56, $0

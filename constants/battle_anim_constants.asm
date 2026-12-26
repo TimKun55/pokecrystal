@@ -239,6 +239,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const BATTLE_ANIM_OBJ_GLIMMER_YFIX        ; cc
 	const BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX ; cd
 	const BATTLE_ANIM_OBJ_BERRY               ; ce
+	const BATTLE_ANIM_OBJ_DISABLE_STAR        ; cf
 DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
