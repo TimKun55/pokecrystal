@@ -145,7 +145,7 @@ MovedexDescriptions:
 	dw MovedexDoubleslapText ; PIN_MISSILE
 	dw MovedexFuryCutterText ; FURY_CUTTER
 	dw 0 ; LEECH_LIFE
-	dw MovedexFlinchText ; BUG_BITE
+	dw MovedexBugBiteText ; BUG_BITE
 	dw 0 ; SILVER_WIND
 	dw MovedexSignalBeamText ; SIGNAL_BEAM
 	dw 0 ; X_SCISSOR
@@ -1207,6 +1207,14 @@ MovedexSludgeText:
 MovedexZapCannonText:
 	db   "Electric blast."
 	next "Causes Paralysis.@"
+	db 0
+
+MovedexBugBiteText:
+	db   "Eats a Berry that"
+	next "the foe holds."
+
+	page "The user gets the"
+	next "Berry's effect.@"
 	db 0
 
 MovedexDragonbreathText:

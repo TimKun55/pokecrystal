@@ -993,6 +993,14 @@ StoleText:
 	line "stolen!"
 	prompt
 
+AteBerryText:
+	text "<USER>"
+	line "ate the foe's"
+	cont "@"
+	text_ram wStringBuffer1
+	text "!"
+	prompt
+
 CantEscapeNowText:
 	text "<TARGET>"
 	line "can't escape now!"

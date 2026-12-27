@@ -161,6 +161,7 @@ INCLUDE "engine/battle/move_effects/thief.asm"
 INCLUDE "engine/battle/move_effects/fury_cutter.asm"
 INCLUDE "engine/battle/move_effects/return.asm"
 INCLUDE "engine/battle/move_effects/rapid_spin.asm"
+INCLUDE "engine/battle/move_effects/bug_bite.asm"
 
 
 SECTION "16-bit Conversion", ROMX

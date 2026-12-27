@@ -6490,6 +6490,9 @@ INCLUDE "engine/battle/move_effects/attract.asm"
 BattleCommand_HappinessPower:
 	farjp _BattleCommand_HappinessPower
 
+BattleCommand_BugBite:
+	farjp _BattleCommand_BugBite
+
 INCLUDE "engine/battle/move_effects/present.asm"
 
 INCLUDE "engine/battle/move_effects/safeguard.asm"

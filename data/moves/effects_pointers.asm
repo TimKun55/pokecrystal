@@ -156,4 +156,5 @@ MoveEffectsPointers:
 	dw BellyDrum
 	dw Teleport
 	dw DefenseCurl
+	dw BugBite
 	assert_table_length NUM_MOVE_EFFECTS

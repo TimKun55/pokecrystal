@@ -153,7 +153,7 @@ Moves:
 	move PIN_MISSILE,  EFFECT_MULTI_HIT,          14, BUG,          PHYSICAL,	 85, 20,   0
 	move FURY_CUTTER,  EFFECT_FURY_CUTTER,        20, BUG,          PHYSICAL,	 95, 20,   0
 	move LEECH_LIFE,   EFFECT_LEECH_HIT,          40, BUG,          PHYSICAL,	100, 15,   0
-	move BUG_BITE,     EFFECT_FLINCH_HIT,         60, BUG,          PHYSICAL,	100, 15,  30
+	move BUG_BITE,     EFFECT_BUG_BITE,           60, BUG,          PHYSICAL,	100, 15, 100
 	move SILVER_WIND,  EFFECT_ALL_UP_HIT,         60, BUG,          SPECIAL,	100, 10,  10
 	move SIGNAL_BEAM,  EFFECT_CONFUSE_HIT,        75, BUG,          SPECIAL,	100, 15,  20
 	move X_SCISSOR,    EFFECT_NORMAL_HIT,         80, BUG,          PHYSICAL,	 80, 15,   0

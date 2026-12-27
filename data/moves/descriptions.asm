@@ -314,7 +314,6 @@ ScratchDescription:
 StompDescription:
 HeadbuttDescription:
 BiteDescription:
-BugBiteDescription:
 LowKickDescription:
 WaterfallDescription:
 RockSlideDescription:
@@ -820,6 +819,10 @@ SketchDescription:
 TripleKickDescription:
 	db   "Hits three times"
 	line "with rising power.@"
+
+BugBiteDescription:
+	db   "Eats a Berry that"
+	line "the foe holds.@"
 
 ThiefDescription:
 	db   "An attack that may"

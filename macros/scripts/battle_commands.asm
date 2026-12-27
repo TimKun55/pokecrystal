@@ -179,6 +179,7 @@ ENDM
 	command curl                    ; af
 	command burn                    ; b0
 	command growth                  ; b1
+	command bugbite                 ; b2
 DEF NUM_EFFECT_COMMANDS EQU const_value - 1
 
 	const_def -1, -1

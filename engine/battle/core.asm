@@ -4213,6 +4213,14 @@ ItemRecoveryAnim:
 	inc a
 .got_param
 	ld [wBattleAnimParam], a
+	call PlayHeldItemAnim
+	pop bc
+	pop de
+	pop hl
+	ret
+
+PlayHeldItemAnim:
+; Play the animation of the opponent's item. wBattleAnimParam is 1 for a Berry.
 	ld a, LOW(ANIM_HELD_ITEM_TRIGGER)
 	ld [wFXAnimID], a
 	ld a, HIGH(ANIM_HELD_ITEM_TRIGGER)
@@ -4224,13 +4232,21 @@ ItemRecoveryAnim:
 	call SwitchTurnCore
 	xor a
 	ld [wBattleAnimParam], a
-	pop bc
-	pop de
-	pop hl
 	ret
 
 UseHeldStatusHealingItem:
 	callfar GetOpponentItem
+	call HealOpponentStatus
+	ret z
+	call ItemRecoveryAnim
+	call UseOpponentItem
+	ld a, $1
+	and a
+	ret
+
+HealOpponentStatus:
+; Heal the opponent's status if an item with held effect b does so.
+; Return nz if it did.
 	ld hl, HeldStatusHealingEffects
 .loop
 	ld a, [hli]
@@ -4277,8 +4293,6 @@ UseHeldStatusHealingItem:
 	ld a, BANK(CalcPlayerStats) ; aka BANK(CalcEnemyStats)
 	rst FarCall
 	call SwitchTurnCore
-	call ItemRecoveryAnim
-	call UseOpponentItem
 	ld a, $1
 	and a
 	ret

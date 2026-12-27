@@ -179,4 +179,5 @@ BattleCommandPointers:
 	dw BattleCommand_Curl
 	dw BattleCommand_Burn
 	dw BattleCommand_Growth
+	dw BattleCommand_BugBite
 	assert_table_length NUM_EFFECT_COMMANDS
