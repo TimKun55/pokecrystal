@@ -294,15 +294,64 @@ DebugMoveAnimationTable:
 	dw ZEN_HEADBUTT
 	dw NO_MOVE
 
+DebugNewMoveAnimationTable:
+	dw ASTONISH
+	dw AURA_SPHERE
+	dw BONEMERANG
+	dw BRAVE_BIRD
+	dw CLOSE_COMBAT
+	dw CROSS_POISON
+	dw DIVE
+	dw DOUBLE_EDGE
+	dw DRAGON_CLAW
+	dw DRAGON_DANCE
+	dw EARTH_POWER
+	dw EXTRASENSORY
+	dw FLARE_BLITZ
+	dw GYRO_BALL
+	dw HONE_CLAWS
+	dw ICE_SHARD
+	dw IRON_HEAD
+	dw KNOCK_OFF
+	dw MIRROR_SHOT
+	dw PERISH_SONG
+	dw POWER_GEM
+	dw POWER_WHIP
+	dw PSYCHO_CUT
+	dw QUIVER_DANCE
+	dw ROOST
+	dw SEED_BOMB
+	dw SHADOW_CLAW
+	dw SNARL
+	dw SPIRIT_BREAK
+	dw SUCKER_PUNCH
+	dw TOXIC_SPIKES
+	dw VENOSHOCK
+	dw WILD_CHARGE
+	dw NO_MOVE
+
 DisplayUsedMoveText:
 	ld a, [wBattleType]
+	ld de, DebugMoveAnimationTable
 	cp BATTLETYPE_DEBUG
+	jr z, .play_table
+	ld de, DebugNewMoveAnimationTable
+	cp BATTLETYPE_DEBUG_NEW_MOVES
 	jmp nz, .show_text
+.play_table
 	xor a
 	ld [wBattleType], a
 	ldh a, [hBattleTurn]
 	push af
-	ld de, DebugMoveAnimationTable
+; Fly, Dig and Dive have already marked their user as out of sight, which
+; makes the animations leave out the sprites that cover its picture.
+	ld a, [wPlayerSubStatus3]
+	push af
+	ld a, [wEnemySubStatus3]
+	push af
+	xor a
+	ld [wPlayerSubStatus3], a
+	ld [wEnemySubStatus3], a
 .next_move
 	ld a, [de]
 	inc de
@@ -322,6 +371,10 @@ DisplayUsedMoveText:
 	pop de
 	jr .next_move
 .done
+	pop af
+	ld [wEnemySubStatus3], a
+	pop af
+	ld [wPlayerSubStatus3], a
 	pop af
 	ldh [hBattleTurn], a
 	jr .show_text

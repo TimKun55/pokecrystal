@@ -112,6 +112,7 @@ DEF SHINY_NUMERATOR EQU 8
 	const BATTLETYPE_INVERSE
 	const BATTLETYPE_TYPELESS
 	const BATTLETYPE_NEVER_SHINY
+	const BATTLETYPE_DEBUG_NEW_MOVES
 
 ; BattleVarPairs indexes (see home/battle_vars.asm)
 	const_def

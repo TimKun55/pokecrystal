@@ -146,6 +146,7 @@ DebugOptions:
 	ifequal 1, .AllBadges
 	ifequal 2, .FillPokedex
 	ifequal 3, .ViewAnimations
+	ifequal 4, .ViewNewMoves
 	closetext
 	end
 
@@ -156,10 +157,11 @@ DebugOptions:
 	db 1
 .MenuData:
 	db STATICMENU_CURSOR | STATICMENU_WRAP
-	db 3
+	db 4
 	db "All Badges@"
 	db "Complete #dex@"
 	db "Move Animations@"
+	db "New Moves@"
 
 .AllBadges:
 	setflag ENGINE_ZEPHYRBADGE
@@ -196,6 +198,17 @@ DebugOptions:
 	startbattle
 	reloadmap
 	end
+
+.ViewNewMoves:
+	writetext DebugNewMovesText
+	yesorno
+	iffalse .Done
+	closetext
+	loadwildmon HOOTHOOT, 5
+	loadvar VAR_BATTLETYPE, BATTLETYPE_DEBUG_NEW_MOVES
+	startbattle
+	reloadmap
+	end
 .Done:
 	closetext
 	end
@@ -207,6 +220,11 @@ DebugOptionsText:
 DebugAnimationsText:
 	text "Play every move's"
 	line "animation?"
+	done
+
+DebugNewMovesText:
+	text "Play the new"
+	line "moves' animations?"
 	done
 endc
 
