@@ -1943,6 +1943,7 @@ BattleAnim_OminousWind:
 	anim_obj BATTLE_ANIM_OBJ_NIGHTMARE, 132, 40, $0
 	anim_wait 48
 	anim_clearobjs
+	anim_wait 2 ; hide the old sprites before their graphics are replaced
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SHADOW_BALL
 	anim_2gfx BATTLE_ANIM_GFX_WIND, BATTLE_ANIM_GFX_HIT
 	anim_bgeffect BATTLE_BG_EFFECT_WHIRLPOOL, $0, $0, $0
