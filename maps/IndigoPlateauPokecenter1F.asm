@@ -256,7 +256,8 @@ IndigoPlateauPokecenter1FTutorScript:
 	writetext IndigoPlateauPokecenter1FGigaImpactClear
 	special MoveTutor
 	ifequal FALSE, .TeachMovePay
-	
+	sjump .TutorRefused
+
 .TeachMovePay
  	writetext IndigoPlateauPokecenter1FGigaImpactPayment
 	takemoney YOUR_MONEY, 25000
