@@ -1,6 +1,7 @@
 	object_const_def
 	const BLACKTHORNMOVETUTORHOUSE_GRANNY
 	const BLACKTHORNMOVETUTORHOUSE_YOUNGSTER
+	const BLACKTHORNMOVETUTORHOUSE_GRAMPS
 
 BlackthornMoveTutorHouse_MapScripts:
 	def_scene_scripts
@@ -79,6 +80,63 @@ BlackthornMoveTutorScript:
 	db "Zen Headbutt@"
 	db "Cancel@"
 
+BlackthornMoveTutor2Script:
+	faceplayer
+	opentext
+	writetext BlackthornMoveTutor2AskTeachAMoveText
+	waitbutton
+	special PlaceMoneyTopRight
+	checkmoney YOUR_MONEY, 15000
+	ifequal HAVE_LESS, .NotEnough
+	writetext BlackthornMoveTutor2AskYesNoText
+	yesorno
+	iffalse .Refused
+.TutorLoop:
+	writetext BlackthornMoveTutor2WhichMoveText
+	loadmenu .MoveMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .NastyPlot
+	ifequal 2, .SwordsDance
+.Refused:
+	writetextend BlackthornMoveTutor2RefusalText
+
+.NastyPlot:
+	setmoveval NASTY_PLOT
+	sjump .ChooseMon
+
+.SwordsDance:
+	setmoveval SWORDS_DANCE
+.ChooseMon:
+	writetext BlackthornMoveTutorMoveText
+	special MoveTutor
+	ifequal FALSE, .TeachMove
+	sjump .TutorLoop
+
+.NotEnough:
+	writetextend BlackthornMoveTutor2NotEnoughText
+
+.TeachMove:
+	writetext BlackthornMoveTutor2PaymentText
+	takemoney YOUR_MONEY, 15000
+	waitbutton
+	playsound SFX_TRANSACTION
+	special PlaceMoneyTopRight
+	writetextend BlackthornMoveTutor2UseWiselyText
+
+.MoveMenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 4, 15, TEXTBOX_Y
+	dw .MenuData
+	db 1 ; default option
+
+.MenuData:
+	db STATICMENU_CURSOR ; flags
+	db 3 ; items
+	db "Nasty Plot@"
+	db "Swords Dance@"
+	db "Cancel@"
+
 BlackthornMoveTutorHouseYoungster:
 	jumptextfaceplayer BlackthornMoveTutorHouseYoungsterText
 
@@ -148,6 +206,55 @@ BlackthornMoveTutorMoveText:
 	text_start
 	done
 
+BlackthornMoveTutor2AskTeachAMoveText:
+	ntag " Move Tutor "
+	text "Hohoho! I know a"
+	line "thing or two about"
+	cont "raw power."
+
+	para "For ¥15,000, I can"
+	line "teach your #mon"
+	cont "one of two:"
+
+	para "Nasty Plot or"
+	line "Swords Dance."
+	done
+
+BlackthornMoveTutor2AskYesNoText:
+	ntag " Move Tutor "
+	text "Well, youngster?"
+	line "Shall I teach one?"
+	done
+
+BlackthornMoveTutor2WhichMoveText:
+	ntag " Move Tutor "
+	text "Which move will"
+	line "it be?"
+	done
+
+BlackthornMoveTutor2RefusalText:
+	ntag " Move Tutor "
+	text "Come back when you"
+	line "want more power."
+	done
+
+BlackthornMoveTutor2PaymentText:
+	text "<PLAYER> gave the"
+	line "Tutor ¥15,000."
+	done
+
+BlackthornMoveTutor2NotEnoughText:
+	ntag " Move Tutor "
+	text "Hm, you can't"
+	line "afford it."
+	done
+
+BlackthornMoveTutor2UseWiselyText:
+	ntag " Move Tutor "
+	text "Set up first, then"
+	line "strike hard!"
+	done
+
 BlackthornMoveTutorHouseYoungsterText:
 	text "Oh, I'm not a"
 	line "Tutor, but I want"
@@ -168,3 +275,4 @@ BlackthornMoveTutorHouse_MapEvents:
 	def_object_events
 	object_event  5,  3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornMoveTutorScript, -1
 	object_event  1,  3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BlackthornMoveTutorHouseYoungster, -1
+	object_event  2,  4, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BlackthornMoveTutor2Script, -1

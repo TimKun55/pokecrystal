@@ -139,6 +139,7 @@ ParasEggMoves:
 	dw REVERSAL
 	dw LIGHT_SCREEN
 	dw PURSUIT
+	dw SWORDS_DANCE
 	dw -1 ; end
 
 VenonatEggMoves:
@@ -229,6 +230,7 @@ TentacoolEggMoves:
 	dw RAPID_SPIN
 	dw HAZE
 	dw SAFEGUARD
+	dw SWORDS_DANCE
 	dw -1 ; end
 
 GeodudeEggMoves:

@@ -151,6 +151,7 @@ DEF MT01 EQU __tmhm_value__
 	add_mt RAIN_DANCE
 	add_mt SUNNY_DAY
 	add_mt SANDSTORM
+	add_mt SWORDS_DANCE
 DEF NUM_TUTORS = __tmhm_value__ - NUM_TMS - NUM_HMS - 1
 
 DEF NUM_TM_HM_TUTOR EQU NUM_TMS + NUM_HMS + NUM_TUTORS
