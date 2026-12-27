@@ -238,14 +238,15 @@ Pokedex_PrintFieldMoves:
 	pop bc
 	jr .inc_line_count  
 .tm_or_hm
-	; a has the item id of the tm/hm/mt
+	; a has the TM/HM number
 	push af
 	ld a, e ; lvl at which they learn move?
 	and a
 	jr nz, .BothLvlUpandTMHMMT
 	pop af
 	ld [wNamedObjectIndex], a
-	call GetItemName
+	call GetTMHMName
+	ld de, wStringBuffer1
 	push bc
 	hlcoord 2, 9
 	call DexEntry_adjusthlcoord
@@ -320,9 +321,9 @@ Pokedex_PrintFieldMoves:
 
 	xor a ; so we dont get flagged as both again
 	ld e, a
-	pop af ; tm/hm/mt item id
+	pop af ; TM/HM number
 	jp .tm_or_hm
-	; a needs to be the TM/HM/MT item id	
+	; a needs to be the TM/HM number
 	; do not increment index, so it will print both on next page
 
 Pokedex_anymoreFieldMoves:
