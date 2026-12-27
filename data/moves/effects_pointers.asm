@@ -157,4 +157,15 @@ MoveEffectsPointers:
 	dw Teleport
 	dw DefenseCurl
 	dw BugBite
+	dw PerishSong
+	dw CloseCombat
+	dw Venoshock
+	dw ToxicSpikes
+	dw GyroBall
+	dw FlareBlitz
+	dw SuckerPunch
+	dw KnockOff
+	dw RaiseStats
+	dw RaiseStats
+	dw RaiseStats
 	assert_table_length NUM_MOVE_EFFECTS

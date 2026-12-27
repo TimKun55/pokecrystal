@@ -16,7 +16,9 @@ DebugMoveAnimationTable:
 	dw ANCIENTPOWER
 	dw AQUA_JET
 	dw AQUA_TAIL
+	dw ASTONISH
 	dw ATTRACT
+	dw AURA_SPHERE
 	dw AURORA_BEAM
 	dw BARRIER
 	dw BATON_PASS
@@ -26,7 +28,9 @@ DebugMoveAnimationTable:
 	dw BITE
 	dw BLIZZARD
 	dw BODY_SLAM
+	dw BONEMERANG
 	dw BONE_CLUB
+	dw BRAVE_BIRD
 	dw BUBBLEBEAM
 	dw BUG_BITE
 	dw BUG_BUZZ
@@ -35,6 +39,7 @@ DebugMoveAnimationTable:
 	dw CALM_MIND
 	dw CHARGE_BEAM
 	dw CHARM
+	dw CLOSE_COMBAT
 	dw CONFUSE_RAY
 	dw CONFUSION
 	dw CONSTRICT
@@ -42,6 +47,7 @@ DebugMoveAnimationTable:
 	dw COTTON_SPORE
 	dw COUNTER
 	dw CROSS_CHOP
+	dw CROSS_POISON
 	dw CRUNCH
 	dw CURSE
 	dw CUT
@@ -52,11 +58,15 @@ DebugMoveAnimationTable:
 	dw DIG
 	dw DISABLE
 	dw DISARM_VOICE
+	dw DIVE
 	dw DIZZY_PUNCH
 	dw DOUBLESLAP
+	dw DOUBLE_EDGE
 	dw DOUBLE_KICK
 	dw DOUBLE_TEAM
 	dw DRAGONBREATH
+	dw DRAGON_CLAW
+	dw DRAGON_DANCE
 	dw DRAGON_PULSE
 	dw DRAGON_RAGE
 	dw DRAIN_KISS
@@ -65,11 +75,13 @@ DebugMoveAnimationTable:
 	dw DRILL_PECK
 	dw DYNAMICPUNCH
 	dw EARTHQUAKE
+	dw EARTH_POWER
 	dw EMBER
 	dw ENCORE
 	dw ENDURE
 	dw ENERGY_BALL
 	dw EXPLOSION
+	dw EXTRASENSORY
 	dw EXTREMESPEED
 	dw FALSE_SWIPE
 	dw FEINT_ATTACK
@@ -79,6 +91,7 @@ DebugMoveAnimationTable:
 	dw FLAMETHROWER
 	dw FLAME_CHARGE
 	dw FLAME_WHEEL
+	dw FLARE_BLITZ
 	dw FLASH
 	dw FLASH_CANNON
 	dw FLY
@@ -97,6 +110,7 @@ DebugMoveAnimationTable:
 	dw GROWTH_PUNCH
 	dw GUNK_SHOT
 	dw GUST
+	dw GYRO_BALL
 	dw HAIL
 	dw HARDEN
 	dw HAZE
@@ -107,6 +121,7 @@ DebugMoveAnimationTable:
 	dw HEX
 	dw HIDDEN_POWER
 	dw HI_JUMP_KICK
+	dw HONE_CLAWS
 	dw HORN_ATTACK
 	dw HURRICANE
 	dw HYDRO_PUMP
@@ -115,13 +130,16 @@ DebugMoveAnimationTable:
 	dw HYPNOSIS
 	dw ICE_BEAM
 	dw ICE_PUNCH
+	dw ICE_SHARD
 	dw ICICLE_CRASH
 	dw ICICLE_SPEAR
 	dw ICY_WIND
 	dw IRON_BASH
 	dw IRON_DEFENSE
+	dw IRON_HEAD
 	dw IRON_TAIL
 	dw KARATE_CHOP
+	dw KNOCK_OFF
 	dw LEECH_LIFE
 	dw LEECH_SEED
 	dw LEER
@@ -142,6 +160,7 @@ DebugMoveAnimationTable:
 	dw MINIMIZE
 	dw MIRROR_COAT
 	dw MIRROR_MOVE
+	dw MIRROR_SHOT
 	dw MIST
 	dw MOONBLAST
 	dw MUD_SLAP
@@ -154,6 +173,7 @@ DebugMoveAnimationTable:
 	dw PAIN_SPLIT
 	dw PAY_DAY
 	dw PECK
+	dw PERISH_SONG
 	dw PETAL_DANCE
 	dw PIN_MISSILE
 	dw PLAY_ROUGH
@@ -161,12 +181,16 @@ DebugMoveAnimationTable:
 	dw POISON_JAB
 	dw POISON_STING
 	dw POWDER_SNOW
+	dw POWER_GEM
+	dw POWER_WHIP
 	dw PRESENT
 	dw PROTECT
 	dw PSYBEAM
 	dw PSYCHIC_M
+	dw PSYCHO_CUT
 	dw PURSUIT
 	dw QUICK_ATTACK
+	dw QUIVER_DANCE
 	dw RAGE
 	dw RAIN_DANCE
 	dw RAPID_SPIN
@@ -183,6 +207,7 @@ DebugMoveAnimationTable:
 	dw ROCK_THROW
 	dw ROCK_TOMB
 	dw ROLLOUT
+	dw ROOST
 	dw SACRED_FIRE
 	dw SAFEGUARD
 	dw SANDSTORM
@@ -192,8 +217,10 @@ DebugMoveAnimationTable:
 	dw SCARY_FACE
 	dw SCRATCH
 	dw SCREECH
+	dw SEED_BOMB
 	dw SEISMIC_TOSS
 	dw SHADOW_BALL
+	dw SHADOW_CLAW
 	dw SIGNAL_BEAM
 	dw SILVER_WIND
 	dw SING
@@ -206,11 +233,13 @@ DebugMoveAnimationTable:
 	dw SLUDGE_BOMB
 	dw SMOG
 	dw SMOKESCREEN
+	dw SNARL
 	dw SNORE
 	dw SOLARBEAM
 	dw SONICBOOM
 	dw SPARK
 	dw SPIKES
+	dw SPIRIT_BREAK
 	dw SPITE
 	dw SPLASH
 	dw SPORE
@@ -222,6 +251,7 @@ DebugMoveAnimationTable:
 	dw STRUGGLE
 	dw STUN_SPORE
 	dw SUBSTITUTE
+	dw SUCKER_PUNCH
 	dw SUNNY_DAY
 	dw SUPERSONIC
 	dw SUPER_FANG
@@ -243,16 +273,19 @@ DebugMoveAnimationTable:
 	dw THUNDERSHOCK
 	dw THUNDER_WAVE
 	dw TOXIC
+	dw TOXIC_SPIKES
 	dw TRANSFORM
 	dw TRIPLE_KICK
 	dw TRI_ATTACK
 	dw TWISTER
+	dw VENOSHOCK
 	dw VINE_WHIP
 	dw VITAL_THROW
 	dw WATERFALL
 	dw WATER_GUN
 	dw WATER_PULSE
 	dw WHIRLPOOL
+	dw WILD_CHARGE
 	dw WILL_O_WISP
 	dw WING_ATTACK
 	dw WRAP
@@ -306,6 +339,8 @@ DisplayUsedMoveText:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp_move DIG
+	jr z, .first_phase
+	cp_move DIVE
 	jr z, .first_phase
 	cp_move EXPLOSION
 	jr z, .first_phase

@@ -498,6 +498,165 @@ HandleFutureSight:
 	call UpdateBattleMonInParty
 	jp UpdateEnemyMonInParty
 
+HandlePerishSong:
+	ldh a, [hSerialConnectionStatus]
+	cp USING_EXTERNAL_CLOCK
+	jr z, .enemy_first
+	call SetPlayerTurn
+	call .do_it
+	call SetEnemyTurn
+	jr .do_it
+
+.enemy_first
+	call SetEnemyTurn
+	call .do_it
+	call SetPlayerTurn
+
+.do_it
+	ld hl, wPlayerPerishCount
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .okay
+	ld hl, wEnemyPerishCount
+
+.okay
+	ld a, [hl]
+	and a
+	ret z
+	dec a
+	ld [hl], a
+	ld [wTextDecimalByte], a
+	push af
+	ld hl, PerishCountText
+	call StdBattleTextbox
+	pop af
+	ret nz
+
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wBattleMonHP
+	jr z, .faint
+	ld hl, wEnemyMonHP
+.faint
+	xor a
+	ld [hli], a
+	ld [hl], a
+	call UpdateUserInParty
+	jmp RefreshBattleHuds
+
+HandleToxicSpikes:
+; Poison the user, which has just switched in, if there are Toxic Spikes.
+	ld hl, wPlayerScreens
+	ld de, wBattleMonType
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_side
+	ld hl, wEnemyScreens
+	ld de, wEnemyMonType
+.got_side
+	bit SCREENS_TOXIC_SPIKES, [hl]
+	ret z
+
+; Spikes may have knocked it out.
+	push hl
+	farcall HasUserFainted
+	pop hl
+	ret z
+
+	ld a, [de]
+	ld b, a
+	inc de
+	ld a, [de]
+	ld c, a
+	cp FLYING
+	ret z
+	ld a, b
+	cp FLYING
+	ret z
+
+; Poison-types clear them.
+	cp POISON
+	jmp z, .clear
+	ld a, c
+	cp POISON
+	jr z, .clear
+
+	cp STEEL
+	ret z
+	ld a, b
+	cp STEEL
+	ret z
+
+	bit SCREENS_SAFEGUARD, [hl]
+	ret nz
+
+	push hl
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+	pop hl
+	and a
+	ret nz
+
+	push hl
+	callfar GetUserItem
+	pop hl
+	ld a, b
+	cp HELD_PREVENT_POISON
+	ret z
+
+	bit SCREENS_TOXIC_SPIKES_2, [hl]
+	push af
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVarAddr
+	set PSN, [hl]
+	ld a, BATTLE_VARS_SUBSTATUS5
+	call GetBattleVarAddr
+	res SUBSTATUS_TOXIC, [hl]
+	pop af
+	push af
+	jr z, .not_toxic
+	set SUBSTATUS_TOXIC, [hl]
+	ld hl, wPlayerToxicCount
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_count
+	ld hl, wEnemyToxicCount
+.got_count
+	ld [hl], 0
+.not_toxic
+	call UpdateUserInParty
+
+	xor a
+	ld [wNumHits], a
+	ld de, ANIM_PSN
+	farcall Call_PlayBattleAnim
+	ld b, CGB_BATTLE_COLORS
+	call GetCGBLayout
+	call SetDefaultBGPAndOBP
+	call DelayFrame
+	call RefreshBattleHuds
+
+; The texts and the item are written for the opponent's turn.
+	call .switch_turn
+	pop af
+	ld hl, WasPoisonedText
+	jr z, .got_text
+	ld hl, BadlyPoisonedText
+.got_text
+	call StdBattleTextbox
+	farcall UseHeldStatusHealingItem
+.switch_turn
+	ldh a, [hBattleTurn]
+	xor 1
+	ldh [hBattleTurn], a
+	ret
+
+.clear
+	res SCREENS_TOXIC_SPIKES, [hl]
+	res SCREENS_TOXIC_SPIKES_2, [hl]
+	ld hl, AbsorbedToxicSpikesText
+	jmp StdBattleTextbox
+
 CheckRedsPikachu:
 ;CheckBoostingAbilities:
 	call HandleRedsPikachuOffenses
@@ -875,6 +1034,9 @@ FieldInfoBox1:
 	lb bc, 1, 3
 	ld de, FieldTexts.spikes
 	call FieldInfoBox1Spikes
+	lb bc, 1, 4
+	ld de, FieldTexts.toxic_spikes
+	call FieldInfoBox1ToxicSpikes
 
 ; confused
 	ld de, FieldTexts.confused
@@ -1028,7 +1190,27 @@ FieldInfoBox1Spikes: ; input: bc -> coords
 	add 10
 	ld b, a
 	call CoordsBCtoHL
-	jp PlaceString
+	jmp PlaceString
+
+FieldInfoBox1ToxicSpikes: ; input: bc -> coords
+	ld hl, wPlayerScreens
+	bit SCREENS_TOXIC_SPIKES, [hl]
+	jr z, .enemy
+	push de
+	call CoordsBCtoHL
+	push bc
+	call PlaceString
+	pop bc
+	pop de
+.enemy
+	ld hl, wEnemyScreens
+	bit SCREENS_TOXIC_SPIKES, [hl]
+	ret z
+	ld a, b
+	add 10
+	ld b, a
+	call CoordsBCtoHL
+	jmp PlaceString
 
 FieldInfoBox2Mist:
 	ld hl, wPlayerScreens
@@ -1183,6 +1365,8 @@ FieldTexts:
 	
 .spikes:
 	db "Spikes@"
+.toxic_spikes:
+	db "T.Spikes@"
 
 .leech_seed:
 	db "Seeded@"

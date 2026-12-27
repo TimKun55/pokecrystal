@@ -260,6 +260,39 @@ MovedexDescriptions:
 	dw 0 ; DAZZLINGLEAM
 	dw 0 ; MOONBLAST
 	dw 0 ; PLAY_ROUGH
+	dw MovedexTakeDownText ; DOUBLE_EDGE
+	dw MovedexPerishSongText ; PERISH_SONG
+	dw MovedexCloseCombatText ; CLOSE_COMBAT
+	dw MovedexBraveBirdText ; BRAVE_BIRD
+	dw 0 ; ROOST
+	dw 0 ; VENOSHOCK
+	dw MovedexToxicSpikesText ; TOXIC_SPIKES
+	dw 0 ; EARTH_POWER
+	dw 0 ; BONEMERANG
+	dw 0 ; POWER_GEM
+	dw MovedexFlinchText ; ASTONISH
+	dw MovedexKarateChopText ; SHADOW_CLAW
+	dw MovedexFlinchText ; IRON_HEAD
+	dw MovedexGyroBallText ; GYRO_BALL
+	dw MovedexFlareBlitzText ; FLARE_BLITZ
+	dw MovedexDiveText ; DIVE
+	dw 0 ; POWER_WHIP
+	dw MovedexTakeDownText ; WILD_CHARGE
+	dw MovedexFlinchText ; EXTRASENSORY
+	dw 0 ; ICE_SHARD
+	dw MovedexSuckerPunchText ; SUCKER_PUNCH
+	dw MovedexKnockOffText ; KNOCK_OFF
+	dw 0 ; HONE_CLAWS
+	dw 0 ; DRAGON_DANCE
+	dw 0 ; DRAGON_CLAW
+	dw 0 ; QUIVER_DANCE
+	dw 0 ; AURA_SPHERE
+	dw 0 ; SNARL
+	dw MovedexKarateChopText ; PSYCHO_CUT
+	dw 0 ; SPIRIT_BREAK
+	dw 0 ; MIRROR_SHOT
+	dw 0 ; SEED_BOMB
+	dw MovedexKarateChopText ; CROSS_POISON
 	assert_table_length NUM_ATTACKS
 
 MovedexKarateChopText:
@@ -1221,4 +1254,116 @@ MovedexDragonbreathText:
 	db   "A blast of breath."
 	next "May cause"
 	next "Paralysis.@"
+	db 0
+
+MovedexPerishSongText:
+	db   "Every #mon that"
+	next "hears it faints"
+	next "after 3 turns."
+
+	page "Switching out ends"
+	next "the count. Baton"
+	next "Pass keeps it.@"
+	db 0
+
+MovedexCloseCombatText:
+	db   "Fights up close"
+	next "without guarding."
+
+	page "The user's Def and"
+	next "SpDef fall by 1.@"
+	db 0
+
+MovedexBraveBirdText:
+	db   "A reckless dive"
+	next "from low altitude."
+
+	page "The user loses 1/4"
+	next "of the damage it"
+	next "deals.@"
+	db 0
+
+MovedexToxicSpikesText:
+	db   "Lays poison spikes"
+	next "around the foe's"
+	next "side."
+
+	page "Causes Poison when"
+	next "a foe switches in."
+
+	page "Used twice, the"
+	next "Poison gets worse"
+	next "every turn."
+
+	page "No effect on"
+	next "Flying-types and"
+	next "Steel-types."
+
+	page "Poison-types clear"
+	next "them away by"
+	next "switching in.@"
+	db 0
+
+MovedexGyroBallText:
+	db   "Spins to tackle"
+	next "the foe."
+
+	page "The slower the"
+	next "user is than the"
+	next "foe, the stronger."
+
+	page "Its power ranges"
+	next "from 1 to 150.@"
+	db 0
+
+MovedexFlareBlitzText:
+	db   "A reckless tackle."
+	next "May cause Burn."
+
+	page "The user loses 1/4"
+	next "of the damage it"
+	next "deals."
+
+	page "Cures the user of"
+	next "Frostbite.@"
+	db 0
+
+MovedexDiveText:
+	db   "Dives on turn 1"
+	next "and strikes on"
+	next "turn 2."
+
+	page "Most moves miss"
+	next "the user while it"
+	next "is underwater."
+
+	page "Surf and Whirlpool"
+	next "hit it for double"
+	next "damage.@"
+	db 0
+
+MovedexSuckerPunchText:
+	db   "Moves first, but"
+	next "only hits a foe"
+	next "about to attack."
+
+	page "Fails if the foe"
+	next "moves first or"
+	next "isn't attacking.@"
+	db 0
+
+MovedexKnockOffText:
+	db   "Knocks away the"
+	next "foe's held item."
+
+	page "Does 1.5x damage"
+	next "if the foe has an"
+	next "item to lose."
+
+	page "The item returns"
+	next "when the battle"
+	next "ends."
+
+	page "Mail can't be"
+	next "knocked off.@"
 	db 0

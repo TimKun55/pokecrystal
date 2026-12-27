@@ -1041,6 +1041,38 @@ SpikesText:
 	cont "<TARGET>!"
 	prompt
 
+ToxicSpikesText:
+	text "Poison spikes were"
+	line "scattered around"
+	cont "<TARGET>!"
+	prompt
+
+AbsorbedToxicSpikesText:
+	text "<USER>"
+	line "cleared away the"
+	cont "poison spikes!"
+	prompt
+
+KnockedOffText:
+	text "<USER>"
+	line "knocked off the"
+	cont "foe's @"
+	text_ram wStringBuffer1
+	text "!"
+	prompt
+
+StartPerishText:
+	text "Both #mon will"
+	line "faint in 3 turns!"
+	prompt
+
+PerishCountText:
+	text "<USER>'s"
+	line "Perish count is @"
+	text_decimal wTextDecimalByte, 1, 1
+	text "!"
+	prompt
+
 IdentifiedText:
 	text "<USER>"
 	line "identified"

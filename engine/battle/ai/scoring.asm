@@ -476,6 +476,10 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_FLY,              AI_Smart_Fly
 	dbw EFFECT_HEX,              AI_Smart_Hex
 	dbw EFFECT_HAIL,             AI_Smart_Hail
+	dbw EFFECT_PERISH_SONG,      AI_Smart_PerishSong
+	dbw EFFECT_VENOSHOCK,        AI_Smart_Venoshock
+	dbw EFFECT_FLARE_BLITZ,      AI_Smart_DefrostBurnHit
+	dbw EFFECT_SUCKER_PUNCH,     AI_Smart_PriorityHit
 	db -1 ; end
 
 AI_Smart_Sleep:
@@ -1572,6 +1576,54 @@ AI_Smart_Hex:
 	dec [hl]
 	ret
 
+AI_Smart_Venoshock:
+; Greatly encourage this move if the player is poisoned.
+
+	ld a, [wBattleMonStatus]
+	bit PSN, a
+	ret z
+	dec [hl]
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_PerishSong:
+; Discourage this move if the enemy has no other #mon to switch to.
+	push hl
+	callfar FindAliveEnemyMons
+	pop hl
+	jr c, .no
+
+; 50% chance to encourage this move if the player can't switch out.
+	ld a, [wPlayerSubStatus5]
+	bit SUBSTATUS_CANT_RUN, a
+	jr nz, .yes
+
+; 50% chance to discourage this move if the player has no super-effective moves.
+	push hl
+	callfar CheckPlayerMoveTypeMatchups
+	ld a, [wEnemyAISwitchScore]
+	cp BASE_AI_SWITCH_SCORE
+	pop hl
+	ret c
+
+	call AI_50_50
+	ret c
+	inc [hl]
+	ret
+
+.yes
+	call AI_50_50
+	ret c
+	dec [hl]
+	ret
+
+.no
+	ld a, [hl]
+	add 5
+	ld [hl], a
+	ret
+
 AI_Smart_Spite:
 	ld a, [wLastPlayerCounterMove]
 	and a
@@ -2329,7 +2381,7 @@ AI_Smart_RapidSpin:
 	jr nz, .encourage
 
 	ld a, [wEnemyScreens]
-	bit SCREENS_SPIKES, a
+	and 1 << SCREENS_SPIKES | 1 << SCREENS_TOXIC_SPIKES
 	ret z
 
 .encourage

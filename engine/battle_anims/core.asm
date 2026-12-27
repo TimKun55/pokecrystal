@@ -33,28 +33,23 @@ InitBattleAnimation:
 rept BATTLEANIMOBJ_LENGTH
 	add hl, de
 endr
-	ld e, l
-	ld d, h
+	push bc
+	push hl
 	ld hl, BATTLEANIMSTRUCT_INDEX
 	add hl, bc
 	ld a, [wLastAnimObjectIndex]
 	ld [hli], a ; BATTLEANIMSTRUCT_INDEX
-	ld a, [de]
-	inc de
-	ld [hli], a ; BATTLEANIMSTRUCT_OAMFLAGS
-	ld a, [de]
-	inc de
-	ld [hli], a ; BATTLEANIMSTRUCT_FIX_Y
-	ld a, [de]
-	inc de
-	ld [hli], a ; BATTLEANIMSTRUCT_FRAMESET_ID
-	ld a, [de]
-	inc de
-	ld [hli], a ; BATTLEANIMSTRUCT_FUNCTION
-	ld a, [de]
-	inc de
-	ld [hli], a ; BATTLEANIMSTRUCT_PALETTE
-	ld a, [de]
+	ld e, l
+	ld d, h
+	pop hl
+	; BATTLEANIMSTRUCT_OAMFLAGS to BATTLEANIMSTRUCT_TILEID
+	ld bc, BATTLEANIMOBJ_LENGTH
+	ld a, BANK(BattleAnimObjects)
+	call FarCopyBytes
+	pop bc
+	ld hl, BATTLEANIMSTRUCT_TILEID
+	add hl, bc
+	ld a, [hl]
 	call GetBattleAnimTileOffset
 	ld [hli], a ; BATTLEANIMSTRUCT_TILEID
 	ld a, [wBattleObjectTempXCoord]
@@ -292,5 +287,3 @@ _ExecuteBGEffects:
 
 _QueueBGEffect:
 	farjp QueueBGEffect
-
-INCLUDE "data/battle_anims/objects.asm"

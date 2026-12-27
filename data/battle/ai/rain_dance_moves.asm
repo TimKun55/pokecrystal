@@ -13,4 +13,5 @@ RainDanceMoves:
 	dw SCALD
 	dw AQUA_TAIL
 	dw WHIRLPOOL
+	dw DIVE
 	dw -1 ; end

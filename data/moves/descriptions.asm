@@ -255,6 +255,39 @@ MoveDescriptions::
 	dw DazzlingleamDescription
 	dw MoonblastDescription
 	dw PlayRoughDescription
+	dw TakeDownDescription
+	dw PerishSongDescription
+	dw CloseCombatDescription
+	dw BraveBirdDescription
+	dw RecoverDescription
+	dw VenoshockDescription
+	dw ToxicSpikesDescription
+	dw EarthPowerDescription
+	dw BonemerangDescription
+	dw PowerGemDescription
+	dw BiteDescription
+	dw NightSlashDescription
+	dw BiteDescription
+	dw GyroBallDescription
+	dw FlareBlitzDescription
+	dw DiveDescription
+	dw PowerWhipDescription
+	dw WildChargeDescription
+	dw BiteDescription
+	dw QuickAttackDescription
+	dw SuckerPunchDescription
+	dw KnockOffDescription
+	dw HoneClawsDescription
+	dw DragonDanceDescription
+	dw DragonClawDescription
+	dw QuiverDanceDescription
+	dw AuraSphereDescription
+	dw SnarlDescription
+	dw NightSlashDescription
+	dw SpiritBreakDescription
+	dw MirrorShotDescription
+	dw SeedBombDescription
+	dw CrossPoisonDescription
 	assert_table_length NUM_ATTACKS
 
 EnergyBallDescription:
@@ -1104,4 +1137,103 @@ MoonblastDescription:
 BugBuzzDescription:
 	db   "Vibrates wings"
 	line "loudly. SpDef ▼1.@"
-	
+
+PerishSongDescription:
+	db   "Both #mon faint"
+	line "in 3 turns.@"
+
+CloseCombatDescription:
+	db   "Drops its guard."
+	line "Def and SpDef ▼1.@"
+
+BraveBirdDescription:
+	db   "A reckless dive"
+	line "that hurts user.@"
+
+VenoshockDescription:
+	db   "Double damage to a"
+	line "poisoned target.@"
+
+ToxicSpikesDescription:
+	db   "Poisons foes when"
+	line "they switch in.@"
+
+EarthPowerDescription:
+	db   "Erupts beneath the"
+	line "foe. SpDef ▼1.@"
+
+BonemerangDescription:
+	db   "Throws a bone that"
+	line "hits twice.@"
+
+PowerGemDescription:
+	db   "Attacks with rays"
+	line "of gem-like light.@"
+
+GyroBallDescription:
+	db   "Stronger if slower"
+	line "than the foe.@"
+
+FlareBlitzDescription:
+	db   "May burn the foe,"
+	line "but hurts user.@"
+
+DiveDescription:
+	db   "Turn 1: Dive."
+	line "Turn 2: Attack.@"
+
+PowerWhipDescription:
+	db   "Whips the foe with"
+	line "vines or tendrils.@"
+
+WildChargeDescription:
+	db   "A charged tackle"
+	line "that hurts user.@"
+
+SuckerPunchDescription:
+	db   "Strikes first if"
+	line "the foe attacks.@"
+
+KnockOffDescription:
+	db   "Knocks away the"
+	line "foe's held item.@"
+
+HoneClawsDescription:
+	db   "Sharpens claws."
+	line "Atk and Acc ▲1.@"
+
+DragonDanceDescription:
+	db   "A mystic dance."
+	line "Atk and Speed ▲1.@"
+
+DragonClawDescription:
+	db   "Slashes the foe"
+	line "with sharp claws.@"
+
+QuiverDanceDescription:
+	db   "A light dance. ▲1"
+	line "SpAtk,SpDef,Speed.@"
+
+AuraSphereDescription:
+	db   "Fires aura power"
+	line "that never misses.@"
+
+SnarlDescription:
+	db   "Yells at the foe."
+	line "SpAtk ▼1.@"
+
+SpiritBreakDescription:
+	db   "Breaks the foe's"
+	line "spirit. SpAtk ▼1.@"
+
+MirrorShotDescription:
+	db   "Flashes energy at"
+	line "the foe. Acc ▼1.@"
+
+SeedBombDescription:
+	db   "Drops hard-shelled"
+	line "seeds on the foe.@"
+
+CrossPoisonDescription:
+	db   "Often lands a crit"
+	line "and may poison.@"

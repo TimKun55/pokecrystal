@@ -31,4 +31,7 @@ EncoreMoves:
 	dw RAIN_DANCE
 	dw SUNNY_DAY
 	dw CALM_MIND
+	dw HONE_CLAWS
+	dw DRAGON_DANCE
+	dw QUIVER_DANCE
 	dw -1 ; end

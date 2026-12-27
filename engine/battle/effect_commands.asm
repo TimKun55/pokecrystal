@@ -328,13 +328,9 @@ CantMove:
 
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp_move FLY
-	jr z, .fly_dig
-
-	cp_move DIG
+	call IsFlyDigOrDive
 	ret nz
 
-.fly_dig
 	res SUBSTATUS_UNDERGROUND, [hl]
 	res SUBSTATUS_FLYING, [hl]
 	jp AppearUserRaiseSub
@@ -1724,7 +1720,7 @@ BattleCommand_CheckHit:
 	ret z
 
 	bit SUBSTATUS_FLYING, a
-	jr z, .DigMoves
+	jmp z, DoesMoveHitUnderground
 
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
@@ -1736,15 +1732,6 @@ BattleCommand_CheckHit:
 	cp_move THUNDER
 	ret z
 	cp_move TWISTER
-	ret
-
-.DigMoves:
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-
-	cp_move EARTHQUAKE
-	ret z
-	cp_move MAGNITUDE
 	ret
 
 .ThunderRain:
@@ -2004,11 +1991,8 @@ BattleCommand_MoveAnimNoSub:
 
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp_move FLY
-	jr z, .clear_sprite
-	cp_move DIG
+	call IsFlyDigOrDive
 	ret nz
-.clear_sprite
 	jp AppearUserLowerSub
 
 .alternate_anim
@@ -2097,9 +2081,7 @@ BattleCommand_FailureText:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVarAddr
 
-	cp_move FLY
-	jr z, .fly_dig
-	cp_move DIG
+	call IsFlyDigOrDive
 	jr z, .fly_dig
 
 ; Move effect:
@@ -5681,9 +5663,7 @@ BattleCommand_Charge:
 	call LoadMoveAnim
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp_move FLY
-	jr z, .flying
-	cp_move DIG
+	call IsFlyDigOrDive
 	jr z, .flying
 	call BattleCommand_RaiseSub
 	jr .not_flying
@@ -5698,9 +5678,20 @@ BattleCommand_Charge:
 	ld b, a
 	cp_move FLY
 	jr z, .set_flying
+	cp_move DIVE
+	jr z, .set_underwater
 	cp_move DIG
 	jr nz, .dont_set_digging
 	set SUBSTATUS_UNDERGROUND, [hl]
+	assert wPlayerSubStatus2 == wPlayerSubStatus3 - 1 && wEnemySubStatus2 == wEnemySubStatus3 - 1
+	dec hl
+	res SUBSTATUS_UNDERWATER, [hl]
+	jr .dont_set_digging
+
+.set_underwater
+	set SUBSTATUS_UNDERGROUND, [hl]
+	dec hl
+	set SUBSTATUS_UNDERWATER, [hl]
 	jr .dont_set_digging
 
 .set_flying
@@ -5742,6 +5733,10 @@ BattleCommand_Charge:
 	ld hl, .BattleFlewText
 	jr z, .done
 
+	cp_move DIVE
+	ld hl, .BattleDoveText
+	jr z, .done
+
 	cp_move DIG
 	ld hl, .BattleDugText
 
@@ -5759,6 +5754,19 @@ BattleCommand_Charge:
 .BattleDugText:
 	text_far _BattleDugText
 	text_end
+
+.BattleDoveText:
+	text_far _BattleDoveText
+	text_end
+
+IsFlyDigOrDive:
+; Return z if move a leaves the field on its first turn.
+	cp_move FLY
+	ret z
+	cp_move DIG
+	ret z
+	cp_move DIVE
+	ret
 
 BattleCommand_Unused3C:
 ; effect0x3c
@@ -6074,6 +6082,8 @@ INCLUDE "engine/battle/move_effects/acrobatics.asm"
 
 INCLUDE "engine/battle/move_effects/hex.asm"
 
+INCLUDE "engine/battle/move_effects/venoshock.asm"
+
 BattleCommand_DoubleFlyingDamage:
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar
@@ -6081,11 +6091,33 @@ BattleCommand_DoubleFlyingDamage:
 	ret z
 	jr DoubleDamage
 
+DoesMoveHitUnderground:
+; Return z if the current move can hit an opponent that is using Dig or Dive.
+	ld a, BATTLE_VARS_SUBSTATUS2_OPP
+	call GetBattleVar
+	bit SUBSTATUS_UNDERWATER, a
+	ld a, BATTLE_VARS_MOVE_ANIM
+	jr nz, .underwater
+	call GetBattleVar
+	cp_move EARTHQUAKE
+	ret z
+	cp_move MAGNITUDE
+	ret
+
+.underwater
+	call GetBattleVar
+	cp_move SURF
+	ret z
+	cp_move WHIRLPOOL
+	ret
+
 BattleCommand_DoubleUndergroundDamage:
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar
 	bit SUBSTATUS_UNDERGROUND, a
 	ret z
+	call DoesMoveHitUnderground
+	ret nz
 	; fallthrough
 DoubleDamage:
 	ld hl, wCurDamage + 1
@@ -6473,6 +6505,14 @@ INCLUDE "engine/battle/move_effects/endure.asm"
 
 INCLUDE "engine/battle/move_effects/spikes.asm"
 
+INCLUDE "engine/battle/move_effects/toxic_spikes.asm"
+
+INCLUDE "engine/battle/move_effects/perish_song.asm"
+
+INCLUDE "engine/battle/move_effects/sucker_punch.asm"
+
+INCLUDE "engine/battle/move_effects/close_combat.asm"
+
 INCLUDE "engine/battle/move_effects/foresight.asm"
 
 INCLUDE "engine/battle/move_effects/sandstorm.asm"
@@ -6493,6 +6533,15 @@ BattleCommand_HappinessPower:
 BattleCommand_BugBite:
 	farjp _BattleCommand_BugBite
 
+BattleCommand_GyroBallPower:
+	farjp _BattleCommand_GyroBallPower
+
+BattleCommand_KnockOffBoost:
+	farjp _BattleCommand_KnockOffBoost
+
+BattleCommand_KnockOff:
+	farjp _BattleCommand_KnockOff
+
 INCLUDE "engine/battle/move_effects/present.asm"
 
 INCLUDE "engine/battle/move_effects/safeguard.asm"
@@ -6500,6 +6549,8 @@ INCLUDE "engine/battle/move_effects/safeguard.asm"
 INCLUDE "engine/battle/move_effects/calmmind.asm"
 
 INCLUDE "engine/battle/move_effects/bulkup.asm"
+
+INCLUDE "engine/battle/move_effects/raise_stats.asm"
 
 INCLUDE "engine/battle/move_effects/growth.asm"
 

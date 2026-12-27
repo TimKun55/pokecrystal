@@ -16,9 +16,11 @@ _BattleCommand_ClearHazards:
 	ld hl, wEnemyScreens
 	ld de, wEnemyWrapCount
 .got_screens_wrap
-	bit SCREENS_SPIKES, [hl]
+	ld a, [hl]
+	and 1 << SCREENS_SPIKES | 1 << SCREENS_TOXIC_SPIKES | 1 << SCREENS_TOXIC_SPIKES_2
 	jr z, .no_spikes
-	res SCREENS_SPIKES, [hl]
+	xor [hl]
+	ld [hl], a
 	ld hl, BlewSpikesText
 	push de
 	call StdBattleTextbox

@@ -10,6 +10,12 @@ _BattleCommand_Thief:
 	and a
 	ret nz
 
+; An item that was knocked off is still in the party struct.
+
+	ld a, [de]
+	and a
+	ret nz
+
 ; The enemy needs to have an item to steal.
 
 	call .enemyitem

@@ -185,7 +185,7 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | SLP_MASK
 	const SUBSTATUS_CURSE
 	const SUBSTATUS_PROTECT
 	const SUBSTATUS_IDENTIFIED
-	const SUBSTATUS_PERISH ; removed
+	const SUBSTATUS_PERISH ; unused, see wPlayerPerishCount
 	const SUBSTATUS_ENDURE
 	const SUBSTATUS_ROLLOUT
 	const SUBSTATUS_IN_LOVE
@@ -193,6 +193,7 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | SLP_MASK
 ; wPlayerSubStatus2 or wEnemySubStatus2 bit flags
 	const_def
 	const SUBSTATUS_CURLED
+	const SUBSTATUS_UNDERWATER ; only read while SUBSTATUS_UNDERGROUND is set
 
 ; wPlayerSubStatus3 or wEnemySubStatus3 bit flags
 	const_def
@@ -234,6 +235,8 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | SLP_MASK
 	const SCREENS_SAFEGUARD
 	const SCREENS_LIGHT_SCREEN
 	const SCREENS_REFLECT
+	const SCREENS_TOXIC_SPIKES
+	const SCREENS_TOXIC_SPIKES_2 ; second layer
 
 ; values in wBattleWeather
 	const_def

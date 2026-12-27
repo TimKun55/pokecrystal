@@ -65,6 +65,12 @@ AnimObjGFX:
 	anim_obj_gfx 24, AnimObjSwirlGFX
 	anim_obj_gfx 32, AnimObjVortexGFX
 	anim_obj_gfx 12, AnimObjBerryGFX
+	anim_obj_gfx 36, AnimObjSkyAttackGFX
+	anim_obj_gfx  5, AnimObjMisc2GFX
+	anim_obj_gfx 55, AnimObjGyroBallGFX
+	anim_obj_gfx 18, AnimObjBigWhipGFX
+	anim_obj_gfx  4, AnimObjFeatherGFX
+	anim_obj_gfx 13, AnimObjBigGlowGFX
 	assert_table_length NUM_BATTLE_ANIM_GFX + 1
 
 AnimBallObjGFX:

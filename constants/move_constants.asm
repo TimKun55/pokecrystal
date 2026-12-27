@@ -280,6 +280,39 @@
 	const DAZZLINGLEAM ; fc
 	const MOONBLAST    ; fd
 	const PLAY_ROUGH   ; fe
+	const DOUBLE_EDGE  ; ff
+	const PERISH_SONG  ; 100
+	const CLOSE_COMBAT ; 101
+	const BRAVE_BIRD   ; 102
+	const ROOST        ; 103
+	const VENOSHOCK    ; 104
+	const TOXIC_SPIKES ; 105
+	const EARTH_POWER  ; 106
+	const BONEMERANG   ; 107
+	const POWER_GEM    ; 108
+	const ASTONISH     ; 109
+	const SHADOW_CLAW  ; 10a
+	const IRON_HEAD    ; 10b
+	const GYRO_BALL    ; 10c
+	const FLARE_BLITZ  ; 10d
+	const DIVE         ; 10e
+	const POWER_WHIP   ; 10f
+	const WILD_CHARGE  ; 110
+	const EXTRASENSORY ; 111
+	const ICE_SHARD    ; 112
+	const SUCKER_PUNCH ; 113
+	const KNOCK_OFF    ; 114
+	const HONE_CLAWS   ; 115
+	const DRAGON_DANCE ; 116
+	const DRAGON_CLAW  ; 117
+	const QUIVER_DANCE ; 118
+	const AURA_SPHERE  ; 119
+	const SNARL        ; 11a
+	const PSYCHO_CUT   ; 11b
+	const SPIRIT_BREAK ; 11c
+	const MIRROR_SHOT  ; 11d
+	const SEED_BOMB    ; 11e
+	const CROSS_POISON ; 11f
 DEF NUM_ATTACKS EQU const_value - 1
 
 DEF CANNOT_MOVE EQU $ff
@@ -287,34 +320,34 @@ DEF CANNOT_MOVE EQU $ff
 ; Battle animations use the same constants as the moves up to this point.
 ; wFXAnimID holds them as words, and never a move ID.
 
-	const ANIM_SWEET_SCENT_2     ; ff
-	const ANIM_THROW_POKE_BALL   ; 100
-	const ANIM_SEND_OUT_MON      ; 101
-	const ANIM_RETURN_MON        ; 102
-	const ANIM_CONFUSED          ; 103
-	const ANIM_SLP               ; 104
-	const ANIM_BRN               ; 105
-	const ANIM_PSN               ; 106
-	const ANIM_SAP               ; 107
-	const ANIM_FRZ               ; 108
-	const ANIM_PAR               ; 109
-	const ANIM_IN_LOVE           ; 10a
-	const ANIM_IN_SANDSTORM      ; 10b
-	const ANIM_IN_NIGHTMARE      ; 10c
-	const ANIM_IN_WHIRLPOOL      ; 10d
+	const ANIM_SWEET_SCENT_2     ; 120
+	const ANIM_THROW_POKE_BALL   ; 121
+	const ANIM_SEND_OUT_MON      ; 122
+	const ANIM_RETURN_MON        ; 123
+	const ANIM_CONFUSED          ; 124
+	const ANIM_SLP               ; 125
+	const ANIM_BRN               ; 126
+	const ANIM_PSN               ; 127
+	const ANIM_SAP               ; 128
+	const ANIM_FRZ               ; 129
+	const ANIM_PAR               ; 12a
+	const ANIM_IN_LOVE           ; 12b
+	const ANIM_IN_SANDSTORM      ; 12c
+	const ANIM_IN_NIGHTMARE      ; 12d
+	const ANIM_IN_WHIRLPOOL      ; 12e
 ; battle anims
-	const ANIM_MISS              ; 10e
-	const ANIM_ENEMY_DAMAGE      ; 10f
-	const ANIM_ENEMY_STAT_DOWN   ; 110
-	const ANIM_PLAYER_STAT_DOWN  ; 111
-	const ANIM_PLAYER_DAMAGE     ; 112
-	const ANIM_WOBBLE            ; 113
-	const ANIM_SHAKE             ; 114
-	const ANIM_HIT_CONFUSION     ; 115
-	const ANIM_IN_HAIL           ; 116
-	const ANIM_STAT_UP           ; 117
-	const ANIM_STAT_DOWN         ; 118
-	const ANIM_HELD_ITEM_TRIGGER ; 119
+	const ANIM_MISS              ; 12f
+	const ANIM_ENEMY_DAMAGE      ; 130
+	const ANIM_ENEMY_STAT_DOWN   ; 131
+	const ANIM_PLAYER_STAT_DOWN  ; 132
+	const ANIM_PLAYER_DAMAGE     ; 133
+	const ANIM_WOBBLE            ; 134
+	const ANIM_SHAKE             ; 135
+	const ANIM_HIT_CONFUSION     ; 136
+	const ANIM_IN_HAIL           ; 137
+	const ANIM_STAT_UP           ; 138
+	const ANIM_STAT_DOWN         ; 139
+	const ANIM_HELD_ITEM_TRIGGER ; 13a
 DEF NUM_BATTLE_ANIMS EQU const_value - 1
 
 ; wNumHits uses offsets from ANIM_MISS

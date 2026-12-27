@@ -186,6 +186,20 @@ BattleAnimFrameData:
 	dw .Frameset_SparkleLong         ; BATTLE_ANIM_FRAMESET_SPARKLE_LONG
 	dw .Frameset_PulsingSparkle      ; BATTLE_ANIM_FRAMESET_PULSING_SPARKLE
 	dw .Frameset_Berry               ; BATTLE_ANIM_FRAMESET_BERRY
+	dw .Frameset_SkyAttack          ; BATTLE_ANIM_FRAMESET_SKY_ATTACK
+	dw .Frameset_Feather            ; BATTLE_ANIM_FRAMESET_FEATHER
+	dw .Frameset_PowerGem           ; BATTLE_ANIM_FRAMESET_POWER_GEM
+	dw .Frameset_DropletR           ; BATTLE_ANIM_FRAMESET_DROPLET_R
+	dw .Frameset_DropletL           ; BATTLE_ANIM_FRAMESET_DROPLET_L
+	dw .Frameset_GyroBall           ; BATTLE_ANIM_FRAMESET_GYRO_BALL
+	dw .Frameset_BigWhip            ; BATTLE_ANIM_FRAMESET_BIG_WHIP
+	dw .Frameset_HoneClawsLeft      ; BATTLE_ANIM_FRAMESET_HONE_CLAWS_LEFT
+	dw .Frameset_HoneClawsRight     ; BATTLE_ANIM_FRAMESET_HONE_CLAWS_RIGHT
+	dw .Frameset_EnergyOrb          ; BATTLE_ANIM_FRAMESET_ENERGY_ORB
+	dw .Frameset_ShrinkingGlow      ; BATTLE_ANIM_FRAMESET_SHRINKING_GLOW
+	dw .Frameset_BigGlow            ; BATTLE_ANIM_FRAMESET_BIG_GLOW
+	dw .Frameset_SeedBomb            ; BATTLE_ANIM_FRAMESET_SEED_BOMB
+	dw .Frameset_IceShard            ; BATTLE_ANIM_FRAMESET_ICE_SHARD
 	assert_table_length NUM_BATTLE_ANIM_FRAMESETS
 
 .Frameset_HitBig:
@@ -1235,3 +1249,88 @@ BattleAnimFrameData:
 	oamframe BATTLE_ANIM_OAMSET_94, 24
 	oamframe BATTLE_ANIM_OAMSET_7F, 24
 	oamdelete
+
+.Frameset_SkyAttack:
+	oamframe BATTLE_ANIM_OAMSET_SKY_ATTACK,  8
+	oamend
+
+.Frameset_Feather:
+	oamframe BATTLE_ANIM_OAMSET_1B,  8
+	oamend
+
+.Frameset_PowerGem:
+	oamframe BATTLE_ANIM_OAMSET_20,  8
+	oamframe BATTLE_ANIM_OAMSET_54,  8
+	oamend
+
+.Frameset_DropletR:
+	oamframe BATTLE_ANIM_OAMSET_DROPLET, 16
+	oamdelete
+
+.Frameset_DropletL:
+	oamframe BATTLE_ANIM_OAMSET_DROPLET, 16, B_OAM_XFLIP
+	oamdelete
+
+.Frameset_GyroBall:
+	oamframe BATTLE_ANIM_OAMSET_GYRO_BALL_1,  1
+	oamframe BATTLE_ANIM_OAMSET_GYRO_BALL_2,  1
+	oamframe BATTLE_ANIM_OAMSET_GYRO_BALL_3,  1
+	oamframe BATTLE_ANIM_OAMSET_GYRO_BALL_4,  1
+	oamframe BATTLE_ANIM_OAMSET_GYRO_BALL_1,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	oamframe BATTLE_ANIM_OAMSET_GYRO_BALL_2,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	oamframe BATTLE_ANIM_OAMSET_GYRO_BALL_3,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	oamframe BATTLE_ANIM_OAMSET_GYRO_BALL_4,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	oamrestart
+
+.Frameset_BigWhip:
+	oamframe BATTLE_ANIM_OAMSET_BIG_WHIP_1,  1, B_OAM_XFLIP
+	oamframe BATTLE_ANIM_OAMSET_BIG_WHIP_2,  1, B_OAM_XFLIP
+	oamframe BATTLE_ANIM_OAMSET_BIG_WHIP_1,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	oamframe BATTLE_ANIM_OAMSET_BIG_WHIP_3,  1, B_OAM_YFLIP
+	oamframe BATTLE_ANIM_OAMSET_BIG_WHIP_1,  1, B_OAM_YFLIP
+	oamframe BATTLE_ANIM_OAMSET_BIG_WHIP_2,  1
+	oamframe BATTLE_ANIM_OAMSET_BIG_WHIP_1,  1
+	oamframe BATTLE_ANIM_OAMSET_BIG_WHIP_3,  1
+	oamrestart
+
+.Frameset_HoneClawsLeft:
+	oamframe BATTLE_ANIM_OAMSET_HONE_CLAWS_1,  1
+	oamframe BATTLE_ANIM_OAMSET_HONE_CLAWS_2,  1
+	oamframe BATTLE_ANIM_OAMSET_HONE_CLAWS_3,  2
+	oamframe BATTLE_ANIM_OAMSET_HONE_CLAWS_4,  1
+	oamdelete
+
+.Frameset_HoneClawsRight:
+	oamframe BATTLE_ANIM_OAMSET_HONE_CLAWS_1,  1, B_OAM_XFLIP
+	oamframe BATTLE_ANIM_OAMSET_HONE_CLAWS_2,  1, B_OAM_XFLIP
+	oamframe BATTLE_ANIM_OAMSET_HONE_CLAWS_3,  2, B_OAM_XFLIP
+	oamframe BATTLE_ANIM_OAMSET_HONE_CLAWS_4,  1, B_OAM_XFLIP
+	oamdelete
+
+.Frameset_EnergyOrb:
+	oamframe BATTLE_ANIM_OAMSET_1E,  4
+	oamframe BATTLE_ANIM_OAMSET_55,  8
+	oamframe BATTLE_ANIM_OAMSET_54, 20
+	oamdelete
+
+.Frameset_ShrinkingGlow:
+	oamframe BATTLE_ANIM_OAMSET_54,  2
+	oamframe BATTLE_ANIM_OAMSET_53,  2
+	oamframe BATTLE_ANIM_OAMSET_55,  2
+	oamdelete
+
+.Frameset_BigGlow:
+	oamframe BATTLE_ANIM_OAMSET_BIG_GLOW_2,  1
+	oamframe BATTLE_ANIM_OAMSET_BIG_GLOW_1,  1
+	oamrestart
+
+.Frameset_SeedBomb:
+	oamframe BATTLE_ANIM_OAMSET_69, 40
+	oamdelete
+
+.Frameset_IceShard:
+	oamframe BATTLE_ANIM_OAMSET_11,  3
+	oamframe BATTLE_ANIM_OAMSET_12,  2
+	oamframe BATTLE_ANIM_OAMSET_0F,  1
+	oamframe BATTLE_ANIM_OAMSET_12,  2
+	oamrestart

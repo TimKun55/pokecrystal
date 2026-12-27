@@ -34,4 +34,7 @@ StallMoves:
 	dw BELLY_DRUM
 	dw IRON_DEFENSE
 	dw CALM_MIND
+	dw HONE_CLAWS
+	dw DRAGON_DANCE
+	dw QUIVER_DANCE
 	dw -1 ; end

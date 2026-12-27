@@ -6,4 +6,7 @@ CriticalHitMoves:
 	dw CROSS_CHOP
 	dw NIGHT_SLASH
 	dw STONE_EDGE
+	dw SHADOW_CLAW
+	dw PSYCHO_CUT
+	dw CROSS_POISON
 	dw -1

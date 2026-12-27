@@ -180,6 +180,15 @@ ENDM
 	command burn                    ; b0
 	command growth                  ; b1
 	command bugbite                 ; b2
+	command closecombat             ; b3
+	command venoshock               ; b4
+	command toxicspikes             ; b5
+	command perishsong              ; b6
+	command gyroballpower           ; b7
+	command suckerpunch             ; b8
+	command knockoffboost           ; b9
+	command knockoff                ; ba
+	command raisestats              ; bb
 DEF NUM_EFFECT_COMMANDS EQU const_value - 1
 
 	const_def -1, -1

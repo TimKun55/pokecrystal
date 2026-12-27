@@ -280,8 +280,8 @@ AI_TryItem:
 	ret
 
 .IsHighestLevel:
-	ld a, [wEnemySubStatus1]
-	bit SUBSTATUS_PERISH, a
+	ld a, [wEnemyPerishCount]
+	and a
 	jr nz, .no
 
 	ld a, [wOTPartyCount]

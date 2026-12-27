@@ -58,9 +58,11 @@ DEF SERIAL_LINK_BYTE_TIMEOUT EQU $5000
 ; 7 before 16-bit moves, 8 before 46 species changed number, 9 before the 7 baby
 ; species were added, 10 before Ambipom, Lickilicky, Leafeon and Glaceon were,
 ; 11 before the 19 species from Sableye to Golurk were, 12 before the Alolan forms
-; were, 13 before the Galarian forms were, and 14 before the Hisuian and Paldean
-; forms and the 10 species from Swablu to Volcarona were.
-DEF LINK_VERSION EQU 15
+; were, 13 before the Galarian forms were, 14 before the Hisuian and Paldean
+; forms and the 10 species from Swablu to Volcarona were, and 15 before the 27
+; moves from Double-Edge to Aura Sphere were. It is sent in 4 bits, so after 15 it
+; went back to 4. Never use 5, which the games send first, or 6 to 15 again.
+DEF LINK_VERSION EQU 4
 
 ; Each byte of the species list that is sent has the high byte of the species in
 ; its low bits, then bit 8 of each move, then a bit that marks an Egg.

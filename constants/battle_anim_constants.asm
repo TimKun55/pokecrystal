@@ -240,6 +240,25 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX ; cd
 	const BATTLE_ANIM_OBJ_BERRY               ; ce
 	const BATTLE_ANIM_OBJ_DISABLE_STAR        ; cf
+	const BATTLE_ANIM_OBJ_BRAVE_BIRD            ; d0
+	const BATTLE_ANIM_OBJ_ROOST                 ; d1
+	const BATTLE_ANIM_OBJ_BONEMERANG            ; d2
+	const BATTLE_ANIM_OBJ_POWER_GEM             ; d3
+	const BATTLE_ANIM_OBJ_DROPLET_R             ; d4
+	const BATTLE_ANIM_OBJ_DROPLET_L             ; d5
+	const BATTLE_ANIM_OBJ_GYRO_BALL             ; d6
+	const BATTLE_ANIM_OBJ_FLARE_BLITZ           ; d7
+	const BATTLE_ANIM_OBJ_POWER_WHIP            ; d8
+	const BATTLE_ANIM_OBJ_HONE_CLAWS_LEFT       ; d9
+	const BATTLE_ANIM_OBJ_HONE_CLAWS_RIGHT      ; da
+	const BATTLE_ANIM_OBJ_PERISH_SONG           ; db
+	const BATTLE_ANIM_OBJ_QUIVER_DANCE          ; dc
+	const BATTLE_ANIM_OBJ_ENERGY_ORB            ; dd
+	const BATTLE_ANIM_OBJ_SHRINKING_GLOW        ; de
+	const BATTLE_ANIM_OBJ_BIG_GLOW              ; df
+	const BATTLE_ANIM_OBJ_SEED_BOMB             ; e0
+	const BATTLE_ANIM_OBJ_SHOOTING_STAR         ; e1
+	const BATTLE_ANIM_OBJ_ICE_SHARD             ; e2
 DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -327,6 +346,14 @@ DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 	const BATTLE_ANIM_FUNC_STRAIGHT_DESCENT          ; 50
 	const BATTLE_ANIM_FUNC_FLAMETHROWER              ; 51
 	const BATTLE_ANIM_FUNC_RADIAL_MOVE_OUT_VERY_SLOW ; 52
+	const BATTLE_ANIM_FUNC_BONEMERANG                ; 53
+	const BATTLE_ANIM_FUNC_PERISH_SONG               ; 54
+	const BATTLE_ANIM_FUNC_POWER_GEM                 ; 55
+	const BATTLE_ANIM_FUNC_ROOST                     ; 56
+	const BATTLE_ANIM_FUNC_PAUSE_THEN_RUSH           ; 57
+	const BATTLE_ANIM_FUNC_RADIAL_MOVE_OUT_SLOW      ; 58
+	const BATTLE_ANIM_FUNC_RADIAL_MOVE_IN            ; 59
+	const BATTLE_ANIM_FUNC_RISING_FLAME              ; 5a
 DEF NUM_BATTLE_ANIM_FUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -516,6 +543,20 @@ DEF NUM_BATTLE_ANIM_FUNCS EQU const_value
 	const BATTLE_ANIM_FRAMESET_SPARKLE_LONG          ; b6
 	const BATTLE_ANIM_FRAMESET_PULSING_SPARKLE       ; b7
 	const BATTLE_ANIM_FRAMESET_BERRY                 ; b8
+	const BATTLE_ANIM_FRAMESET_SKY_ATTACK              ; b9
+	const BATTLE_ANIM_FRAMESET_FEATHER                 ; ba
+	const BATTLE_ANIM_FRAMESET_POWER_GEM               ; bb
+	const BATTLE_ANIM_FRAMESET_DROPLET_R               ; bc
+	const BATTLE_ANIM_FRAMESET_DROPLET_L               ; bd
+	const BATTLE_ANIM_FRAMESET_GYRO_BALL               ; be
+	const BATTLE_ANIM_FRAMESET_BIG_WHIP                ; bf
+	const BATTLE_ANIM_FRAMESET_HONE_CLAWS_LEFT         ; c0
+	const BATTLE_ANIM_FRAMESET_HONE_CLAWS_RIGHT        ; c1
+	const BATTLE_ANIM_FRAMESET_ENERGY_ORB              ; c2
+	const BATTLE_ANIM_FRAMESET_SHRINKING_GLOW          ; c3
+	const BATTLE_ANIM_FRAMESET_BIG_GLOW                ; c4
+	const BATTLE_ANIM_FRAMESET_SEED_BOMB               ; c5
+	const BATTLE_ANIM_FRAMESET_ICE_SHARD               ; c6
 DEF NUM_BATTLE_ANIM_FRAMESETS EQU const_value
 
 ; BattleAnimOAMData indexes (see data/battle_anims/oam.asm)
@@ -735,6 +776,21 @@ DEF NUM_BATTLE_ANIM_FRAMESETS EQU const_value
 	const BATTLE_ANIM_OAMSET_DC
 	const BATTLE_ANIM_OAMSET_DD
 	const BATTLE_ANIM_OAMSET_DE
+	const BATTLE_ANIM_OAMSET_SKY_ATTACK
+	const BATTLE_ANIM_OAMSET_GYRO_BALL_1
+	const BATTLE_ANIM_OAMSET_GYRO_BALL_2
+	const BATTLE_ANIM_OAMSET_GYRO_BALL_3
+	const BATTLE_ANIM_OAMSET_GYRO_BALL_4
+	const BATTLE_ANIM_OAMSET_DROPLET
+	const BATTLE_ANIM_OAMSET_BIG_WHIP_1
+	const BATTLE_ANIM_OAMSET_BIG_WHIP_2
+	const BATTLE_ANIM_OAMSET_BIG_WHIP_3
+	const BATTLE_ANIM_OAMSET_HONE_CLAWS_1
+	const BATTLE_ANIM_OAMSET_HONE_CLAWS_2
+	const BATTLE_ANIM_OAMSET_HONE_CLAWS_3
+	const BATTLE_ANIM_OAMSET_HONE_CLAWS_4
+	const BATTLE_ANIM_OAMSET_BIG_GLOW_1
+	const BATTLE_ANIM_OAMSET_BIG_GLOW_2
 DEF NUM_BATTLE_ANIM_OAMSETS EQU const_value
 
 assert NUM_BATTLE_ANIM_OAMSETS <= FIRST_OAM_CMD, \
@@ -848,6 +904,12 @@ assert NUM_BATTLE_ANIM_OAMSETS <= FIRST_OAM_CMD, \
 	const BATTLE_ANIM_GFX_SWIRL       ; 37
 	const BATTLE_ANIM_GFX_VORTEX      ; 38
 	const BATTLE_ANIM_GFX_BERRY       ; 39
+	const BATTLE_ANIM_GFX_SKY_ATTACK     ; 3a
+	const BATTLE_ANIM_GFX_MISC_2         ; 3b
+	const BATTLE_ANIM_GFX_GYRO_BALL      ; 3c
+	const BATTLE_ANIM_GFX_BIG_WHIP       ; 3d
+	const BATTLE_ANIM_GFX_FEATHER        ; 3e
+	const BATTLE_ANIM_GFX_BIG_GLOW       ; 3f
 DEF NUM_BATTLE_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
@@ -919,6 +981,7 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_LIGHTSCREEN  ; 17
 	const PAL_BTLCUSTOM_REFLECT      ; 18
 	const PAL_BTLCUSTOM_BERRY        ; 19
+	const PAL_BTLCUSTOM_BRIGHT             ; 1a
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1

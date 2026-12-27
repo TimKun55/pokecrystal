@@ -97,6 +97,14 @@ DoBattleAnimFrame:
 	dw BattleAnimFunc_StraightDescent
 	dw BattleAnimFunc_Flamethrower
 	dw BattleAnimFunc_RadialMoveOut_VerySlow
+	dw BattleAnimFunc_Bonemerang
+	dw BattleAnimFunc_PerishSong
+	dw BattleAnimFunc_PowerGem
+	dw BattleAnimFunc_Roost
+	dw BattleAnimFunc_PauseThenRush
+	dw BattleAnimFunc_RadialMoveOut_Slow
+	dw BattleAnimFunc_RadialMoveIn
+	dw BattleAnimFunc_RisingFlame
 	assert_table_length NUM_BATTLE_ANIM_FUNCS
 
 BattleAnimFunc_Null:
@@ -1978,6 +1986,16 @@ BattleAnimFunc_Kick:
 	ld [hl], a
 	ret
 
+BattleAnimFunc_RisingFlame:
+; Same as MoveUp, but 4 pixels further left on the enemy's side, to centre the flames on its picture
+; Obj Param: Movement speed
+	ldh a, [hBattleTurn]
+	and a
+	jr z, BattleAnimFunc_MoveUp
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], 4 ; subtracted on the enemy's turn
+; fallthrough
 BattleAnimFunc_MoveUp:
 ; Moves object up for 41 frames
 ; Obj Param: Movement speed
@@ -3771,12 +3789,26 @@ BattleAnimFunc_RadialMoveOut_VerySlow:
 	dw InitRadial
 	dw Step_VerySlowFar ; for Moonblast
 
+BattleAnimFunc_RadialMoveOut_Slow:
+	call BattleAnim_AnonJumptable
+
+	dw InitRadial
+	dw Step_Slow ; for Astonish and Dive
+
+Step_Slow:
+	call Get_Rad_Pos
+	ld hl, 1.5 ; speed
+	call Set_Rad_Pos
+	cp 80 ; final position
+	jmp nc, DeinitBattleAnimation
+	jr Rad_Move
+
 Step_VerySlowFar:
 	call Get_Rad_Pos
 	ld hl, 0.5 ; speed
 	call Set_Rad_Pos
 	cp 120 ; final position
-	jp nc, DeinitBattleAnimation
+	jmp nc, DeinitBattleAnimation
 	jr Rad_Move
 
 Get_Rad_Pos:
@@ -3814,6 +3846,30 @@ Rad_Move:
 	add hl, bc
 	ld [hl], a
 	ret
+
+BattleAnimFunc_RadialMoveIn:
+; Moves object from 40 pixels away towards its position
+; Obj Param: Defines the angle
+	call BattleAnim_AnonJumptable
+
+	dw .init
+	dw .step
+
+.init
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, 40 ; initial position
+	ld [hli], a
+	ld [hl], 0
+	call BattleAnim_IncAnonJumptableIndex
+.step
+	call Get_Rad_Pos
+	ld hl, -4.5 ; speed
+	add hl, de
+	jmp nc, DeinitBattleAnimation
+	ld hl, -4.5
+	call Set_Rad_Pos
+	jr Rad_Move
 
 BattleAnim_StepToTarget:
 ; Inches object towards the opponent's side, moving half as much in the Y axis as it did in the X axis. Uses lower nybble of A
@@ -3887,6 +3943,197 @@ BattleAnim_AbsCosinePrecise: ; unreferenced
 
 BattleAnimSineWave:
 	sine_table 32
+
+BattleAnimFunc_Bonemerang:
+; Boomerang-like movement from user to target
+; Obj Param: Defines the starting point of the arc
+	call BattleAnim_AnonJumptable
+
+	dw .zero
+	dw .one
+
+.zero
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld [hl], a
+.one
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	push af
+	ld d, $30
+	call BattleAnim_Sine
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	add [hl]
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
+	ld [hl], a
+	pop af
+	add $8
+	ld d, $30
+	call BattleAnim_Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+BattleAnimFunc_PerishSong:
+; Music notes circle the screen while falling
+; Obj Param: Defines where the object starts in the circle
+	ld d, $50
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	inc [hl]
+	push af
+	push de
+	call BattleAnim_Sine
+	sra a
+	sra a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	add [hl]
+	inc [hl]
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop de
+	pop af
+	call BattleAnim_Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+BattleAnimFunc_PowerGem:
+; Gems rise slightly, hover, and fly to the target after anim_incobj
+	call BattleAnim_AnonJumptable
+
+	dw .rise
+	dw .hover
+	dw .fly
+
+.rise
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld a, [hl]
+	cp $ff
+	jr z, .start_hover
+	ld d, a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld e, [hl]
+	ld hl, -$80
+	add hl, de
+	ld e, l
+	ld a, h
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], e
+	ret
+
+.start_hover
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], $2
+	ret
+
+.hover
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .switch_position
+	dec [hl]
+	ret
+
+.switch_position
+	ld [hl], $4
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	xor a
+	sub [hl]
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	add [hl]
+	ld [hl], a
+	ret
+
+.fly
+	ld a, $8
+	ld d, $c0
+	jr StepToTargetUntilD
+
+BattleAnimFunc_PauseThenRush:
+; Obj Param: $00 stays in place, and $1x moves towards the target at speed x
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	and a
+	ret z
+	ld d, $e4
+	; fallthrough
+StepToTargetUntilD:
+	ld e, a
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, [hl]
+	cp d
+	jmp nc, DeinitBattleAnimation
+	ld a, e
+	jmp BattleAnim_StepToTarget
+
+BattleAnimFunc_Roost:
+; Moves object in a circle where the height is 1/8 the width, while also slowly moving down
+; Obj Param: Defines where the object starts in the circle
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	push af
+	ld d, $18
+	call BattleAnim_Sine
+	sra a
+	sra a
+	sra a
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	add [hl]
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	ld d, $18
+	call BattleAnim_Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	and $7
+	ret nz
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld a, [hl]
+	cp $1e
+	jmp nc, DeinitBattleAnimation
+	inc [hl]
+	inc [hl]
+	ret
 
 BattleAnimFunc_StraightDescent:
 ; Reverse 1E

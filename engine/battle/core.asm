@@ -276,6 +276,9 @@ HandleBetweenTurnEffects:
 	call HandleWrap
 	call CheckFaint_PlayerThenEnemy
 	ret c
+	farcall HandlePerishSong
+	call CheckFaint_PlayerThenEnemy
+	ret c
 	jr .NoMoreFaintingConditions
 
 .CheckEnemyFirst:
@@ -288,6 +291,9 @@ HandleBetweenTurnEffects:
 	call CheckFaint_EnemyThenPlayer
 	ret c
 	call HandleWrap
+	call CheckFaint_EnemyThenPlayer
+	ret c
+	farcall HandlePerishSong
 	call CheckFaint_EnemyThenPlayer
 	ret c
 
@@ -3397,6 +3403,7 @@ endr
 	ld [wPlayerWrapCount], a
 	ld [wEnemyWrapCount], a
 	ld [wEnemyTurnsTaken], a
+	ld [wEnemyPerishCount], a
 	ld hl, wPlayerSubStatus5
 	res SUBSTATUS_CANT_RUN, [hl]
 	ret
@@ -3670,6 +3677,20 @@ InitBattleMon:
 	ld de, wPlayerStats
 	ld bc, PARTYMON_STRUCT_LENGTH - MON_ATK
 	call CopyBytes
+
+; An item that was knocked off stays off until the battle ends.
+	ld a, [wCurBattleMon]
+	inc a
+	ld b, a
+	ld a, [wKnockedOffItems]
+.knocked_off_loop
+	rrca
+	dec b
+	jr nz, .knocked_off_loop
+	jr nc, .has_item
+	xor a
+	ld [wBattleMonItem], a
+.has_item
 	jmp ApplyStatusEffectOnPlayerStats
 
 BattleCheckPlayerShininess:
@@ -3924,6 +3945,7 @@ endr
 	ld [wEnemyWrapCount], a
 	ld [wPlayerWrapCount], a
 	ld [wPlayerTurnsTaken], a
+	ld [wPlayerPerishCount], a
 	ld hl, wEnemySubStatus5
 	res SUBSTATUS_CANT_RUN, [hl]
 	ret
@@ -3936,6 +3958,10 @@ BreakAttraction:
 	ret
 
 SpikesDamage:
+	call .Spikes
+	farjp HandleToxicSpikes
+
+.Spikes:
 	ld hl, wPlayerScreens
 	ld de, wBattleMonType
 	ld bc, UpdatePlayerHUD

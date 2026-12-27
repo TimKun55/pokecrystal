@@ -162,6 +162,8 @@ INCLUDE "engine/battle/move_effects/fury_cutter.asm"
 INCLUDE "engine/battle/move_effects/return.asm"
 INCLUDE "engine/battle/move_effects/rapid_spin.asm"
 INCLUDE "engine/battle/move_effects/bug_bite.asm"
+INCLUDE "engine/battle/move_effects/gyro_ball.asm"
+INCLUDE "engine/battle/move_effects/knock_off.asm"
 
 
 SECTION "16-bit Conversion", ROMX
@@ -459,6 +461,11 @@ INCLUDE "engine/battle_anims/anim_commands.asm"
 INCLUDE "engine/battle_anims/core.asm"
 INCLUDE "engine/battle_anims/functions.asm"
 INCLUDE "engine/battle_anims/helpers.asm"
+
+
+SECTION "Battle Animation Objects", ROMX
+
+INCLUDE "data/battle_anims/objects.asm"
 
 
 SECTION "Pic Animations 1", ROMX

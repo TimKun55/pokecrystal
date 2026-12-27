@@ -256,6 +256,39 @@ BattleAnimations::
 	dw BattleAnim_Dazzlingleam
 	dw BattleAnim_Moonblast
 	dw BattleAnim_PlayRough
+	dw BattleAnim_DoubleEdge
+	dw BattleAnim_PerishSong
+	dw BattleAnim_CloseCombat
+	dw BattleAnim_BraveBird
+	dw BattleAnim_Roost
+	dw BattleAnim_Venoshock
+	dw BattleAnim_ToxicSpikes
+	dw BattleAnim_EarthPower
+	dw BattleAnim_Bonemerang
+	dw BattleAnim_PowerGem
+	dw BattleAnim_Astonish
+	dw BattleAnim_ShadowClaw
+	dw BattleAnim_IronHead
+	dw BattleAnim_GyroBall
+	dw BattleAnim_FlareBlitz
+	dw BattleAnim_Dive
+	dw BattleAnim_PowerWhip
+	dw BattleAnim_WildCharge
+	dw BattleAnim_Extrasensory
+	dw BattleAnim_IceShard
+	dw BattleAnim_SuckerPunch
+	dw BattleAnim_KnockOff
+	dw BattleAnim_HoneClaws
+	dw BattleAnim_DragonDance
+	dw BattleAnim_DragonClaw
+	dw BattleAnim_QuiverDance
+	dw BattleAnim_AuraSphere
+	dw BattleAnim_Snarl
+	dw BattleAnim_PsychoCut
+	dw BattleAnim_SpiritBreak
+	dw BattleAnim_MirrorShot
+	dw BattleAnim_SeedBomb
+	dw BattleAnim_CrossPoison
 	assert_table_length NUM_ATTACKS + 1
 	dw BattleAnim_SweetScent2
 	dw BattleAnim_ThrowPokeBall
@@ -3331,6 +3364,7 @@ BattleAnim_Waterfall:
 	anim_wait 4
 	anim_clearobjs
 	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_USER, $0
+.attack
 	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $14, $2, $0
 	anim_sound 0, 1, SFX_BUBBLEBEAM
 	anim_wait 8
@@ -5259,4 +5293,934 @@ BattleAnim_UserObj_2Row:
 	anim_battlergfx_1row
 	anim_bgeffect BATTLE_BG_EFFECT_BATTLEROBJ_2ROW, $0, BG_EFFECT_USER, $0
 	anim_wait 4
+	anim_ret
+
+BattleAnim_DoubleEdge:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
+	anim_1gfx BATTLE_ANIM_GFX_HIT
+	anim_call BattleAnim_TargetObj_1Row
+	anim_bgeffect BATTLE_BG_EFFECT_FLASH_INVERTED, $0, $4, $10
+	anim_bgeffect BATTLE_BG_EFFECT_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 3
+	anim_sound 0, 1, SFX_TACKLE
+	anim_obj BATTLE_ANIM_OBJ_HIT_BIG_YFIX, 128, 48, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_TACKLE
+	anim_obj BATTLE_ANIM_OBJ_HIT_BIG_YFIX, 144, 48, $0
+	anim_wait 3
+	anim_jump BattleAnim_ShowMon_0
+
+BattleAnim_PerishSong:
+	anim_1gfx BATTLE_ANIM_GFX_NOISE
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_bgeffect BATTLE_BG_EFFECT_ALTERNATE_HUES, $0, $2, $0
+	anim_sound 0, 2, SFX_PERISH_SONG
+	anim_obj BATTLE_ANIM_OBJ_PERISH_SONG, 88, 0, $0
+	anim_obj BATTLE_ANIM_OBJ_PERISH_SONG, 88, 0, $8
+	anim_obj BATTLE_ANIM_OBJ_PERISH_SONG, 88, 0, $10
+	anim_obj BATTLE_ANIM_OBJ_PERISH_SONG, 88, 0, $18
+	anim_obj BATTLE_ANIM_OBJ_PERISH_SONG, 88, 0, $20
+	anim_obj BATTLE_ANIM_OBJ_PERISH_SONG, 88, 0, $28
+	anim_obj BATTLE_ANIM_OBJ_PERISH_SONG, 88, 0, $30
+	anim_obj BATTLE_ANIM_OBJ_PERISH_SONG, 88, 0, $38
+	anim_wait 112
+	anim_ret
+
+BattleAnim_CloseCombat:
+	anim_2gfx BATTLE_ANIM_GFX_SPEED, BATTLE_ANIM_GFX_HIT
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_bgeffect BATTLE_BG_EFFECT_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_call BattleAnim_Speedlines
+	anim_wait 12
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $60, $2, $0
+	anim_bgp $90
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
+.loop
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_PUNCH, 148, 56, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 148, 56, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_PUNCH, 122, 34, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 122, 34, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_PUNCH, 132, 64, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 132, 64, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_PUNCH, 140, 42, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 140, 42, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_PUNCH, 114, 52, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 114, 52, $0
+	anim_wait 2
+	anim_loop 4, .loop
+	anim_wait 8
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
+	anim_call BattleAnim_Speedlines
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 8
+	anim_ret
+
+BattleAnim_BraveBird:
+	anim_1gfx BATTLE_ANIM_GFX_SKY_ATTACK
+	anim_bgeffect BATTLE_BG_EFFECT_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_bgeffect BATTLE_BG_EFFECT_REMOVE_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 8
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_BGPALS_INVERTED, $0, $4, $0
+	anim_obp0 $30
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj BATTLE_ANIM_OBJ_BRAVE_BIRD, 48, 88, $0
+	anim_wait 16
+	anim_clearobjs
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj BATTLE_ANIM_OBJ_BRAVE_BIRD, 48, 88, $18
+	anim_wait 16
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $14, $2, $0
+	anim_wait 64
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_ret
+
+BattleAnim_Roost:
+	anim_2gfx BATTLE_ANIM_GFX_FEATHER, BATTLE_ANIM_GFX_SHINE
+	anim_bgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING, $0, BG_EFFECT_USER, $40
+	anim_wait 16
+	anim_sound 0, 0, SFX_MORNING_SUN
+	anim_obj BATTLE_ANIM_OBJ_ROOST, 48, 80, $00
+	anim_obj BATTLE_ANIM_OBJ_ROOST, 48, 80, $0d
+	anim_obj BATTLE_ANIM_OBJ_ROOST, 48, 80, $1a
+	anim_obj BATTLE_ANIM_OBJ_ROOST, 48, 80, $27
+	anim_obj BATTLE_ANIM_OBJ_ROOST, 48, 80, $34
+	anim_wait 130
+	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $0, $0
+	anim_jump BattleAnimSub_Glimmer2
+
+BattleAnim_Venoshock:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_1gfx BATTLE_ANIM_GFX_POISON
+	anim_call BattleAnim_UserObj_1Row
+	anim_bgeffect BATTLE_BG_EFFECT_BLACK_HUES, $0, $8, $0
+	anim_sound 6, 2, SFX_SLUDGE_BOMB
+	anim_obj BATTLE_ANIM_OBJ_ACID, 64, 92, $10
+	anim_wait 36
+	anim_sound 0, 1, SFX_THUNDER
+	anim_wait 8
+	anim_bgp $1b
+	anim_obp0 $30
+	anim_bgeffect BATTLE_BG_EFFECT_VIBRATE_MON, $0, $0, $0
+	anim_call BattleAnim_Sludge.loop
+	anim_jump BattleAnim_ShowMon_1
+
+BattleAnim_ToxicSpikes:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_2gfx BATTLE_ANIM_GFX_MISC, BATTLE_ANIM_GFX_POISON
+	anim_sound 6, 2, SFX_MENU
+	anim_obj BATTLE_ANIM_OBJ_SPIKES, 48, 88, $20
+	anim_wait 8
+	anim_sound 6, 2, SFX_MENU
+	anim_obj BATTLE_ANIM_OBJ_SPIKES, 48, 88, $30
+	anim_wait 8
+	anim_sound 6, 2, SFX_MENU
+	anim_obj BATTLE_ANIM_OBJ_SPIKES, 48, 88, $28
+	anim_wait 64
+	anim_jump BattleAnim_Sludge.loop
+
+BattleAnim_EarthPower:
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_2gfx BATTLE_ANIM_GFX_FIRE, BATTLE_ANIM_GFX_ROCKS
+	anim_sound 0, 0, SFX_EGG_BOMB
+	anim_bgp $1b
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $28, $2, $0
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 120, 68, $5c
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 120, 68, $e8
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 120, 68, $9c
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 120, 68, $50
+	anim_obj BATTLE_ANIM_OBJ_EMBER, 120, 68, $30
+	anim_wait 40
+	anim_clearobjs
+	anim_wait 8
+	anim_sound 0, 0, SFX_EGG_BOMB
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $28, $2, $0
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 144, 68, $5c
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 144, 68, $e8
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 144, 68, $d0
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 144, 68, $10
+	anim_obj BATTLE_ANIM_OBJ_EMBER, 144, 68, $30
+	anim_wait 40
+	anim_clearobjs
+	anim_wait 8
+	anim_sound 0, 0, SFX_EGG_BOMB
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $28, $2, $0
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 132, 68, $28
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 132, 68, $e8
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 132, 68, $d0
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 132, 68, $50
+	anim_obj BATTLE_ANIM_OBJ_EMBER, 132, 68, $30
+	anim_wait 48
+	anim_ret
+
+BattleAnim_Bonemerang:
+	anim_2gfx BATTLE_ANIM_GFX_MISC, BATTLE_ANIM_GFX_HIT
+	anim_sound 6, 2, SFX_HYDRO_PUMP
+	anim_obj BATTLE_ANIM_OBJ_BONEMERANG, 88, 56, $1c
+	anim_wait 24
+	anim_sound 0, 1, SFX_MOVE_PUZZLE_PIECE
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 136, 56, $0
+	anim_wait 24
+	anim_ret
+
+BattleAnim_PowerGem:
+	anim_1gfx BATTLE_ANIM_GFX_SHINE
+	anim_bgp $1b
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 46, 88, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 24, 90, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 36, 72, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 44, 112, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 30, 106, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 64, 104, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 54, 68, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 72, 82, $0
+	anim_wait 80
+	anim_sound 0, 1, SFX_SHINE
+	anim_incobj  8
+	anim_wait 2
+	anim_incobj  7
+	anim_wait 2
+	anim_sound 0, 1, SFX_SHINE
+	anim_incobj  6
+	anim_wait 4
+	anim_sound 0, 1, SFX_SHINE
+	anim_incobj  4
+	anim_wait 2
+	anim_incobj  1
+	anim_wait 2
+	anim_sound 0, 1, SFX_SHINE
+	anim_incobj  3
+	anim_wait 2
+	anim_incobj  5
+	anim_wait 2
+	anim_sound 0, 1, SFX_SHINE
+	anim_incobj  2
+	anim_wait 34
+	anim_ret
+
+BattleAnim_Astonish:
+	anim_2gfx BATTLE_ANIM_GFX_SHINE, BATTLE_ANIM_GFX_MISC_2
+	anim_battlergfx_2row
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_bgeffect BATTLE_BG_EFFECT_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
+	anim_wait 6
+	anim_bgeffect BATTLE_BG_EFFECT_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_wait 12
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 1
+	anim_clearobjs
+	anim_wait 1
+	anim_battlergfx_2row
+	anim_bgeffect BATTLE_BG_EFFECT_BATTLEROBJ_1ROW, $0, BG_EFFECT_USER, $0
+	anim_wait 1
+	anim_bgeffect BATTLE_BG_EFFECT_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect BATTLE_BG_EFFECT_VIBRATE_MON, $0, $0, $0
+	anim_sound 0, 0, SFX_RAGE
+	anim_obj BATTLE_ANIM_OBJ_FORESIGHT, 136, 48, $0
+	anim_obj BATTLE_ANIM_OBJ_DROPLET_R, 146, 52, $38
+	anim_obj BATTLE_ANIM_OBJ_DROPLET_L, 126, 52, $28
+	anim_wait 32
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 4
+	anim_ret
+
+BattleAnim_ShadowClaw:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_1gfx BATTLE_ANIM_GFX_CUT
+	anim_sound 0, 0, SFX_CURSE
+	anim_bgeffect BATTLE_BG_EFFECT_FADE_MON_TO_WHITE_WAIT_FADE_BACK, $0, BG_EFFECT_USER, $80
+	anim_wait 96
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $14, $2, $0
+	anim_call BattleAnim_ScratchStub
+	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_WHITE_WAIT_FADE_BACK
+	anim_wait 16
+	anim_ret
+
+BattleAnim_IronHead:
+	anim_1gfx BATTLE_ANIM_GFX_REFLECT
+	anim_obp0 $0
+	anim_sound 0, 0, SFX_RAGE
+	anim_call BattleAnim_TargetObj_1Row
+	anim_call BattleAnimSub_Metallic
+	anim_call BattleAnim_ShowMon_0
+	anim_resetobp0
+	anim_jump BattleAnim_Headbutt
+
+BattleAnim_GyroBall:
+	anim_1gfx BATTLE_ANIM_GFX_GYRO_BALL
+	anim_battlergfx_2row
+	anim_bgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING, $0, BG_EFFECT_USER, $40
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_GRAY
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BRIGHT
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_BRIGHT
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj BATTLE_ANIM_OBJ_GYRO_BALL, 44, 96, $0
+	anim_wait 64
+	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING
+	anim_clearobjs
+	anim_bgeffect BATTLE_BG_EFFECT_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
+	anim_wait 6
+	anim_bgeffect BATTLE_BG_EFFECT_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 13
+	anim_incobj 1
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 1
+	anim_clearobjs
+	anim_2gfx BATTLE_ANIM_GFX_HIT, BATTLE_ANIM_GFX_WIND
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $4, $0
+	anim_sound 0, 0, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_wait 8
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
+	anim_sound 0, 0, SFX_OUTRAGE
+.loop
+	anim_obj BATTLE_ANIM_OBJ_RAPID_SPIN, 136, 72, $0
+	anim_wait 2
+	anim_loop 5, .loop
+	anim_wait 62
+	anim_ret
+
+BattleAnim_FlareBlitz:
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
+	anim_2gfx BATTLE_ANIM_GFX_FIRE, BATTLE_ANIM_GFX_HIT
+	anim_battlergfx_2row
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_USER, $20
+.loop
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 44, 108, $6
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 36, 108, $6
+	anim_wait 2
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 52, 108, $8
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 28, 108, $8
+	anim_wait 2
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 60, 108, $6
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 20, 108, $8
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 68, 108, $8
+	anim_wait 2
+	anim_loop 3, .loop
+	anim_wait 16
+	anim_incbgeffect BATTLE_BG_EFFECT_CYCLE_MON_LIGHT_DARK_REPEATING
+	anim_wait 1
+	anim_bgeffect BATTLE_BG_EFFECT_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
+	anim_bgeffect BATTLE_BG_EFFECT_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 8
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 1
+	anim_clearobjs
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_BGPALS_INVERTED, $0, $4, $0
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $30, $2, $0
+	anim_sound 0, 0, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 136, 56, $0
+	anim_wait 4
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_FIRE ; the target burns
+	anim_sound 0, 0, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $0
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $28
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $30
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $38
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $20
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $8
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $18
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $4
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $2b
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $14
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $3b
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $24
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_RADIAL_FLAME, 136, 56, $b
+	anim_sound 0, 0, SFX_KARATE_CHOP
+	anim_wait 2
+	anim_sound 0, 0, SFX_KARATE_CHOP
+	anim_wait 33
+	anim_clearobjs
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
+	anim_ret
+
+BattleAnim_Dive:
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_3gfx BATTLE_ANIM_GFX_HIT, BATTLE_ANIM_GFX_BUBBLE, BATTLE_ANIM_GFX_MISC_2
+	anim_if_param_equal $0, .hit
+	anim_if_param_equal $2, .fail
+	anim_call BattleAnim_TargetObj_2Row
+	anim_bgeffect BATTLE_BG_EFFECT_BOUNCE_DOWN, $0, BG_EFFECT_USER, $0
+	anim_sound 0, 0, SFX_WATER_GUN
+	anim_wait 16
+	anim_bgeffect BATTLE_BG_EFFECT_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 8
+	anim_incbgeffect BATTLE_BG_EFFECT_BOUNCE_DOWN
+	anim_call .divedroplets
+	anim_call BattleAnim_ShowMon_0
+	anim_wait 40
+	anim_ret
+.hit
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_WATER
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_call BattleAnim_Waterfall.attack
+	anim_wait 8
+.fail
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_bgeffect BATTLE_BG_EFFECT_ENTER_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 8
+	anim_call .divedroplets
+	anim_wait 16
+	anim_ret
+
+.divedroplets:
+	anim_obj BATTLE_ANIM_OBJ_DROPLET_L, 44, 92, $24
+	anim_obj BATTLE_ANIM_OBJ_DROPLET_R, 64, 92, $3b
+	anim_ret
+
+BattleAnim_PowerWhip:
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GREEN
+	anim_2gfx BATTLE_ANIM_GFX_BIG_WHIP, BATTLE_ANIM_GFX_HIT
+	anim_sound 0, 0, SFX_CUT
+	anim_obj BATTLE_ANIM_OBJ_POWER_WHIP, 96, 245, $0c
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_POWER_WHIP, 96, 245, $0c
+	anim_wait 12
+	anim_bgeffect BATTLE_BG_EFFECT_FLASH_INVERTED, $0, $6, $08
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_Y, $28, $2, $0
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj BATTLE_ANIM_OBJ_HIT_BIG, 136, 48, $0
+	anim_wait 32
+	anim_ret
+
+BattleAnim_WildCharge:
+	anim_3gfx BATTLE_ANIM_GFX_CHARGE, BATTLE_ANIM_GFX_LIGHTNING, BATTLE_ANIM_GFX_EXPLOSION
+	anim_battlergfx_1row
+	anim_bgp $1b
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_obj BATTLE_ANIM_OBJ_ENERGY_ORB, 48, 88, $38
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_ENERGY_ORB, 48, 88, $20
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_ENERGY_ORB, 48, 88, $8
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_ENERGY_ORB, 48, 88, $10
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_ENERGY_ORB, 48, 88, $28
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_ENERGY_ORB, 48, 88, $0
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_ENERGY_ORB, 48, 88, $18
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_ENERGY_ORB, 48, 88, $30
+	anim_wait 16
+	anim_sound 0, 0, SFX_ZAP_CANNON
+	anim_obj BATTLE_ANIM_OBJ_THUNDER_WAVE, 48, 92, $0
+	anim_wait 24
+	anim_setobj $9, $3
+	anim_wait 8
+	anim_bgeffect BATTLE_BG_EFFECT_BATTLEROBJ_2ROW, $0, BG_EFFECT_TARGET, $0
+	anim_bgeffect BATTLE_BG_EFFECT_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_sound 0, 0, SFX_SPARK
+	anim_wait 6
+	anim_sound 0, 0, SFX_SPARK
+	anim_wait 6
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 4
+	anim_clearobjs
+	anim_bgeffect BATTLE_BG_EFFECT_FLASH_INVERTED, $0, $6, $50
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_THUNDERSHOCK
+	anim_obj BATTLE_ANIM_OBJ_THUNDERBOLT_CORE, 136, 56, $2
+	anim_obj BATTLE_ANIM_OBJ_THUNDERBOLT_SPARKS, 136, 56, $0
+	anim_wait 32
+	anim_ret
+
+BattleAnim_Extrasensory:
+	anim_1gfx BATTLE_ANIM_GFX_SHINE
+	anim_call BattleAnim_UserObj_2Row
+	anim_sound 0, 1, SFX_CUT
+	anim_bgp $1b
+	anim_bgeffect BATTLE_BG_EFFECT_VIBRATE_MON, $0, $0, $0
+	anim_obj BATTLE_ANIM_OBJ_GLIMMER, 44, 96, $0
+	anim_wait 40
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect BATTLE_BG_EFFECT_NIGHT_SHADE, $0, BG_EFFECT_TARGET, $8
+	anim_obj BATTLE_ANIM_OBJ_GLIMMER, 44, 96, $0
+	anim_wait 32
+	anim_incbgeffect BATTLE_BG_EFFECT_NIGHT_SHADE
+	anim_wait 8
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect BATTLE_BG_EFFECT_TELEPORT, $0, BG_EFFECT_TARGET, $0
+	anim_obj BATTLE_ANIM_OBJ_GLIMMER, 44, 96, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_PSYCHIC
+	anim_wait 64
+	anim_incbgeffect BATTLE_BG_EFFECT_TELEPORT
+	anim_jump BattleAnim_ShowMon_1
+
+BattleAnim_IceShard:
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_2gfx BATTLE_ANIM_GFX_ICE, BATTLE_ANIM_GFX_HIT
+; shards form around the user
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE, 32, 84, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE, 64, 104, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE, 40, 108, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE, 60, 80, $0
+	anim_wait 20
+; then fly at the target one by one
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 64, 92, $8
+	anim_wait 5
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 52, 80, $8
+	anim_wait 5
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 60, 104, $8
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_SMALL_YFIX, 132, 56, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 132, 56, $28
+	anim_wait 5
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 48, 96, $8
+	anim_wait 1
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_SMALL_YFIX, 132, 40, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 132, 40, $9c
+	anim_wait 4
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 64, 80, $8
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_SMALL_YFIX, 132, 68, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 132, 68, $28
+	anim_wait 5
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 56, 100, $8
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_SMALL_YFIX, 132, 52, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 132, 52, $9c
+	anim_wait 3
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 52, 88, $8
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_SMALL_YFIX, 132, 44, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 132, 44, $28
+	anim_wait 5
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 64, 96, $8
+	anim_wait 1
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_SMALL_YFIX, 132, 60, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 132, 60, $9c
+	anim_wait 5
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_SMALL_YFIX, 132, 48, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 132, 48, $28
+	anim_wait 4
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_SMALL_YFIX, 132, 60, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 132, 60, $9c
+	anim_wait 24
+	anim_ret
+
+BattleAnim_SuckerPunch:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_2gfx BATTLE_ANIM_GFX_SPEED, BATTLE_ANIM_GFX_HIT
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_HIT, 104, 34, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_HIT, 124, 34, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_HIT, 144, 34, $0
+	anim_wait 16
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_HIT, 156, 52, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_HIT, 138, 52, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_BIG_YFIX, 122, 52, $0
+	anim_wait 12
+	anim_ret
+
+BattleAnim_KnockOff:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_YELLOW
+	anim_1gfx BATTLE_ANIM_GFX_HIT
+	anim_sound 3, 0, SFX_RAZOR_WIND
+	anim_obj BATTLE_ANIM_OBJ_PALM, 136, 08, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_PALM, 136, 16, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_PALM, 136, 24, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_PALM, 136, 32, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_PALM, 136, 40, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_PALM, 136, 48, $0
+	anim_wait 1
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_Y, $10, $1, $20
+	anim_sound 0, 1, SFX_TACKLE
+	anim_obj BATTLE_ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_obj BATTLE_ANIM_OBJ_PALM, 136, 56, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_PALM, 136, 64, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_PALM, 136, 72, $0
+	anim_wait 8
+	anim_ret
+
+BattleAnim_HoneClaws:
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GRAY
+	anim_2gfx BATTLE_ANIM_GFX_CUT, BATTLE_ANIM_GFX_SPEED
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 1, SFX_SCRATCH
+	anim_obj BATTLE_ANIM_OBJ_HONE_CLAWS_RIGHT, 24, 84, $0
+	anim_wait 7
+	anim_sound 0, 1, SFX_SHINE
+	anim_wait 5
+	anim_sound 0, 1, SFX_SCRATCH
+	anim_obj BATTLE_ANIM_OBJ_HONE_CLAWS_LEFT, 72, 84, $0
+	anim_wait 7
+	anim_sound 0, 1, SFX_SHINE
+	anim_wait 5
+.loop
+	anim_sound 0, 1, SFX_SCRATCH
+	anim_obj BATTLE_ANIM_OBJ_HONE_CLAWS_RIGHT, 24, 84, $0
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 20, 72, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 28, 104, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_SCRATCH
+	anim_obj BATTLE_ANIM_OBJ_HONE_CLAWS_LEFT, 72, 84, $0
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 76, 72, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 68, 104, $0
+	anim_wait 5
+	anim_loop 3, .loop
+	anim_ret
+
+BattleAnim_DragonDance:
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WATER
+	anim_2gfx BATTLE_ANIM_GFX_FIRE, BATTLE_ANIM_GFX_SPEED
+	anim_call BattleAnim_TargetObj_2Row
+	anim_bgeffect BATTLE_BG_EFFECT_WOBBLE_MON, $0, BG_EFFECT_USER, $0
+.loop
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj BATTLE_ANIM_OBJ_FLAME_WHEEL,   6, 0,  12, 0, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj BATTLE_ANIM_OBJ_SACRED_FIRE,   6, 0,  13, 0, $0
+	anim_wait 6
+	anim_loop 4, .loop
+	anim_wait 96
+	anim_incbgeffect BATTLE_BG_EFFECT_WOBBLE_MON
+	anim_jump BattleAnim_ShowMon_0
+
+BattleAnim_DragonClaw:
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_2gfx BATTLE_ANIM_GFX_FIRE, BATTLE_ANIM_GFX_HIT
+	anim_battlergfx_2row
+.loop
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 44, 108, $6
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 36, 108, $6
+	anim_wait 2
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 52, 108, $8
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 28, 108, $8
+	anim_wait 2
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 60, 108, $6
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 20, 108, $8
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_FLARE_BLITZ, 68, 108, $8
+	anim_wait 2
+	anim_loop 3, .loop
+	anim_wait 16
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_1gfx BATTLE_ANIM_GFX_CUT
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $14, $2, $0
+	anim_bgeffect BATTLE_BG_EFFECT_FLASH_INVERTED, $0, $4, $2
+	anim_jump BattleAnim_ScratchStub
+
+BattleAnim_QuiverDance:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_YELLOW
+	anim_2gfx BATTLE_ANIM_GFX_CHARGE, BATTLE_ANIM_GFX_SHINE
+	anim_call BattleAnim_TargetObj_1Row
+	anim_bgeffect BATTLE_BG_EFFECT_WOBBLE_MON, $0, BG_EFFECT_USER, $0
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+.loop
+	anim_sound 0, 0, SFX_FORESIGHT
+	anim_obj BATTLE_ANIM_OBJ_QUIVER_DANCE, 48, 104, $0
+	anim_wait 12
+	anim_loop 8, .loop
+	anim_wait 16
+	anim_incbgeffect BATTLE_BG_EFFECT_WOBBLE_MON
+	anim_bgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING, $0, BG_EFFECT_USER, $40
+	anim_sound 0, 1, SFX_FLASH
+	anim_obj BATTLE_ANIM_OBJ_GLIMMER, 44, 64, $0
+	anim_wait 5
+	anim_obj BATTLE_ANIM_OBJ_GLIMMER, 24, 96, $0
+	anim_wait 5
+	anim_obj BATTLE_ANIM_OBJ_GLIMMER, 56, 104, $0
+	anim_wait 32
+	anim_incbgeffect BATTLE_BG_EFFECT_FADE_MON_TO_LIGHT_REPEATING
+	anim_jump BattleAnim_ShowMon_0
+
+BattleAnim_AuraSphere:
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_BUBBLE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BUBBLE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_YELLOW
+	anim_3gfx BATTLE_ANIM_GFX_VORTEX, BATTLE_ANIM_GFX_WIND, BATTLE_ANIM_GFX_SWIRL
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_OUTRAGE
+; The first swirl takes the first object slot before the wind does. The vortex reuses
+; it, so it is drawn in front of the wind. More than 5 lines of wind would leave too
+; few sprites for the vortex.
+	anim_obj BATTLE_ANIM_OBJ_SWIRL_SHORT, 44, 96, $0
+	anim_obj BATTLE_ANIM_OBJ_AGILITY, 8, 24, $10
+	anim_obj BATTLE_ANIM_OBJ_AGILITY, 8, 48, $2
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_AGILITY, 8, 56, $c
+	anim_obj BATTLE_ANIM_OBJ_AGILITY, 8, 80, $4
+	anim_obj BATTLE_ANIM_OBJ_AGILITY, 8, 104, $e
+	anim_wait 5
+.loop
+	anim_obj BATTLE_ANIM_OBJ_SWIRL_SHORT, 44, 96, $0
+	anim_wait 9
+	anim_loop 3, .loop
+	anim_obj BATTLE_ANIM_OBJ_VORTEX, 44, 96, $0
+	anim_wait 64
+	anim_clearobjs
+	anim_wait 2 ; hide the old sprites before their graphics are replaced
+	anim_3gfx BATTLE_ANIM_GFX_GLOW, BATTLE_ANIM_GFX_FOCUS_BLAST, BATTLE_ANIM_GFX_BIG_GLOW
+	anim_sound 0, 0, SFX_SLUDGE_BOMB
+	anim_obj BATTLE_ANIM_OBJ_SHRINKING_GLOW, 44, 96, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_FOCUS_BLAST, 64, 88, $6
+	anim_wait 12
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $08, $2, $0
+	anim_sound 0, 1, SFX_AEROBLAST
+	anim_obj BATTLE_ANIM_OBJ_BIG_GLOW, 136, 48, $0
+	anim_wait 8
+	anim_clearobjs
+	anim_wait 32
+	anim_ret
+
+BattleAnim_Snarl:
+	anim_1gfx BATTLE_ANIM_GFX_NOISE
+	anim_bgp $1b
+	anim_obp0 $c0
+	anim_cry $1
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $40, $1, $0
+.loop
+	anim_call BattleAnimSub_Sound
+	anim_wait 16
+	anim_loop 3, .loop
+	anim_wait 16
+	anim_bgp $e4
+	anim_ret
+
+BattleAnim_PsychoCut:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_3gfx BATTLE_ANIM_GFX_WHIP, BATTLE_ANIM_GFX_CUT, BATTLE_ANIM_GFX_HIT
+	anim_bgeffect BATTLE_BG_EFFECT_ALTERNATE_HUES, $0, $2, $0
+	anim_sound 6, 2, SFX_PSYCHIC
+	anim_obj BATTLE_ANIM_OBJ_SONICBOOM_JP, 64, 80, $4
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_SONICBOOM_JP, 64, 90, $4
+	anim_wait 10
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $10, $2, $0
+	anim_obj BATTLE_ANIM_OBJ_CUT_LONG_DOWN_LEFT, 152, 40, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_CUT
+	anim_obj BATTLE_ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 120, 40, $0
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 136, 52, $0
+	anim_wait 32
+	anim_ret
+
+BattleAnim_SpiritBreak:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PINK
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PINK
+	anim_1gfx BATTLE_ANIM_GFX_SPEED
+	anim_sound 6, 2, SFX_THROW_BALL
+	anim_bgeffect BATTLE_BG_EFFECT_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_call BattleAnim_Speedlines
+	anim_wait 8
+	anim_2gfx BATTLE_ANIM_GFX_STARS, BATTLE_ANIM_GFX_HIT
+	anim_bgeffect BATTLE_BG_EFFECT_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $28, $2, $0
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_obj BATTLE_ANIM_OBJ_STAR_BURST, 136, 56, $28
+	anim_obj BATTLE_ANIM_OBJ_STAR_BURST, 136, 56, $5c
+	anim_obj BATTLE_ANIM_OBJ_STAR_BURST, 136, 56, $10
+	anim_obj BATTLE_ANIM_OBJ_STAR_BURST, 136, 56, $e8
+	anim_obj BATTLE_ANIM_OBJ_STAR_BURST, 136, 56, $9c
+	anim_obj BATTLE_ANIM_OBJ_STAR_BURST, 136, 56, $d0
+	anim_wait 8
+	anim_sound 0, 1, SFX_SHINE
+	anim_wait 16
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 8
+	anim_ret
+
+BattleAnim_MirrorShot:
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_METALLIC
+	anim_2gfx BATTLE_ANIM_GFX_REFLECT, BATTLE_ANIM_GFX_SPEED
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_FLASH
+	anim_obj BATTLE_ANIM_OBJ_SCREEN, 72, 80, $0
+	anim_wait 4
+.glint
+	anim_obj BATTLE_ANIM_OBJ_SHINY, 72, 80, $0
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_SHINY, 72, 80, $10
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_SHINY, 72, 80, $20
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_SHINY, 72, 80, $30
+	anim_wait 4
+	anim_loop 2, .glint
+	anim_wait 16
+	anim_clearobjs
+	anim_wait 2 ; hide the old sprites before their graphics are replaced
+	anim_3gfx BATTLE_ANIM_GFX_GLOW, BATTLE_ANIM_GFX_BIG_GLOW, BATTLE_ANIM_GFX_OBJECTS
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_SMALL_GLOW, 48, 96, $0
+	anim_wait 16
+	anim_clearobjs
+	anim_obj BATTLE_ANIM_OBJ_BIG_GLOW, 48, 96, $0
+	anim_wait 16
+	anim_clearobjs
+	anim_sound 6, 2, SFX_METRONOME
+.stars
+	anim_obj BATTLE_ANIM_OBJ_SHOOTING_STAR, 64, 88, $4
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_SHOOTING_STAR, 64, 72, $4
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_SHOOTING_STAR, 64, 96, $4
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_SHOOTING_STAR, 64, 80, $4
+	anim_wait 4
+	anim_loop 2, .stars
+	anim_wait 12
+	anim_bgeffect BATTLE_BG_EFFECT_ALTERNATE_HUES, $0, $2, $0
+.burst
+	anim_sound 0, 1, SFX_FORESIGHT
+	anim_obj BATTLE_ANIM_OBJ_SHRINKING_GLOW, 148, 36, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_FORESIGHT
+	anim_obj BATTLE_ANIM_OBJ_SHRINKING_GLOW, 116, 48, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_FORESIGHT
+	anim_obj BATTLE_ANIM_OBJ_SHRINKING_GLOW, 132, 60, $0
+	anim_wait 4
+	anim_loop 3, .burst
+	anim_wait 8
+	anim_ret
+
+BattleAnim_SeedBomb:
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_2gfx BATTLE_ANIM_GFX_PLANT, BATTLE_ANIM_GFX_EXPLOSION
+	anim_sound 16, 2, SFX_VINE_WHIP
+	anim_obj BATTLE_ANIM_OBJ_SEED_BOMB, 56, 72, $20
+	anim_wait 8
+	anim_sound 16, 2, SFX_VINE_WHIP
+	anim_obj BATTLE_ANIM_OBJ_SEED_BOMB, 48, 72, $30
+	anim_wait 8
+	anim_sound 16, 2, SFX_VINE_WHIP
+	anim_obj BATTLE_ANIM_OBJ_SEED_BOMB, 64, 72, $28
+	anim_wait 8
+	anim_sound 16, 2, SFX_VINE_WHIP
+	anim_obj BATTLE_ANIM_OBJ_SEED_BOMB, 48, 72, $20
+	anim_wait 8
+	anim_sound 16, 2, SFX_VINE_WHIP
+	anim_obj BATTLE_ANIM_OBJ_SEED_BOMB, 56, 72, $30
+	anim_wait 8
+	anim_bgeffect BATTLE_BG_EFFECT_FLASH_INVERTED, $0, $8, $3
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $40, $2, $0
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj BATTLE_ANIM_OBJ_EXPLOSION2, 136, 56, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj BATTLE_ANIM_OBJ_EXPLOSION2, 130, 68, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj BATTLE_ANIM_OBJ_EXPLOSION2, 134, 50, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj BATTLE_ANIM_OBJ_EXPLOSION2, 132, 54, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj BATTLE_ANIM_OBJ_EXPLOSION2, 136, 62, $0
+	anim_wait 24
+	anim_ret
+
+BattleAnim_CrossPoison:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_2gfx BATTLE_ANIM_GFX_CUT, BATTLE_ANIM_GFX_POISON
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $08, $2, $0
+	anim_bgeffect BATTLE_BG_EFFECT_FLASH_INVERTED, $0, $8, $2
+	anim_obj BATTLE_ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
+	anim_obj BATTLE_ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_wait 24
+	anim_call BattleAnim_PoisonJab.loop
+	anim_clearobjs
+	anim_wait 1
 	anim_ret

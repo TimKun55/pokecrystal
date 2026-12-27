@@ -177,6 +177,35 @@ CheckAbleToSwitch:
 	call FindAliveEnemyMons
 	ret c
 
+; Always switch out on the last turn of a Perish count.
+	ld a, [wEnemyPerishCount]
+	cp 1
+	jr nz, .no_perish
+
+	call FindEnemyMonsWithAtLeastQuarterMaxHP
+	call FindEnemyMonsThatResistPlayer
+	call FindAliveEnemyMonsWithASuperEffectiveMove
+	ld a, e
+	cp 2
+	ld a, [wEnemyAISwitchScore]
+	jr z, .perish_switch
+
+	call FindAliveEnemyMons
+	sla c
+	sla c
+	ld b, -1
+.perish_loop
+	inc b
+	sla c
+	jr nc, .perish_loop
+	ld a, b
+
+.perish_switch
+	add $30
+	ld [wEnemySwitchMonParam], a
+	ret
+
+.no_perish
 	call CheckPlayerMoveTypeMatchups
 	ld a, [wEnemyAISwitchScore]
 	cp 11

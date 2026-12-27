@@ -42,6 +42,8 @@ AI_Redundant:
 	dbw EFFECT_SWAGGER,      .Swagger
 	dbw EFFECT_FUTURE_SIGHT, .FutureSight
 	dbw EFFECT_HAIL,         .Hail
+	dbw EFFECT_TOXIC_SPIKES, .ToxicSpikes
+	dbw EFFECT_PERISH_SONG,  .PerishSong
 	db -1
 
 .LightScreen:
@@ -102,8 +104,8 @@ AI_Redundant:
 .SleepTalk:
 	ld a, [wEnemyMonStatus]
 	and SLP_MASK
-	jr z, .Redundant
-	jr .NotRedundant
+	jmp z, .Redundant
+	jmp .NotRedundant
 
 .MeanLook:
 	ld a, [wEnemySubStatus5]
@@ -121,6 +123,16 @@ AI_Redundant:
 .Spikes:
 	ld a, [wPlayerScreens]
 	bit SCREENS_SPIKES, a
+	ret
+
+.ToxicSpikes:
+	ld a, [wPlayerScreens]
+	bit SCREENS_TOXIC_SPIKES_2, a
+	ret
+
+.PerishSong:
+	ld a, [wPlayerPerishCount]
+	and a
 	ret
 
 .Foresight:

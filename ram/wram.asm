@@ -391,7 +391,7 @@ wPlayerConfuseCount:: db
 wPlayerToxicCount:: db
 wPlayerDisableCount:: db
 wPlayerEncoreCount:: db
-	ds 1
+wPlayerPerishCount:: db
 wPlayerFuryCutterCount:: db
 wPlayerProtectCount:: db
 
@@ -400,7 +400,7 @@ wEnemyConfuseCount:: db
 wEnemyToxicCount:: db
 wEnemyDisableCount:: db
 wEnemyEncoreCount:: db
-	ds 1
+wEnemyPerishCount:: db
 wEnemyFuryCutterCount:: db
 wEnemyProtectCount:: db
 
@@ -514,11 +514,13 @@ wPlayerMinimized:: db
 wPlayerScreens::
 ; bit
 ; 0 spikes
-; 1
+; 1 mist
 ; 2 safeguard
 ; 3 light screen
 ; 4 reflect
-; 5-7 unused
+; 5 toxic spikes
+; 6 toxic spikes, second layer
+; 7 unused
 	db
 
 wEnemyScreens::
@@ -535,7 +537,9 @@ wEnemyMistCount:: db
 wEnemyLightScreenCount:: db
 wEnemyReflectCount:: db
 
-	ds 1
+wKnockedOffItems::
+; Bit set for each party member whose item was knocked off in this battle.
+	db
 
 wBattleWeather::
 ; 00 normal

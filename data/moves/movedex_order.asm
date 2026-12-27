@@ -13,7 +13,9 @@ MovedexAlphabeticalOrder:
 	dw ANCIENTPOWER
 	dw AQUA_JET
 	dw AQUA_TAIL
+	dw ASTONISH
 	dw ATTRACT
+	dw AURA_SPHERE
 	dw AURORA_BEAM
 	dw BARRIER
 	dw BATON_PASS
@@ -24,6 +26,8 @@ MovedexAlphabeticalOrder:
 	dw BLIZZARD
 	dw BODY_SLAM
 	dw BONE_CLUB
+	dw BONEMERANG
+	dw BRAVE_BIRD
 	dw BUBBLEBEAM
 	dw BUG_BITE
 	dw BUG_BUZZ
@@ -32,6 +36,7 @@ MovedexAlphabeticalOrder:
 	dw CALM_MIND
 	dw CHARGE_BEAM
 	dw CHARM
+	dw CLOSE_COMBAT
 	dw CONFUSE_RAY
 	dw CONFUSION
 	dw CONSTRICT
@@ -39,6 +44,7 @@ MovedexAlphabeticalOrder:
 	dw COTTON_SPORE
 	dw COUNTER
 	dw CROSS_CHOP
+	dw CROSS_POISON
 	dw CRUNCH
 	dw CURSE
 	dw CUT
@@ -49,10 +55,14 @@ MovedexAlphabeticalOrder:
 	dw DIG
 	dw DISABLE
 	dw DISARM_VOICE
+	dw DIVE
 	dw DIZZY_PUNCH
 	dw DOUBLE_KICK
 	dw DOUBLESLAP
 	dw DOUBLE_TEAM
+	dw DOUBLE_EDGE
+	dw DRAGON_CLAW
+	dw DRAGON_DANCE
 	dw DRAGON_PULSE
 	dw DRAGON_RAGE
 	dw DRAGONBREATH
@@ -61,12 +71,14 @@ MovedexAlphabeticalOrder:
 	dw DREAM_EATER
 	dw DRILL_PECK
 	dw DYNAMICPUNCH
+	dw EARTH_POWER
 	dw EARTHQUAKE
 	dw EMBER
 	dw ENCORE
 	dw ENDURE
 	dw ENERGY_BALL
 	dw EXPLOSION
+	dw EXTRASENSORY
 	dw EXTREMESPEED
 	dw FALSE_SWIPE
 	dw FEINT_ATTACK
@@ -76,6 +88,7 @@ MovedexAlphabeticalOrder:
 	dw FLAME_CHARGE
 	dw FLAME_WHEEL
 	dw FLAMETHROWER
+	dw FLARE_BLITZ
 	dw FLASH_CANNON
 	dw FLASH
 	dw FLY
@@ -94,6 +107,7 @@ MovedexAlphabeticalOrder:
 	dw GROWTH
 	dw GUNK_SHOT
 	dw GUST
+	dw GYRO_BALL
 	dw HAIL
 	dw HARDEN
 	dw HAZE
@@ -104,6 +118,7 @@ MovedexAlphabeticalOrder:
 	dw HEX
 	dw HI_JUMP_KICK
 	dw HIDDEN_POWER
+	dw HONE_CLAWS
 	dw HORN_ATTACK
 	dw HURRICANE
 	dw HYDRO_PUMP
@@ -112,13 +127,16 @@ MovedexAlphabeticalOrder:
 	dw HYPNOSIS
 	dw ICE_BEAM
 	dw ICE_PUNCH
+	dw ICE_SHARD
 	dw ICICLE_CRASH
 	dw ICICLE_SPEAR
 	dw ICY_WIND
 	dw IRON_BASH
 	dw IRON_DEFENSE
+	dw IRON_HEAD
 	dw IRON_TAIL
 	dw KARATE_CHOP
+	dw KNOCK_OFF
 	dw LEECH_LIFE
 	dw LEECH_SEED
 	dw LEER
@@ -139,6 +157,7 @@ MovedexAlphabeticalOrder:
 	dw MINIMIZE
 	dw MIRROR_COAT
 	dw MIRROR_MOVE
+	dw MIRROR_SHOT
 	dw MIST
 	dw MOONBLAST
 	dw MUD_SLAP
@@ -151,6 +170,7 @@ MovedexAlphabeticalOrder:
 	dw PAIN_SPLIT
 	dw PAY_DAY
 	dw PECK
+	dw PERISH_SONG
 	dw PETAL_DANCE
 	dw PIN_MISSILE
 	dw PLAY_ROUGH
@@ -158,12 +178,16 @@ MovedexAlphabeticalOrder:
 	dw POISON_STING
 	dw POISONPOWDER
 	dw POWDER_SNOW
+	dw POWER_GEM
+	dw POWER_WHIP
 	dw PRESENT
 	dw PROTECT
 	dw PSYBEAM
 	dw PSYCHIC_M
+	dw PSYCHO_CUT
 	dw PURSUIT
 	dw QUICK_ATTACK
+	dw QUIVER_DANCE
 	dw RAGE
 	dw RAIN_DANCE
 	dw RAPID_SPIN
@@ -180,6 +204,7 @@ MovedexAlphabeticalOrder:
 	dw ROCK_THROW
 	dw ROCK_TOMB
 	dw ROLLOUT
+	dw ROOST
 	dw SACRED_FIRE
 	dw SAFEGUARD
 	dw SAND_TOMB
@@ -189,8 +214,10 @@ MovedexAlphabeticalOrder:
 	dw SCARY_FACE
 	dw SCRATCH
 	dw SCREECH
+	dw SEED_BOMB
 	dw SEISMIC_TOSS
 	dw SHADOW_BALL
+	dw SHADOW_CLAW
 	dw SIGNAL_BEAM
 	dw SILVER_WIND
 	dw SING
@@ -203,11 +230,13 @@ MovedexAlphabeticalOrder:
 	dw SLUDGE
 	dw SMOG
 	dw SMOKESCREEN
+	dw SNARL
 	dw SNORE
 	dw SOLARBEAM
 	dw SONICBOOM
 	dw SPARK
 	dw SPIKES
+	dw SPIRIT_BREAK
 	dw SPITE
 	dw SPLASH
 	dw SPORE
@@ -219,6 +248,7 @@ MovedexAlphabeticalOrder:
 	dw STRUGGLE
 	dw STUN_SPORE
 	dw SUBSTITUTE
+	dw SUCKER_PUNCH
 	dw SUNNY_DAY
 	dw SUPER_FANG
 	dw SUPERSONIC
@@ -239,17 +269,20 @@ MovedexAlphabeticalOrder:
 	dw THUNDERPUNCH
 	dw THUNDERSHOCK
 	dw THUNDER
+	dw TOXIC_SPIKES
 	dw TOXIC
 	dw TRANSFORM
 	dw TRI_ATTACK
 	dw TRIPLE_KICK
 	dw TWISTER
+	dw VENOSHOCK
 	dw VINE_WHIP
 	dw VITAL_THROW
 	dw WATER_GUN
 	dw WATER_PULSE
 	dw WATERFALL
 	dw WHIRLPOOL
+	dw WILD_CHARGE
 	dw WILL_O_WISP
 	dw WING_ATTACK
 	dw WRAP

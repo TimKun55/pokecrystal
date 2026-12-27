@@ -180,4 +180,13 @@ BattleCommandPointers:
 	dw BattleCommand_Burn
 	dw BattleCommand_Growth
 	dw BattleCommand_BugBite
+	dw BattleCommand_CloseCombat
+	dw BattleCommand_Venoshock
+	dw BattleCommand_ToxicSpikes
+	dw BattleCommand_PerishSong
+	dw BattleCommand_GyroBallPower
+	dw BattleCommand_SuckerPunch
+	dw BattleCommand_KnockOffBoost
+	dw BattleCommand_KnockOff
+	dw BattleCommand_RaiseStats
 	assert_table_length NUM_EFFECT_COMMANDS

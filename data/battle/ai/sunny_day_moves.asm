@@ -12,4 +12,5 @@ SunnyDayMoves:
 	dw FLAME_WHEEL
 	dw HEAT_WAVE
 	dw SACRED_FIRE
+	dw FLARE_BLITZ
 	dw -1 ; end
