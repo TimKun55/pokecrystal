@@ -1608,13 +1608,13 @@ GrimerEvosAttacks:
 	dbw 18, SLUDGE
 	dbw 21, MINIMIZE
 	dbw 24, TOXIC
-	dbw 27, FEINT_ATTACK
+	dbw 27, VENOSHOCK
 	dbw 30, SCREECH
 	dbw 33, SLUDGE_BOMB
-	dbw 36, THIEF
+	dbw 36, PAIN_SPLIT
 	dbw 39, BARRIER
 	dbw 42, GUNK_SHOT
-	dbw 45, DARK_PULSE
+	dbw 45, DRAIN_PUNCH
 	end_learnset
 
 MukEvosAttacks:
@@ -1628,13 +1628,13 @@ MukEvosAttacks:
 	dbw 18, SLUDGE
 	dbw 21, MINIMIZE
 	dbw 24, TOXIC
-	dbw 27, FEINT_ATTACK
+	dbw 27, VENOSHOCK
 	dbw 30, SCREECH
 	dbw 33, SLUDGE_BOMB
-	dbw 36, THIEF
+	dbw 36, PAIN_SPLIT
 	dbw 42, BARRIER
 	dbw 50, GUNK_SHOT
-	dbw 58, DARK_PULSE
+	dbw 58, DRAIN_PUNCH
 	end_learnset
 
 ShellderEvosAttacks:
@@ -1888,10 +1888,10 @@ ExeggutorEvosAttacks:
 	dbw 1, CONFUSION
 	dbw 1, STOMP
 	dbw 33, ZEN_HEADBUTT
-	dbw 37, DRAGONBREATH
+	dbw 37, ANCIENTPOWER
 	dbw 43, ENERGY_BALL
 	dbw 47, PSYCHIC_M
-	dbw 53, DRAGON_PULSE
+	dbw 53, FUTURE_SIGHT
 	dbw 57, PETAL_DANCE
 	end_learnset
 
@@ -5764,12 +5764,12 @@ GrimerAlolanEvosAttacks:
 	dbw 18, HAZE
 	dbw 21, MINIMIZE
 	dbw 26, FEINT_ATTACK
-	dbw 29, THIEF
+	dbw 29, KNOCK_OFF
 	dbw 32, CRUNCH
 	dbw 37, SCREECH
 	dbw 40, GUNK_SHOT
 	dbw 43, PAIN_SPLIT
-	dbw 46, TOXIC
+	dbw 46, TOXIC_SPIKES
 	end_learnset
 
 MukAlolanEvosAttacks:
@@ -5784,12 +5784,12 @@ MukAlolanEvosAttacks:
 	dbw 18, HAZE
 	dbw 21, MINIMIZE
 	dbw 26, FEINT_ATTACK
-	dbw 29, THIEF
+	dbw 29, KNOCK_OFF
 	dbw 32, CRUNCH
 	dbw 37, SCREECH
 	dbw 40, GUNK_SHOT
 	dbw 46, PAIN_SPLIT
-	dbw 52, TOXIC
+	dbw 52, TOXIC_SPIKES
 	end_learnset
 
 ExeggutorAlolanEvosAttacks:
@@ -5802,6 +5802,7 @@ ExeggutorAlolanEvosAttacks:
 	dbw 27, ZEN_HEADBUTT
 	dbw 37, ENERGY_BALL
 	dbw 47, OUTRAGE
+	dbw 57, POWER_WHIP
 	end_learnset
 
 MarowakAlolanEvosAttacks:
