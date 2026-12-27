@@ -570,7 +570,7 @@ GetSpeciesEvolutions::
 
 GetSpeciesLearnset::
 ; in: a = species ID
-; out: hl = its learnset, in BANK("Learnsets")
+; out: hl = its learnset, in the bank now in [wLearnsetBank]
 ; clobbers af
 	call GetSpeciesEvolutions
 .loop
@@ -587,6 +587,13 @@ GetSpeciesLearnset::
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
+	bit 7, h ; set if it is in the second bank
+	ld a, BANK("Learnsets")
+	jr z, .got_bank
+	res 7, h
+	ld a, BANK("Learnsets 2")
+.got_bank
+	ld [wLearnsetBank], a
 	ret
 
 SkipEvolutionParameters:

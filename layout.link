@@ -330,6 +330,8 @@ ROMX $8f
 	"Movedex Descriptions"
 ROMX $90
 	"Enemy Trainer Parties 2"
+ROMX $a1
+	"Learnsets 2"
 WRAM0
 	"Stack"
 	"Audio RAM"

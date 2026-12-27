@@ -1,13 +1,15 @@
-; Evolutions share a bank with engine/pokemon/evolve.asm, and learnsets share one
-; with engine/pokemon/learnsets.asm. These macros end each kind of list and switch
-; between the two sections, so a species can keep both of its lists together here.
+; Evolutions share a bank with engine/pokemon/evolve.asm, and learnsets are split over
+; two banks of their own. These macros end each kind of list and switch between the
+; sections, so a species can keep both of its lists together here.
+; Learnsets go to the section named by LEARNSETS, which changes partway down.
+; Bit 15 of the pointer to a learnset is set if it is in the second bank.
 
 MACRO end_evolutions
 	assert !IN_LEARNSET, "end_learnset is missing before this species"
 	DEF IN_LEARNSET = TRUE
 	db 0
-	dw Learnset\@
-	SECTION FRAGMENT "Learnsets", ROMX
+	dw Learnset\@ + LEARNSET_FLAG
+	SECTION FRAGMENT "{LEARNSETS}", ROMX
 Learnset\@:
 ENDM
 
@@ -19,6 +21,8 @@ MACRO end_learnset
 ENDM
 
 DEF IN_LEARNSET = FALSE
+DEF LEARNSETS EQUS "Learnsets"
+DEF LEARNSET_FLAG = 0
 
 
 SECTION FRAGMENT "Evolutions and Attacks", ROMX
@@ -2792,6 +2796,10 @@ MewEvosAttacks:
 	dbw 60, FUTURE_SIGHT
 	dbw 70, NASTY_PLOT
 	end_learnset
+
+; The learnsets from here on are in the second bank.
+REDEF LEARNSETS EQUS "Learnsets 2"
+DEF LEARNSET_FLAG = 1 << 15
 
 ChikoritaEvosAttacks:
 	dbbw EVOLVE_LEVEL, 16, BAYLEEF

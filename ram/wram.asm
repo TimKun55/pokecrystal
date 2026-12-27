@@ -1907,6 +1907,8 @@ wSurfingMinigameHiScore:: dw ; little-endian BCD
 ; map's roll). WEATHER_NONE when a cave or a non-walking arrival broke it.
 wWeatherChain:: db
 
+wLearnsetBank:: db ; the bank of the learnset found by GetSpeciesLearnset
+
 
 SECTION "Conversion Table Bitmap", WRAM0
 

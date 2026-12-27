@@ -1,4 +1,16 @@
-; These routines read learnsets directly, so they must share a bank with "Learnsets".
+; Learnsets are in two other banks. GetSpeciesLearnset sets [wLearnsetBank] for these.
+
+GetLearnsetByte:
+; Return the byte at hl in a, and move hl past it.
+	ld a, [wLearnsetBank]
+	call GetFarByte
+	inc hl
+	ret
+
+GetLearnsetMove:
+; Return the move index at hl in hl.
+	ld a, [wLearnsetBank]
+	jmp GetFarWord
 
 LearnLevelMoves:
 	ld a, [wTempSpecies]
@@ -6,19 +18,17 @@ LearnLevelMoves:
 	newfarcall GetSpeciesLearnset
 
 .find_move
-	ld a, [hli]
+	call GetLearnsetByte
 	and a
 	jr z, .done
 
 	ld b, a
 	ldh a, [hCurPartyLevel]
 	cp b
-	ld a, [hli]
 	jr nz, .next_move
 
 	push hl
-	ld h, [hl]
-	ld l, a
+	call GetLearnsetMove
 	get_move_id
 	ld d, a
 	ld hl, wPartyMon1Moves
@@ -38,6 +48,7 @@ LearnLevelMoves:
 
 	pop hl
 .next_move
+	inc hl
 	inc hl
 	jr .find_move
 
@@ -72,7 +83,7 @@ FillMoves:
 	inc hl
 	inc hl
 .GetLevel:
-	ld a, [hli]
+	call GetLearnsetByte
 	and a
 	jr z, .done
 	ld b, a
@@ -88,9 +99,7 @@ FillMoves:
 
 .CheckMove:
 	push hl
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
+	call GetLearnsetMove
 	get_move_id
 	pop hl
 	ld b, a
@@ -184,15 +193,21 @@ IsLevelUpMove::
 	ldh a, [hCurPartySpecies]
 	newfarcall GetSpeciesLearnset
 .loop
-	ld a, [hli]
+	call GetLearnsetByte
 	and a
 	jr z, .done
 	ld d, a
-	ld a, [hli]
+	push hl
+	call GetLearnsetMove
+	ld a, l
 	cp c
-	ld a, [hli]
-	jr nz, .loop
+	jr nz, .compared
+	ld a, h
 	cp b
+.compared
+	pop hl
+	inc hl
+	inc hl
 	jr nz, .loop
 	ld a, d
 	scf

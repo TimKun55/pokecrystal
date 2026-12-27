@@ -234,14 +234,14 @@ GetRemindableMoves:
 ; if the Pokémon's level is higher, it will
 ; attempt to add the move to the move list.
 .loop_moves
-	ld a, BANK("Learnsets")
+	ld a, [wLearnsetBank]
 	call GetFarByte
 	inc hl
 	and a
 	jr z, .done
 	ld c, a
 	push hl
-	ld a, BANK("Learnsets")
+	ld a, [wLearnsetBank]
 	call GetFarWord
 	ldh a, [hCurPartyLevel]
 	cp c
