@@ -3986,6 +3986,7 @@ SneaselEvosAttacks:
 	dbw 8, QUICK_ATTACK
 	dbw 11, FURY_STRIKES
 	dbw 14, FEINT_ATTACK
+	dbw 16, ICE_SHARD
 	dbw 18, ICY_WIND
 	dbw 22, BEAT_UP
 	dbw 25, METAL_CLAW
@@ -5110,6 +5111,7 @@ WeavileEvosAttacks:
 	dbw 8, QUICK_ATTACK
 	dbw 11, FURY_STRIKES
 	dbw 14, FEINT_ATTACK
+	dbw 16, ICE_SHARD
 	dbw 18, ICY_WIND
 	dbw 22, BEAT_UP
 	dbw 25, METAL_CLAW
@@ -5515,6 +5517,8 @@ RattataAlolanEvosAttacks:
 	dbw 28, SUPER_FANG
 	dbw 31, TAKE_DOWN
 	dbw 34, COUNTER
+	dbw 37, SUCKER_PUNCH
+	dbw 40, DOUBLE_EDGE
 	end_learnset
 
 RaticateAlolanEvosAttacks:
@@ -5534,6 +5538,8 @@ RaticateAlolanEvosAttacks:
 	dbw 34, SUPER_FANG
 	dbw 39, TAKE_DOWN
 	dbw 44, COUNTER
+	dbw 49, SUCKER_PUNCH
+	dbw 54, DOUBLE_EDGE
 	end_learnset
 
 RaichuAlolanEvosAttacks:
@@ -5560,8 +5566,8 @@ SandshrewAlolanEvosAttacks:
 	dbw 20, FURY_STRIKES
 	dbw 23, ROLLOUT
 	dbw 26, SLASH
-	dbw 30, IRON_BASH
-	dbw 34, IRON_TAIL
+	dbw 30, IRON_HEAD
+	dbw 34, GYRO_BALL
 	dbw 38, SWORDS_DANCE
 	dbw 42, HAIL
 	dbw 46, BLIZZARD
@@ -5596,7 +5602,7 @@ VulpixAlolanEvosAttacks:
 	dbw 23, FEINT_ATTACK
 	dbw 26, HEX
 	dbw 28, AURORA_BEAM
-	dbw 31, PSYBEAM
+	dbw 31, EXTRASENSORY
 	dbw 34, SAFEGUARD
 	dbw 36, ICE_BEAM
 	dbw 39, HYPNOSIS
@@ -5624,14 +5630,16 @@ DiglettAlolanEvosAttacks:
 	dbw 1, METAL_CLAW
 	dbw 1, CHARM
 	dbw 4, GROWL
-	dbw 7, LICK
+	dbw 7, ASTONISH
 	dbw 10, AGILITY
 	dbw 14, MAGNITUDE
 	dbw 18, BULLDOZE
 	dbw 22, FEINT_ATTACK
 	dbw 25, ANCIENTPOWER
+	dbw 28, EARTH_POWER
 	dbw 31, DIG
-	dbw 35, IRON_BASH
+	dbw 35, IRON_HEAD
+	dbw 37, SUCKER_PUNCH
 	dbw 39, EARTHQUAKE
 	dbw 43, NIGHT_SLASH
 	end_learnset
@@ -5642,15 +5650,17 @@ DugtrioAlolanEvosAttacks:
 	dbw 1, METAL_CLAW
 	dbw 1, CHARM
 	dbw 4, GROWL
-	dbw 7, LICK
+	dbw 7, ASTONISH
 	dbw 10, AGILITY
 	dbw 14, MAGNITUDE
 	dbw 18, BULLDOZE
 	dbw 22, FEINT_ATTACK
 	dbw 25, ANCIENTPOWER
 	dbw 25, TRI_ATTACK
+	dbw 30, EARTH_POWER
 	dbw 35, DIG
-	dbw 41, IRON_BASH
+	dbw 41, IRON_HEAD
+	dbw 44, SUCKER_PUNCH
 	dbw 47, EARTHQUAKE
 	dbw 53, NIGHT_SLASH
 	end_learnset
@@ -5662,6 +5672,7 @@ MeowthAlolanEvosAttacks:
 	dbw 1, GROWL
 	dbw 6, BITE
 	dbw 9, LICK
+	dbw 12, ASTONISH
 	dbw 14, FURY_STRIKES
 	dbw 17, SCREECH
 	dbw 22, FEINT_ATTACK
@@ -5683,12 +5694,13 @@ PersianAlolanEvosAttacks:
 	dbw 1, GROWL
 	dbw 6, BITE
 	dbw 9, LICK
+	dbw 12, ASTONISH
 	dbw 14, FURY_STRIKES
 	dbw 17, SCREECH
 	dbw 22, FEINT_ATTACK
 	dbw 25, PURSUIT
 	dbw 27, SWIFT
-	dbw 32, ANCIENTPOWER
+	dbw 32, POWER_GEM
 	dbw 37, SLASH
 	dbw 44, NASTY_PLOT
 	dbw 49, THIEF
@@ -5712,10 +5724,11 @@ GeodudeAlolanEvosAttacks:
 	dbw 24, ROCK_BLAST
 	dbw 28, SANDSTORM
 	dbw 30, ROCK_SLIDE
-	dbw 34, THUNDERBOLT
+	dbw 34, WILD_CHARGE
 	dbw 36, EXPLOSION
 	dbw 40, TAKE_DOWN
 	dbw 42, STONE_EDGE
+	dbw 46, DOUBLE_EDGE
 	end_learnset
 
 GravelerAlolanEvosAttacks:
@@ -5733,10 +5746,11 @@ GravelerAlolanEvosAttacks:
 	dbw 24, ROCK_BLAST
 	dbw 30, SANDSTORM
 	dbw 34, ROCK_SLIDE
-	dbw 40, THUNDERBOLT
+	dbw 40, WILD_CHARGE
 	dbw 44, EXPLOSION
 	dbw 50, TAKE_DOWN
 	dbw 54, STONE_EDGE
+	dbw 60, DOUBLE_EDGE
 	end_learnset
 
 GolemAlolanEvosAttacks:
@@ -5753,11 +5767,12 @@ GolemAlolanEvosAttacks:
 	dbw 24, ROCK_BLAST
 	dbw 30, SANDSTORM
 	dbw 34, ROCK_SLIDE
-	dbw 40, THUNDERBOLT
+	dbw 40, WILD_CHARGE
 	dbw 44, EXPLOSION
 	dbw 50, TAKE_DOWN
 	dbw 54, STONE_EDGE
-	dbw 60, IRON_BASH
+	dbw 60, GYRO_BALL
+	dbw 66, DOUBLE_EDGE
 	end_learnset
 
 GrimerAlolanEvosAttacks:
@@ -5818,18 +5833,19 @@ MarowakAlolanEvosAttacks:
 	dbw 1, SWORDS_DANCE
 	dbw 1, GROWL
 	dbw 3, TACKLE
-	dbw 7, LICK
+	dbw 7, ASTONISH
 	dbw 11, FIRE_SPIN
 	dbw 13, LEER
 	dbw 17, HEX
 	dbw 21, BONE_CLUB
 	dbw 23, WILL_O_WISP
-	dbw 27, OMINOUS_WIND
+	dbw 27, SHADOW_CLAW
+	dbw 30, BONEMERANG
 	dbw 33, THRASH
-	dbw 37, FALSE_SWIPE
+	dbw 37, KNOCK_OFF
 	dbw 43, ACROBATICS
 	dbw 49, ROCK_SMASH
-	dbw 53, FIRE_PUNCH
+	dbw 53, FLARE_BLITZ
 	dbw 59, PAIN_SPLIT
 	dbw 65, OUTRAGE
 	end_learnset
@@ -5839,7 +5855,8 @@ MeowthGalarianEvosAttacks:
 	end_evolutions
 	dbw 1, LICK
 	dbw 1, GROWL
-	dbw 4, FOCUS_ENERGY
+	dbw 4, HONE_CLAWS
+	dbw 6, ASTONISH
 	dbw 8, SCRATCH
 	dbw 12, PAY_DAY
 	dbw 16, METAL_CLAW
@@ -5944,13 +5961,14 @@ FarfetchDGalarianEvosAttacks:
 	dbw 20, FEINT_ATTACK
 	dbw 25, PROTECT
 	dbw 30, THIEF
+	dbw 33, KNOCK_OFF
 	dbw 35, STEEL_WING
 	dbw 40, NIGHT_SLASH
 	dbw 45, SWORDS_DANCE
 	dbw 50, BODY_SLAM
 	dbw 55, POISON_JAB
-	dbw 60, CROSS_CHOP
-	dbw 65, FLY
+	dbw 60, CLOSE_COMBAT
+	dbw 65, BRAVE_BIRD
 	end_learnset
 
 WeezingGalarianEvosAttacks:
@@ -5964,7 +5982,7 @@ WeezingGalarianEvosAttacks:
 	dbw 18, SCREECH
 	dbw 23, RAGE
 	dbw 26, HAZE
-	dbw 29, IRON_BASH
+	dbw 29, GYRO_BALL
 	dbw 34, PLAY_ROUGH
 	dbw 40, EXPLOSION
 	dbw 46, DESTINY_BOND
@@ -5993,7 +6011,7 @@ MrMimeGalarianEvosAttacks:
 	dbw 28, PSYBEAM
 	dbw 32, HYPNOSIS
 	dbw 36, MIRROR_COAT
-	dbw 40, THIEF
+	dbw 40, SUCKER_PUNCH
 	dbw 44, ICE_BEAM
 	dbw 48, PSYCHIC_M
 	dbw 52, CONFUSE_RAY
@@ -6006,7 +6024,7 @@ ArticunoGalarianEvosAttacks:
 	dbw 1, LEER
 	dbw 8, SAFEGUARD
 	dbw 15, HYPNOSIS
-	dbw 22, PSYBEAM
+	dbw 22, EXTRASENSORY
 	dbw 29, ANCIENTPOWER
 	dbw 36, AGILITY
 	dbw 43, PSYCHIC_M
@@ -6014,7 +6032,7 @@ ArticunoGalarianEvosAttacks:
 	dbw 57, DREAM_EATER
 	dbw 64, REFLECT
 	dbw 71, FUTURE_SIGHT
-	dbw 78, FLY
+	dbw 78, BRAVE_BIRD
 	dbw 85, RECOVER
 	dbw 92, HURRICANE
 	end_learnset
@@ -6033,8 +6051,8 @@ ZapdosGalarianEvosAttacks:
 	dbw 50, DRILL_PECK
 	dbw 57, BULK_UP
 	dbw 64, LIGHT_SCREEN
-	dbw 71, CROSS_CHOP
-	dbw 78, FLY
+	dbw 71, CLOSE_COMBAT
+	dbw 78, BRAVE_BIRD
 	dbw 85, HI_JUMP_KICK
 	dbw 92, HURRICANE
 	dbw 99, REVERSAL
@@ -6050,12 +6068,12 @@ MoltresGalarianEvosAttacks:
 	dbw 22, WING_ATTACK
 	dbw 29, ANCIENTPOWER
 	dbw 36, AGILITY
-	dbw 43, THIEF
+	dbw 43, SUCKER_PUNCH
 	dbw 50, AIR_SLASH
 	dbw 57, NASTY_PLOT
 	dbw 64, DARK_PULSE
 	dbw 71, HEX
-	dbw 78, FLY
+	dbw 78, BRAVE_BIRD
 	dbw 85, PAIN_SPLIT
 	dbw 92, HURRICANE
 	dbw 99, NIGHT_SLASH
@@ -6064,7 +6082,7 @@ MoltresGalarianEvosAttacks:
 SlowkingGalarianEvosAttacks:
 	end_evolutions
 	dbw 1, HEX
-	dbw 1, ANCIENTPOWER
+	dbw 1, POWER_GEM
 	dbw 1, HIDDEN_POWER
 	dbw 1, CURSE
 	dbw 1, TACKLE
@@ -6088,14 +6106,14 @@ CorsolaGalarianEvosAttacks:
 	end_evolutions
 	dbw 1, TACKLE
 	dbw 1, DEFENSE_CURL
-	dbw 5, LICK
+	dbw 5, ASTONISH
 	dbw 10, DISABLE
 	dbw 15, HAZE
 	dbw 20, ANCIENTPOWER
 	dbw 25, HEX
 	dbw 30, CURSE
 	dbw 35, GIGA_DRAIN
-	dbw 40, ROCK_SLIDE
+	dbw 40, POWER_GEM
 	dbw 45, NIGHT_SHADE
 	dbw 50, HYDRO_PUMP
 	dbw 55, MIRROR_COAT
@@ -6107,34 +6125,35 @@ PerrserkerEvosAttacks:
 	dbw 1, PLAY_ROUGH
 	dbw 1, LICK
 	dbw 1, GROWL
-	dbw 1, FOCUS_ENERGY
+	dbw 1, HONE_CLAWS
 	dbw 1, SCRATCH
+	dbw 6, ASTONISH
 	dbw 12, PAY_DAY
 	dbw 16, METAL_CLAW
 	dbw 20, PURSUIT
 	dbw 24, SWAGGER
-	dbw 27, IRON_BASH
+	dbw 27, IRON_HEAD
 	dbw 31, FURY_STRIKES
 	dbw 36, SCREECH
 	dbw 42, SLASH
 	dbw 48, CRUNCH
 	dbw 54, THRASH
-	dbw 60, CROSS_CHOP
+	dbw 60, CLOSE_COMBAT
 	end_learnset
 
 CursolaEvosAttacks:
 	end_evolutions
-	dbw 1, DESTINY_BOND
+	dbw 1, PERISH_SONG
 	dbw 1, TACKLE
 	dbw 1, DEFENSE_CURL
-	dbw 1, LICK
+	dbw 1, ASTONISH
 	dbw 1, DISABLE
 	dbw 15, HAZE
 	dbw 20, ANCIENTPOWER
 	dbw 25, HEX
 	dbw 30, CURSE
 	dbw 35, GIGA_DRAIN
-	dbw 40, ROCK_SLIDE
+	dbw 40, POWER_GEM
 	dbw 45, NIGHT_SHADE
 	dbw 50, HYDRO_PUMP
 	dbw 55, MIRROR_COAT
@@ -6153,13 +6172,14 @@ SirfetchDEvosAttacks:
 	dbw 25, PROTECT
 	dbw 29, COUNTER
 	dbw 30, THIEF
+	dbw 33, KNOCK_OFF
 	dbw 35, STEEL_WING
 	dbw 40, NIGHT_SLASH
 	dbw 45, SWORDS_DANCE
 	dbw 50, BODY_SLAM
 	dbw 55, POISON_JAB
-	dbw 60, CROSS_CHOP
-	dbw 65, FLY
+	dbw 60, CLOSE_COMBAT
+	dbw 65, BRAVE_BIRD
 	dbw 70, GIGA_IMPACT
 	end_learnset
 
@@ -6183,7 +6203,7 @@ MrRimeEvosAttacks:
 	dbw 28, PSYBEAM
 	dbw 32, HYPNOSIS
 	dbw 36, MIRROR_COAT
-	dbw 40, THIEF
+	dbw 40, SUCKER_PUNCH
 	dbw 44, ICE_BEAM
 	dbw 48, PSYCHIC_M
 	dbw 52, CONFUSE_RAY
@@ -6208,10 +6228,10 @@ GrowlitheHisuianEvosAttacks:
 	dbw 32, ROCK_SLIDE
 	dbw 34, FLAMETHROWER
 	dbw 39, CRUNCH
-	dbw 41, ANCIENTPOWER
+	dbw 41, POWER_GEM
 	dbw 43, OUTRAGE
 	dbw 45, PLAY_ROUGH
-	dbw 49, FIRE_PUNCH
+	dbw 49, FLARE_BLITZ
 	end_learnset
 
 ArcanineHisuianEvosAttacks:
@@ -6244,7 +6264,7 @@ VoltorbHisuianEvosAttacks:
 	dbw 34, EXPLOSION
 	dbw 37, THUNDER
 	dbw 41, SOLARBEAM
-	dbw 46, IRON_BASH
+	dbw 46, GYRO_BALL
 	dbw 48, MIRROR_COAT
 	end_learnset
 
@@ -6266,14 +6286,14 @@ ElectrodeHisuianEvosAttacks:
 	dbw 36, EXPLOSION
 	dbw 41, THUNDER
 	dbw 47, SOLARBEAM
-	dbw 54, IRON_BASH
+	dbw 54, GYRO_BALL
 	dbw 58, MIRROR_COAT
 	end_learnset
 
 TyphlosionHisuianEvosAttacks:
 	end_evolutions
-	dbw 1, OMINOUS_WIND
-	dbw 1, LICK
+	dbw 1, SHADOW_CLAW
+	dbw 1, ASTONISH
 	dbw 1, TACKLE
 	dbw 1, LEER
 	dbw 6, SMOKESCREEN
@@ -6287,9 +6307,9 @@ TyphlosionHisuianEvosAttacks:
 	dbw 48, FLAMETHROWER
 	dbw 56, SHADOW_BALL
 	dbw 61, ROLLOUT
-	dbw 69, TAKE_DOWN
+	dbw 69, DOUBLE_EDGE
 	dbw 74, DARK_PULSE
-	dbw 81, FIRE_PUNCH
+	dbw 81, FLARE_BLITZ
 	end_learnset
 
 QwilfishHisuianEvosAttacks:
@@ -6303,7 +6323,7 @@ QwilfishHisuianEvosAttacks:
 	dbw 9, MINIMIZE
 	dbw 13, PIN_MISSILE
 	dbw 17, ROLLOUT
-	dbw 21, TOXIC
+	dbw 21, TOXIC_SPIKES
 	dbw 25, PAIN_SPLIT
 	dbw 29, REVERSAL
 	dbw 33, WATER_PULSE
@@ -6325,15 +6345,16 @@ SneaselHisuianEvosAttacks:
 	dbw 10, FEINT_ATTACK
 	dbw 14, LOW_KICK
 	dbw 16, FURY_STRIKES
+	dbw 18, ICE_SHARD
 	dbw 20, AGILITY
 	dbw 22, METAL_CLAW
-	dbw 25, FOCUS_ENERGY
+	dbw 25, HONE_CLAWS
 	dbw 28, POISON_JAB
 	dbw 32, SCREECH
 	dbw 35, SLASH
 	dbw 40, SWORDS_DANCE
 	dbw 44, X_SCISSOR
-	dbw 47, CROSS_CHOP
+	dbw 47, CLOSE_COMBAT
 	dbw 50, GUNK_SHOT
 	end_learnset
 
@@ -6353,7 +6374,7 @@ KleavorEvosAttacks:
 	dbw 37, DEFENSE_CURL
 	dbw 41, X_SCISSOR
 	dbw 45, CRUNCH
-	dbw 49, CROSS_CHOP
+	dbw 49, CLOSE_COMBAT
 	dbw 50, STONE_EDGE
 	dbw 57, SWORDS_DANCE
 	end_learnset
@@ -6376,8 +6397,8 @@ UrsalunaEvosAttacks:
 	dbw 49, CRUNCH
 	dbw 57, EARTHQUAKE
 	dbw 58, THRASH
-	dbw 67, CROSS_CHOP
-	dbw 76, TAKE_DOWN
+	dbw 67, CLOSE_COMBAT
+	dbw 76, DOUBLE_EDGE
 	end_learnset
 
 SneaslerEvosAttacks:
@@ -6389,15 +6410,16 @@ SneaslerEvosAttacks:
 	dbw 10, FEINT_ATTACK
 	dbw 14, LOW_KICK
 	dbw 16, FURY_STRIKES
+	dbw 18, ICE_SHARD
 	dbw 20, AGILITY
 	dbw 22, METAL_CLAW
-	dbw 25, FOCUS_ENERGY
+	dbw 25, HONE_CLAWS
 	dbw 28, POISON_JAB
 	dbw 32, SCREECH
 	dbw 35, SLASH
 	dbw 40, SWORDS_DANCE
 	dbw 44, X_SCISSOR
-	dbw 47, CROSS_CHOP
+	dbw 47, CLOSE_COMBAT
 	dbw 50, GUNK_SHOT
 	end_learnset
 
@@ -6411,7 +6433,7 @@ OverqwilEvosAttacks:
 	dbw 9, MINIMIZE
 	dbw 13, PIN_MISSILE
 	dbw 17, ROLLOUT
-	dbw 21, TOXIC
+	dbw 21, TOXIC_SPIKES
 	dbw 25, PAIN_SPLIT
 	dbw 29, REVERSAL
 	dbw 33, WATER_PULSE
@@ -6438,7 +6460,7 @@ TaurosPaldeanEvosAttacks:
 	dbw 41, ZEN_HEADBUTT
 	dbw 48, SWAGGER
 	dbw 55, THRASH
-	dbw 71, CROSS_CHOP
+	dbw 71, CLOSE_COMBAT
 	dbw 80, OUTRAGE
 	end_learnset
 
@@ -6457,8 +6479,8 @@ TaurosPaldeanFireEvosAttacks:
 	dbw 41, ZEN_HEADBUTT
 	dbw 48, SWAGGER
 	dbw 55, THRASH
-	dbw 63, FIRE_PUNCH
-	dbw 71, CROSS_CHOP
+	dbw 63, FLARE_BLITZ
+	dbw 71, CLOSE_COMBAT
 	dbw 80, OUTRAGE
 	end_learnset
 
@@ -6478,7 +6500,7 @@ TaurosPaldeanWaterEvosAttacks:
 	dbw 48, SWAGGER
 	dbw 55, THRASH
 	dbw 63, AQUA_TAIL
-	dbw 71, CROSS_CHOP
+	dbw 71, CLOSE_COMBAT
 	dbw 80, OUTRAGE
 	end_learnset
 
@@ -6495,7 +6517,7 @@ WooperPaldeanEvosAttacks:
 	dbw 29, BELLY_DRUM
 	dbw 33, EARTHQUAKE
 	dbw 37, POISON_JAB
-	dbw 43, TOXIC
+	dbw 43, TOXIC_SPIKES
 	dbw 47, GUNK_SHOT
 	end_learnset
 
@@ -6512,7 +6534,7 @@ ClodsireEvosAttacks:
 	dbw 31, BELLY_DRUM
 	dbw 36, EARTHQUAKE
 	dbw 41, POISON_JAB
-	dbw 48, TOXIC
+	dbw 48, TOXIC_SPIKES
 	dbw 53, GUNK_SHOT
 	end_learnset
 
@@ -6537,7 +6559,7 @@ WyrdeerEvosAttacks:
 
 AnnihilapeEvosAttacks:
 	end_evolutions
-	dbw 1, OMINOUS_WIND
+	dbw 1, SHADOW_CLAW
 	dbw 1, SCRATCH
 	dbw 1, LEER
 	dbw 1, LOW_KICK
