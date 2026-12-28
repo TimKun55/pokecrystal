@@ -44,6 +44,13 @@ AI_Redundant:
 	dbw EFFECT_HAIL,         .Hail
 	dbw EFFECT_TOXIC_SPIKES, .ToxicSpikes
 	dbw EFFECT_PERISH_SONG,  .PerishSong
+	dbw EFFECT_BULK_UP,      .BulkUp
+	dbw EFFECT_CALM_MIND,    .CalmMind
+	dbw EFFECT_HONE_CLAWS,   .HoneClaws
+	dbw EFFECT_DRAGON_DANCE, .DragonDance
+	dbw EFFECT_QUIVER_DANCE, .QuiverDance
+	dbw EFFECT_GROWTH,       .Growth
+	dbw EFFECT_DEFENSE_CURL, .DefenseCurl
 	db -1
 
 .LightScreen:
@@ -211,3 +218,43 @@ AI_Redundant:
 .NotRedundant:
 	xor a
 	ret
+
+; Moves that raise stats are redundant once all of them are at the maximum.
+.DefenseCurl:
+	ld a, [wEnemyDefLevel]
+	cp MAX_STAT_LEVEL
+	jr z, .Redundant
+	jr .NotRedundant
+
+.Growth:
+	ld a, [wEnemySAtkLevel]
+	jr .AttackAndOther
+
+.BulkUp:
+	ld a, [wEnemyDefLevel]
+	jr .AttackAndOther
+
+.HoneClaws:
+	ld a, [wEnemyAccLevel]
+	jr .AttackAndOther
+
+.DragonDance:
+	ld a, [wEnemySpdLevel]
+.AttackAndOther:
+	ld hl, wEnemyAtkLevel
+	add [hl]
+	cp 2 * MAX_STAT_LEVEL
+	jr z, .Redundant
+	jr .NotRedundant
+
+.QuiverDance:
+	ld a, [wEnemySpdLevel]
+	cp MAX_STAT_LEVEL
+	jr nz, .NotRedundant
+.CalmMind:
+	ld a, [wEnemySAtkLevel]
+	ld hl, wEnemySDefLevel
+	add [hl]
+	cp 2 * MAX_STAT_LEVEL
+	jr z, .Redundant
+	jr .NotRedundant

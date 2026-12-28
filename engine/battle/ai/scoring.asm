@@ -97,6 +97,21 @@ AI_Setup:
 
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 
+; These also raise stats, but are outside the ranges below.
+	cp EFFECT_CALM_MIND
+	jr z, .statup
+	cp EFFECT_GROWTH
+	jr z, .statup
+	cp EFFECT_DEFENSE_CURL
+	jr z, .statup
+	cp EFFECT_BULK_UP
+	jr z, .statup
+	cp EFFECT_HONE_CLAWS
+	jr c, .one_stat
+	cp EFFECT_QUIVER_DANCE + 1
+	jr c, .statup
+
+.one_stat
 	cp EFFECT_ATTACK_UP
 	jr c, .checkmove
 	cp EFFECT_EVASION_UP + 1
@@ -3101,6 +3116,11 @@ AI_Aggressive:
 
 	call AIGetEnemyMove
 
+; Gyro Ball has a base power of 1, but AIDamageCalc knows its real power.
+	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+	cp EFFECT_GYRO_BALL
+	jr z, .discourage
+
 ; Ignore this move if its power is 0 or 1.
 ; Moves such as Seismic Toss, Hidden Power,
 ; Counter and Fissure have a base power of 1.
@@ -3145,8 +3165,17 @@ AIDamageCalc:
 
 .notconstant
 	callfar EnemyAttackDamage
+	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+	cp EFFECT_GYRO_BALL
+	jr nz, .got_power
+	callfar _BattleCommand_GyroBallPower
+.got_power
 	callfar BattleCommand_DamageCalc
-	farjp BattleCommand_Stab
+	callfar BattleCommand_Stab
+	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+	cp EFFECT_KNOCK_OFF
+	ret nz
+	farjp _BattleCommand_KnockOffBoost
 
 INCLUDE "data/battle/ai/constant_damage_effects.asm"
 
