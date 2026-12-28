@@ -1223,12 +1223,7 @@ _TryWildEncounter_BugContest:
 ChooseWildEncounter_BugContest::
 ; Pick a random mon out of ContestMons.
 
-.loop
-	call Random
-	cp 100 << 1
-	jr nc, .loop
-	srl a
-
+	call RandomPercent
 	ld hl, ContestMons
 	ld de, WILDMON_LENGTH
 .CheckMon:

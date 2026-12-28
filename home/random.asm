@@ -47,6 +47,31 @@ BattleRandom::
 	ld a, [wPredefHL + 1]
 	ret
 
+RandomPercent::
+; Return a random number from 0 to 99 in a: Random * 100 / 256.
+; Redrawing until Random is below 100 is not fair, because rDIV barely
+; changes between the draws, so each one depends on the one before.
+
+	push hl
+	push bc
+	call Random
+	ld c, a
+	ld b, 0
+	ld h, b
+	ld l, c
+	add hl, hl
+	add hl, bc ; * 3
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	add hl, bc ; * 25
+	add hl, hl
+	add hl, hl ; * 100
+	ld a, h
+	pop bc
+	pop hl
+	ret
+
 RandomRange::
 ; Return a random number between 0 and a (non-inclusive).
 

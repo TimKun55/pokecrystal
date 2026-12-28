@@ -297,10 +297,7 @@ ChooseWildEncounter:
 	call AddNTimes
 
 .watermon
-.randomloop
-	call Random
-	cp 100
-	jr nc, .randomloop
+	call RandomPercent
 	ld de, WILDMON_LENGTH
 ; This next loop chooses which mon to load up.
 .prob_bracket_loop
