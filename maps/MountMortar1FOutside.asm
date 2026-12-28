@@ -1,11 +1,24 @@
 	object_const_def
 	const MOUNTMORTAR1FOUTSIDE_POKE_BALL1
 	const MOUNTMORTAR1FOUTSIDE_POKE_BALL2
+	const MOUNTMORTAR1FOUTSIDE_POKE_BALL3
+	const MOUNTMORTAR1FOUTSIDE_VOLCARONA
 
 MountMortar1FOutside_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+
+MountMortar1FOutsideVolcarona:
+	cry VOLCARONA
+	pause 15
+	loadwildmon VOLCARONA, 35
+	startbattle
+	iftrue .NotBeaten ; it stays if the player ran or lost
+	disappear MOUNTMORTAR1FOUTSIDE_VOLCARONA
+.NotBeaten:
+	reloadmapafterbattle
+	end
 
 MountMortar1FOutsideEther:
 	itemball ETHER
@@ -38,6 +51,7 @@ MountMortar1FOutside_MapEvents:
 	bg_event 25, 22, BGEVENT_ITEM, MountMortar1FOutsideHiddenHyperPotion
 
 	def_object_events
-	object_event 13, 15, SPRITE_BALL_BOOK_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, MountMortar1FOutsideEther, EVENT_MOUNT_MORTAR_1F_OUTSIDE_ETHER
+	object_event 10, 12, SPRITE_BALL_BOOK_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, MountMortar1FOutsideEther, EVENT_MOUNT_MORTAR_1F_OUTSIDE_ETHER
 	object_event 31, 18, SPRITE_BALL_BOOK_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, MountMortar1FOutsideRevive, EVENT_MOUNT_MORTAR_1F_OUTSIDE_REVIVE
 	object_event 29,  8, SPRITE_BALL_BOOK_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_TM_BALL, OBJECTTYPE_ITEMBALL, 0, MountMortar1FOutsideTMRockTomb, EVENT_MOUNT_MORTAR_1F_OUTSIDE_TM_ROCK_TOMB
+	object_event 11, 15, SPRITE_VOLCARONA, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MountMortar1FOutsideVolcarona, EVENT_FOUGHT_VOLCARONA

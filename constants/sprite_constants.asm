@@ -230,12 +230,13 @@ DEF SPRITE_POKEMON EQU const_value
 	const SPRITE_BLISSEY ; dd        ; CopycatsHouse1F
 	const SPRITE_LUGIA ; de          ; WhirlIslandLugiaChamber
 	const SPRITE_HO_OH ; df          ; TinTowerRoof
+	const SPRITE_VOLCARONA ; e0      ; MountMortar1FOutside
 DEF NUM_POKEMON_SPRITES EQU const_value - SPRITE_POKEMON
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)
-	const_next $e0
-	const SPRITE_DAY_CARE_MON_1 ; e0
-	const SPRITE_DAY_CARE_MON_2 ; e1
+	const_next $e1
+	const SPRITE_DAY_CARE_MON_1 ; e1
+	const SPRITE_DAY_CARE_MON_2 ; e2
 
 ; wVariableSprites indexes (see wram.asm)
 	const_next $f0

@@ -1628,7 +1628,8 @@
 	const EVENT_ELM_MOVEDEX_DRAGON
 	const EVENT_ELM_MOVEDEX_DARK
 	const EVENT_ELM_MOVEDEX_FAIRY
-; Unused: next 40 events
+	const EVENT_FOUGHT_VOLCARONA
+; Unused: next 39 events
 
 	const_next 2048
 DEF NUM_EVENTS EQU const_value ; 800

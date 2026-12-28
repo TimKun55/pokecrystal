@@ -97,4 +97,5 @@ SpriteMons:
 	dw BLISSEY
 	dw LUGIA
 	dw HO_OH
+	dw VOLCARONA
 	assert_table_length NUM_POKEMON_SPRITES

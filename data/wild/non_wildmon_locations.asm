@@ -56,6 +56,7 @@ EventWildMons::
 	specialencounter ELECTRODE, -1, 								TEAM_ROCKET_BASE_B2F, Trap_Electrode_Str ; keep location hidden
 	specialencounter SUDOWOODO, EVENT_FOUGHT_SUDOWOODO, 			ROUTE_36, SudowoodoEvent_Str
 	specialencounter GYARADOS, 	EVENT_LAKE_OF_RAGE_RED_GYARADOS, 	LAKE_OF_RAGE, ShinyGyarados_Str
+	specialencounter VOLCARONA, EVENT_FOUGHT_VOLCARONA, 			MOUNT_MORTAR_1F_OUTSIDE, VolcaronaEvent_Str
 	specialencounter SNORLAX, 	EVENT_FOUGHT_SNORLAX, 				ROUTE_11, SnorlaxEvent_Str
 	specialencounter RAIKOU,	EVENT_FOUGHT_RAIKOU, 				LAKE_OF_RAGE, RaikouEvent_Str ; will not normally be seen by player w/o Dex Splash Page, may need new EVENT constant
 	specialencounter ENTEI, 	EVENT_FOUGHT_ENTEI, 				BURNED_TOWER_B1F, EnteiEvent_Str ; will not normally be seen by player w/o Dex Splash Page, may need new EVENT constant
@@ -87,6 +88,10 @@ ShinyGyarados_Str:
 	db 	 "Unique rampaging"
 	next "Red Gyarados."
 	next "Lvl 30.@"
+VolcaronaEvent_Str:
+	db 	 "A lone flame in a"
+	next "dark mountain."
+	next "Lvl 35.@"
 SnorlaxEvent_Str:
 	db 	 "Guaranteed to be"
 	next "holding Leftovers."
