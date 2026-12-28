@@ -322,7 +322,7 @@ JohtoGrassWildMons:
 	dbwbb 10, KOFFING,       15,  19
 	dbwbb  8, RATICATE,      18,  20
 	dbwbb  8, HOUNDOUR,      18,  19
-	dbwbb  8, RATICATE,      18,  20	
+	dbwbb  8, GROWLITHE_HISUIAN, 18,  20	
 	; day
 	;   %, species,		 min, max
 	dbwbb 22, RATTATA,       15,  18
@@ -331,7 +331,7 @@ JohtoGrassWildMons:
 	dbwbb 10, KOFFING,       15,  19
 	dbwbb  8, RATICATE,      18,  20
 	dbwbb  8, HOUNDOUR,      18,  19
-	dbwbb  8, RATICATE,      18,  20	
+	dbwbb  8, GROWLITHE_HISUIAN, 18,  20	
 	; nite
 	;   %, species,		 min, max
 	dbwbb 22, RATTATA,       15,  18
@@ -339,7 +339,7 @@ JohtoGrassWildMons:
 	dbwbb 22, MISDREAVUS,    16,  17
 	dbwbb 10, KOFFING,       15,  19
 	dbwbb  8, MURKROW,       18,  20
-	dbwbb  8, MISDREAVUS,    18,  19
+	dbwbb  8, SNEASEL_HISUIAN, 18,  19
 	dbwbb  8, DUSKULL,       18,  20
 	end_grass_wildmons
 
@@ -648,7 +648,7 @@ JohtoGrassWildMons:
 	dbwbb 22, VENONAT,       10,  14
 	dbwbb 22, PSYDUCK,       10,  14
 	dbwbb 10, PINECO,        10,  14
-	dbwbb  8, ODDISH,        12,  15
+	dbwbb  8, VOLTORB_HISUIAN, 12,  15
 	dbwbb  8, PARAS,         10,  13
 	dbwbb  8, HERACROSS,     10,  14	
 	end_grass_wildmons

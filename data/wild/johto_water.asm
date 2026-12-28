@@ -54,7 +54,7 @@ JohtoWaterWildMons:
 	db 2 percent ; encounter rate
 	;   %, species,		 min, max
 	dbwbb 60, PSYDUCK,       19,  21
-	dbwbb 20, PSYDUCK,       21,  24
+	dbwbb 20, QWILFISH_HISUIAN, 21,  24
 	dbwbb 20, GOLDUCK,       23,  26
 	end_water_wildmons
 
