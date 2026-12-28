@@ -6136,6 +6136,18 @@ LoadEnemyMon:
 	ldh a, [hCurPartyMon]
 	ld hl, wOTPartyMon1Item
 	call GetPartyLocation ; bc = PartyMon[hCurPartyMon] - wPartyMons
+
+; A stolen item that was knocked off stays off.
+	ldh a, [hCurPartyMon]
+	inc a
+	ld b, a
+	ld a, [wEnemyKnockedOffItems]
+.knocked_off_loop
+	rrca
+	dec b
+	jr nz, .knocked_off_loop
+	ld a, NO_ITEM
+	jr c, .UpdateItem
 	ld a, [hl]
 	jr .UpdateItem
 
@@ -8529,6 +8541,7 @@ ExitBattle:
 	jmp DisplayLinkBattleResult
 
 .not_linked
+	farcall PickUpStolenItems
 	ld a, [wBattleResult]
 	and $f
 	ret nz

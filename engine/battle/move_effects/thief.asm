@@ -63,6 +63,14 @@ _BattleCommand_Thief:
 	and a
 	ret nz
 
+; A stolen item that was knocked off is still in the party struct.
+
+	ld a, [wCurOTMon]
+	call GetItemFlag
+	ld hl, wEnemyKnockedOffItems
+	and [hl]
+	ret nz
+
 ; The player must have an item to steal.
 
 	call .playeritem
@@ -81,8 +89,8 @@ _BattleCommand_Thief:
 	and a
 	ret nz
 
-; If the enemy steals your item,
-; it's gone for good if you don't get it back.
+; If the enemy steals your item, you pick it up after the battle
+; if it wasn't used up and the thief was knocked out.
 
 	call .playeritem
 	xor a
@@ -93,6 +101,20 @@ _BattleCommand_Thief:
 	ld a, [wNamedObjectIndex]
 	ld [hl], a
 	ld [de], a
+
+; Nothing is kept after a link battle or in the Battle Tower.
+
+	ldh a, [hLinkMode]
+	and a
+	jr nz, .stole
+	ld a, [wInBattleTowerBattle]
+	bit 0, a
+	jr nz, .stole
+	ld a, [wCurOTMon]
+	call GetItemFlag
+	ld hl, wStolenItems
+	or [hl]
+	ld [hl], a
 
 .stole
 	ld a, [wNamedObjectIndex]

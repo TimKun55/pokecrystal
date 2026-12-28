@@ -42,24 +42,45 @@ _BattleCommand_KnockOff:
 	and a
 	jr z, .enemy_lost_item
 
+; The party is restored after a link battle, and the other game sees no item there.
+	ldh a, [hLinkMode]
+	and a
+	jr z, .keep_item
+	ld a, MON_ITEM
+	call BattlePartyAttr
+	ld [hl], 0
+	jr .player_done
+
+.keep_item
 ; The player's item stays in the party struct, so it's back after the battle.
 ; Mark it so that InitBattleMon doesn't bring it back before then.
 	ld a, [wCurBattleMon]
-	ld c, a
-	ld b, 0
-	ld hl, .Masks
-	add hl, bc
-	ld a, [wKnockedOffItems]
+	call GetItemFlag
+	ld hl, wKnockedOffItems
 	or [hl]
-	ld [wKnockedOffItems], a
+	ld [hl], a
+.player_done
 	ld hl, wPlayerSubStatus5
 	jr .check_choice_item
 
 .enemy_lost_item
 	push hl
+	ld a, [wCurOTMon]
+	call GetItemFlag
+	ld hl, wStolenItems
+	and [hl]
+	jr z, .not_stolen
+; The player's stolen item stays there too. See PickUpStolenItems.
+	ld hl, wEnemyKnockedOffItems
+	or [hl]
+	ld [hl], a
+	jr .enemy_done
+
+.not_stolen
 	ld a, MON_ITEM
 	call OTPartyAttr
 	ld [hl], 0
+.enemy_done
 	pop hl
 
 .check_choice_item
@@ -76,12 +97,18 @@ _BattleCommand_KnockOff:
 	ld hl, KnockedOffText
 	jmp StdBattleTextbox
 
-.Masks:
-	table_width 1
-for x, PARTY_LENGTH
-	db 1 << x
-endr
-	assert_table_length PARTY_LENGTH
+GetItemFlag:
+; Return the bit for party member a, as used in wKnockedOffItems.
+; Clobbers b.
+	ld b, a
+	inc b
+	xor a
+	scf
+.loop
+	rla
+	dec b
+	jr nz, .loop
+	ret
 
 GetKnockOffItem:
 ; Return the target's item in a and its address in hl.

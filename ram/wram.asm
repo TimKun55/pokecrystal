@@ -608,7 +608,13 @@ wAmuletCoin:: db
 
 wSomeoneIsRampaging:: db
 
-	ds 2
+wStolenItems::
+; Bit set for each opposing party member that stole an item in this battle.
+	db
+wEnemyKnockedOffItems::
+; Bit set for each of those whose stolen item was then knocked off.
+; It stays in the party struct, so that the player can pick it up.
+	db
 
 wBattleEnd::
 
