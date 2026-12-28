@@ -24,6 +24,8 @@ CharmanderEggMoves:
 	dw OUTRAGE
 	dw BEAT_UP
 	dw DRAGON_PULSE
+	dw FLARE_BLITZ
+	dw DRAGON_CLAW
 	dw -1 ; end
 
 SquirtleEggMoves:
