@@ -475,6 +475,8 @@ AerodactylEggMoves:
 MunchlaxEggMoves:
 	dw LICK
 	dw GROWTH_PUNCH
+	dw CHARM
+	dw PURSUIT
 	dw -1 ; end
 
 DratiniEggMoves:
@@ -871,6 +873,9 @@ TyrogueEggMoves:
 
 SmoochumEggMoves:
 	dw NASTY_PLOT
+	dw ENCORE
+	dw FUTURE_SIGHT
+	dw MOONBLAST
 	dw -1 ; end
 
 ElekidEggMoves:
@@ -1008,6 +1013,9 @@ MeowthAlolanEggMoves:
 
 GeodudeAlolanEggMoves:
 	dw ROCK_SLIDE
+	dw COUNTER
+	dw SCREECH
+	dw MAGNITUDE
 	dw -1 ; end
 
 GrimerAlolanEggMoves:
@@ -1054,6 +1062,7 @@ FarfetchDGalarianEggMoves:
 	dw QUICK_ATTACK
 	dw STEEL_WING
 	dw NIGHT_SLASH
+	dw ROOST
 	dw -1 ; end
 
 CorsolaGalarianEggMoves:
@@ -1075,10 +1084,25 @@ GrowlitheHisuianEggMoves:
 	dw HEALINGLIGHT
 	dw THRASH
 	dw CRUNCH
-	dw FIRE_PUNCH
 	dw BODY_SLAM
 	dw SAFEGUARD
-	dw CROSS_CHOP
+	dw FLARE_BLITZ
+	dw CLOSE_COMBAT
+	dw -1 ; end
+
+QwilfishHisuianEggMoves:
+	dw SUPERSONIC
+	dw BITE
+	dw BODY_SLAM
+	dw GUNK_SHOT
+	dw -1 ; end
+
+SneaselHisuianEggMoves:
+	dw COUNTER
+	dw KNOCK_OFF
+	dw CROSS_POISON
+	dw SHADOW_CLAW
+	dw NIGHT_SLASH
 	dw -1 ; end
 
 WooperPaldeanEggMoves:

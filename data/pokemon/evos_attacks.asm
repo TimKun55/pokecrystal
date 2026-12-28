@@ -304,6 +304,7 @@ BeedrillEvosAttacks:
 	dbw 28, CROSS_POISON
 	dbw 29, AGILITY
 	dbw 32, FEINT_ATTACK
+	dbw 33, TOXIC_SPIKES
 	dbw 35, X_SCISSOR
 	dbw 37, BUG_BUZZ
 	dbw 40, AIR_SLASH
@@ -380,6 +381,7 @@ RattataEvosAttacks:
 	dbw 10, BITE
 	dbw 13, PURSUIT
 	dbw 16, HYPER_FANG
+	dbw 19, THIEF
 	dbw 21, CRUNCH
 	dbw 25, FEINT_ATTACK
 	dbw 28, SUPER_FANG
@@ -397,6 +399,7 @@ RaticateEvosAttacks:
 	dbw 13, PURSUIT
 	dbw 16, HYPER_FANG
 	dbw 19, SCARY_FACE
+	dbw 19, THIEF
 	dbw 24, CRUNCH
 	dbw 29, FEINT_ATTACK
 	dbw 34, SUPER_FANG
@@ -561,6 +564,7 @@ NidoranFEvosAttacks:
 	dbw 25, BITE
 	dbw 29, CHARM
 	dbw 32, CRUNCH
+	dbw 35, TOXIC_SPIKES
 	dbw 37, POISON_JAB
 	end_learnset
 
@@ -577,6 +581,7 @@ NidorinaEvosAttacks:
 	dbw 27, BITE
 	dbw 33, CHARM
 	dbw 37, CRUNCH
+	dbw 40, TOXIC_SPIKES
 	dbw 42, POISON_JAB
 	end_learnset
 
@@ -608,6 +613,7 @@ NidoranMEvosAttacks:
 	dbw 25, HORN_ATTACK
 	dbw 29, CHARM
 	dbw 32, HEADBUTT
+	dbw 35, TOXIC_SPIKES
 	dbw 37, POISON_JAB
 	dbw 41, MEGAHORN
 	end_learnset
@@ -625,6 +631,7 @@ NidorinoEvosAttacks:
 	dbw 28, HORN_ATTACK
 	dbw 33, CHARM
 	dbw 37, HEADBUTT
+	dbw 40, TOXIC_SPIKES
 	dbw 42, POISON_JAB
 	dbw 48, MEGAHORN
 	end_learnset
@@ -786,6 +793,7 @@ OddishEvosAttacks:
 	dbw 18, STUN_SPORE
 	dbw 20, SLEEP_POWDER
 	dbw 23, SLUDGE
+	dbw 25, VENOSHOCK
 	dbw 27, GIGA_DRAIN
 	dbw 32, HEALINGLIGHT
 	dbw 39, ENERGY_BALL
@@ -805,6 +813,7 @@ GloomEvosAttacks:
 	dbw 18, STUN_SPORE
 	dbw 20, SLEEP_POWDER
 	dbw 26, SLUDGE
+	dbw 29, VENOSHOCK
 	dbw 31, GIGA_DRAIN
 	dbw 35, HEALINGLIGHT
 	dbw 44, ENERGY_BALL
@@ -915,6 +924,7 @@ DiglettEvosAttacks:
 	dbw 14, PURSUIT
 	dbw 17, BULLDOZE
 	dbw 20, ANCIENTPOWER
+	dbw 22, SUCKER_PUNCH
 	dbw 24, MAGNITUDE
 	dbw 27, METAL_CLAW
 	dbw 31, DIG
@@ -932,6 +942,7 @@ DugtrioEvosAttacks:
 	dbw 14, PURSUIT
 	dbw 17, BULLDOZE
 	dbw 20, ANCIENTPOWER
+	dbw 22, SUCKER_PUNCH
 	dbw 24, MAGNITUDE
 	dbw 25, TRI_ATTACK
 	dbw 30, METAL_CLAW
@@ -1202,6 +1213,7 @@ MachopEvosAttacks:
 	dbw 13, SEISMIC_TOSS
 	dbw 16, MACH_PUNCH
 	dbw 19, FORESIGHT
+	dbw 21, KNOCK_OFF
 	dbw 23, BULK_UP
 	dbw 26, REVERSAL
 	dbw 31, VITAL_THROW
@@ -1221,6 +1233,7 @@ MachokeEvosAttacks:
 	dbw 13, SEISMIC_TOSS
 	dbw 16, MACH_PUNCH
 	dbw 19, FORESIGHT
+	dbw 21, KNOCK_OFF
 	dbw 23, BULK_UP
 	dbw 26, REVERSAL
 	dbw 34, VITAL_THROW
@@ -1240,6 +1253,7 @@ MachampEvosAttacks:
 	dbw 13, SEISMIC_TOSS
 	dbw 16, MACH_PUNCH
 	dbw 19, FORESIGHT
+	dbw 21, KNOCK_OFF
 	dbw 23, BULK_UP
 	dbw 26, REVERSAL
 	dbw 34, VITAL_THROW
@@ -2055,6 +2069,7 @@ KoffingEvosAttacks:
 	dbw 21, SLUDGE
 	dbw 25, HAZE
 	dbw 30, SLUDGE_BOMB
+	dbw 33, TOXIC_SPIKES
 	dbw 36, DESTINY_BOND
 	dbw 41, EXPLOSION
 	dbw 45, GUNK_SHOT
@@ -2070,6 +2085,7 @@ WeezingEvosAttacks:
 	dbw 21, SLUDGE
 	dbw 25, HAZE
 	dbw 30, SLUDGE_BOMB
+	dbw 35, TOXIC_SPIKES
 	dbw 38, DESTINY_BOND
 	dbw 44, EXPLOSION
 	dbw 51, GUNK_SHOT
@@ -2170,6 +2186,7 @@ KangaskhanEvosAttacks:
 	dbw 38, CRUNCH
 	dbw 42, OUTRAGE
 	dbw 46, MEGA_PUNCH
+	dbw 48, SUCKER_PUNCH
 	dbw 50, REVERSAL
 	end_learnset
 
@@ -2260,6 +2277,7 @@ StaryuEvosAttacks:
 	dbw 30, REFLECT
 	dbw 34, DAZZLINGLEAM
 	dbw 37, LIGHT_SCREEN
+	dbw 39, POWER_GEM
 	dbw 41, PSYCHIC_M
 	dbw 45, HYDRO_PUMP
 	end_learnset
@@ -2270,6 +2288,7 @@ StarmieEvosAttacks:
 	dbw 1, RECOVER
 	dbw 1, PSYBEAM
 	dbw 1, BUBBLEBEAM
+	dbw 40, POWER_GEM
 	dbw 44, LIGHT_SCREEN
 	dbw 50, TRI_ATTACK
 	end_learnset
@@ -2338,6 +2357,7 @@ JynxEvosAttacks:
 	dbw 46, NASTY_PLOT
 	dbw 50, PSYCHIC_M
 	dbw 54, BLIZZARD
+	dbw 58, PERISH_SONG
 	end_learnset
 
 ElectabuzzEvosAttacks:
@@ -2425,6 +2445,7 @@ TaurosEvosAttacks:
 	dbw 50, MEGAHORN
 	dbw 54, GIGA_IMPACT
 	dbw 58, OUTRAGE
+	dbw 62, DOUBLE_EDGE
 	end_learnset
 
 MagikarpEvosAttacks:
@@ -2510,6 +2531,7 @@ EeveeEvosAttacks:
 	dbw 34, BATON_PASS
 	dbw 38, TAKE_DOWN
 	dbw 42, REVERSAL
+	dbw 45, DOUBLE_EDGE
 	end_learnset
 
 VaporeonEvosAttacks:
@@ -2730,6 +2752,7 @@ ArticunoEvosAttacks:
 	dbw 69, ACROBATICS
 	dbw 74, BLIZZARD
 	dbw 79, HAIL
+	dbw 85, ROOST
 	dbw 90, AEROBLAST
 	end_learnset
 
@@ -2752,6 +2775,7 @@ ZapdosEvosAttacks:
 	dbw 69, ACROBATICS
 	dbw 74, THUNDER
 	dbw 79, RAIN_DANCE
+	dbw 85, ROOST
 	dbw 90, AEROBLAST
 	end_learnset
 
@@ -2774,6 +2798,7 @@ MoltresEvosAttacks:
 	dbw 69, ACROBATICS
 	dbw 74, FIRE_BLAST
 	dbw 79, SUNNY_DAY
+	dbw 85, ROOST
 	dbw 90, AEROBLAST
 	end_learnset
 
@@ -3121,6 +3146,7 @@ HoothootEvosAttacks:
 	dbw 28, AIR_SLASH
 	dbw 31, PSYCHIC_M
 	dbw 34, WING_ATTACK
+	dbw 36, ROOST
 	dbw 38, DREAM_EATER
 	dbw 42, MOONBLAST
 	dbw 46, HURRICANE
@@ -3141,6 +3167,7 @@ NoctowlEvosAttacks:
 	dbw 29, TAKE_DOWN
 	dbw 33, AIR_SLASH
 	dbw 37, PSYCHIC_M
+	dbw 39, ROOST
 	dbw 41, WING_ATTACK
 	dbw 44, DREAM_EATER
 	dbw 48, OMINOUS_WIND
@@ -3200,6 +3227,7 @@ SpinarakEvosAttacks:
 	dbw 19, NIGHT_SHADE
 	dbw 23, FURY_STRIKES
 	dbw 26, BUG_BITE
+	dbw 27, SUCKER_PUNCH
 	dbw 29, AGILITY
 	dbw 32, FEINT_ATTACK
 	dbw 35, POISON_JAB
@@ -3221,6 +3249,7 @@ AriadosEvosAttacks:
 	dbw 21, SWORDS_DANCE
 	dbw 25, FURY_STRIKES
 	dbw 29, BUG_BITE
+	dbw 31, SUCKER_PUNCH
 	dbw 32, AGILITY
 	dbw 36, FEINT_ATTACK
 	dbw 40, POISON_JAB
@@ -3371,6 +3400,7 @@ NatuEvosAttacks:
 	dbw 23, WING_ATTACK
 	dbw 28, FUTURE_SIGHT
 	dbw 32, CONFUSE_RAY
+	dbw 34, ROOST
 	dbw 36, OMINOUS_WIND
 	dbw 40, PSYCHIC_M
 	end_learnset
@@ -3388,6 +3418,7 @@ XatuEvosAttacks:
 	dbw 23, WING_ATTACK
 	dbw 24, AIR_SLASH
 	dbw 32, FUTURE_SIGHT
+	dbw 35, ROOST
 	dbw 38, CONFUSE_RAY
 	dbw 44, OMINOUS_WIND
 	dbw 50, PSYCHIC_M
@@ -3520,6 +3551,7 @@ SudowoodoEvosAttacks:
 	dbw 28, ROCK_TOMB
 	dbw 31, SAND_TOMB
 	dbw 34, ROCK_SLIDE
+	dbw 35, SUCKER_PUNCH
 	dbw 37, COUNTER
 	dbw 40, SLAM
 	dbw 43, TAKE_DOWN
@@ -3540,6 +3572,7 @@ PolitoedEvosAttacks:
 	dbw 40, SWAGGER
 	dbw 45, WATER_PULSE
 	dbw 50, HYDRO_PUMP
+	dbw 55, PERISH_SONG
 	end_learnset
 
 HoppipEvosAttacks:
@@ -3604,6 +3637,7 @@ AipomEvosAttacks:
 	dbw 19, FURY_STRIKES
 	dbw 24, ACROBATICS
 	dbw 27, SWIFT
+	dbw 31, KNOCK_OFF
 	dbw 36, SCREECH
 	dbw 46, AGILITY
 	dbw 51, NASTY_PLOT
@@ -3645,6 +3679,7 @@ SunfloraEvosAttacks:
 	dbw 37, SOLARBEAM
 	dbw 40, FIRE_BLAST
 	dbw 43, ENERGY_BALL
+	dbw 45, EARTH_POWER
 	dbw 47, HEAT_WAVE
 	end_learnset
 
@@ -3910,6 +3945,7 @@ GligarEvosAttacks:
 	dbw 20, SAND_TOMB
 	dbw 24, FEINT_ATTACK
 	dbw 28, BUG_BITE
+	dbw 30, KNOCK_OFF
 	dbw 32, ACROBATICS
 	dbw 36, SLASH
 	dbw 40, WING_ATTACK
@@ -4277,6 +4313,7 @@ OctilleryEvosAttacks:
 	dbw 30, FOCUS_ENERGY
 	dbw 36, WATER_PULSE
 	dbw 40, SIGNAL_BEAM
+	dbw 42, SEED_BOMB
 	dbw 44, ICE_BEAM
 	dbw 48, GUNK_SHOT
 	dbw 52, HYDRO_PUMP
@@ -4320,6 +4357,7 @@ MantineEvosAttacks:
 	dbw 27, AGILITY
 	dbw 33, AERIAL_ACE
 	dbw 38, WATER_PULSE
+	dbw 40, ROOST
 	dbw 42, AIR_SLASH
 	dbw 46, ACROBATICS
 	dbw 50, TAKE_DOWN
@@ -4438,6 +4476,7 @@ DonphanEvosAttacks:
 	dbw 18, MAGNITUDE
 	dbw 22, SLAM
 	dbw 24, FURY_STRIKES
+	dbw 26, KNOCK_OFF
 	dbw 28, FLASH
 	dbw 31, BULLDOZE
 	dbw 34, SCARY_FACE
@@ -4633,6 +4672,7 @@ RaikouEvosAttacks:
 	dbw 69, RAIN_DANCE
 	dbw 74, FOCUS_BLAST
 	dbw 79, HIDDEN_POWER
+	dbw 84, AURA_SPHERE
 	dbw 90, THUNDER
 	end_learnset
 
@@ -4655,6 +4695,7 @@ EnteiEvosAttacks:
 	dbw 69, SUNNY_DAY
 	dbw 74, HEAT_WAVE
 	dbw 79, HIDDEN_POWER
+	dbw 84, FLARE_BLITZ
 	dbw 90, SACRED_FIRE
 	end_learnset
 
@@ -4791,6 +4832,7 @@ CelebiEvosAttacks:
 	dbw 63, DAZZLINGLEAM
 	dbw 72, SPORE
 	dbw 81, MOONBLAST
+	dbw 86, PERISH_SONG
 	dbw 90, PETAL_DANCE
 	end_learnset
 
@@ -5017,6 +5059,7 @@ AmbipomEvosAttacks:
 	dbw 19, FURY_STRIKES
 	dbw 24, ACROBATICS
 	dbw 27, SWIFT
+	dbw 31, KNOCK_OFF
 	dbw 36, SCREECH
 	dbw 46, AGILITY
 	dbw 51, NASTY_PLOT
@@ -5467,6 +5510,7 @@ GliscorEvosAttacks:
 	dbw 20, SAND_TOMB
 	dbw 24, FEINT_ATTACK
 	dbw 28, BUG_BITE
+	dbw 30, KNOCK_OFF
 	dbw 32, ACROBATICS
 	dbw 36, SLASH
 	dbw 45, WING_ATTACK
@@ -6784,6 +6828,7 @@ SwabluEvosAttacks:
 	dbw 30, MIRROR_MOVE
 	dbw 34, COTTON_SPORE
 	dbw 38, DRAGON_PULSE
+	dbw 42, PERISH_SONG
 	dbw 46, MOONBLAST
 	end_learnset
 
@@ -6802,6 +6847,7 @@ AltariaEvosAttacks:
 	dbw 34, DRAGONBREATH
 	dbw 40, DRAGON_PULSE
 	dbw 52, MOONBLAST
+	dbw 56, PERISH_SONG
 	dbw 59, HURRICANE
 	end_learnset
 
