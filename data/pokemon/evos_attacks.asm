@@ -6968,6 +6968,7 @@ LarvestaEvosAttacks:
 	dbw 1, STRING_SHOT
 	dbw 10, ABSORB
 	dbw 20, TAKE_DOWN
+	dbw 25, LEECH_LIFE
 	dbw 30, FLAME_CHARGE
 	dbw 40, BUG_BITE
 	dbw 50, FLAME_WHEEL
@@ -6983,12 +6984,15 @@ VolcaronaEvosAttacks:
 	dbw 1, STRING_SHOT
 	dbw 10, ABSORB
 	dbw 20, GUST
+	dbw 25, LEECH_LIFE
 	dbw 30, FIRE_SPIN
 	dbw 40, BUG_BITE
+	dbw 45, FLAMETHROWER
 	dbw 50, SILVER_WIND
 	dbw 58, HEAT_WAVE
 	dbw 59, QUIVER_DANCE
 	dbw 70, BUG_BUZZ
+	dbw 75, FIRE_BLAST
 	dbw 80, HURRICANE
 	end_learnset
 
