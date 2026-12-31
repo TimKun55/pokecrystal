@@ -89,4 +89,5 @@ AnimBallObjGFX:
 	dbw DUSK_BALL,      AnimObjDuskBallGFX
 	dbw NET_BALL, 		AnimObjNetBallGFX
 	dbw PREMIER_BALL,   AnimObjPremierBallGFX
+	dbw SAFARI_BALL,    AnimObjSafariBallGFX
 	dbw -1, 			AnimObjPokeBallGFX ; failsafe

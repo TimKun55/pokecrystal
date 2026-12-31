@@ -199,6 +199,7 @@
 	const GOLD_BOTTLE_CAP ; bf
 	const MINT_LEAF    ; c0
 	const ICE_STONE    ; c1
+	const SAFARI_BALL  ; c2
 DEF NUM_ITEMS EQU const_value - 1
 
 DEF USE_SCRIPT_VAR EQU $00

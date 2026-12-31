@@ -433,11 +433,12 @@ MACRO bp_item
 ENDM
 
 MartJohtoSafariZoneGate:
-	db 4 ; # items
+	db 5 ; # items
 	db BLUESKY_MAIL
 	db NET_BALL
 	db DUSK_BALL
 	db PARK_BALL
+	db SAFARI_BALL
 	db -1 ; end
 
 MartBattleTower1:

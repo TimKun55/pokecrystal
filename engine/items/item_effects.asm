@@ -207,6 +207,7 @@ ItemEffects:
 	dw NoEffect            ; GOLD_BOTTLE_CAP
 	dw NoEffect            ; MINT_LEAF
 	dw EvoStoneEffect      ; ICE_STONE
+	dw PokeBallEffect      ; SAFARI_BALL
 	assert_table_length NUM_ITEMS
 
 PokeBallEffect:
@@ -761,6 +762,7 @@ BallMultiplierFunctionTable:
 	dbw PARK_BALL,   ParkBallMultiplier
 	dbw DUSK_BALL,   DuskBallMultiplier
 	dbw NET_BALL,    NetBallMultiplier
+	dbw SAFARI_BALL, SafariBallMultiplier
 	db -1 ; end
 
 UltraBallMultiplier:
@@ -772,6 +774,7 @@ UltraBallMultiplier:
 
 GreatBallMultiplier:
 ParkBallMultiplier:
+SafariBallMultiplier:
 ; multiply catch rate by 1.5
 	ld a, b
 	srl a

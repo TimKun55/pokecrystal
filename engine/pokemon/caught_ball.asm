@@ -17,6 +17,7 @@ CaughtBallItems:
 	db DUSK_BALL    ; CAUGHT_DUSK_BALL
 	db PREMIER_BALL ; CAUGHT_PREMIER_BALL
 	db PARK_BALL    ; CAUGHT_PARK_BALL
+	db SAFARI_BALL  ; CAUGHT_SAFARI_BALL
 	assert_table_length NUM_CAUGHT_BALLS
 
 CaughtBallItemToNumber::

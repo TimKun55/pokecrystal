@@ -343,6 +343,9 @@ gfx/battle_balls/park_ball.2bpp: tools/gfx += --remove-xflip --keep-whitespace
 gfx/battle_balls/dusk_ball.2bpp: tools/gfx += --remove-xflip --keep-whitespace
 gfx/battle_balls/net_ball.2bpp: tools/gfx += --remove-xflip --keep-whitespace
 gfx/battle_balls/premier_ball.2bpp: tools/gfx += --remove-xflip --keep-whitespace
+gfx/battle_balls/safari_ball.2bpp: tools/gfx += --remove-xflip --keep-whitespace
+
+gfx/summary/balls.2bpp: tools/gfx += --trim-whitespace
 
 gfx/player/ethan.2bpp: RGBGFXFLAGS += --columns
 gfx/player/ethan_back.2bpp: RGBGFXFLAGS += --columns

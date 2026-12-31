@@ -174,6 +174,7 @@ ItemTypeOrder:
 	db DUSK_BALL    ; 5a
 	db NET_BALL     ; a2
 	db PARK_BALL    ; b1
+	db SAFARI_BALL  ; c2
 
 	; Kurt's Pokéballs
 	db FAST_BALL    ; a1

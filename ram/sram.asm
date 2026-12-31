@@ -71,7 +71,7 @@ sBackupSurfingMinigameHiScoreSRAM:: dw
 sBackupPokemonIndexTable:: ds wPokemonIndexTableEnd - wPokemonIndexTable
 sBackupIndexTablesChecksum:: dw ; covers both tables
 
-	ds $86
+	ds $82
 
 sBackupChecksum:: dw
 
@@ -105,7 +105,7 @@ sSurfingMinigameHiScoreSRAM:: dw
 sPokemonIndexTable:: ds wPokemonIndexTableEnd - wPokemonIndexTable
 sIndexTablesChecksum:: dw ; covers both tables
 
-	ds $86
+	ds $82
 
 sChecksum:: dw
 

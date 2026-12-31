@@ -27,9 +27,10 @@ DEF MOVES_USE_ID_TABLES   EQU TRUE
 ; 101 and 126 before the 13 removed species came back and 46 species changed number,
 ; 105 and 126 before the 7 baby species were added, 109 and 126 before the 4 evolutions
 ; Ambipom, Lickilicky, Leafeon and Glaceon were, 113 and 126 before the 19 species from
-; Sableye to Golurk were, 117 and 126 before the PC had 25 boxes).
+; Sableye to Golurk were, 117 and 126 before the PC had 25 boxes,
+; 121 and 126 before the Ball pocket had 16 slots).
 ; They depend on the switches, as a save with IDs means nothing to a game without them.
-DEF SAVE_CHECK_VALUE_1 EQU 120 + MOVES_USE_ID_TABLES + (1 - SPECIES_USE_ID_TABLES) * 2
+DEF SAVE_CHECK_VALUE_1 EQU 124 + MOVES_USE_ID_TABLES + (1 - SPECIES_USE_ID_TABLES) * 2
 DEF SAVE_CHECK_VALUE_2 EQU 126
 
 ; highest ID a Pokemon can have in RAM

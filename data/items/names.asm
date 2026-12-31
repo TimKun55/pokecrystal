@@ -193,4 +193,5 @@ ItemNames::
 	li "Gold Cap"
 	li "Mint Leaf"
 	li "Ice Stone"
+	li "Safari Ball"
 	assert_list_length NUM_ITEMS

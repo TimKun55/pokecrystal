@@ -57,6 +57,10 @@ BallColors:
 	RGB 06, 27, 27
 	RGB 14, 14, 14
 
+	db SAFARI_BALL
+	RGB 06, 15, 10
+	RGB 21, 21, 09
+
 	db PREMIER_BALL
 	RGB 31, 31, 31
 	RGB 31, 00, 00

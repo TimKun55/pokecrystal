@@ -270,6 +270,7 @@ ItemIconPointers:
     dw GoldBottleCapIcon
     dw MintLeafIcon
     dw IceStoneIcon
+    dw SafariBallIcon
 	dw TMHMIcon
 
 SECTION "Item Icons 1", ROMX
@@ -466,6 +467,7 @@ BottleCapIcon:
 GoldBottleCapIcon:	INCBIN "gfx/items/bottle_cap.2bpp.lz"
 MintLeafIcon:		INCBIN "gfx/items/mint_leaf.2bpp.lz"
 IceStoneIcon:		INCBIN "gfx/items/ice_stone.2bpp.lz"
+SafariBallIcon:		INCBIN "gfx/items/safari_ball.2bpp.lz"
 NoItemIcon:		INCBIN "gfx/items/no_item.2bpp.lz"
 TMHMIcon:			INCBIN "gfx/items/tm_hm.2bpp.lz"
 

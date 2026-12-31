@@ -194,8 +194,8 @@ ItemDescriptions:
 	dw GoldBottleCapDesc
 	dw MintLeafDesc
 	dw IceStoneDesc
+	dw SafariBallDesc
 	assert_table_length NUM_ITEMS
-	dw TeruSama26Desc
 	dw TeruSama26Desc
 	dw TeruSama26Desc
 	dw TeruSama27Desc
@@ -1018,6 +1018,10 @@ GoldBottleCapDesc:
 IceStoneDesc:
 	db   "Evolves certain"
 	next "kinds of #mon.@"
+
+SafariBallDesc:
+	db   "A camouflaged Ball"
+	next "from Safari Zones.@"
 
 MintLeafDesc:
 	db   "A fragrant sprig"

@@ -45,6 +45,7 @@ CaughtBallTiles:
 	db DUSK_BALL,    12
 	db PREMIER_BALL, 13
 	db PARK_BALL,    14
+	db SAFARI_BALL,  15
 	db -1
 
 ; Page 1's window frame.
