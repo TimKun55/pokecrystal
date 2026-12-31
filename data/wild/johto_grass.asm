@@ -1344,7 +1344,7 @@ JohtoGrassWildMons:
 	dbwbb 22, URSARING,      37,  40
 	dbwbb 10, WOBBUFFET,     38,  41
 	dbwbb  8, ONIX,          38,  42
-	dbwbb  8, DUNSPARCE,     38,  42
+	dbwbb  8, DUDUNSPARCE,   38,  42
 	dbwbb  8, AXEW,          35,  37
 	; day
 	;   %, species,		 min, max
@@ -1353,7 +1353,7 @@ JohtoGrassWildMons:
 	dbwbb 22, URSARING,      37,  40
 	dbwbb 10, WOBBUFFET,     38,  41
 	dbwbb  8, ONIX,          38,  42
-	dbwbb  8, DUNSPARCE,     38,  42
+	dbwbb  8, DUDUNSPARCE,   38,  42
 	dbwbb  8, AXEW,          35,  37
 	; nite
 	;   %, species,		 min, max
@@ -1362,7 +1362,7 @@ JohtoGrassWildMons:
 	dbwbb 22, URSARING,      37,  40
 	dbwbb 10, WOBBUFFET,     38,  41
 	dbwbb  8, ONIX,          38,  42
-	dbwbb  8, DUNSPARCE,     38,  42
+	dbwbb  8, DUDUNSPARCE,   38,  42
 	dbwbb  8, AXEW,          35,  37
 	end_grass_wildmons
 
@@ -2057,7 +2057,7 @@ JohtoGrassWildMons:
 	dbwbb 22, WEEPINBELL,          28,  30
 	dbwbb 10, SLOWPOKE_GALARIAN,   29,  31
 	dbwbb  8, YANMA,               30,  32
-	dbwbb  8, PARAS,               30,  32
+	dbwbb  8, CLODSIRE,            30,  32
 	dbwbb  8, TAUROS_PALDEAN_WATER, 30,  32
 	; day
 	;   %, species,		 min, max
@@ -2066,7 +2066,7 @@ JohtoGrassWildMons:
 	dbwbb 22, WEEPINBELL,          28,  30
 	dbwbb 10, SLOWPOKE_GALARIAN,   29,  31
 	dbwbb  8, YANMA,               30,  32
-	dbwbb  8, PARAS,               30,  32
+	dbwbb  8, CLODSIRE,            30,  32
 	dbwbb  8, TAUROS_PALDEAN_WATER, 30,  32
 	; nite
 	;   %, species,		 min, max
@@ -2075,7 +2075,7 @@ JohtoGrassWildMons:
 	dbwbb 22, WEEPINBELL,          28,  30
 	dbwbb 10, SLOWPOKE_GALARIAN,   29,  31
 	dbwbb  8, YANMA,               30,  32
-	dbwbb  8, PARAS,               30,  32
+	dbwbb  8, CLODSIRE,            30,  32
 	dbwbb  8, TAUROS_PALDEAN_WATER, 30,  32
 	end_grass_wildmons
 

@@ -42,14 +42,6 @@ KantoWaterWildMons:
 	dbwbb 20, CORSOLA,       42,  45
 	end_water_wildmons
 
-	def_water_wildmons ROUTE_4
-	db 4 percent ; encounter rate
-	;   %, species,		 min, max
-	dbwbb 60, STARYU,        54,  57
-	dbwbb 20, SEAKING,       54,  57
-	dbwbb 20, STARMIE,       58,  60
-	end_water_wildmons
-
 	def_water_wildmons ROUTE_6
 	db 2 percent ; encounter rate
 	;   %, species,		 min, max
