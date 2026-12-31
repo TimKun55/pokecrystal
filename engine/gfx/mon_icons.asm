@@ -453,23 +453,6 @@ Pokedex_ApplyMiniPalette:
 	ld c, BANK(wOBPals1)
 	call CopyMiniPaletteBytes
 	pop af                            ; a = palette number
-	push af
-	add a
-	add a
-	add a
-	ld e, a
-	ld d, 0
-	ld hl, wOBPals1
-	add hl, de
-	ld c, 4
-.paint
-	ld a, $1f
-	ld [hli], a
-	xor a
-	ld [hli], a
-	dec c
-	jr nz, .paint
-	pop af
 	call Pokedex_SetMiniPalette
 	farcall ApplyPals
 	ld a, TRUE
