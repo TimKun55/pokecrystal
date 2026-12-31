@@ -145,10 +145,6 @@ hCGB::          db
 
 hSystemBooted:: db
 
-if DEF(_DEBUG)
-hDebugRoomMenuPage::
-endc
-
 hFarCallSavedA:: db
 hFarCallSavedHL::
 hFarCallSavedL:: db
@@ -173,6 +169,9 @@ hSurfingRedrawDest::   dw
 hSurfingVBCopySource:: dw
 hSurfingVBCopyDest::   dw
 hSurfingVBCopySize::   db
+if DEF(_DEBUG)
+hDebugRoomMenuPage:: ; the minigame can't run while this is in use
+endc
 hSurfingJoypadBuffer:: db
 ; Counts down once per VBlank and reloads to 2 whenever the minigame samples
 ; the held buttons, so input is polled once every three frames (Yellow's
