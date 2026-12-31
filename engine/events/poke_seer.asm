@@ -211,7 +211,7 @@ GetCaughtLocation:
 	cp LANDMARK_GIFT
 	jr z, .fail
 	ld e, a
-	farcall GetLandmarkName
+	farcall GetCaughtLandmarkName
 	ld hl, wStringBuffer1
 	ld de, wSeerCaughtLocation
 	ld bc, 17

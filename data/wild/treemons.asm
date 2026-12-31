@@ -27,6 +27,7 @@ RockSmashMons::
 	dw TreeMonSet_RockKantoShore
 	dw TreeMonSet_RockKanto
 	dw TreeMonSet_RockVermilion
+	dw TreeMonSet_RockCliffCave
 	assert_table_length NUM_ROCKSMASH_SETS
 
 TreeMonSet_None:
@@ -204,4 +205,9 @@ TreeMonSet_RockKanto:
 TreeMonSet_RockVermilion:
 	dbwb 60, KINGLER,    55
 	dbwb 40, GRAVELER,   55
+	db -1
+
+TreeMonSet_RockCliffCave:
+	dbwb 80, KRABBY,     27
+	dbwb 20, KINGLER,    30
 	db -1

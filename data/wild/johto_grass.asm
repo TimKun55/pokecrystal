@@ -1366,6 +1366,37 @@ JohtoGrassWildMons:
 	dbwbb  8, AXEW,          35,  37
 	end_grass_wildmons
 
+	def_grass_wildmons CLIFF_CAVE
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	;   %, species,		 min, max
+	dbwbb 22, ZUBAT,         28,  30
+	dbwbb 22, ARON,          29,  31
+	dbwbb 22, GEODUDE,       28,  30
+	dbwbb 10, ONIX,          28,  30
+	dbwbb  8, BAGON,         28,  29
+	dbwbb  8, WOOPER,        28,  30
+	dbwbb  8, SABLEYE,       30,  32
+	; day
+	;   %, species,		 min, max
+	dbwbb 22, GOLBAT,        28,  30
+	dbwbb 22, LAIRON,        32,  33
+	dbwbb 22, GRAVELER,      28,  30
+	dbwbb 10, ONIX,          28,  30
+	dbwbb  8, BAGON,         28,  29
+	dbwbb  8, QUAGSIRE,      28,  30
+	dbwbb  8, SABLEYE,       30,  32
+	; nite
+	;   %, species,		 min, max
+	dbwbb 22, GOLBAT,        28,  30
+	dbwbb 22, LAIRON,        32,  33
+	dbwbb 22, GRAVELER,      28,  30
+	dbwbb 10, ONIX,          28,  30
+	dbwbb  8, BAGON,         28,  29
+	dbwbb  8, DUSKULL,       30,  32
+	dbwbb  8, SABLEYE,       30,  32
+	end_grass_wildmons
+
 	def_grass_wildmons ROUTE_27
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn
@@ -1891,6 +1922,192 @@ JohtoGrassWildMons:
 	dbwbb  8, RATTATA,        3,   4
 	dbwbb  8, PHANPY,         3,   4
 	dbwbb  8, GEODUDE,        3,   4
+	end_grass_wildmons
+
+	def_grass_wildmons ROUTE_47
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	;   %, species,		 min, max
+	dbwbb 22, STANTLER,      35,  37
+	dbwbb 22, GRANBULL,      35,  37
+	dbwbb 22, ALTARIA,       36,  38
+	dbwbb 10, SCYTHER,       36,  38
+	dbwbb  8, PINSIR,        36,  38
+	dbwbb  8, HERACROSS,     36,  38
+	dbwbb  8, WOBBUFFET,     36,  38
+	; day
+	;   %, species,		 min, max
+	dbwbb 22, STANTLER,      35,  37
+	dbwbb 22, GRANBULL,      35,  37
+	dbwbb 22, ALTARIA,       36,  38
+	dbwbb 10, SCYTHER,       36,  38
+	dbwbb  8, PINSIR,        36,  38
+	dbwbb  8, HERACROSS,     36,  38
+	dbwbb  8, WOBBUFFET,     36,  38
+	; nite
+	;   %, species,		 min, max
+	dbwbb 22, STANTLER,      35,  37
+	dbwbb 22, GRANBULL,      35,  37
+	dbwbb 22, HYPNO,         35,  37
+	dbwbb 10, WOBBUFFET,     36,  38
+	dbwbb  8, HOUNDOOM,      36,  38
+	dbwbb  8, XATU,          36,  38
+	dbwbb  8, ALTARIA,       36,  38
+	end_grass_wildmons
+
+	def_grass_wildmons ROUTE_48
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	;   %, species,		 min, max
+	dbwbb 22, GLOOM,         28,  30
+	dbwbb 22, SMEARGLE,      28,  30
+	dbwbb 22, GIRAFARIG,     29,  31
+	dbwbb 10, YANMA,         29,  31
+	dbwbb  8, SWABLU,        30,  32
+	dbwbb  8, TANGELA,       30,  32
+	dbwbb  8, LICKITUNG,     30,  32
+	; day
+	;   %, species,		 min, max
+	dbwbb 22, GLOOM,         28,  30
+	dbwbb 22, SMEARGLE,      28,  30
+	dbwbb 22, GIRAFARIG,     29,  31
+	dbwbb 10, YANMA,         29,  31
+	dbwbb  8, SWABLU,        30,  32
+	dbwbb  8, TANGELA,       30,  32
+	dbwbb  8, LICKITUNG,     30,  32
+	; nite
+	;   %, species,		 min, max
+	dbwbb 22, GLOOM,         28,  30
+	dbwbb 22, CLEFAIRY,      28,  30
+	dbwbb 22, GIRAFARIG,     29,  31
+	dbwbb 10, NOCTOWL,       29,  31
+	dbwbb  8, SMEARGLE,      30,  32
+	dbwbb  8, TANGELA,       30,  32
+	dbwbb  8, LICKITUNG,     30,  32
+	end_grass_wildmons
+
+	def_grass_wildmons JOHTO_SAFARI_ZONE_PLAINS
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	;   %, species,		 min, max
+	dbwbb 22, RATTATA_ALOLAN,      28,  30
+	dbwbb 22, PONYTA_GALARIAN,     28,  30
+	dbwbb 22, NIDORINA,            28,  30
+	dbwbb 10, NIDORINO,            29,  31
+	dbwbb  8, FARFETCH_D_GALARIAN, 30,  32
+	dbwbb  8, CHANSEY,             30,  32
+	dbwbb  8, TAUROS_PALDEAN,      30,  32
+	; day
+	;   %, species,		 min, max
+	dbwbb 22, RATTATA_ALOLAN,      28,  30
+	dbwbb 22, PONYTA_GALARIAN,     28,  30
+	dbwbb 22, NIDORINA,            28,  30
+	dbwbb 10, NIDORINO,            29,  31
+	dbwbb  8, FARFETCH_D_GALARIAN, 30,  32
+	dbwbb  8, CHANSEY,             30,  32
+	dbwbb  8, TAUROS_PALDEAN,      30,  32
+	; nite
+	;   %, species,		 min, max
+	dbwbb 22, RATTATA_ALOLAN,      28,  30
+	dbwbb 22, PONYTA_GALARIAN,     28,  30
+	dbwbb 22, NIDORINA,            28,  30
+	dbwbb 10, NIDORINO,            29,  31
+	dbwbb  8, FARFETCH_D_GALARIAN, 30,  32
+	dbwbb  8, CHANSEY,             30,  32
+	dbwbb  8, TAUROS_PALDEAN,      30,  32
+	end_grass_wildmons
+
+	def_grass_wildmons JOHTO_SAFARI_ZONE_DESERT
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	;   %, species,		 min, max
+	dbwbb 22, DIGLETT_ALOLAN,      28,  30
+	dbwbb 22, MEOWTH_ALOLAN,       28,  30
+	dbwbb 22, NATU,                28,  30
+	dbwbb 10, MEOWTH_GALARIAN,     29,  31
+	dbwbb  8, GOLETT,              30,  32
+	dbwbb  8, GLIGAR,              30,  32
+	dbwbb  8, TAUROS_PALDEAN_FIRE, 30,  32
+	; day
+	;   %, species,		 min, max
+	dbwbb 22, DIGLETT_ALOLAN,      28,  30
+	dbwbb 22, MEOWTH_ALOLAN,       28,  30
+	dbwbb 22, NATU,                28,  30
+	dbwbb 10, MEOWTH_GALARIAN,     29,  31
+	dbwbb  8, GOLETT,              30,  32
+	dbwbb  8, GLIGAR,              30,  32
+	dbwbb  8, TAUROS_PALDEAN_FIRE, 30,  32
+	; nite
+	;   %, species,		 min, max
+	dbwbb 22, DIGLETT_ALOLAN,      28,  30
+	dbwbb 22, MEOWTH_ALOLAN,       28,  30
+	dbwbb 22, NATU,                28,  30
+	dbwbb 10, MEOWTH_GALARIAN,     29,  31
+	dbwbb  8, GOLETT,              30,  32
+	dbwbb  8, GLIGAR,              30,  32
+	dbwbb  8, TAUROS_PALDEAN_FIRE, 30,  32
+	end_grass_wildmons
+
+	def_grass_wildmons JOHTO_SAFARI_ZONE_MARSHLAND
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	;   %, species,		 min, max
+	dbwbb 22, WOOPER_PALDEAN,      28,  30
+	dbwbb 22, GRIMER_ALOLAN,       28,  30
+	dbwbb 22, WEEPINBELL,          28,  30
+	dbwbb 10, SLOWPOKE_GALARIAN,   29,  31
+	dbwbb  8, YANMA,               30,  32
+	dbwbb  8, PARAS,               30,  32
+	dbwbb  8, TAUROS_PALDEAN_WATER, 30,  32
+	; day
+	;   %, species,		 min, max
+	dbwbb 22, WOOPER_PALDEAN,      28,  30
+	dbwbb 22, GRIMER_ALOLAN,       28,  30
+	dbwbb 22, WEEPINBELL,          28,  30
+	dbwbb 10, SLOWPOKE_GALARIAN,   29,  31
+	dbwbb  8, YANMA,               30,  32
+	dbwbb  8, PARAS,               30,  32
+	dbwbb  8, TAUROS_PALDEAN_WATER, 30,  32
+	; nite
+	;   %, species,		 min, max
+	dbwbb 22, WOOPER_PALDEAN,      28,  30
+	dbwbb 22, GRIMER_ALOLAN,       28,  30
+	dbwbb 22, WEEPINBELL,          28,  30
+	dbwbb 10, SLOWPOKE_GALARIAN,   29,  31
+	dbwbb  8, YANMA,               30,  32
+	dbwbb  8, PARAS,               30,  32
+	dbwbb  8, TAUROS_PALDEAN_WATER, 30,  32
+	end_grass_wildmons
+
+	def_grass_wildmons JOHTO_SAFARI_ZONE_PEAKS
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	;   %, species,		 min, max
+	dbwbb 22, SANDSHREW_ALOLAN,    28,  30
+	dbwbb 22, GEODUDE_ALOLAN,      28,  30
+	dbwbb 22, SWINUB,              28,  30
+	dbwbb 10, VULPIX_ALOLAN,       29,  31
+	dbwbb  8, TEDDIURSA,           30,  32
+	dbwbb  8, DELIBIRD,            30,  32
+	dbwbb  8, SNORUNT,             30,  32
+	; day
+	;   %, species,		 min, max
+	dbwbb 22, SANDSHREW_ALOLAN,    28,  30
+	dbwbb 22, GEODUDE_ALOLAN,      28,  30
+	dbwbb 22, SWINUB,              28,  30
+	dbwbb 10, VULPIX_ALOLAN,       29,  31
+	dbwbb  8, TEDDIURSA,           30,  32
+	dbwbb  8, DELIBIRD,            30,  32
+	dbwbb  8, SNORUNT,             30,  32
+	; nite
+	;   %, species,		 min, max
+	dbwbb 22, SANDSHREW_ALOLAN,    28,  30
+	dbwbb 22, GEODUDE_ALOLAN,      28,  30
+	dbwbb 22, SWINUB,              28,  30
+	dbwbb 10, VULPIX_ALOLAN,       29,  31
+	dbwbb  8, TEDDIURSA,           30,  32
+	dbwbb  8, DELIBIRD,            30,  32
+	dbwbb  8, SNORUNT,             30,  32
 	end_grass_wildmons
 
 	def_grass_wildmons MT_SILVER_OUTSIDE

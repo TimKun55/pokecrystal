@@ -1137,6 +1137,10 @@ LoadMapPals:
 	cp ROUTE
 	jp nz, .finish
 .outside
+	; The snowy trees use the roof palette
+	ld a, [wMapTileset]
+	cp TILESET_JOHTO_PEAK
+	jr z, .finish
 	ld a, [wMapGroup]
 	add a
 	add a
@@ -1161,6 +1165,17 @@ LoadMapPals:
 	ld bc, 4
 	ld a, BANK(wBGPals1)
 	call FarCopyWRAM
+
+	; The arch in the Johto Safari Zone Gate stands on grass
+	ld a, [wMapTileset]
+	cp TILESET_JOHTO_7
+	jr nz, .no_arch
+	ld hl, wBGPals1 palette PAL_BG_GREEN color 0
+	ld de, wBGPals1 palette PAL_BG_ROOF color 0
+	ld bc, 2
+	ld a, BANK(wBGPals1)
+	call FarCopyWRAM
+.no_arch
 
 	; Day Care outdoor palettes
 	ld a, [wMapGroup]

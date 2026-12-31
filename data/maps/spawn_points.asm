@@ -44,6 +44,7 @@ endc
 	spawn BLACKTHORN_CITY,            25, 30
 	spawn MT_SILVER_OUTSIDE,          23, 14
 	spawn FAST_SHIP_CABINS_SW_SSW_NW,  6,  2
+	spawn JOHTO_SAFARI_ZONE_GATE,      7, 12
 
 	spawn N_A,                        -1, -1
 

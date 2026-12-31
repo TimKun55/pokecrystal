@@ -224,6 +224,14 @@ CutNothingText:
 	text_end
 
 CheckMapForSomethingToCut:
+	; Nothing can be cut in the Johto Safari Zone.
+	ld a, [wMapGroup]
+	ld b, a
+	ld a, [wMapNumber]
+	ld c, a
+	call GetWorldMapLocation
+	cp LANDMARK_JOHTO_SAFARI_ZONE
+	jr z, .fail
 	; Does the collision data of the facing tile permit cutting?
 	call GetFacingTileCoord
 	ld c, a
@@ -503,6 +511,7 @@ UsedSurfScript:
 	writevar VAR_MOVEMENT
 
 	special UpdatePlayerSprite
+	callasm RedrawBridges
 	special PlayMapMusic
 	special SurfStartStep
 	end
@@ -769,8 +778,8 @@ CheckMapCanWaterfall:
 	ld a, [wTileUp]
 	call CheckWaterfallTile
 	jr nz, .failed
-	xor a
-	ret
+; The side of a bridge is in the way when walking on it.
+	jmp CheckDirection
 
 .failed
 	scf

@@ -60,4 +60,6 @@ Tilesets::
 	tileset TilesetGymJohto
 	tileset TilesetGymKanto
 	tileset TilesetJohto6
+	tileset TilesetJohto7
+	tileset TilesetSafari
 	assert_table_length NUM_TILESETS + 1

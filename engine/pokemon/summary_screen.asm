@@ -1727,7 +1727,7 @@ SummaryScreen_placeCaughtLocation:
 	cp NUM_LANDMARKS
 	jr nc, .unknown_location
 	ld e, a
-	farcall GetLandmarkName
+	farcall GetCaughtLandmarkName
 	ld de, wStringBuffer1
 	hlcoord 0, 16
 	jr SummaryScreen_CenterString

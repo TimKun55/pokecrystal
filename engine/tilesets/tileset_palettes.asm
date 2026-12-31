@@ -171,6 +171,8 @@ LoadSpecialMapPalette:
 	jr z, .museum
 	cp TILESET_TOWER
 	jr z, .tower
+	cp TILESET_JOHTO_PEAK
+	jmp z, .snow
 	jp .do_nothing
 
 .darkness
@@ -311,6 +313,11 @@ LoadSpecialMapPalette:
 
 .elite_four_palette
 	call LoadEliteFourPalette
+	scf
+	ret
+
+.snow
+	call LoadSnowPalette
 	scf
 	ret
 
@@ -592,6 +599,22 @@ INCLUDE "gfx/tilesets/bellchime_day.pal"
 INCLUDE "gfx/tilesets/bellchime_nite.pal"
 ; Eve (8 palettes)
 INCLUDE "gfx/tilesets/bellchime_eve.pal"
+
+LoadSnowPalette:
+	ld a, [wTimeOfDayPal]
+	maskbits NUM_DAYTIMES
+	ld bc, 8 palettes
+	ld hl, SnowPalette
+	call AddNTimes
+	ld a, BANK(wBGPals1)
+	ld de, wBGPals1
+	ld bc, 8 palettes
+	jmp FarCopyWRAM
+
+SnowPalette:
+	table_width 8 palettes
+INCLUDE "gfx/tilesets/snow.pal"
+	assert_table_length NUM_DAYTIMES
 
 LoadSpecialNPCPalette:
 	call GetMapTimeOfDay

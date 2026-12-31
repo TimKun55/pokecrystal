@@ -475,6 +475,10 @@ ForceMapMusic:
 	jmp TryRestartMapMusic
 
 DecompressMetatiles:
+	call .Decompress
+	jr UpdateBridges
+
+.Decompress:
 ; Copy this tileset's tables into WRAM once, so the screen can be drawn from them.
 	ldh a, [hDecompressedTileset]
 	ld hl, wMapTileset

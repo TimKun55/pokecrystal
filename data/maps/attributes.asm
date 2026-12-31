@@ -136,6 +136,16 @@ ENDM
 	map_attributes CianwoodCity, CIANWOOD_CITY, $25
 	connection east, Route41, ROUTE_41, 0
 
+	map_attributes Route47, ROUTE_47, $1c
+	connection north, Route48, ROUTE_48, 0
+
+	map_attributes Route48, ROUTE_48, $0c
+	connection north, JohtoSafariZoneGate, JOHTO_SAFARI_ZONE_GATE, -1
+	connection south, Route47, ROUTE_47, 0
+
+	map_attributes JohtoSafariZoneGate, JOHTO_SAFARI_ZONE_GATE, $0c
+	connection south, Route48, ROUTE_48, 1
+
 	map_attributes GoldenrodCity, GOLDENROD_CITY, $35
 	connection north, Route35, ROUTE_35, 6
 	connection south, Route34, ROUTE_34, 4
@@ -421,9 +431,9 @@ ENDM
 	map_attributes TinTower8F, TIN_TOWER_8F, $00
 	map_attributes TinTower9F, TIN_TOWER_9F, $00
 	map_attributes BurnedTower1F, BURNED_TOWER_1F, $00
-	map_attributes BurnedTowerB1F, BURNED_TOWER_B1F, $bd
-	map_attributes NationalPark, NATIONAL_PARK, $45
-	map_attributes NationalParkBugContest, NATIONAL_PARK_BUG_CONTEST, $45
+	map_attributes BurnedTowerB1F, BURNED_TOWER_B1F, $69
+	map_attributes NationalPark, NATIONAL_PARK, $44
+	map_attributes NationalParkBugContest, NATIONAL_PARK_BUG_CONTEST, $44
 	map_attributes RadioTower1F, RADIO_TOWER_1F, $00
 	map_attributes RadioTower2F, RADIO_TOWER_2F, $00
 	map_attributes RadioTower3F, RADIO_TOWER_3F, $00
@@ -447,11 +457,11 @@ ENDM
 	map_attributes RuinsOfAlphGSBallChamber, RUINS_OF_ALPH_GS_BALL_CHAMBER, $00
 	map_attributes RuinsOfAlphCaveEntrance, RUINS_OF_ALPH_CAVE_ENTRANCE, $00
 	map_attributes SlowpokeWellEntrance, SLOWPOKE_WELL_ENTRANCE, $8d
-	map_attributes UnionCave1F, UNION_CAVE_1F, $bd
-	map_attributes UnionCaveB1F, UNION_CAVE_B1F, $bd
-	map_attributes UnionCaveB2F, UNION_CAVE_B2F, $bd
-	map_attributes SlowpokeWellB1F, SLOWPOKE_WELL_B1F, $bd
-	map_attributes SlowpokeWellB2F, SLOWPOKE_WELL_B2F, $bd
+	map_attributes UnionCave1F, UNION_CAVE_1F, $69
+	map_attributes UnionCaveB1F, UNION_CAVE_B1F, $69
+	map_attributes UnionCaveB2F, UNION_CAVE_B2F, $69
+	map_attributes SlowpokeWellB1F, SLOWPOKE_WELL_B1F, $69
+	map_attributes SlowpokeWellB2F, SLOWPOKE_WELL_B2F, $69
 	map_attributes OlivineLighthouse1F, OLIVINE_LIGHTHOUSE_1F, $00
 	map_attributes OlivineLighthouse2F, OLIVINE_LIGHTHOUSE_2F, $00
 	map_attributes OlivineLighthouse3F, OLIVINE_LIGHTHOUSE_3F, $00
@@ -488,15 +498,15 @@ ENDM
 	map_attributes WhirlIslandB2F, WHIRL_ISLAND_B2F, $01
 	map_attributes WhirlIslandLugiaChamber, WHIRL_ISLAND_LUGIA_CHAMBER, $0f
 	map_attributes MtSilverRoom1, MT_SILVER_ROOM_1, $01
-	map_attributes MtSilverRoom2, MT_SILVER_ROOM_2, $bd
-	map_attributes MtSilverPeak, MT_SILVER_PEAK, $8d
-	map_attributes MtSilverItemRooms, MT_SILVER_ITEM_ROOMS, $bd
+	map_attributes MtSilverRoom2, MT_SILVER_ROOM_2, $69
+	map_attributes MtSilverPeak, MT_SILVER_PEAK, $37
+	map_attributes MtSilverItemRooms, MT_SILVER_ITEM_ROOMS, $69
 	map_attributes DarkCaveVioletEntrance, DARK_CAVE_VIOLET_ENTRANCE, $01
 	map_attributes DarkCaveBlackthornEntrance, DARK_CAVE_BLACKTHORN_ENTRANCE, $01
-	map_attributes DragonsDen1F, DRAGONS_DEN_1F, $bd
+	map_attributes DragonsDen1F, DRAGONS_DEN_1F, $69
 	map_attributes DragonsDenB1F, DRAGONS_DEN_B1F, $45
 	map_attributes DragonShrine, DRAGON_SHRINE, $00
-	map_attributes TohjoFalls, TOHJO_FALLS, $bd
+	map_attributes TohjoFalls, TOHJO_FALLS, $69
 	map_attributes OlivinePokecenter1F, OLIVINE_POKECENTER_1F, $00
 	map_attributes OlivineGym, OLIVINE_GYM, $00
 	map_attributes OlivineTimsHouse, OLIVINE_TIMS_HOUSE, $00
@@ -512,29 +522,29 @@ ENDM
 	map_attributes MahoganyGym, MAHOGANY_GYM, $00
 	map_attributes MahoganyPokecenter1F, MAHOGANY_POKECENTER_1F, $00
 	map_attributes Route42EcruteakGate, ROUTE_42_ECRUTEAK_GATE, $00
-	map_attributes DiglettsCave, DIGLETTS_CAVE, $bd
-	map_attributes MountMoon1F, MOUNT_MOON_1F, $bd
-	map_attributes MountMoonB1F, MOUNT_MOON_B1F, $bd
-	map_attributes MountMoonB2F, MOUNT_MOON_B2F, $bd
+	map_attributes DiglettsCave, DIGLETTS_CAVE, $69
+	map_attributes MountMoon1F, MOUNT_MOON_1F, $69
+	map_attributes MountMoonB1F, MOUNT_MOON_B1F, $69
+	map_attributes MountMoonB2F, MOUNT_MOON_B2F, $69
 	map_attributes UndergroundPath, UNDERGROUND_PATH, $00
 	map_attributes RockTunnel1F, ROCK_TUNNEL_1F, $01
 	map_attributes RockTunnelB1F, ROCK_TUNNEL_B1F, $01
 	map_attributes SafariZoneFuchsiaGate, SAFARI_ZONE_FUCHSIA_GATE, $00
-	map_attributes SafariZoneHub, SAFARI_ZONE_HUB, $54
-	map_attributes SafariZoneEast, SAFARI_ZONE_EAST, $54
-	map_attributes SafariZoneNorth, SAFARI_ZONE_NORTH, $54
-	map_attributes SafariZoneWest, SAFARI_ZONE_WEST, $54
+	map_attributes SafariZoneHub, SAFARI_ZONE_HUB, $08
+	map_attributes SafariZoneEast, SAFARI_ZONE_EAST, $08
+	map_attributes SafariZoneNorth, SAFARI_ZONE_NORTH, $08
+	map_attributes SafariZoneWest, SAFARI_ZONE_WEST, $08
 	map_attributes SafariZoneHubRestHouse, SAFARI_ZONE_HUB_REST_HOUSE, $0
 	map_attributes SafariZoneEastRestHouse, SAFARI_ZONE_EAST_REST_HOUSE, $0
 	map_attributes SafariZoneNorthRestHouse, SAFARI_ZONE_NORTH_REST_HOUSE, $0
 	map_attributes SafariZoneWestRestHouse1, SAFARI_ZONE_WEST_REST_HOUSE_1, $0
 	map_attributes SafariZoneWestRestHouse2, SAFARI_ZONE_WEST_REST_HOUSE_2, $0
-	map_attributes VictoryRoad1F, VICTORY_ROAD_1F, $bd
-	map_attributes VictoryRoad2F, VICTORY_ROAD_2F, $bd
-	map_attributes VictoryRoad3F, VICTORY_ROAD_3F, $bd
-	map_attributes CeruleanCave1F, CERULEAN_CAVE_1F, $bd
-	map_attributes CeruleanCave2F, CERULEAN_CAVE_2F, $bd
-	map_attributes CeruleanCaveB1F, CERULEAN_CAVE_B1F, $bd
+	map_attributes VictoryRoad1F, VICTORY_ROAD_1F, $69
+	map_attributes VictoryRoad2F, VICTORY_ROAD_2F, $69
+	map_attributes VictoryRoad3F, VICTORY_ROAD_3F, $69
+	map_attributes CeruleanCave1F, CERULEAN_CAVE_1F, $69
+	map_attributes CeruleanCave2F, CERULEAN_CAVE_2F, $69
+	map_attributes CeruleanCaveB1F, CERULEAN_CAVE_B1F, $69
 	map_attributes EcruteakTinTowerEntrance, ECRUTEAK_TIN_TOWER_ENTRANCE, $00
 	map_attributes WiseTriosRoom, WISE_TRIOS_ROOM, $00
 	map_attributes EcruteakPokecenter1F, ECRUTEAK_POKECENTER_1F, $00
@@ -556,11 +566,11 @@ ENDM
 	map_attributes BlackthornMoveTutorHouse, BLACKTHORN_MOVE_TUTOR_HOUSE, $00
 	map_attributes MadamItemsHouse, MADAM_ITEMS_HOUSE, $00
 	map_attributes CinnabarPokecenter1F, CINNABAR_POKECENTER_1F, $00
-	map_attributes CinnabarVolcano1F, CINNABAR_VOLCANO_1F, $bd
-	map_attributes CinnabarVolcano2F, CINNABAR_VOLCANO_2F, $bd
+	map_attributes CinnabarVolcano1F, CINNABAR_VOLCANO_1F, $69
+	map_attributes CinnabarVolcano2F, CINNABAR_VOLCANO_2F, $69
 	map_attributes CinnabarMoltresNest, CINNABAR_MOLTRES_NEST, $00
 	map_attributes SeafoamGym, SEAFOAM_GYM, $bd
-	map_attributes SeafoamIslands1F, SEAFOAM_ISLANDS_1F, $bd
+	map_attributes SeafoamIslands1F, SEAFOAM_ISLANDS_1F, $69
 	map_attributes SeafoamIslandsB1F, SEAFOAM_ISLANDS_B1F, $01
 	map_attributes SeafoamIslandsB2F, SEAFOAM_ISLANDS_B2F, $01
 	map_attributes SeafoamIslandsB3F, SEAFOAM_ISLANDS_B3F, $01
@@ -726,7 +736,7 @@ ENDM
 	map_attributes CeladonHotelPool, CELADON_HOTEL_POOL, $00
 	map_attributes EusinesHouse, EUSINES_HOUSE, $00
 	map_attributes Route7UndergroundPathEntrance, ROUTE_7_UNDERGROUND_PATH_ENTRANCE, $00
-	map_attributes RocketUndergroundTunnel, ROCKET_UNDERGROUND_TUNNEL, $bd
+	map_attributes RocketUndergroundTunnel, ROCKET_UNDERGROUND_TUNNEL, $69
 	map_attributes CeladonRocketHideoutB4F, CELADON_ROCKET_HIDEOUT_B4F, $00
 	map_attributes Route16FuchsiaSpeechHouse, ROUTE_16_FUCHSIA_SPEECH_HOUSE, $00
 	map_attributes Route16Gate, ROUTE_16_GATE, $00
@@ -798,3 +808,11 @@ ENDM
 	map_attributes MrPokemonsHouse, MR_POKEMONS_HOUSE, $00
 	map_attributes Route31VioletGate, ROUTE_31_VIOLET_GATE, $00
 	map_attributes CherrygroveMoveTutorHouse, CHERRYGROVE_MOVE_TUTOR_HOUSE, $00
+	map_attributes CliffEdgeGate, CLIFF_EDGE_GATE, $69
+	map_attributes CliffCave, CLIFF_CAVE, $69
+	map_attributes JohtoSafariZoneGatePokecenter1F, JOHTO_SAFARI_ZONE_GATE_POKECENTER_1F, $00
+	map_attributes JohtoSafariZoneEntrance, JOHTO_SAFARI_ZONE_ENTRANCE, $00
+	map_attributes JohtoSafariZonePeaks, JOHTO_SAFARI_ZONE_PEAKS, $34
+	map_attributes JohtoSafariZonePlains, JOHTO_SAFARI_ZONE_PLAINS, $63
+	map_attributes JohtoSafariZoneDesert, JOHTO_SAFARI_ZONE_DESERT, $98
+	map_attributes JohtoSafariZoneMarshland, JOHTO_SAFARI_ZONE_MARSHLAND, $63

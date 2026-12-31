@@ -1000,6 +1000,7 @@ ENDM
 	ld a, PLAYER_NORMAL
 	ld [wPlayerState], a
 	call UpdatePlayerSprite ; UpdateSprites
+	farcall RedrawBridges
 	pop bc
 	ret
 

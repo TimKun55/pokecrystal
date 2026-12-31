@@ -282,6 +282,15 @@ Route5_Blocks:
 Route9_Blocks:
 	INCBIN "maps/Route9.ablk"
 
+JohtoSafariZonePeaks_Blocks:
+	INCBIN "maps/JohtoSafariZonePeaks.ablk"
+
+JohtoSafariZonePlains_Blocks:
+	INCBIN "maps/JohtoSafariZonePlains.ablk"
+
+JohtoSafariZoneMarshland_Blocks:
+	INCBIN "maps/JohtoSafariZoneMarshland.ablk"
+
 
 SECTION "Map Blocks 2", ROMX
 
@@ -319,6 +328,7 @@ CianwoodPokecenter1F_Blocks:
 MahoganyPokecenter1F_Blocks:
 BlackthornPokecenter1F_Blocks:
 MtSilverPokecenter1F_Blocks:
+JohtoSafariZoneGatePokecenter1F_Blocks:
 	INCBIN "maps/JohtoPokeCenter1F.ablk"
 
 ViridianPokecenter1F_Blocks:
@@ -682,6 +692,9 @@ OlivineLighthouse5F_Blocks:
 
 OlivineLighthouse6F_Blocks:
 	INCBIN "maps/OlivineLighthouse6F.ablk"
+
+JohtoSafariZoneDesert_Blocks:
+	INCBIN "maps/JohtoSafariZoneDesert.ablk"
 
 
 SECTION "Map Blocks 3", ROMX
@@ -1125,5 +1138,26 @@ GoldenrodArtGalleryWestWing_Blocks:
 
 BellchimeTrail_Blocks:
 	INCBIN "maps/BellchimeTrail.ablk"
+
+
+SECTION "Map Blocks 4", ROMX
+
+Route47_Blocks:
+	INCBIN "maps/Route47.ablk"
+
+Route48_Blocks:
+	INCBIN "maps/Route48.ablk"
+
+CliffEdgeGate_Blocks:
+	INCBIN "maps/CliffEdgeGate.ablk"
+
+CliffCave_Blocks:
+	INCBIN "maps/CliffCave.ablk"
+
+JohtoSafariZoneGate_Blocks:
+	INCBIN "maps/JohtoSafariZoneGate.ablk"
+
+JohtoSafariZoneEntrance_Blocks:
+	INCBIN "maps/JohtoSafariZoneEntrance.ablk"
 
 ENDSECTION

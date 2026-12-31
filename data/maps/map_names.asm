@@ -28,6 +28,7 @@ MapGroupNum_Names::
 	dw Cherrygrove_Map_Names
 	dw Safari_Map_Names
 	dw Battle_Tower_Map_Names
+	dw Johto_Safari_Map_Names
 	assert_table_length NUM_MAP_GROUPS
 
 GetMapGroupNum_Name::
@@ -1120,3 +1121,30 @@ Battle_Tower_Map_Name4: db "Battle Tower Room@"
 Battle_Tower_Map_Name5: db "Battle Tower Lift@"
 Battle_Tower_Map_Name6: db "Battle Tower Hall@"
 Battle_Tower_Map_Name7: db "Route 40 Gate@"
+
+Johto_Safari_Map_Names:
+	table_width 2
+	dw Johto_Safari_Map_Name1 ; map_const ROUTE_47
+	dw Johto_Safari_Map_Name2 ; map_const ROUTE_48
+	dw Johto_Safari_Map_Name3 ; map_const CLIFF_EDGE_GATE
+	dw Johto_Safari_Map_Name4 ; map_const CLIFF_CAVE
+	dw Johto_Safari_Map_Name5 ; map_const JOHTO_SAFARI_ZONE_GATE
+	dw Johto_Safari_Map_Name6 ; map_const JOHTO_SAFARI_ZONE_GATE_POKECENTER_1F
+	dw Johto_Safari_Map_Name7 ; map_const JOHTO_SAFARI_ZONE_ENTRANCE
+	dw Johto_Safari_Map_Name8 ; map_const JOHTO_SAFARI_ZONE_PEAKS
+	dw Johto_Safari_Map_Name9 ; map_const JOHTO_SAFARI_ZONE_PLAINS
+	dw Johto_Safari_Map_Name10 ; map_const JOHTO_SAFARI_ZONE_DESERT
+	dw Johto_Safari_Map_Name11 ; map_const JOHTO_SAFARI_ZONE_MARSHLAND
+	assert_table_length NUM_JOHTO_SAFARI_MAPS
+
+Johto_Safari_Map_Name1: db "Route 47@"
+Johto_Safari_Map_Name2: db "Route 48@"
+Johto_Safari_Map_Name3: db "Cliff Edge Gate@"
+Johto_Safari_Map_Name4: db "Cliff Cave@"
+Johto_Safari_Map_Name5: db "Johto Safari Gate@"
+Johto_Safari_Map_Name6: db "Safari <PKMN> Center@"
+Johto_Safari_Map_Name7: db "Safari Entrance@"
+Johto_Safari_Map_Name8: db "Safari Peaks@"
+Johto_Safari_Map_Name9: db "Safari Plains@"
+Johto_Safari_Map_Name10: db "Safari Desert@"
+Johto_Safari_Map_Name11: db "Safari Marshland@"

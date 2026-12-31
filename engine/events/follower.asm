@@ -169,6 +169,7 @@ FollowerCaughtHere:
 	ret z
 	ld b, a
 	ld a, [wCurLandmark]
+	call GetCaughtLandmark
 	cp b
 	jr nz, .no
 	; A link trade keeps the other player's caught data.
@@ -204,6 +205,7 @@ MarkPartyAwayFromHome:
 	inc a
 	ret z
 	dec a
+	call GetCaughtLandmark
 	ld c, a
 	ld a, [wPartyCount]
 	and a

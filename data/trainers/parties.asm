@@ -716,6 +716,11 @@ YoungsterGroup:
 	trainer_mon 62, MEGANIUM
 	db -1 ; end
 
+	; YOUNGSTER (17) (Route 47)
+	trainer_data "Duff@", TRAINERTYPE_NORMAL
+	trainer_mon 34, ONIX
+	db -1 ; end
+
 SchoolboyGroup:
 	; SCHOOLBOY (1) (National Park)
 	trainer_data "Jack@", TRAINERTYPE_NORMAL
@@ -1132,6 +1137,11 @@ LassGroup:
 	trainer_mon 9, DROWZEE,	TACKLE, HYPNOSIS, DISABLE, CONFUSION
 	db -1 ; end
 
+	; LASS (19) (Route 47)
+	trainer_data "Eda@", TRAINERTYPE_NORMAL
+	trainer_mon 34, CLOYSTER
+	db -1 ; end
+
 JanineGroup:
 	; JANINE (1)
 	trainer_data "Janine@", TRAINERTYPE_ITEM_MOVES
@@ -1305,6 +1315,11 @@ CooltrainerMGroup:
 	trainer_mon 5, DELIBIRD
 	db -1 ; end
 
+	; COOLTRAINERM (22) (Route 47)
+	trainer_data "Thom@", TRAINERTYPE_NORMAL
+	trainer_mon 35, MAGMAR
+	db -1 ; end
+
 CooltrainerFGroup:
 	; COOLTRAINERF (1) (Union Cave B2F)
 	trainer_data "Gwen@", TRAINERTYPE_NORMAL
@@ -1467,6 +1482,11 @@ CooltrainerFGroup:
 	trainer_mon 5, WOOPER
 	trainer_mon 5, PHANPY
 	trainer_mon 5, PHANPY
+	db -1 ; end
+
+	; COOLTRAINERF (25) (Route 47)
+	trainer_data "Kae@", TRAINERTYPE_NORMAL
+	trainer_mon 35, ELECTABUZZ
 	db -1 ; end
 
 BeautyGroup:
@@ -2833,6 +2853,13 @@ HikerGroup:
 	trainer_mon 62, RHYDON
 	db -1 ; end
 
+	; HIKER (25) (Route 47)
+	trainer_data "Devin@", TRAINERTYPE_NORMAL
+	trainer_mon 31, DUNSPARCE
+	trainer_mon 31, DUNSPARCE
+	trainer_mon 33, DUDUNSPARCE
+	db -1 ; end
+
 BikerGroup:
 	; BIKER (1) (Route 17)
 	trainer_data "Benny@", TRAINERTYPE_NORMAL
@@ -3542,6 +3569,12 @@ CamperGroup:
 	trainer_mon 39, TAUROS
 	db -1 ; end
 
+	; CAMPER (22) (Route 47)
+	trainer_data "Grant@", TRAINERTYPE_NORMAL
+	trainer_mon 33, JUMPLUFF
+	trainer_mon 33, AZUMARILL
+	db -1 ; end
+
 ArianaGroup:
 	; ARIANA (1)
 	trainer_data "Ariana@", TRAINERTYPE_MOVES
@@ -4095,11 +4128,11 @@ LadyGroup:
 	trainer_mon 27, SNUBBULL,   DRAIN_KISS, BITE, LICK, DISARM_VOICE
 	db -1 ; end
 	
-	; LADY (6) (Cianwood City)
+	; LADY (6) (Route 48)
 	trainer_data "Mae@", TRAINERTYPE_MOVES
-	trainer_mon 30, AZUMARILL,   DRAIN_KISS, RAIN_DANCE, WHIRLPOOL, MUD_SLAP
-	trainer_mon 30, AZUMARILL,   DAZZLINGLEAM, MUD_SLAP, SURF, DRAIN_KISS
-	trainer_mon 30, AZUMARILL,   WATERFALL, RAIN_DANCE, MUD_SLAP, DRAIN_KISS
+	trainer_mon 33, WEEZING_GALARIAN, SLUDGE, WILL_O_WISP, SMOKESCREEN, DAZZLINGLEAM
+	trainer_mon 33, NINETALES_ALOLAN, POWDER_SNOW, CONFUSE_RAY, SAFEGUARD, DAZZLINGLEAM
+	trainer_mon 34, AZUMARILL,        WATERFALL, RAIN_DANCE, MUD_SLAP, DRAIN_KISS
 	db -1 ; end
 	
 	; LADY (7) (Route 43)

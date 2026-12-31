@@ -13,6 +13,19 @@ GetLandmarkCoords:
 	pop hl
 	ret
 
+GetCaughtLandmarkName::
+; Copy the name of saved landmark e (see GetCaughtLandmark) to wStringBuffer1.
+	ld a, e
+	cp FIRST_ADDED_LANDMARK
+	jr c, GetLandmarkName
+	add NUM_ADDED_LANDMARKS
+	cp NUM_LANDMARKS
+	jr c, .got_landmark
+	sub NUM_LANDMARKS - FIRST_ADDED_LANDMARK
+.got_landmark
+	ld e, a
+	; fallthrough
+
 GetLandmarkName::
 ; Copy the name of landmark e to wStringBuffer1.
 	push hl

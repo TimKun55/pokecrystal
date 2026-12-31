@@ -69,6 +69,7 @@ INCLUDE "engine/overworld/tile_events.asm"
 INCLUDE "engine/menus/save.asm"
 INCLUDE "engine/overworld/spawn_points.asm"
 INCLUDE "engine/overworld/map_setup.asm"
+INCLUDE "engine/overworld/bridges.asm"
 INCLUDE "engine/events/pokecenter_pc.asm"
 INCLUDE "engine/items/mart.asm"
 INCLUDE "engine/events/money.asm"
@@ -916,6 +917,11 @@ INCLUDE "gfx/followers.asm"
 SECTION "Player Step", ROMX
 
 INCLUDE "engine/overworld/player_step.asm"
+
+
+SECTION "Roaming Pokemon", ROMX
+
+INCLUDE "engine/overworld/roam_mons.asm"
 
 
 SECTION "Caught Ball", ROMX

@@ -142,3 +142,8 @@
 	RGB 17,24,30, 13,17,27 ; morn/day
 	RGB 07,11,22, 03,07,16 ; nite
 	RGB 22,20,28, 14,12,29 ; eve
+
+; group 29 (Johto Safari), the same browns as bg_tiles.pal
+	RGB 24,18,07, 20,15,03 ; morn/day
+	RGB 12,09,15, 08,04,05 ; nite
+	RGB 21,13,05, 16,09,01 ; eve

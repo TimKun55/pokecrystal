@@ -34,6 +34,7 @@ Marts:
 	dw MartMtMoon
 	dw MartIndigoPlateau
 	dw MartUnderground
+	dw MartJohtoSafariZoneGate
 	dw MartBattleTower1
 	dw MartBattleTower2
 	dw MartBattleTower3
@@ -430,6 +431,14 @@ MACRO bp_item
 	assert 0 < (\2) && (\2) < 100, "BP prices must be 1-99"
 	db \1, \2
 ENDM
+
+MartJohtoSafariZoneGate:
+	db 4 ; # items
+	db BLUESKY_MAIL
+	db NET_BALL
+	db DUSK_BALL
+	db PARK_BALL
+	db -1 ; end
 
 MartBattleTower1:
 	db 6 ; # items

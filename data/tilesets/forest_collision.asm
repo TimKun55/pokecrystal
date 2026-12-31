@@ -114,3 +114,5 @@
 	tilecoll WALL, WALL, WALL, WALL ; 71
 	tilecoll FLOOR, WALL, FLOOR, WALL ; 72
 	tilecoll FLOOR, WALL, HEADBUTT_TREE, WALL ; 73
+	tilecoll FLOOR, WALL, FLOOR, WALL ; 74
+	tilecoll WALL, WALL, FLOOR, FLOOR ; 75

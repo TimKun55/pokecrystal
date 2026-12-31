@@ -581,4 +581,18 @@ ENDM
 	map_const ROUTE_40_BATTLE_TOWER_GATE,                   4,  4 ;  7
 	endgroup
 
-DEF NUM_MAP_GROUPS EQU const_value ; 28
+	newgroup JOHTO_SAFARI                                         ; 29
+	map_const ROUTE_47,                                    37, 19 ;  1
+	map_const ROUTE_48,                                    18, 10 ;  2
+	map_const CLIFF_EDGE_GATE,                             16, 14 ;  3
+	map_const CLIFF_CAVE,                                   7, 20 ;  4
+	map_const JOHTO_SAFARI_ZONE_GATE,                      14, 11 ;  5
+	map_const JOHTO_SAFARI_ZONE_GATE_POKECENTER_1F,         6,  4 ;  6
+	map_const JOHTO_SAFARI_ZONE_ENTRANCE,                   6,  5 ;  7
+	map_const JOHTO_SAFARI_ZONE_PEAKS,                     20, 24 ;  8
+	map_const JOHTO_SAFARI_ZONE_PLAINS,                    20, 16 ;  9
+	map_const JOHTO_SAFARI_ZONE_DESERT,                    22, 19 ; 10
+	map_const JOHTO_SAFARI_ZONE_MARSHLAND,                 21, 17 ; 11
+	endgroup
+
+DEF NUM_MAP_GROUPS EQU const_value ; 29

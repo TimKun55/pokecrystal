@@ -85,6 +85,19 @@ TilesetParkAnim:
 	tileframe StandingTileFrame8
 	tileframe DoneTileAnimation
 
+TilesetSafariAnim:
+	tileframe AnimateWaterTile,				vTiles2 tile $05
+	tileframe WaitTileAnimation
+	tileframe WaitTileAnimation
+	tileframe WaitTileAnimation
+	tileframe WaitTileAnimation
+	tileframe WaitTileAnimation
+	tileframe AnimateFlowerTile,			vTiles2 tile $02
+	tileframe WaitTileAnimation
+	tileframe WaitTileAnimation
+	tileframe StandingTileFrame8
+	tileframe DoneTileAnimation
+
 TilesetForestAnim:
 	tileframe ForestTreeLeftAnimation
 	tileframe ForestTreeRightAnimation
@@ -173,15 +186,30 @@ TilesetJohto5Anim:
 	tileframe StandingTileFrame8
 	tileframe DoneTileAnimation
 
+TilesetJohto7Anim:
+	tileframe WaitTileAnimation
+	tileframe WaitTileAnimation
+	tileframe AnimateFlowerTile,       vTiles2 tile $02
+	tileframe AnimateWaterfallTiles,   vTiles2 tile $0e
+	tileframe AnimateBeachWater1Tile,  vTiles2 tile $40
+	tileframe AnimateBeachWater2Tile,  vTiles2 tile $41
+	tileframe AnimateBeachWater3Tile,  vTiles2 tile $42
+	tileframe WaitTileAnimation
+	tileframe AnimateSeaWaterTile,     vTiles2 tile $01
+	tileframe AnimateWaterTile,        vTiles2 tile $3c
+	tileframe AnimateBuoyTiles,        vTiles2 tile $2c
+	tileframe StandingTileFrame8
+	tileframe DoneTileAnimation
+
 TilesetJohtoPeakAnim:
 	tileframe AnimateWhirlpoolTiles,		vTiles2 tile $42
 	tileframe WaitTileAnimation	
 	tileframe AnimateFlowerTile,			vTiles2 tile $02
 	tileframe AnimateWaterfallTiles,		vTiles2 tile $03
 	tileframe AnimateSeaWaterTile,			vTiles2 tile $01
+	tileframe AnimateHorizonTile,			vTiles2 tile $5a
 	tileframe AnimateWaterTile,				vTiles2 tile $14
-	tileframe WaitTileAnimation
-	tileframe WaitTileAnimation
+	tileframe AnimateCloudTiles
 	tileframe WaitTileAnimation
 	tileframe WaitTileAnimation
 	tileframe WaitTileAnimation

@@ -582,6 +582,17 @@ INCLUDE "maps/GoldenrodArtGallery.asm"
 INCLUDE "maps/GoldenrodArtGalleryEastWing.asm"
 INCLUDE "maps/GoldenrodArtGalleryWestWing.asm"
 INCLUDE "maps/BellchimeTrail.asm"
+INCLUDE "maps/Route47.asm"
+INCLUDE "maps/Route48.asm"
+INCLUDE "maps/CliffEdgeGate.asm"
+INCLUDE "maps/CliffCave.asm"
+INCLUDE "maps/JohtoSafariZoneGate.asm"
+INCLUDE "maps/JohtoSafariZoneGatePokecenter1F.asm"
+INCLUDE "maps/JohtoSafariZoneEntrance.asm"
+INCLUDE "maps/JohtoSafariZonePeaks.asm"
+INCLUDE "maps/JohtoSafariZonePlains.asm"
+INCLUDE "maps/JohtoSafariZoneDesert.asm"
+INCLUDE "maps/JohtoSafariZoneMarshland.asm"
 
 
 ENDSECTION

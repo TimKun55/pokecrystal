@@ -245,3 +245,4 @@
 	tilecoll WALL, WALL, WALL, WALL ; f4
 	tilecoll WALL, FLOOR, WALL, FLOOR ; f5
 	tilecoll WALL, STAIRS_LEFT_DOWN, WALL, STAIRS_LEFT_DOWN ; f6
+	tilecoll FLOOR, WALL, CAVE, WALL ; f7

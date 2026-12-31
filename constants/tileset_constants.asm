@@ -49,6 +49,8 @@
 	const TILESET_GYM_JOHTO            ; 2f
 	const TILESET_GYM_KANTO            ; 30
 	const TILESET_JOHTO_6              ; 31
+	const TILESET_JOHTO_7              ; 32
+	const TILESET_SAFARI               ; 33
 DEF NUM_TILESETS EQU const_value - 1
 
 ; wTileset struct size

@@ -198,7 +198,8 @@ GetCaughtLocationLandmark:
 	ld a, [wBackupMapNumber]
 	ld c, a
 .notPokecenter2F:
-	jp GetWorldMapLocation
+	call GetWorldMapLocation
+	jmp GetCaughtLandmark
 
 SetBoxMonCaughtData:
 	ld hl, wBufferMonCaughtBall

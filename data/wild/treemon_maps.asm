@@ -43,6 +43,7 @@ TreeMonMaps::
 RockMonMaps::
 	treemon_map BURNED_TOWER_1F,           TREEMON_SET_ROCK_BURNED_TOWER
 	treemon_map CIANWOOD_CITY,             TREEMON_SET_ROCK_CIANWOOD
+	treemon_map CLIFF_CAVE,                TREEMON_SET_ROCK_CLIFF_CAVE
 	treemon_map DARK_CAVE_VIOLET_ENTRANCE, TREEMON_SET_ROCK_DARK_CAVE
 	treemon_map ICE_PATH_B3F,              TREEMON_SET_ROCK_JOHTO
 	treemon_map ROUTE_3,                   TREEMON_SET_ROCK_KANTO

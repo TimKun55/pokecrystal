@@ -397,6 +397,7 @@ DEF NUM_TREEMON_SETS EQU const_value
 	const TREEMON_SET_ROCK_KANTO_SHORE
 	const TREEMON_SET_ROCK_KANTO
 	const TREEMON_SET_ROCK_VERMILION
+	const TREEMON_SET_ROCK_CLIFF_CAVE
 DEF NUM_ROCKSMASH_SETS EQU const_value
 
 ; ChangeHappiness arguments (see data/events/happiness_changes.asm)

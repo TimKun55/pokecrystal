@@ -1362,6 +1362,8 @@ LoadTilesetGFX::
 	jr z, .load_roof
 	cp TILESET_JOHTO_6
 	jr z, .load_roof
+	cp TILESET_JOHTO_7
+	jr z, .load_roof
 	cp TILESET_JOHTO_MODERN
 	jr z, .load_roof
 	jr .skip_roof
@@ -1707,7 +1709,13 @@ GetCoordTileCollision::
 
 .nocarry2
 	ld a, [wTilesetCollisionBank]
-	jmp GetFarByte
+	call GetFarByte
+	ld c, a
+	and $f0
+	cp HI_NYBBLE_BRIDGES
+	ld a, c
+	ret nz
+	farjp GetBridgeCollision
 
 .nope
 	ld a, -1
@@ -2159,6 +2167,16 @@ GetWorldMapLocation::
 	ld a, c
 
 	jp PopBCDEHL
+
+GetCaughtLandmark::
+; Convert landmark a to the number that Pokemon are saved with.
+	cp FIRST_ADDED_LANDMARK
+	ret c
+	sub NUM_ADDED_LANDMARKS
+	cp FIRST_ADDED_LANDMARK
+	ret nc
+	add NUM_LANDMARKS - FIRST_ADDED_LANDMARK
+	ret
 
 GetMapMusic::
 	push hl

@@ -10,6 +10,7 @@ LevelUpHappinessMod:
 	ld a, [wMapNumber]
 	ld c, a
 	call GetWorldMapLocation
+	call GetCaughtLandmark
 	cp d
 	ld c, HAPPINESS_GAINLEVEL
 	jr nz, .ok

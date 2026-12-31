@@ -245,6 +245,61 @@ AnimateSeaWaterTile:
 .SeaWaterTileFrames:
 INCBIN "gfx/tilesets/water/water_sea.2bpp"
 
+AnimateHorizonTile:
+; The sea as far as the eye can see: the horizon's top 3 pixel rows
+; stay as they are, and the other 5 are those of the sea water tile.
+	ld a, [wTileAnimationTimer]
+	maskbits 8
+	swap a
+
+	add LOW(AnimateSeaWaterTile.SeaWaterTileFrames + 3 * 2)
+	ld l, a
+	adc HIGH(AnimateSeaWaterTile.SeaWaterTileFrames + 3 * 2)
+	sub l
+	ld h, a
+
+	ld a, e
+	add 3 * 2
+	ld e, a
+rept 5 * 2
+	ld a, [hli]
+	ld [de], a
+	inc e
+endr
+	ret
+
+AnimateCloudTiles:
+; Every other tick, move the strip of 16 cloud tiles one pixel to the right.
+; What leaves it on the right comes back on the left.
+; Clouds and sky (colors 0 and 1) only differ in the first bitplane,
+; and the last pixel row is all sky.
+DEF CLOUD_TILE EQU $60
+DEF NUM_CLOUD_TILES EQU 16
+	assert HIGH(vTiles2 tile CLOUD_TILE) == HIGH(vTiles2 tile (CLOUD_TILE + NUM_CLOUD_TILES - 1))
+
+	ld a, [wTileAnimationTimer]
+	rrca
+	ret c
+
+; This takes 4 lines, and a write after VBlank would leave a hole in the
+; clouds until the map is loaded again. If it is late, wait for the next turn.
+	ldh a, [rLY]
+	sub LY_VBLANK
+	cp 5
+	ret nc
+
+	ld h, HIGH(vTiles2 tile CLOUD_TILE)
+FOR y, 7
+	ld l, LOW(vTiles2 tile (CLOUD_TILE + NUM_CLOUD_TILES - 1)) + y * 2
+	ld a, [hl]
+	rrca
+FOR x, NUM_CLOUD_TILES
+	ld l, LOW(vTiles2 tile (CLOUD_TILE + x)) + y * 2
+	rr [hl]
+ENDR
+ENDR
+	ret
+
 AnimateFarawayWaterTiles:
 	ld hl, sp + 0
 	ld b, h

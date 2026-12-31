@@ -487,6 +487,22 @@ TilesetJohto6Coll::
 INCLUDE "data/tilesets/johto_6_collision.asm"
 
 
+TilesetJohto7GFX::
+INCBIN "gfx/tilesets/johto_7.2bpp.lz"
+
+
+TilesetJohto7Coll::
+INCLUDE "data/tilesets/johto_7_collision.asm"
+
+
+TilesetSafariGFX::
+INCBIN "gfx/tilesets/safari.2bpp.lz"
+
+
+TilesetSafariColl::
+INCLUDE "data/tilesets/safari_collision.asm"
+
+
 SECTION "Tileset Tables 1", ROMX
 
 TilesetKantoMeta::
@@ -1155,4 +1171,30 @@ TilesetJohto6Attr::
     dw .end - .data
 .data
 INCBIN "data/tilesets/johto_6_attributes.bin"
+.end
+
+TilesetJohto7Meta::
+    dw .end - .data
+.data
+INCBIN "data/tilesets/johto_7_metatiles.bin"
+.end
+
+TilesetJohto7Attr::
+    dw .end - .data
+.data
+INCBIN "data/tilesets/johto_7_attributes.bin"
+.end
+
+SECTION "Tileset Tables 37", ROMX
+
+TilesetSafariMeta::
+    dw .end - .data
+.data
+INCBIN "data/tilesets/safari_metatiles.bin"
+.end
+
+TilesetSafariAttr::
+    dw .end - .data
+.data
+INCBIN "data/tilesets/safari_attributes.bin"
 .end

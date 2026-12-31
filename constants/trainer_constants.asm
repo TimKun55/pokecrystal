@@ -153,6 +153,7 @@ DEF KRIS EQU __trainer_class__
 	const JOEY5
 	const GABE
 	const ZAK
+	const DUFF
 
 	trainerclass SCHOOLBOY ; 17
 	const JACK1
@@ -223,6 +224,7 @@ DEF KRIS EQU __trainer_class__
 	const DANA5
 	const SANDY ; Cerulean Gym
 	const MAI
+	const EDA
 
 	trainerclass JANINE ; 1a
 	const JANINE1
@@ -250,6 +252,7 @@ DEF KRIS EQU __trainer_class__
 	const ALLEN
 	const DARIN
 	const JAMIE ; Earl's Academy Basement
+	const THOM
 
 	trainerclass COOLTRAINERF ; 1c
 	const GWEN
@@ -276,6 +279,7 @@ DEF KRIS EQU __trainer_class__
 	const CARLA ; Earl's Academy Basement
 	const CATT ; Earl's Academy Basement
 	const PAM ; Earl's Academy Basement
+	const KAE
 
 	trainerclass BEAUTY ; 1d
 	const VICTORIA
@@ -511,6 +515,7 @@ DEF KRIS EQU __trainer_class__
 	const ANTHONY5
 	const DAN
 	const MICKY
+	const DEVIN
 
 	trainerclass BIKER ; 2d
 	const BIKER_BENNY ; ; Route 17
@@ -635,6 +640,7 @@ DEF KRIS EQU __trainer_class__
 	const TODD4
 	const TODD5
 	const QUENTIN
+	const CAMPER_GRANT
 
 	trainerclass ARIANA ; 37
 	const ARIANA1

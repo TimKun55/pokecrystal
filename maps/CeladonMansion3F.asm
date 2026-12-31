@@ -45,9 +45,9 @@ GameFreakCheckPokedex:
 	ld b, wEndPokedexCaught - wPokedexCaught
 	call CountSetBits
 	ld a, c
-	sub LOW(NUM_POKEMON - 2 - 34)
+	sub LOW(NUM_POKEMON - 2 - 3)
 	ld a, b
-	sbc HIGH(NUM_POKEMON - 2 - 34)
+	sbc HIGH(NUM_POKEMON - 2 - 3)
 	ld a, FALSE
 	jr c, .got_result
 	inc a ; TRUE
