@@ -439,6 +439,8 @@ Pokedex_Page:
 Pokedex_toggle_shininess_Entry:
 	call Pokedex_toggle_shininess1
 ; refresh palettes
+	call Pokedex_GetSelectedMon ; the Area page reuses wTempSpecies
+	ldh [hCurPartySpecies], a
 	ld a, CGB_POKEDEX
 	call Pokedex_GetCGBLayout
 	call Pokedex_RestoreAreaTodIcons
