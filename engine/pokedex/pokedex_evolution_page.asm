@@ -538,35 +538,38 @@ ENDC
 
 IF DEF(EVOLVE_HELD_TIME)
 EVO_held_time:
-; There is room for 9 letters of the item, if there are two icons after it.
+; The icons are at the end of the line, so there is room for 10 letters of
+; the item, or 11 at night.
 	push hl
 	call EVO_gethlcoord
+	push hl
 	ld a, '+'
 	ld [hli], a
 	inc hl
 	ld a, c
-	call EVO_place_item_name ; bc = the coordinate after it
+	call EVO_place_item_name
+	pop bc ; start of the line
 	pop hl
 	inc hl ; TR_* constant
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarByte
 	cp TR_ANYTIME
 	ret z
-	ld h, b
-	ld l, c
-	inc hl
-	push hl
-	ld de, EVO_happiness.sunup_text + 1 ; without the heart
-	cp TR_MORNDAY
-	jr z, .got_text
-	ld de, EVO_happiness.nite_text + 1
-.got_text
-	ld bc, wAttrmap - wTilemap
+	ld d, a
+	ld hl, 12 + wAttrmap - wTilemap
 	add hl, bc
 	ld a, DEXEVO_PAL_ICONS
 	ld [hli], a
 	ld [hl], a
-	pop hl
+	ld hl, 12
+	add hl, bc
+	ld a, d
+	ld de, EVO_happiness.sunup_text + 1 ; without the heart
+	cp TR_MORNDAY
+	jr z, .got_text
+	inc hl
+	ld de, EVO_happiness.nite_text + 1
+.got_text
 	jmp PlaceString
 ENDC
 

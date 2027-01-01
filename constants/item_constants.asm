@@ -200,6 +200,8 @@
 	const MINT_LEAF    ; c0
 	const ICE_STONE    ; c1
 	const SAFARI_BALL  ; c2
+	const RAZOR_FANG   ; c3
+	const RAZOR_CLAW   ; c4
 DEF NUM_ITEMS EQU const_value - 1
 
 DEF USE_SCRIPT_VAR EQU $00

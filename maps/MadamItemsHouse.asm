@@ -64,6 +64,12 @@ MadamItemsHouseBookshelfRightText:
 	para "Politoed and"
 	line "Slowking need a"
 	cont "King's Rock."
+
+	para "Gligar needs a"
+	line "Razor Fang."
+
+	para "Sneasel needs a"
+	line "Razor Claw."
 	done
 
 MadamItemsHouse_MapEvents:

@@ -85,6 +85,9 @@ EvolveAfterBattle_MasterLoop:
 	cp EVOLVE_MOVE
 	jp z, .move
 
+	cp EVOLVE_HELD_TIME
+	jr z, .held_time
+
 ; EVOLVE_STAT
 	ld a, [wTempMonLevel]
 	cp [hl]
@@ -113,6 +116,14 @@ EvolveAfterBattle_MasterLoop:
 	inc hl
 	jp .proceed
 
+.held_time
+; The item can be an Everstone, so there is no check for one.
+	ld a, [wTempMonItem]
+	cp [hl]
+	jp nz, .dont_evolve_1
+	inc hl
+	jr .check_time
+
 .happiness
 	ld a, [wTempMonHappiness]
 	cp HAPPINESS_TO_EVOLVE
@@ -121,6 +132,7 @@ EvolveAfterBattle_MasterLoop:
 	call IsMonHoldingEverstone
 	jp z, .dont_evolve_2
 
+.check_time
 	ld a, [hli]
 	cp TR_ANYTIME
 	jp z, .proceed
@@ -198,7 +210,7 @@ endr
 .move_proceed
 	pop hl
 	inc hl
-	jr .proceed
+	jr .check_everstone
 
 .held
 	push hl
@@ -219,6 +231,7 @@ endr
 	ld a, [wTempMonLevel]
 	cp b
 	jp c, .dont_evolve_3
+.check_everstone
 	call IsMonHoldingEverstone
 	jp z, .dont_evolve_3
 
@@ -600,13 +613,8 @@ SkipEvolutionParameters:
 ; in: a = EVOLVE_* method, hl = what follows it
 ; out: hl = the species it evolves into
 	inc hl
-	cp EVOLVE_STAT
-	jr z, .extra
-	cp EVOLVE_MOVE
-	jr z, .extra
-	cp EVOLVE_HELD_LEVEL
-	ret nz
-.extra
+	cp EVOLVE_STAT ; the first one with an extra byte
+	ret c
 	inc hl
 	ret
 

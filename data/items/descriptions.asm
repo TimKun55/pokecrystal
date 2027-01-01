@@ -195,9 +195,9 @@ ItemDescriptions:
 	dw MintLeafDesc
 	dw IceStoneDesc
 	dw SafariBallDesc
+	dw RazorFangDesc
+	dw RazorClawDesc
 	assert_table_length NUM_ITEMS
-	dw TeruSama26Desc
-	dw TeruSama26Desc
 	dw TeruSama27Desc
 	dw TeruSama27Desc
 	dw TeruSama27Desc
@@ -584,6 +584,7 @@ PoisonBarbDesc:
 	next "type moves. (Hold)@"
 
 KingsRockDesc:
+RazorFangDesc:
 	db   "May make the foe"
 	next "flinch. (Hold)@"
 
@@ -815,6 +816,7 @@ BerryJuiceDesc:
 	next "HP by 90.@"
 
 ScopeLensDesc:
+RazorClawDesc:
 	db   "Raises critical"
 	next "hit ratio. (Hold)@"
 
@@ -1028,9 +1030,6 @@ MintLeafDesc:
 	next "of mint.@"
 
 TeruSama25Desc:
-	db   "?@"
-
-TeruSama26Desc:
 	db   "?@"
 
 TeruSama27Desc:

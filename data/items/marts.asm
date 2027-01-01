@@ -218,11 +218,13 @@ MartBlackthorn:
 	db -1 ; end
 	
 MartBlackthornMadam:
-	db 4 ; # items
+	db 6 ; # items
 	db KINGS_ROCK
 	db METAL_COAT
 	db DRAGON_SCALE
 	db UP_GRADE
+	db RAZOR_FANG
+	db RAZOR_CLAW
 	db -1 ; end
 
 MartLeagueGate:

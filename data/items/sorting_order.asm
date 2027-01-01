@@ -59,6 +59,8 @@ ItemTypeOrder:
 	db POISON_BARB  ; 51
 	db POLKADOT_BOW ; aa
 	db QUICK_CLAW   ; b4
+	db RAZOR_CLAW   ; c4
+	db RAZOR_FANG   ; c3
 	db SCOPE_LENS   ; 8c
 	db SHARP_BEAK   ; 4d
 	db SILVERPOWDER ; 58

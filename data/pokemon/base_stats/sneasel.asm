@@ -7,7 +7,7 @@
 	db DARK, ICE ; type
 	db 60 ; catch rate
 	db 132 ; base exp
-	db NO_ITEM, QUICK_CLAW ; items
+	db NO_ITEM, RAZOR_CLAW ; items
 	db GENDER_F50 ; gender ratio
 	db 2 ; step cycles to hatch
 	INCBIN "gfx/pokemon/sneasel/front.dimensions"

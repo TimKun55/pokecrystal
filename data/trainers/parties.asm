@@ -3724,10 +3724,10 @@ HexManiacGroup:
 
 BoarderGroup:
 	; BOARDER (1) (Mahogany Gym)
-	trainer_data "Ronald@", TRAINERTYPE_NORMAL
-	trainer_mon 31, SEEL
-	trainer_mon 34, DEWGONG
-	trainer_mon 31, MR__MIME_GALARIAN
+	trainer_data "Ronald@", TRAINERTYPE_MOVES
+	trainer_mon 31, SEEL,              AQUA_JET, AURORA_BEAM, REST, BUBBLEBEAM
+	trainer_mon 34, DEWGONG,           AURORA_BEAM, REST, BUBBLEBEAM, ICICLE_SPEAR
+	trainer_mon 31, MR__MIME_GALARIAN, ICY_WIND, CONFUSION, DOUBLE_KICK, REFLECT
 	db -1 ; end
 
 	; BOARDER (2) (Mahogany Gym)

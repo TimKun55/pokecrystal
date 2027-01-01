@@ -334,11 +334,13 @@ DEF NUM_HOF_TEAMS EQU 29 ; 30 no longer fits in SRAM bank 1 with DVs stored
 	const EVOLVE_ITEM
 	const EVOLVE_TRADE
 	const EVOLVE_HAPPINESS
+; the ones from here on have two bytes before the species, not one
 	const EVOLVE_STAT
 	const EVOLVE_HELD_LEVEL
 	const EVOLVE_MOVE
+	const EVOLVE_HELD_TIME
 
-; EVOLVE_HAPPINESS triggers
+; EVOLVE_HAPPINESS and EVOLVE_HELD_TIME triggers
 	const_def 1
 	const TR_ANYTIME
 	const TR_MORNDAY

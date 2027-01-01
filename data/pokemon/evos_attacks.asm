@@ -35,6 +35,8 @@ SECTION FRAGMENT "Evolutions and Attacks", ROMX
 ;    * dbbw EVOLVE_HAPPINESS, TR_* constant (ANYTIME, MORNDAY, NITE), species
 ;    * dbww EVOLVE_MOVE, known move, species
 ;    * dbbbw EVOLVE_STAT, level, ATK_*_DEF constant (LT, GT, EQ), species
+;    * dbbbw EVOLVE_HELD_LEVEL, held item, level, species
+;    * dbbbw EVOLVE_HELD_TIME, held item, TR_* constant (ANYTIME, MORNDAY, NITE), species
 ; - end_evolutions
 ; - Learnset (in increasing level order):
 ;    * dbw level, move
@@ -2302,15 +2304,15 @@ MrMimeEvosAttacks:
 	dbw 18, DOUBLESLAP
 	dbw 21, LIGHT_SCREEN
 	dbw 21, REFLECT
-	dbw 24, DRAIN_KISS
-	dbw 27, ENCORE
-	dbw 30, PSYBEAM
-	dbw 33, DAZZLINGLEAM
-	dbw 37, ZEN_HEADBUTT
-	dbw 41, BATON_PASS
-	dbw 45, SAFEGUARD
-	dbw 49, MOONBLAST
-	dbw 53, PSYCHIC_M
+	dbw 25, DRAIN_KISS
+	dbw 30, ENCORE
+	dbw 34, PSYBEAM
+	dbw 38, DAZZLINGLEAM
+	dbw 42, ZEN_HEADBUTT
+	dbw 46, BATON_PASS
+	dbw 50, SAFEGUARD
+	dbw 54, MOONBLAST
+	dbw 58, PSYCHIC_M
 	end_learnset
 
 ScytherEvosAttacks:
@@ -3935,7 +3937,7 @@ DunsparceEvosAttacks:
 	end_learnset
 
 GligarEvosAttacks:
-	dbbw EVOLVE_HAPPINESS, TR_NITE, GLISCOR
+	dbbbw EVOLVE_HELD_TIME, RAZOR_FANG, TR_NITE, GLISCOR
 	end_evolutions
 	dbw 1, POISON_STING
 	dbw 4, MUD_SLAP
@@ -4104,7 +4106,7 @@ HeracrossEvosAttacks:
 	end_learnset
 
 SneaselEvosAttacks:
-	dbbw EVOLVE_HAPPINESS, TR_NITE, WEAVILE
+	dbbbw EVOLVE_HELD_TIME, RAZOR_CLAW, TR_NITE, WEAVILE
 	end_evolutions
 	dbw 1, SCRATCH
 	dbw 1, LEER
@@ -5108,7 +5110,7 @@ BonslyEvosAttacks:
 	end_learnset
 
 MimeJrEvosAttacks:
-	dbbw EVOLVE_LEVEL, 30, MR__MIME
+	dbbw EVOLVE_LEVEL, 20, MR__MIME
 	dbbw EVOLVE_ITEM, ICE_STONE, MR__MIME_GALARIAN
 	end_evolutions
 	dbw 1, TACKLE
@@ -5121,16 +5123,16 @@ MimeJrEvosAttacks:
 	dbw 21, LIGHT_SCREEN
 	dbw 21, REFLECT
 	dbw 24, DRAIN_KISS
-	dbw 27, ENCORE
-	dbw 28, PSYBEAM
-	dbw 32, DAZZLINGLEAM
+	dbw 28, ENCORE
+	dbw 32, PSYBEAM
+	dbw 36, DAZZLINGLEAM
 	dbw 40, BATON_PASS
 	dbw 44, SAFEGUARD
-	dbw 49, PSYCHIC_M
+	dbw 48, PSYCHIC_M
 	end_learnset
 
 HappinyEvosAttacks:
-	dbbw EVOLVE_HAPPINESS, TR_ANYTIME, CHANSEY
+	dbbbw EVOLVE_HELD_TIME, EVERSTONE, TR_MORNDAY, CHANSEY
 	end_evolutions
 	dbw 1, TACKLE
 	dbw 1, CHARM
@@ -6182,28 +6184,22 @@ WeezingGalarianEvosAttacks:
 MrMimeGalarianEvosAttacks:
 	dbbw EVOLVE_LEVEL, 42, MR__RIME
 	end_evolutions
-	dbw 1, RECOVER
-	dbw 1, ENCORE
-	dbw 1, PROTECT
-	dbw 1, LIGHT_SCREEN
-	dbw 1, REFLECT
-	dbw 1, SAFEGUARD
-	dbw 1, DAZZLINGLEAM
-	dbw 1, TACKLE
-	dbw 1, RAPID_SPIN
-	dbw 1, BATON_PASS
-	dbw 1, POWDER_SNOW
-	dbw 12, CONFUSION
-	dbw 16, METRONOME
-	dbw 20, ICY_WIND
-	dbw 24, DOUBLE_KICK
-	dbw 28, PSYBEAM
-	dbw 32, HYPNOSIS
-	dbw 36, MIRROR_COAT
-	dbw 40, SUCKER_PUNCH
-	dbw 44, ICE_BEAM
-	dbw 48, PSYCHIC_M
-	dbw 52, CONFUSE_RAY
+	dbw 1, BARRIER
+	dbw 1, CONFUSION
+	dbw 10, POWDER_SNOW
+	dbw 14, SUBSTITUTE
+	dbw 18, DOUBLE_KICK
+	dbw 21, LIGHT_SCREEN
+	dbw 21, REFLECT
+	dbw 25, ICY_WIND
+	dbw 30, ENCORE
+	dbw 34, PSYBEAM
+	dbw 38, AURORA_BEAM
+	dbw 42, SUCKER_PUNCH
+	dbw 46, BATON_PASS
+	dbw 50, SAFEGUARD
+	dbw 54, ICE_BEAM
+	dbw 58, PSYCHIC_M
 	end_learnset
 
 ArticunoGalarianEvosAttacks:
@@ -6374,28 +6370,22 @@ SirfetchDEvosAttacks:
 
 MrRimeEvosAttacks:
 	end_evolutions
-	dbw 1, RECOVER
-	dbw 1, ENCORE
-	dbw 1, PROTECT
-	dbw 1, LIGHT_SCREEN
-	dbw 1, REFLECT
-	dbw 1, SAFEGUARD
-	dbw 1, DAZZLINGLEAM
-	dbw 1, TACKLE
-	dbw 1, RAPID_SPIN
-	dbw 1, BATON_PASS
-	dbw 1, POWDER_SNOW
-	dbw 12, CONFUSION
-	dbw 16, METRONOME
-	dbw 20, ICY_WIND
-	dbw 24, DOUBLE_KICK
-	dbw 28, PSYBEAM
-	dbw 32, HYPNOSIS
-	dbw 36, MIRROR_COAT
-	dbw 40, SUCKER_PUNCH
-	dbw 44, ICE_BEAM
-	dbw 48, PSYCHIC_M
-	dbw 52, CONFUSE_RAY
+	dbw 1, BARRIER
+	dbw 1, CONFUSION
+	dbw 10, POWDER_SNOW
+	dbw 14, SUBSTITUTE
+	dbw 18, DOUBLE_KICK
+	dbw 21, LIGHT_SCREEN
+	dbw 21, REFLECT
+	dbw 25, ICY_WIND
+	dbw 30, ENCORE
+	dbw 34, PSYBEAM
+	dbw 38, AURORA_BEAM
+	dbw 42, SUCKER_PUNCH
+	dbw 46, BATON_PASS
+	dbw 50, SAFEGUARD
+	dbw 54, ICE_BEAM
+	dbw 58, PSYCHIC_M
 	end_learnset
 
 GrowlitheHisuianEvosAttacks:
@@ -6527,7 +6517,7 @@ QwilfishHisuianEvosAttacks:
 	end_learnset
 
 SneaselHisuianEvosAttacks:
-	dbbw EVOLVE_HAPPINESS, TR_MORNDAY, SNEASLER
+	dbbbw EVOLVE_HELD_TIME, RAZOR_CLAW, TR_MORNDAY, SNEASLER
 	end_evolutions
 	dbw 1, SCRATCH
 	dbw 1, LEER
@@ -6852,8 +6842,8 @@ AltariaEvosAttacks:
 	end_learnset
 
 SnoruntEvosAttacks:
-	dbbw EVOLVE_ITEM, ICE_STONE, FROSLASS
 	dbbw EVOLVE_LEVEL, 42, GLALIE
+	dbbw EVOLVE_ITEM, ICE_STONE, FROSLASS
 	end_evolutions
 	dbw 1, POWDER_SNOW
 	dbw 1, LEER

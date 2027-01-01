@@ -194,4 +194,6 @@ ItemNames::
 	li "Mint Leaf"
 	li "Ice Stone"
 	li "Safari Ball"
+	li "Razor Fang"
+	li "Razor Claw"
 	assert_list_length NUM_ITEMS

@@ -419,6 +419,8 @@ MimeJrEggMoves:
 	dw HYPNOSIS
 	dw MIMIC
 	dw NASTY_PLOT
+	dw CONFUSE_RAY
+	dw RECOVER
 	dw -1 ; end
 
 ScytherEggMoves:

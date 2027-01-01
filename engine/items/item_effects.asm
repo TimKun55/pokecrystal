@@ -208,6 +208,8 @@ ItemEffects:
 	dw NoEffect            ; MINT_LEAF
 	dw EvoStoneEffect      ; ICE_STONE
 	dw PokeBallEffect      ; SAFARI_BALL
+	dw NoEffect            ; RAZOR_FANG
+	dw NoEffect            ; RAZOR_CLAW
 	assert_table_length NUM_ITEMS
 
 PokeBallEffect:
