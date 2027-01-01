@@ -775,6 +775,17 @@ INCLUDE "engine/pokedex/new_pokedex_entry.asm"
 INCLUDE "engine/pokedex/unown_dex.asm"
 
 
+SECTION "Pokedex Grid", ROMX
+
+INCLUDE "engine/pokedex/dex_grid.asm"
+INCLUDE "engine/pokedex/dex_entry.asm"
+
+
+SECTION "Pokedex Menus", ROMX
+
+INCLUDE "engine/pokedex/dex_menu.asm"
+
+
 SECTION "Voltorb Flip", ROMX
 
 INCLUDE "engine/games/voltorb_flip.asm"
@@ -792,28 +803,13 @@ INCLUDE "engine/overworld/player_object.asm"
 
 SECTION "DEX GFX 2", ROMX
 IF USE_COMPRESSED_POKEDEX_GFX == TRUE
-PokedexLZ:
-INCBIN "gfx/pokedex/pokedex.2bpp.lz"
 PokedexSlowpokeLZ:
 INCBIN "gfx/pokedex/slowpoke.2bpp.lz"
 ELSE
 ; IF USE_COMPRESSED_POKEDEX_GFX == FALSE
-PokedexGFX:
-INCBIN "gfx/pokedex/pokedex.2bpp"
 PokedexSlowpokeGFX:
 INCBIN "gfx/pokedex/slowpoke.2bpp"
 ENDC
-
-Pokedex_ExtraTiles:
-INCBIN "gfx/pokedex/rangi_dex_tiles.2bpp"
-Pokedex_PageNumTiles:
-INCBIN "gfx/pokedex/dex_pagenums.2bpp"
-Pokedex_PicsPageBorderTiles:
-INCBIN "gfx/pokedex/pics_page_border.2bpp"
-Pokedex_MathTiles:
-INCBIN "gfx/pokedex/math_symbols_inverted.1bpp"
-Pokedex_RightArrow_Tile:
-INCBIN "gfx/pokedex/inversed_rightarrow.1bpp"
 
 
 SECTION "Newbox", ROMX

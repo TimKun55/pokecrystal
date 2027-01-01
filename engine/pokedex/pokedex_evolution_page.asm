@@ -3,44 +3,14 @@ DisplayDexMonEvos:
 	ld [wPokedexEntryType], a
 	call DisableSpriteUpdates
 	callfar ClearSpriteAnims2
+	farcall DexEvo_NextTiles
 	farcall Pokedex_GetSelectedMon
 	ld a, [wTempSpecies]
 	ldh [hCurPartySpecies], a
 	ldh [hCurSpecies], a
 	ld [wTempMonSpecies], a
-	ld hl, wCurDamage + 2 ; set by Evos_Page: nonzero means "slots only"
-	ld a, [hl]
-	and a
-	jr z, .clear_slots_only
-	farcall Pokedex_BlackOutBG
-	call Delay3
-; Clear the stage-1 type-icon cells (rows 2-3, cols 16-19) so the old
-; BG tile doesn't flash during the one-frame palette lag.
-	hlcoord 16, 2
-	lb bc, 2, 4
-	call ClearBox
-	hlcoord 1, 4
-	lb bc, SCREEN_HEIGHT - 6, SCREEN_WIDTH - 2
-	call ClearBox
-; The bottom of the last sprite box shares its row with the button hints.
-	hlcoord 1, 16
-	lb bc, 1, 4
-	call ClearBox
-	ld b, 3
-	farcall _SafeCopyTilemapAtOnce
-	jr .cleared
-.clear_slots_only
-	hlcoord 0, 4
-	lb bc, SCREEN_HEIGHT - 4, SCREEN_WIDTH
-	call ClearBox
-.cleared
-	ld hl, wCurDamage + 2
-	ld a, [hl]
-	and a
-	jr nz, .border_drawn
-; Skip EVO_Draw_border on a slots-only redraw.
-	call EVO_Draw_border
-.border_drawn
+	farcall DexEvo_DrawFrame
+	farcall InitPartyMenuOBPals ; before the palettes of the minis
 
 	ld a, [wTempSpecies]
 	ld [wCurDamage + 2], a
@@ -50,8 +20,11 @@ DisplayDexMonEvos:
 	ld [wTempSpecies], a
 	ldh [hCurSpecies], a
 	ld [wTempMonSpecies], a
-	
-	
+
+	ld a, [wCurDamage]
+	inc a
+	call z, EVO_find_page
+
 	ld de, .stage1_text
 	hlcoord 6, 1
 	call PlaceString
@@ -79,7 +52,6 @@ ENDC
 
 	ld a, -1
 	ld [wSummaryScreenFlags], a
-	call EVO_DrawSpriteBox
 
 	hlcoord 6, 2
 	call EVO_sethlcoord
@@ -104,7 +76,9 @@ ENDC
 	call GetFarByte ; if zero, no evos
 	and a
 	jr nz, .does_evo
-	hlcoord 3, 6
+	hlcoord 1, 4
+	call EVO_place_line.got_coord
+	hlcoord 3, 10 ; the middle of the space below the line
 	ld de, .doesnt_evo_text
 	call PlaceString
 	hlcoord 5, 2
@@ -129,18 +103,18 @@ ENDC
 	ld a, [wCurDamage + 1] ; stage 2
 	and a
 	jr z, .normal_line
-	hlcoord 6, 4
+	hlcoord 6, 5
 	ld de, .stage3_text
 	call PlaceString
 	ld b, 1 ; stage 3
 	jr .cont
 .normal_line
-	hlcoord 6, 4
+	hlcoord 6, 5
 	ld de, .stage2_text
 	call PlaceString
 	ld b, 0 ; stage 2
 .cont	
-	hlcoord 6, 5
+	hlcoord 6, 6
 	call EVO_sethlcoord
 	pop af ; manner of evo
 	pop hl ; manner of EVO byte
@@ -153,17 +127,14 @@ ENDC
 	push bc ; count and stage
 	push af ; manner of evo
 	push hl ; manner of EVO byte + 1
+	call EVO_place_line
+	pop hl
+	pop af
+	push af
+	push hl
 ; get Species	
-	cp EVOLVE_STAT
-	jr z, .extra_byte_1
-	cp EVOLVE_MOVE
-	jr z, .extra_byte_1
-IF DEF(EVOLVE_HELD_LEVEL)
-	cp EVOLVE_HELD_LEVEL
-	jr z, .extra_byte_1
-ENDC
-	jr .no_extra_1
-.extra_byte_1
+	cp EVOLVE_STAT ; the first one with an extra byte
+	jr c, .no_extra_1
 	inc hl
 .no_extra_1
 	inc hl ; species byte
@@ -197,7 +168,6 @@ ENDC
 	pop bc ; count and stage
 	pop af ; manner of evo
 
-	call EVO_DrawSpriteBox
 	call EVO_place_Mon_Types
 IF EVO_HIDE_UNSEEN == TRUE
 	push af
@@ -219,40 +189,12 @@ ENDC
 	push hl ; manner of evo byte +1
 	push af ; manner of evo
 ; print evo info
-	cp EVOLVE_LEVEL
-	call z, EVO_level
-	cp EVOLVE_ITEM
-	call z, EVO_item
-	cp EVOLVE_TRADE
-	call z, EVO_trade
-	cp EVOLVE_HAPPINESS
-	call z, EVO_happiness
-	cp EVOLVE_STAT
-	call z, EVO_stats
-	cp EVOLVE_MOVE
-	call z, EVO_move
-IF DEF(EVOLVE_HELD)	
-	cp EVOLVE_HELD
-	call z, EVO_held
-ENDC
-IF DEF(EVOLVE_HELD_LEVEL)	
-	cp EVOLVE_HELD_LEVEL
-	call z, EVO_held_level
-ENDC
-; after the Evo manner specific prints, HL should be pointing to next EVO manner or 0
+	call EVO_place_method
 	pop af ; manner of evo
 	pop hl ; manner of evo byte +1
 ; get Next EVO Manner or 0	
-	cp EVOLVE_STAT
-	jr z, .extra_byte_2
-	cp EVOLVE_MOVE
-	jr z, .extra_byte_2
-IF DEF(EVOLVE_HELD_LEVEL)
-	cp EVOLVE_HELD_LEVEL
-	jr z, .extra_byte_2
-ENDC
-	jr .no_extra_2
-.extra_byte_2
+	cp EVOLVE_STAT ; the first one with an extra byte
+	jr c, .no_extra_2
 	inc hl
 .no_extra_2
 	inc hl ; species
@@ -266,6 +208,7 @@ ENDC
 	push af ; manner of next evo
 	ld a, c
 	ld [wSummaryScreenFlags], a ; current page slot counter
+	call EVO_go_to_slot
 	pop af ; manner of next evo 
 	and a ; checks if evo left in stage
 	jr z, .done_stage
@@ -273,38 +216,33 @@ ENDC
 	push af
 	ld a, c ; ld a, [wSummaryScreenFlags]
 	cp 3
-	jp z, .exit_early_print_cont
+	jmp z, .exit_early_print_cont
 	pop af
-	jp .main_loop
+	jmp .main_loop
 .done_stage
 	xor a
 	cp b
 	jr nz, .done ; we were in stage 3
 .done_stage2
 	ld a, c ; count of stage 2
-	cp $1
-	jr nz, .done
 	cp 3
-	jp z, .exit_early_print_cont2
+	jr nc, .done ; the page is full
 	push bc ; count and stage
 	ldh a, [hCurPartySpecies] ; stage 1 evo
 	newfarcall GetSpeciesEvolutions
+; Find the stage 2 mon that evolves, which is not always the first one.
+.next_stage2
 	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte ; manner of stage 1 evo ; if zero, no evos
-	cp EVOLVE_STAT
-	jr z, .extra_byte_3
-	cp EVOLVE_MOVE
-	jr z, .extra_byte_3
-IF DEF(EVOLVE_HELD_LEVEL)
-	cp EVOLVE_HELD_LEVEL
-	jr z, .extra_byte_3
-ENDC
-	jr .no_extra_3
-.extra_byte_3
+	call GetFarByte ; manner of stage 1 evo ; if zero, no evos left
+	and a
+	jr z, .no_stage3
+	cp EVOLVE_STAT ; the first one with an extra byte
+	jr c, .no_extra_3
 	inc hl
 .no_extra_3
 	inc hl
 	inc hl ; species byte
+	push hl
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarWord ; stage 2 species
 	ld b, h
@@ -315,27 +253,36 @@ ENDC
 	ld a, BANK(EvosAttacksPointers)
 	call GetFarWord
 	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte ; manner of stage 1 evo ; if zero, no evos
-
-	pop bc
+	call GetFarByte ; manner of stage 2 evo ; if zero, no evos
+	pop bc ; species byte
 	and a
-	jr z, .done ; stage 2 mon doesnt evolve
+	jr nz, .got_stage3
+	ld h, b
+	ld l, c
+	inc hl
+	inc hl ; next evo manner or 0
+	jr .next_stage2
+.no_stage3
+	pop bc
+	jr .done
+.got_stage3
+	pop bc ; count and stage
 	; stage 2 mon does evolve
 	push hl ; manner of evo byte
 	push af ; manner of evo
 	; print Stage 3:
 	call EVO_gethlcoord
+	ld de, -SCREEN_WIDTH
+	add hl, de
 	ld de, .stage3_text
 	inc b
 	push bc
 	call PlaceString
-	call DelayFrame
-	call EVO_inchlcoord
 	pop bc
 	pop af ; manner of evo
 	pop hl ; manner of evo byte
 	inc hl ; manner of evo byte +1
-	jp .main_loop
+	jmp .main_loop
 .done
 	xor a
 	ld [wPokedexEvoStage2], a
@@ -356,29 +303,33 @@ ENDC
 	ld [wSummaryScreenFlags], a
 	ld a, -1
 	ld [wCurDamage + 1], a
+	ret
 
-	ld de, .cont_page_text
-	hlcoord 12, 16
-	jmp PlaceString
 .stage1_text:
 	db $6b, $6c, $6d, "1@"
 .stage2_text:
 	db $6b, $6c, $6d, "2@"
 .stage3_text:
 	db $6b, $6c, $6d, "3@"
-.cont_page_text:
-	db $63, $64, $65, $66, "@"
 .doesnt_evo_text:
 	db "Does Not Evolve@"
 .exit_early_print_cont
 	pop af
-.exit_early_print_cont2
 	ld a, b ; current stage, 0 = stage 2, 1 = stage 3
 	ld [wCurDamage + 1], a
+	ret
 
-	ld de, .cont_page_text
-	hlcoord 12, 16
-	jmp PlaceString
+EVO_go_to_slot:
+; Start at the name of slot a, whatever the size of the text in the last slot.
+	push hl
+	push bc
+	hlcoord 6, 6
+	ld bc, 4 * SCREEN_WIDTH
+	call AddNTimes
+	call EVO_sethlcoord
+	pop bc
+	pop hl
+	ret
 
 EVO_sethlcoord:
 	push af
@@ -416,217 +367,207 @@ EVO_inchlcoord:
 	pop af
 	ret
 
-EVO_level:
-	push hl ; pointing to lvl byte
+EVO_place_line:
+; Separate the slot at the current coordinate from the one above it.
 	call EVO_gethlcoord
-	ld [hl], '<DEX_LV_VRAM1>' ; lvl icon
+	ld de, -(2 * SCREEN_WIDTH + 5)
+	add hl, de
+.got_coord
+	ld bc, SCREEN_WIDTH - 1
+	ld a, DEXEVO_TILE_DOTS
+	jmp ByteFill
 
-	pop hl ; pointing to lvl byte
+EVO_place_method:
+; Print how to evolve, on one line of up to 14 characters.
+; a = EVOLVE_* constant, hl = the bytes after it
+	ld b, a
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarByte
+	ld c, a ; first parameter
+	ld a, b
+	cp EVOLVE_LEVEL
+	jr z, EVO_level
+	cp EVOLVE_ITEM
+	jr z, EVO_item
+	cp EVOLVE_HAPPINESS
+	jr z, EVO_happiness
+	cp EVOLVE_MOVE
+	jmp z, EVO_move
+IF DEF(EVOLVE_HELD_TIME)
+	cp EVOLVE_HELD_TIME
+	jmp z, EVO_held_time
+ENDC
+	cp EVOLVE_STAT
+	jr z, EVO_stats
+	cp EVOLVE_TRADE
+	jr z, EVO_trade
+IF DEF(EVOLVE_HELD)
+	cp EVOLVE_HELD
+	jr z, EVO_held
+ENDC
+IF DEF(EVOLVE_HELD_LEVEL)
+	cp EVOLVE_HELD_LEVEL
+	jmp z, EVO_held_level
+ENDC
+	ret
+
+EVO_level:
+; Return the coordinate after the level in hl.
+	call EVO_gethlcoord
+	ld a, '<DEX_LV_VRAM1>' ; lvl icon
+	ld [hli], a
+	ld a, c
 	ld [wTextDecimalByte], a
 	ld de, wTextDecimalByte
-	call EVO_inchlcoord
-	inc hl
 	lb bc, PRINTNUM_LEFTALIGN | 1, 2
-	call PrintNum ; lvl evolved at
-	jr EVO_inchlcoord	
+	jmp PrintNum
 
 EVO_item:
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	call EVO_inchlcoord
-	push af ; item index
-	ld de, .item_text
-	call PlaceString ; item:
-
-	pop af ; item index
+	ld a, c
+	call EVO_gethlcoord
+EVO_place_item_name:
+; Print the name of item a at hl.
 	ld [wNamedObjectIndex], a
+	push hl
 	call GetItemName
-
-	call EVO_inchlcoord
-	call PlaceString
-	jr EVO_inchlcoord
-.item_text:
-	db "Use:@"
+	pop hl
+	jmp PlaceString
 
 EVO_trade:
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	push af ; item index or -1 for no item
 	call EVO_gethlcoord
-	ld de, .trade_text
-	call PlaceString ; mon species
-	
-	pop af ; item index
+	ld a, c ; item or -1
 	cp -1
-	jr z, .done
-	push af ; trade item index
-	
-	call EVO_inchlcoord
-	ld b, 0
-	ld c, 5
-	add hl, bc
-	ld de, .hold_text
-	call PlaceString
-	
-	pop af
-	ld [wNamedObjectIndex], a
-	call GetItemName
-	call EVO_inchlcoord
-	call PlaceString
-.done
-	jmp EVO_inchlcoord
+	ld de, .trade_text
+	jmp z, PlaceString
+	ld [hl], $6f ; link cable
+	inc hl
+	jr EVO_place_item_name
 .trade_text:
 	db "Trade@"
-.hold_text:
-	db " ", "+","@"
 
 EVO_happiness:
-	push hl ; time of day byte
-	pop hl ; time of day byte
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	
+	call EVO_gethlcoord
+; The heart, sun and moon have the same colors in every dex color.
+	push hl
+	ld de, wAttrmap - wTilemap
+	add hl, de
+	ld a, DEXEVO_PAL_ICONS
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	pop hl
+	ld a, c
 	ld de, .anytime_text
 	cp TR_ANYTIME
-	jr z, .done
+	jr z, .got_text
 	ld de, .sunup_text
 	cp TR_MORNDAY
-	jr z, .done
+	jr z, .got_text
 	ld de, .nite_text
-.done
-	call EVO_inchlcoord
-	call PlaceString
-	jmp EVO_inchlcoord
-.happiness_text:
-	db $6e, "@"; "HAPPINESS@"
+.got_text
+	jmp PlaceString
 .anytime_text:
 	db $6e, "@"
-	; db "ANYTIME@"
 .sunup_text:
 	db $6e, $71, $72, "@"
-	; db "MORN/DAY@"
 .nite_text:
 	db $6e, $73, "@"
-	; db "NITE@"
 
 EVO_stats:
-	push hl ; level Needed byte
-	call EVO_gethlcoord
-	ld [hl], '<DEX_LV_VRAM1>' ; for vram1 side
-
-	pop hl ; level needed byte
+	push hl ; level
+	call EVO_level
+	pop de
+	inc de ; ATK_*_DEF constant
+	push hl
+	ld h, d
+	ld l, e
 	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte ; stats needed
-	
-	inc hl ; stats const needed byte
-	push hl ; stats const needed byte
-;print lvl
-	ld [wTextDecimalByte], a
-	ld de, wTextDecimalByte
-	call EVO_inchlcoord
-	lb bc, PRINTNUM_LEFTALIGN | 1, 2
-	inc hl ;
-	call PrintNum
-	
-	pop hl ; stats const needed byte
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte ; Stats Const, ATK >= DEF etc
-
+	call GetFarByte
+	pop hl
 	ld de, .atk_eq_def_text
 	cp ATK_EQ_DEF
-	jr z, .done
+	jr z, .got_text
 	ld de, .atk_gt_def_text
 	cp ATK_GT_DEF
-	jr z, .done
+	jr z, .got_text
 	ld de, .atk_lt_def_text
-.done
-	call EVO_inchlcoord
-	call PlaceString
-	jmp EVO_inchlcoord
-
+.got_text
+	jmp PlaceString
 .atk_eq_def_text:
-	db "ATK = DEF@"
+	db " ATK=DEF@"
 .atk_gt_def_text:
-	db "ATK > DEF@"
+	db " ATK>DEF@"
 .atk_lt_def_text:
-	db "ATK < DEF@"
+	db " ATK<DEF@"
 
 EVO_move:
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarWord
 	get_move_id
-	call EVO_inchlcoord
-	push af ; move
-	ld de, .knowing_text
-	call PlaceString ; item:
-
-	pop af ; move
 	ld [wNamedObjectIndex], a
 	call GetMoveName
-
-	call EVO_inchlcoord
-	call PlaceString
-	jmp EVO_inchlcoord
-
-.knowing_text:
-	db "<DEX_LV_VRAM1> Knowing@"
+	call EVO_gethlcoord
+	jmp PlaceString
 
 IF DEF(EVOLVE_HELD)
 EVO_held:
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	push af ; item index or -1 for no item
 	call EVO_gethlcoord
-	ld de, .hold_text
-	call PlaceString ; hold text
-	
-	pop af
-	ld [wNamedObjectIndex], a
-	call GetItemName
-	call EVO_inchlcoord
-	call EVO_inchlcoord
-	call PlaceString
-.done
-	jmp EVO_inchlcoord
-.hold_text:
-	db "Hold@"
+	ld a, '+'
+	ld [hli], a
+	ld a, c
+	jr EVO_place_item_name
 ENDC
 
 IF DEF(EVOLVE_HELD_LEVEL)
 EVO_held_level:
-	; push hl ; pointing to item byte
+; There is room for 8 letters of the item.
+	push bc ; item
+	inc hl ; level
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarByte
-	push af ; item index
-
-	inc hl ; pointing to lvl byte
-	ld a, BANK("Evolutions and Attacks")
-	call GetFarByte
-	ld [wTextDecimalByte], a
-	call EVO_gethlcoord
-	push hl ; position of lvl icon
-	; ld [hl], "<DEX_LV_VRAM1>" ; lvl icon
-	ld de, .hold_text
-	call PlaceString
-
-	ld de, wTextDecimalByte
-	pop hl ; position of lvl icon
-	call EVO_inchlcoord
+	ld c, a
+	call EVO_level
 	inc hl
-	lb bc, PRINTNUM_LEFTALIGN | 1, 2
-	call PrintNum ; lvl evolved at
-	
-	pop af
-	ld [wNamedObjectIndex], a
-	call GetItemName
-	call EVO_inchlcoord
-	call PlaceString	
-.done
-	jmp EVO_inchlcoord
-.hold_text:
-	db "<DEX_LV_VRAM1>   + Hold@"
+	ld a, '+'
+	ld [hli], a
+	inc hl
+	pop bc
+	ld a, c
+	jmp EVO_place_item_name
+ENDC
+
+IF DEF(EVOLVE_HELD_TIME)
+EVO_held_time:
+; There is room for 9 letters of the item, if there are two icons after it.
+	push hl
+	call EVO_gethlcoord
+	ld a, '+'
+	ld [hli], a
+	inc hl
+	ld a, c
+	call EVO_place_item_name ; bc = the coordinate after it
+	pop hl
+	inc hl ; TR_* constant
+	ld a, BANK("Evolutions and Attacks")
+	call GetFarByte
+	cp TR_ANYTIME
+	ret z
+	ld h, b
+	ld l, c
+	inc hl
+	push hl
+	ld de, EVO_happiness.sunup_text + 1 ; without the heart
+	cp TR_MORNDAY
+	jr z, .got_text
+	ld de, EVO_happiness.nite_text + 1
+.got_text
+	ld bc, wAttrmap - wTilemap
+	add hl, bc
+	ld a, DEXEVO_PAL_ICONS
+	ld [hli], a
+	ld [hl], a
+	pop hl
+	jmp PlaceString
 ENDC
 
 EVO_place_Mon_Types:
@@ -687,18 +628,6 @@ ENDC
 IF USE_GEN3_STYLE_TYPE_GFX == TRUE
 	call .determine_paladdr ; pal 1, 2, 3, or 4
 	farcall LoadDexTypePals
-	call SetDefaultBGPAndOBP ; call SetPalettes
-	ldh a, [rWBK]
-	push af
-	ld a, BANK(wBGPals1)
-	ldh [rWBK], a
-	ld hl, wBGPals2 palette 1
-	ld bc, 4 palettes
-	xor a
-	call ByteFill
-	pop af
-	ldh [rWBK], a
-	call DelayFrame
 ENDC
 
 	ld a, [wBaseType1]
@@ -729,20 +658,14 @@ IF USE_GEN3_STYLE_TYPE_GFX == TRUE
 	call AddNTimes
 	ld d, h
 	ld e, l
-	call .determine_mon_slot1
-	ld a, b
-	push af
-	lb bc, BANK(TypeLightIconGFX), 4
-	
-	ld a, $1
-	ldh [rVBK], a
-	call Request2bpp
+	call .determine_mon_slot
+	call .load_icon
 ENDC
 
 	call EVO_type_gethlcoord
 
 IF USE_GEN3_STYLE_TYPE_GFX == TRUE
-	pop af
+	ld a, c
 	ld [hli], a
 	inc a
 	ld [hli], a
@@ -750,8 +673,6 @@ IF USE_GEN3_STYLE_TYPE_GFX == TRUE
 	ld [hli], a
 	inc a
 	ld [hl], a
-	ld a, $0
-	ldh [rVBK], a
 ELSE
 ; IF USE_GEN3_STYLE_TYPE_GFX == FALSE
 	call DEX_EVO_NO_CUSTOM_GFX_PrintType_Short
@@ -762,7 +683,7 @@ ENDC
 	ld b, a
 	ld a, [wBaseType2]
 	cp b
-	jp z, .done
+	jr z, .done
 
 IF SWAP_DARK_GHOST_TYPES == TRUE
 	call Evo_page_Swap_Dark_Ghost
@@ -791,20 +712,15 @@ IF USE_GEN3_STYLE_TYPE_GFX == TRUE
 	call AddNTimes
 	ld d, h
 	ld e, l
-	call .determine_mon_slot2
-	ld a, b
-	push af
-
-	ld a, $1
-	ldh [rVBK], a
-	lb bc, BANK(TypeDarkIconGFX), 4
-	call Request2bpp
+	call .determine_mon_slot
+	add 4
+	call .load_icon
 ENDC
 	
 	call EVO_type2_gethlcoord
 
 IF USE_GEN3_STYLE_TYPE_GFX == TRUE
-	pop af
+	ld a, c
 	ld [hli], a
 	inc a
 	ld [hli], a
@@ -812,8 +728,6 @@ IF USE_GEN3_STYLE_TYPE_GFX == TRUE
 	ld [hli], a
 	inc a
 	ld [hl], a
-	ld a, $0
-	ldh [rVBK], a
 ELSE
 ; IF USE_GEN3_STYLE_TYPE_GFX == FALSE
 	call DEX_EVO_NO_CUSTOM_GFX_PrintType_Short 
@@ -828,39 +742,28 @@ ENDC
 	ret
 
 IF USE_GEN3_STYLE_TYPE_GFX == TRUE
-.determine_mon_slot1:
+.determine_mon_slot:
+; a = the first tile of this slot, from the first one of the page
 	ld a, [wSummaryScreenFlags]
-	ld b, $40
-	ld hl, vTiles2 tile $40
-	cp -1
-	ret z
-	ld b, $48
-	ld hl, vTiles2 tile $48
-	cp 0
-	ret z
-	ld b, $50
-	ld hl, vTiles2 tile $50
-	cp 1
-	ret z
-	ld b, $58
-	ld hl, vTiles2 tile $58
+	inc a
+	cp 3
+	jr c, .got_slot
+	ld a, 3
+.got_slot
+	add a
+	add a
+	add a
 	ret
-.determine_mon_slot2:
-	ld a, [wSummaryScreenFlags]
-	ld b, $44
-	ld hl, vTiles2 tile $44
-	cp -1
-	ret z
-	ld b, $4c
-	ld hl, vTiles2 tile $4c
-	cp 0
-	ret z
-	ld b, $54
-	ld hl, vTiles2 tile $54
-	cp 1
-	ret z
-	ld b, $5c
-	ld hl, vTiles2 tile $5c
+
+.load_icon:
+; Load the icon at de to tile a. Return its tile in the BG map in c.
+	ld c, a
+	push bc
+	farcall DexEvo_LoadTypeIcon
+	pop bc
+	ld a, [wDexEvoTypeTile]
+	add c
+	ld c, a
 	ret
 
 .determine_paladdr:
@@ -869,7 +772,7 @@ IF USE_GEN3_STYLE_TYPE_GFX == TRUE
 	cp -1
 	ret z
 	ld de, wBGPals1 palette 2 ; + 2
-	cp 0
+	and a
 	ret z
 	ld de, wBGPals1 palette 3 ; + 2
 	cp 1
@@ -879,29 +782,25 @@ IF USE_GEN3_STYLE_TYPE_GFX == TRUE
 ENDC
 
 EVO_type_gethlcoord:
+; The types are above the name, with the last one at the right edge.
 	push bc
 	push af
-	call EVO_gethlcoord
-	ld b, 0
-	ld c, 11
-	add hl, bc
-
-	dec hl
-	pop af
-	pop bc
-	ret
+	ld a, [wBaseType1]
+	ld b, a
+	ld a, [wBaseType2]
+	cp b
+	ld bc, 10 - SCREEN_WIDTH
+	jr z, EVO_type2_gethlcoord.got_offset
+	ld bc, 6 - SCREEN_WIDTH
+	jr EVO_type2_gethlcoord.got_offset
 
 EVO_type2_gethlcoord:
 	push bc
 	push af
+	ld bc, 10 - SCREEN_WIDTH
+.got_offset
 	call EVO_gethlcoord
-	ld b, 0
-	ld c, 11
 	add hl, bc
-	ld b, 0
-	ld c, SCREEN_WIDTH
-	add hl, bc
-	dec hl
 	pop af
 	pop bc
 	ret
@@ -925,94 +824,50 @@ EVO_place_Mon_Icon:
 	pop af
 	ret
 
-EVO_DrawSpriteBox:
+EVO_find_page:
+; Set the page to the one that has the selected mon,
+; or to the first one if it is not a stage 2 mon.
+	ld a, [wCurDamage + 2]
+	get_species_index
+	ld d, h
+	ld e, l
+	ldh a, [hCurPartySpecies] ; stage 1 evo
+	newfarcall GetSpeciesEvolutions
+	lb bc, 0, 3 ; page, evos left on it
+.loop
+	ld a, BANK("Evolutions and Attacks")
+	call GetFarByte ; manner of evo ; if zero, no evos left
+	and a
+	jr z, .not_found
+	cp EVOLVE_STAT ; the first one with an extra byte
+	jr c, .no_extra
+	inc hl
+.no_extra
+	inc hl
+	inc hl ; species
 	push hl
-	push de
-	push bc
-	push af
-; white rectangle/squares
-
-	call EVO_gethlcoord
-	ld a, [wSummaryScreenFlags]
-	cp -1
-	jr z, .stage1
-	cp 1
-	jr z, .slot3
-	cp 2
-	jr z, .slot4
-; slot 1
-	hlcoord 1, 5
-	jr .start
-.slot3
-	hlcoord 1, 9
-	jr .start
-.slot4
-	hlcoord 1, 13
-	jr .start
-.stage1
-	hlcoord 1, 1
-.start
-; top left corner
-	ld [hl], $75 ; 3x1 corner, VRAM1
-	push hl
-	inc hl
-; top border
-	ld a, $76 ; VRAM1
-	ld bc, 2
-	push hl
-	call ByteFill
+	ld a, BANK("Evolutions and Attacks")
+	call GetFarWord
+	ld a, l
+	cp e
+	jr nz, .next
+	ld a, h
+	cp d
+.next
 	pop hl
-; top right corner
+	jr z, .got_page
 	inc hl
-	inc hl	
-	ld [hl], $77 ; VRAM1
-
-	pop hl
-	ld bc, SCREEN_WIDTH
-	add hl, bc
-	push hl
-; left side	
-	push hl
-	lb bc, 2, 1
-	ld a, $78 ; VRAM1
-	call FillBoxWithByte
-	pop hl
-	inc hl
-;white sprite box fill
-	lb bc, 2, 2
-	ld a, $62 ; $VRAM1
-	push hl
-	call FillBoxWithByte
-	pop hl
-; right side
-	inc hl
-	inc hl
-	lb bc, 2, 1
-	ld a, $79 ; VRAM1
-	call FillBoxWithByte
-
-; bottom left corner
-	pop hl
-	ld bc, SCREEN_WIDTH
-	add hl, bc
-	add hl, bc
-	ld [hl], $75 ; VRAM1
-; bottom border
-	inc hl
-	ld a, $76 ; VRAM1
-	ld bc, 2
-	push hl
-	call ByteFill
-	pop hl
-; bottom right corner
-	inc hl
-	inc hl
-	ld [hl], $77 ; VRAM1
-.notslot4
-	pop af
-	pop bc
-	pop de
-	pop hl
+	inc hl ; next evo manner or 0
+	dec c
+	jr nz, .loop
+	inc b
+	ld c, 3
+	jr .loop
+.not_found
+	ld b, a ; 0
+.got_page
+	ld a, b
+	ld [wCurDamage], a
 	ret
 
 EVO_set_multi_page_ptr:
@@ -1043,16 +898,8 @@ EVO_set_multi_page_ptr:
 	push bc
 	; check for 0? shouldnt encounter 0
 	ld a, d
-	cp EVOLVE_STAT
-	jr z, .extra_4
-	cp EVOLVE_MOVE
-	jr z, .extra_4
-IF DEF(EVOLVE_HELD_ITEM)
-	cp EVOLVE_HELD_ITEM
-	jr z, .extra_4
-ENDC
-	jr .no_extra_4
-.extra_4
+	cp EVOLVE_STAT ; the first one with an extra byte
+	jr c, .no_extra_4
 	inc hl
 .no_extra_4
 	inc hl
@@ -1064,16 +911,8 @@ ENDC
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarByte ; manner of evo ; if zero, no evos
 	; check for 0? shouldnt encounter 0
-	cp EVOLVE_STAT
-	jr z, .extra_5
-	cp EVOLVE_MOVE
-	jr z, .extra_5
-IF DEF(EVOLVE_HELD_ITEM)
-	cp EVOLVE_HELD_ITEM
-	jr z, .extra_5
-ENDC
-	jr .no_extra_5
-.extra_5
+	cp EVOLVE_STAT ; the first one with an extra byte
+	jr c, .no_extra_5
 	inc hl
 .no_extra_5
 	inc hl
@@ -1098,108 +937,15 @@ EVO_place_CaughtIcon:
 	and a
 	jr z, .done
 	call EVO_gethlcoord
-	ld a, [wSummaryScreenFlags]
-	cp -1
-	jr z, .stage1
-	cp 1
-	jr z, .slot3
-	cp 2
-	jr z, .slot4
-; slot 1
-	hlcoord 5, 4 ; 5, 5
-	jr .start
-.slot3
-	hlcoord 5, 8 ; 5, 9
-	jr .start
-.slot4
-	hlcoord 5, 12 ; 5, 13
-	jr .start
-.stage1
-	hlcoord 5, 1 ; 5, 2
-.start
-	ld [hl], $70 ; pokeball icon, VRAM1
+	ld de, -(SCREEN_WIDTH + 1)
+	add hl, de
+	ld [hl], DEXEVO_TILE_BALL
 .done
 	pop af
 	pop bc
 	pop de
 	pop hl
 	ret
-
-EVO_Draw_border:
-; Request1bpp
-; Load 1bpp at b:de to occupy c tiles of hl.
-	xor a
-	ldh [hBGMapMode], a
-	farcall Pokedex_BlackOutBG
-	
-	ld a, 1
-	ldh [rVBK], a
-
-	lb bc, BANK(vTiles2), 16
-	ld de, $8c00 
-	ld hl, vTiles2
-	call Request1bpp
-	lb bc, BANK(vTiles2), 16
-	ld de, $8c00 
-	ld hl, vTiles2 tile $10
-	call Request1bpp
-	lb bc, BANK(vTiles2), 16
-	ld de, $8c00 
-	ld hl, vTiles2 tile $20 ; + $20
-	call Request1bpp
-	lb bc, BANK(vTiles2), 16
-	ld de, $8c00 
-	ld hl, vTiles2 tile $30 ; + $30
-	call Request1bpp	
-	farcall DrawDexEntryScreenRightEdge_Evo
-	hlcoord 19, 1
-	lb bc, SCREEN_HEIGHT - 2, 1
-	ld a, $7f ; erase copied right border
-	call FillBoxWithByte
-	hlcoord 19, 0
-	ld [hl], $34
-	hlcoord 19, 17
-	ld [hl], $39
-	hlcoord 0, 0
-	ld bc, SCREEN_WIDTH
-	ld a, $34 ; top border
-	call ByteFill
-
-	hlcoord 0, 17
-	ld bc, SCREEN_WIDTH
-	ld a, $39 ; bottom border
-	call ByteFill
-
-	hlcoord 0, 0
-	lb bc, SCREEN_HEIGHT, 1
-	ld a, $36 ; left border
-	call FillBoxWithByte
-
-	hlcoord 0, 0
-	ld a, $33
-	ld [hl], a; $65 ; upper left corner
-	hlcoord 0, 17 ; lower left corner
-	ld [hl], $38
-	xor a
-	ldh [hBGMapMode], a
-
-	ld b, CGB_POKEDEX_EVO
-	call GetCGBLayout
-	
-	; print b > back
-	hlcoord 16, 16
-	ld de, .back_page_text
-	call PlaceString
-
-	; print up/down arrows
-	hlcoord 19, 0
-	ld [hl], $3f
-	hlcoord 19, 17
-	ld [hl], $40
-
-	jmp WaitBGMap
-.back_page_text:
-	db $67, $68, $69, $6a, "@" ; VRAM1
 
 IF SWAP_DARK_GHOST_TYPES == TRUE
 Evo_page_Swap_Dark_Ghost:
@@ -1237,7 +983,7 @@ ENDC
 	ld e, l
 	pop hl
 	inc hl
-	jp PlaceString
+	jmp PlaceString
 
 .Types
 	db "NRM@"

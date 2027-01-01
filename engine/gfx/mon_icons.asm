@@ -339,8 +339,8 @@ Pokedex_InitAnimatedMonIcon:
 	jr nz, .evo_page
 	ld a, -1
 	ld [wSummaryScreenFlags], a
-	ld d, $88
-	ld e, $20
+	ld d, $74
+	ld e, $30
 	jr .setxdone
 .evo_page
 	ld a, [wSummaryScreenFlags]
@@ -348,10 +348,10 @@ Pokedex_InitAnimatedMonIcon:
 ; y coord
 	ld c, 32
 	call SimpleMultiply
-	add $28
+	add $20
 	ld d, a
 ; x coord
-	ld e, $19
+	ld e, $1b
 .setxdone
 ; type is partymon icon
 	ld a, SPRITE_ANIM_OBJ_PARTY_MON
@@ -419,6 +419,12 @@ Pokedex_ReapplyPicsMini::
 	ldh [hObjectStructIndex], a
 	ld a, [wTempIconSpecies]
 	ld b, 4
+	call Pokedex_ApplyMiniPalette
+	farcall ApplyPals
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
 Pokedex_ApplyMiniPalette:
 ; a = species, b = OBJ palette number
 	push bc
@@ -453,11 +459,7 @@ Pokedex_ApplyMiniPalette:
 	ld c, BANK(wOBPals1)
 	call CopyMiniPaletteBytes
 	pop af                            ; a = palette number
-	call Pokedex_SetMiniPalette
-	farcall ApplyPals
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
-	ret
+	; fallthrough
 
 Pokedex_SetMiniPalette:
 ; a = OBJ palette number
@@ -755,6 +757,8 @@ endr
 	ld e, a
 	ld a, [hl]
 	ld d, a
+	ld c, 32 ; allow for the copy to WRAM that comes first
+	farcall WaitLYCBeforeHDMA
 	ld c, 8
 	pop hl
 	call Get2bppViaHDMA

@@ -110,9 +110,6 @@ LoadStandardFont::
 GetFontPointer::
 	farjp _GetFontPointer
 
-GetInversedFontPointer::
-	farjp _GetInversedFontPointer
-
 LoadFontsBattleExtra::
 	farjp _LoadFontsBattleExtra
 

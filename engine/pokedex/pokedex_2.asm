@@ -60,84 +60,6 @@ EXPORT DEXENTRY_AREA_GIFTMONS
 EXPORT DEXENTRY_AREA_NONE
 
 DEF NUM_FIELD_MOVES EQU 14 
-DEF MOVESPAGES_CONT_MASK EQU %00000011
-
-AnimateDexSearchSlowpoke:
-	ld hl, .FrameIDs
-	ld b, 25
-.loop
-	ld a, [hli]
-
-	; Wrap around
-	cp $fe
-	jr nz, .ok
-	ld hl, .FrameIDs
-	ld a, [hli]
-.ok
-
-	ld [wDexSearchSlowpokeFrame], a
-	ld a, [hli]
-	ld c, a
-	push bc
-	push hl
-	call DoDexSearchSlowpokeFrame
-	pop hl
-	pop bc
-	call DelayFrames
-	dec b
-	jr nz, .loop
-	xor a
-	ld [wDexSearchSlowpokeFrame], a
-	call DoDexSearchSlowpokeFrame
-	ld c, 32
-	jmp DelayFrames
-
-.FrameIDs:
-	; frame ID, duration
-	db 0, 7
-	db 1, 7
-	db 2, 7
-	db 3, 7
-	db 4, 7
-	db -2
-
-DoDexSearchSlowpokeFrame:
-	ld a, [wDexSearchSlowpokeFrame]
-	ld hl, .SlowpokeSpriteData
-	ld de, wShadowOAMSprite00
-.loop
-	ld a, [hli]
-	cp -1
-	ret z
-	ld [de], a ; y
-	inc de
-	ld a, [hli]
-	ld [de], a ; x
-	inc de
-	ld a, [wDexSearchSlowpokeFrame]
-	ld b, a
-	add a
-	add b
-	add [hl]
-	inc hl
-	ld [de], a ; tile id
-	inc de
-	ld a, [hli]
-	ld [de], a ; attributes
-	inc de
-	jr .loop
-
-.SlowpokeSpriteData:
-	dbsprite  9, 11, 0, 0, $00, 0
-	dbsprite 10, 11, 0, 0, $01, 0
-	dbsprite 11, 11, 0, 0, $02, 0
-	dbsprite  9, 12, 0, 0, $10, 0
-	dbsprite 10, 12, 0, 0, $11, 0
-	dbsprite 11, 12, 0, 0, $12, 0
-	dbsprite  9, 13, 0, 0, $20, 0
-	dbsprite 10, 13, 0, 0, $21, 0
-	dbsprite 11, 13, 0, 0, $22, 0
-	db -1
 
 HandlePageNumReset:
 	ld b, a
@@ -156,7 +78,7 @@ DisplayDexEntry:
 	jr nz, .next
 	ld a, DEXENTRY_LORE
 	call HandlePageNumReset
-	hlcoord 8, 1
+	hlcoord 16, 2
 	ld a, [wPokedexShinyToggle]
 	bit 0, a
 	jr z, .not_shiny
@@ -167,21 +89,10 @@ DisplayDexEntry:
 .next
 	ld a, DEXENTRY_LORE
 	call HandlePageNumReset
-; erase bottom half of page
-	hlcoord 1, 8
-	lb bc, 8, SCREEN_WIDTH - 1
-	call ClearBox
+	call Pokedex_Clearbox
 ; take away page num and A press since we're assuming we haven't seen the mon
 ; will re-print if we have, later
-	hlcoord 17, 5
-	ld bc, 3 ; box 2 tiles high, 9 wide
-	ld a, $4e ; category box horizontal line
-	call ByteFill
-; skinny horizontal line halfway down page
-	hlcoord 1, 8
-	ld bc, SCREEN_WIDTH - 1
-	ld a, $55
-	call ByteFill
+	call UncaughtMon_Info_Erase_PageNum
 
 	ld a, [wTempSpecies]
 	ld b, a
@@ -214,7 +125,7 @@ DisplayDexEntry:
 	call CheckCaughtMon
 	pop hl ; dex entry ptr
 	pop bc ; bank?
-	jp z, UncaughtMon_Info_Erase_PageNum ; ret z ; leave if we havent caught
+	jmp z, UncaughtMon_Info_Erase_PageNum ; ret z ; leave if we havent caught
 ; Get the height of the Pokemon.
 	ldh a, [hCurPartySpecies]
 	ldh [hCurSpecies], a
@@ -252,10 +163,6 @@ DisplayDexEntry:
 	lb bc, 5, SCREEN_WIDTH - 1
 	hlcoord 1, 10
 	call ClearBox
-	hlcoord 1, 8
-	ld bc, 19
-	ld a, $55
-	call ByteFill
 	call Pokedex_PrintPageNum
 	pop de
 	inc de
@@ -288,203 +195,6 @@ GetDexEntryPointer:
 	ld d, [hl]
 	pop hl
 	ret
-
-GetDexEntryPagePointer:
-	call GetDexEntryPointer
-	push hl
-	ld h, d
-	ld l, e
-; skip species name
-.loop1
-	ld a, b
-	call GetFarByte
-	inc hl
-	cp '@'
-	jr nz, .loop1
-; skip height and weight
-rept 4
-	inc hl
-endr
-; if c != 1: skip entry
-	dec c
-	and c
-	jr z, .done
-; skip entry
-.loop2
-	ld a, b
-	call GetFarByte
-	inc hl
-	cp '@'
-	jr nz, .loop2
-.done
-	ld d, h
-	ld e, l
-	pop hl
-	ret
-
-DisplayDexMonType_CustomGFX:
-	call GetBaseData
-IF USE_GEN3_STYLE_TYPE_GFX == TRUE
-; the tiles are already in VRAM bank 1 - see LoadDexTypeIconTiles. All that
-; varies is whether there's a second type, so no type lookup is needed here.
-	hlcoord 9, 4
-	ld [hl], $77
-	inc hl
-	ld [hl], $78
-	inc hl
-	ld [hl], $79
-	inc hl
-	ld [hl], $7a
-ELSE 
-; IF USE_GEN3_STYLE_TYPE_GFX == FALSE
-	ld a, [wBaseType1]
-
-IF SWAP_DARK_GHOST_TYPES == TRUE
-	call Pokedex_swap_GhostDark_Indexes
-ENDC
-	ld c, a ; farcall will clobber a for the bank
-	predef GetMonTypeIndex ; returns adjusted Type Index in 'c'
-	ld a, c
-	hlcoord 10, 4
-	call DEX_NO_CUSTOM_GFX_PrintType_Short
-ENDC
-
-; 2nd Type
-	ld a, [wBaseType1]
-	ld b, a
-	ld a, [wBaseType2]
-	cp b
-	ret z
-
-IF USE_GEN3_STYLE_TYPE_GFX == TRUE
-; the tiles are already in VRAM bank 1 - see LoadDexTypeIconTiles
-	hlcoord 13, 4
-	ld [hl], $7b
-	inc hl
-	ld [hl], $7c
-	inc hl
-	ld [hl], $7d
-	inc hl
-	ld [hl], $7e
-ELSE
-; IF USE_GEN3_STYLE_TYPE_GFX == FALSE
-IF SWAP_DARK_GHOST_TYPES == TRUE
-	call Pokedex_swap_GhostDark_Indexes
-ENDC
-
-	ld c, a ; farcall will clobber a for the bank
-	predef GetMonTypeIndex ; returns adjusted Type Index in 'c'
-	ld a, c
-	hlcoord 14, 4
-	ld [hl], '/'
-	inc hl
-	call DEX_NO_CUSTOM_GFX_PrintType_Short
-ENDC
-	ret
-
-IF USE_GEN3_STYLE_TYPE_GFX == TRUE
-LoadDexTypeIconTiles:
-; Pull the type 1 and type 2 icon tiles for hCurSpecies into VRAM bank 1, ready
-; for DisplayDexMonType_CustomGFX to just point the tilemap at.
-; Request2bpp blocks for at least a frame per request, so doing this while the
-; player is still on the listing (Pokedex_LoadSelectedMonTiles) keeps the entry
-; screen from visibly lagging on the right-hand side.
-	call GetBaseData
-	ld a, [wBaseType1]
-
-IF SWAP_DARK_GHOST_TYPES == TRUE
-	call Pokedex_swap_GhostDark_Indexes
-ENDC
-	ld c, a ; farcall will clobber a for the bank
-	predef GetMonTypeIndex ; returns adjusted Type Index in 'c'
-	ld a, c
-	ld hl, TypeLightIconGFX
-	ld bc, 4 * TILE_SIZE
-	call AddNTimes
-	ld d, h
-	ld e, l
-
-	ld a, $1
-	ldh [rVBK], a
-	ld hl, vTiles2 tile $77
-	lb bc, BANK(TypeLightIconGFX), 4
-	call Request2bpp
-
-; 2nd Type, if it has one
-	ld a, [wBaseType1]
-	ld b, a
-	ld a, [wBaseType2]
-	cp b
-	jr z, .done
-
-IF SWAP_DARK_GHOST_TYPES == TRUE
-	call Pokedex_swap_GhostDark_Indexes
-ENDC
-
-	ld c, a ; farcall will clobber a for the bank
-	predef GetMonTypeIndex ; returns adjusted Type Index in 'c'
-	ld a, c
-	ld hl, TypeDarkIconGFX
-	ld bc, 4 * TILE_SIZE
-	call AddNTimes
-	ld d, h
-	ld e, l
-
-	ld hl, vTiles2 tile $7b
-	lb bc, BANK(TypeDarkIconGFX), 4
-	call Request2bpp
-.done
-	ld a, $0
-	ldh [rVBK], a
-	ret
-ENDC
-
-IF SWAP_DARK_GHOST_TYPES == TRUE
-Pokedex_swap_GhostDark_Indexes:
-	cp GHOST
-	jr nz, .check_dark
-	ld a, DARK
-	jr .done
-.check_dark
-	cp DARK
-	jr nz, .done
-	ld a, GHOST
-.done
-	ret	
-ENDC
-
-IF USE_GEN3_STYLE_TYPE_GFX == FALSE
-DEX_NO_CUSTOM_GFX_PrintType_Short:
-; Print type a at hl.
-	push hl
-	ld hl, .Types
-	ld bc, 5 ; since each entry is 4 bytes
-	call AddNTimes
-	ld d, h
-	ld e, l
-	pop hl
-	jp PlaceString
-
-.Types
-	db "NORM@"
-	db "FIGT@"
-	db "FLY @"
-	db "PSN @"
-	db "GRND@"
-	db "ROCK@"
-	db "BUG @"
-	db "GHST@"
-	db "STEL@"
-	db "FIRE@"
-	db "WATR@"
-	db "GRAS@"
-	db "ELEC@"
-	db "PSY @"
-	db "ICE @"
-	db "DRGN@"
-	db "DARK@"
-	db "FAIR@"
-ENDC
 
 INCLUDE "data/pokemon/dex_entry_pointers.asm"
 INCLUDE "engine/pokedex/pokedex_evolution_page.asm"
@@ -522,10 +232,10 @@ DexEntry_IncPageNum:
 Pokedex_PrintPageNum:
 	push hl
 ; print A > indicator
-	hlcoord 19, 5
-	ld [hl], $60
+	hlcoord 19, 4
+	ld [hl], DEXENTRY_TILE_PAGE_A
 	dec hl
-	ld [hl], $6c
+	ld [hl], DEXENTRY_TILE_PAGE_A_L
 ; ; vertical line, right side	
 ; 	hlcoord 19, 6
 ; 	ld [hl], $6e	
@@ -533,13 +243,13 @@ Pokedex_PrintPageNum:
 	ld a, [wPokedexEntryPageNum]
 	; a = page num, starting with 0 as page 1
 	hlcoord 18, 7
-	ld [hl], $61 ; p. vram1
+	ld [hl], DEXENTRY_TILE_PAGE_P
 	inc hl
 	cp 10 ; if we are past nine pages
 	jr c, .checkdone
 	ld a, 9
 .checkdone
-	add $62 ; this is how we get the page num tile
+	add DEXENTRY_TILE_PAGE_1 ; this is how we get the page num tile
 	ld [hl], a ; #
 	pop hl
 	ld a, [wPokedexEntryPageNum]
@@ -578,9 +288,9 @@ Print_Category_text:
 UncaughtMon_Info_Erase_PageNum:
 ; overwrite the A button with plain line
 ; erase page num
-	hlcoord 18, 5
+	hlcoord 18, 4
 	ld bc, 2
-	ld a, $4e ; category box border
+	ld a, DEXENTRY_TILE_LINE ; category box border
 	call ByteFill
 	hlcoord 18, 7
 	ld bc, 2

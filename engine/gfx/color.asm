@@ -31,7 +31,7 @@ LoadDexTypePals:
 	push af
 	ld a, BANK(wBGPals1)
 	ldh [rWBK], a
-	xor a
+	ld a, $ff ; white
 	ld [de], a
 	inc de
 	ld [de], a
@@ -71,7 +71,7 @@ LoadDexTypePals:
 	push af
 	ld a, BANK(wBGPals1)
 	ldh [rWBK], a
-	xor a
+	ld a, $ff ; white
 	ld [de], a
 	inc de
 	ld [de], a

@@ -189,6 +189,11 @@ endr
 	pop af
 	reti
 
+DexGridInterrupt::
+; Shared by LCDDexGrid, with carry, and hVBlankHookFunction, without it.
+	homecall DexGrid_Interrupt
+	ret
+
 DisableLCD::
 ; Turn the LCD off
 

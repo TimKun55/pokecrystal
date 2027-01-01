@@ -33,7 +33,7 @@ String_TUTOR_text:
 	db " Tutor     @"
 Print_Category_MOVES_text:
 	ld hl, String_MOVES_text
-	jp Print_Category_text
+	jmp Print_Category_text
 
 DisplayDexMonMoves::
 	ld a, [wTempSpecies]
@@ -271,7 +271,7 @@ Pokedex_PrintFieldMoves:
 	inc b
 	ld a, b
 	ld [wPokedexStatus], a ; moves machines index
-	jp .fm_loop
+	jmp .fm_loop
 .done
 	ld a, DEXENTRY_EGG
 	call DexEntry_NextCategory
@@ -322,7 +322,7 @@ Pokedex_PrintFieldMoves:
 	xor a ; so we dont get flagged as both again
 	ld e, a
 	pop af ; TM/HM number
-	jp .tm_or_hm
+	jmp .tm_or_hm
 	; a needs to be the TM/HM number
 	; do not increment index, so it will print both on next page
 

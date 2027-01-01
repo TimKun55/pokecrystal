@@ -120,6 +120,27 @@ SetUpPokeAnim:
 	scf
 	ret
 
+CheckPokeAnimFinished:
+; Return z if only PokeAnim_Finish is left.
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wPokeAnimStruct)
+	ldh [rWBK], a
+	ld a, [wPokeAnimSceneIndex]
+	ld hl, wPokeAnimPointer
+	add [hl]
+	inc hl
+	ld h, [hl]
+	ld l, a
+	jr nc, .no_carry
+	inc h
+.no_carry
+	pop af
+	ldh [rWBK], a
+	ld a, [hl]
+	and a
+	ret
+
 MACRO add_setup_command
 \1_SetupCommand:
 	dw \1

@@ -93,7 +93,7 @@ _PrepareFrontpic:
 _GetFrontpic:
 	call _PrepareFrontpic
 	push hl
-	call Get2bpp
+	call GetPic2bpp
 	pop hl
 	ret
 
@@ -123,13 +123,45 @@ GetFrontpicPointer:
 	pop bc
 	ret
 
+WaitLYCBeforeHDMA::
+; SafeHDMATransfer keeps interrupts disabled while it copies c tiles, 3 to a line.
+; If an LYC interrupt is in use, wait until the copy won't delay it.
+	push de
+	push bc
+	ldh a, [rSTAT]
+	and STAT_LYC
+	jr z, .done
+	ldh a, [rLCDC]
+	add a ; is the LCD on?
+	jr nc, .done
+	srl c
+	inc c
+	inc c
+	inc c
+.wait
+	ldh a, [rLY]
+	ld d, a
+	ldh a, [rLYC]
+	sub d
+	jr c, .done
+	cp c
+	jr c, .wait
+.done
+	pop bc
+	pop de
+	ret
+
+GetPic2bpp:
+	call WaitLYCBeforeHDMA
+	jp Get2bpp
+
 GetAnimatedEnemyFrontpic:
 	push hl
 	ld de, sPaddedEnemyFrontpic
 	ld c, 7 * 7
 	ldh a, [hROMBank]
 	ld b, a
-	call Get2bpp
+	call GetPic2bpp
 	pop hl
 	ld de, 7 * 7 tiles
 	add hl, de
@@ -171,7 +203,7 @@ GetAnimatedEnemyFrontpic:
 	inc a
 	ld [sEnemyFrontpicTileCount], a
 	ld c, 127 - 7 * 7
-	call Get2bpp
+	call GetPic2bpp
 	; ...then load the rest into vTiles4
 	ld de, wDecompressScratch + (127 - 7 * 7) tiles
 	ld hl, vTiles4
@@ -180,7 +212,7 @@ GetAnimatedEnemyFrontpic:
 	ld a, [sEnemyFrontpicTileCount]
 	ld c, a
 .finish
-	jp Get2bpp
+	jp GetPic2bpp
 
 LoadFrontpicTiles:
 	ld hl, wDecompressScratch
@@ -258,7 +290,7 @@ GetMonBackpic:
 	ld de, wDecompressScratch
 	ldh a, [hROMBank]
 	ld b, a
-	call Get2bpp
+	call GetPic2bpp
 	pop af
 	ldh [rWBK], a
 	ret

@@ -692,7 +692,39 @@ wMovedexCursor:: db ; row of the cursor
 wMovedexListingEnd:: dw ; number of entries
 wMovedexDescPage:: db
 wMovedexListingStatuses:: db ; TRUE while listing status conditions instead of moves
-	ds 247
+; The grid of the main screen starts anew each time that it opens.
+wDexGridPals:: ds 4 * 5 * 3 * COLOR_SIZE ; without the first colours
+wDexGridDigits:: ds 4
+wDexGridRow:: db ; cursor
+wDexGridCol:: db
+wDexGridEndRow:: db ; last entry of the list
+wDexGridEndCol:: db
+wDexGridTop:: db ; first row on screen
+wDexGridLiveTop:: db ; the same, once it has been drawn
+wDexGridJob:: db ; for DexGrid_Interrupt
+wDexGridJobSlot:: db
+wDexGridDrawRow:: db
+wDexGridDrawCol:: db
+wDexGridDrawCaught:: db
+wDexGridInfoSide:: db ; the tiles to draw the next picture to
+wDexGridInfoPals:: ds 2 palettes
+wDexGridSlotRows:: ds 4 ; the row that has been drawn to each slot
+wDexGridDirty:: db ; whether other pages have replaced the tiles of the grid
+wDexCopyList:: dw ; tiles for DexGrid_Interrupt to copy
+wDexPageLCDC:: db ; settings of the page that is shown next
+wDexPageSCX:: db
+wDexPageLYC:: db
+wDexPageSCY:: db
+wDexPageSplits:: db ; low byte of the buffer of the current menu page
+wDexSplitPos:: db ; low byte of the next split
+wDexSplits1:: ds 17 * 2 ; vertical scroll, line of the next one
+wDexSplits2:: ds 17 * 2
+wDexMenuEntries:: db
+wDexUnownSide:: db ; which tiles the picture on the Unown page or the types on the Search page use
+wDexGridTypeColors:: ds 3 * COLOR_SIZE ; of the types that were searched, and their text
+wDexEvoTypeTile:: db ; first type icon of the current Evo page
+wDexEntryStale:: db ; whether another Pokemon was selected on the Evo or Pics page
+	ds 4
 wDexListingScrollOffset:: dw ; offset of the first displayed entry from the start
 wDexListingCursor:: db ; Dex cursor
 wDexListingEnd:: dw ; Last mon to display
@@ -3667,6 +3699,20 @@ wDecompressedMetatiles:: ds 256 * 16
 
 NEXTU
 w4_d000:: ds $1000
+
+NEXTU
+; Pokedex grid. The tiles are copied in the order that they have here.
+wDexGridTilemap:: ds 19 * TILEMAP_WIDTH
+wDexGridStripTiles:: ds 19 tiles
+	ds 1 tiles ; PlaceVWFString also writes to the tile after a character
+wDexGridBGMiniTiles:: ds 8 tiles
+wDexGridObjMiniTiles:: ds 12 tiles
+wDexGridPicTiles:: ds 7 * 7 tiles
+wDexGridTypeTiles:: ds 8 tiles
+wDexGridFootprintTiles:: ds 4 tiles
+wDexPageMap:: ds 2 * 19 * TILEMAP_WIDTH ; tiles and attributes of another page
+wDexEvoTypeTiles:: ds 4 * 8 tiles
+wDexGridSearchTypeTiles:: ds 8 tiles
 ENDU
 
 SECTION "Attributes", WRAMX

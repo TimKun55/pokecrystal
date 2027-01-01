@@ -24,6 +24,7 @@ DEF AUTO_INPUT EQU $ff
 	const DEXCOLOR_YELLOW
 	const DEXCOLOR_CYAN
 	const DEXCOLOR_GRAY
+DEF NUM_DEXCOLORS EQU const_value
 
 ; hMonType::
 	const_def

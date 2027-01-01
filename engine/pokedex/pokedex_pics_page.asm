@@ -1,44 +1,35 @@
-Pokedex_PlaceAnimatedFrontpic:
-	ldh a, [hCurSpecies]
-	ldh [hCurPartySpecies], a
-	ld [wTempSpecies], a
-	ld [wTempMonSpecies], a
-	ldh [hCurPartySpecies], a
-	farcall Pokedex_GetSelectedMon
-	call GetBaseData
+Pokedex_PlaceFrontpic:
+; Load and place the picture without the other frames of its animation.
 	farcall Pokedex_SetUnownLetter
-	ld bc, wTempSpecies
-	call SetDefaultBGPAndOBP
-	call .AnimateMon
-	jmp SetDefaultBGPAndOBP
-
-.AnimateMon:
-	ld hl, wSummaryScreenFlags
-	set 5, [hl]
-	ld a, [wTempSpecies]
-	ldh [hCurPartySpecies], a
-	hlcoord 2, 2
-	
-;;; Taken from _PrepMonFrontPic
-	push hl
-	ld de, vTiles2
-	predef GetMonFrontpic
-	pop hl
+	farcall PrepareFrontpic
+	ld a, 1
+	ldh [rVBK], a
+	ld de, sPaddedEnemyFrontpic
+	lb bc, BANK(@), 7 * 7
+	farcall WaitLYCBeforeHDMA
+	ld hl, vTiles3
+	call Get2bpp
+	call CloseSRAM
+	xor a
+	ldh [rVBK], a
+Pokedex_PlaceFrontpicGraphic:
+	hlcoord 1, 1
 	xor a
 	ldh [hGraphicStartTile], a
 	lb bc, 7, 7
-	predef PlaceGraphic
-	xor a
-	ld [wBoxAlignment], a
+	predef_jump PlaceGraphic
 
-.get_animation
+Pokedex_StartFrontpicAnim:
 	ld a, [wTempSpecies]
 	ldh [hCurPartySpecies], a
-
-	farcall Pokedex_LoadTextboxSpaceGFX
-	ld de, vTiles2 tile $00
+	xor a
+	ld [wBoxAlignment], a
+; Load all frames to VRAM bank 1, since bank 0 has the tiles of the page there.
+	ld a, 1
+	ldh [rVBK], a
+	ld de, vTiles3
 	predef GetAnimatedFrontpic
-	hlcoord 2, 2
+	hlcoord 1, 1
 	ld d, $0
 	ld e, ANIM_MON_MENU
 	predef LoadMonAnimation
@@ -47,43 +38,44 @@ Pokedex_PlaceAnimatedFrontpic:
 	ret
 
 Pokedex_StepFrontpicAnim:
+; Show the next step of the animation, if it is still going, and wait for one frame.
 	ld hl, wSummaryScreenFlags
 	bit 6, [hl]
-	jr nz, .try_anim
-	bit 5, [hl]
-	jr nz, .finish
-	ret
-.try_anim
+	jmp z, DelayFrame
+	farcall CheckPokeAnimFinished
+	jr z, .finish
 	farcall SetUpPokeAnim
-	jr nc, .finish
+; Show the top half of wTilemap in the next VBlank. Unlike
+; HDMATransferTilemapToWRAMBank3, this keeps the column to the right of it.
+	xor a
+	ldh [hBGMapHalf], a
+	ld a, 5
+	ldh [hBGMapMode], a
+	call DelayFrame
+	xor a
+	ldh [hBGMapMode], a
+	ret
+
+.finish
+; PokeAnim_Finish would show the picture from VRAM bank 0, and clear the column
+; to the right of wTilemap.
 	ld hl, wSummaryScreenFlags
 	res 6, [hl]
-	ret
-.finish
-	ld hl, wSummaryScreenFlags
-	res 5, [hl]
-	farjp HDMATransferTilemapToWRAMBank3
+	xor a
+	ldh [hBGMapMode], a
+	call Pokedex_PlaceFrontpicGraphic
+	ld e, DEXPAGE_PICS
+	farjp DexEntry_Show
 
 Pokedex_PlaceBackPic:
-	ld a, $1
-	ldh [rVBK], a
-	ldh a, [hCurSpecies]
-	ldh [hCurPartySpecies], a
-	ld [wTempSpecies], a
-	ld [wTempMonSpecies], a
-	call GetBaseData
 	farcall Pokedex_SetUnownLetter
-	ld de, vTiles0 tile $d0
+	ld de, vTiles0 tile DEXPICS_TILE_BACKPIC
 	predef GetMonBackpic
-	ld a, $d0
+	ld a, DEXPICS_TILE_BACKPIC
 	ldh [hGraphicStartTile], a
 	lb bc, 6, 6
-	hlcoord 12, 2
-	predef PlaceGraphic
-
-	ld a, $0
-	ldh [rVBK], a
-	ret
+	hlcoord 13, 2
+	predef_jump PlaceGraphic
 
 Pokedex_place_Mon_Icon:
 	push af
@@ -91,34 +83,9 @@ Pokedex_place_Mon_Icon:
 	push de
 	push hl
 
-IF USING_INCREASED_SPRITE_ANIMATION == FALSE
-; sprite box border
-	hlcoord 1, 13
-	ld [hl], $70
-	inc hl
-	ld a, $72
-	ld [hli], a
-	ld [hli], a
-	ld [hl], $70
-	hlcoord 1, 14
-	ld [hl], $71
-	hlcoord 1, 15
-	ld [hl], $71
-
-	hlcoord 4, 14
-	ld [hl], $71
-	hlcoord 4, 15
-	ld [hl], $71
-	hlcoord 1, 16
-	ld [hl], $70
-	inc hl
-	ld bc, 2
-	ld a, $72
-	call ByteFill
-	ld [hl], $70
-ENDC
-
 ; load the icon sprite
+	ld a, DEXPICS_OBJ_MINI
+	ld [wCurIconTile], a
 	ld a, 11
 	ld [wSummaryScreenFlags], a
 	xor a
@@ -134,164 +101,16 @@ ENDC
 	ret
 
 Dex_Pics_DrawBorder:
-	hlcoord 0, 0
-	lb bc, 16, 18
-	call Pokedex_Pics_Page_PlaceBorder
-
-	hlcoord 1, 1
-	lb bc, 7, 7
-	call Pokedex_Pics_Page_PlaceInBorder
-
-	hlcoord 11, 1
-	lb bc, 6, 6
-	call Pokedex_Pics_Page_PlaceInBorder
-
-	hlcoord 1, 13
-	lb bc, 2, 2
-	call Pokedex_Pics_Page_PlaceInBorder
-
-	hlcoord 10, 14
-	; hlcoord 10, 17
-	ld a, $41 ; START >
-	ld [hli], a
-	inc a ; ld a, $42 ; START >
-	ld [hli], a
-	inc a ; ld a, $43 ; START >
-	ld [hli], a
-;IF USING_INCREASED_SPRITE_ANIMATION == FALSE
-	ld a, $62 ; > CRY 
-	ld [hli], a
-	inc a ; ld a, $63 ; > CRY [VRAM 1] @ 14, 17
-	ld [hli], a
-
-	hlcoord 10, 16
-	ld a, $48 ; SELECT >
-	ld [hli], a
-	ld a, $49 ; SELECT >
-	ld [hli], a
-	ld a, $43 ; SELECT >
-	ld [hli], a
-	ld a, $44 ; > SHINY
-	ld [hli], a
-	ld a, $5f ; SHINY 2
-	ld [hli], a
-	inc a ; $60, SHINY 3
-	ld [hli], a
-
+	farcall DexPics_DrawFrame
 	ld a, [wTempSpecies]
 	call CheckCaughtMon
 	jr z, .caught_ball_done
-	hlcoord 6, 10
-	ld [hl], $4f ; pokeball icon
-.caught_ball_done	
-	hlcoord 4, 11
+	hlcoord 13, 12
+	ld [hl], DEXPICS_TILE_BALL
+.caught_ball_done
 	ld a, [wPokedexShinyToggle]
 	bit 0, a
-	jr z, .not_shiny
-	ld [hl], '<DEX_⁂>'
-	jr .shiny_done
-.not_shiny
-	ld [hl], ' '
-.shiny_done
-; SELECT > SHINY START > CRY
-	
-; up/down arrows	
-	hlcoord 18, 0
-	ld [hl], $3f
-	; inc hl
-	; ld [hl], $72
-	hlcoord 18, 17
-	ld [hl], $40
-	ret
-
-IF USING_INCREASED_SPRITE_ANIMATION == TRUE
-cry_text:
-	db "Cry@"
-ENDC
-
-Pokedex_Pics_Page_PlaceBorder:
-	push hl
-	ld a, $33
-	ld [hli], a
-	ld d, $34
-	call .FillRow
-	ld a, $35
-	ld [hl], a
-	pop hl
-	ld de, SCREEN_WIDTH
-	add hl, de
-.loop
-	push hl
-	ld a, $36
-	ld [hli], a
-	ld d, $7f
-	call .FillRow
-	ld a, $37
-	ld [hl], a
-	pop hl
-	ld de, SCREEN_WIDTH
-	add hl, de
-	dec b
-	jr nz, .loop
-	ld a, $38
-	ld [hli], a
-	ld d, $39
-	call .FillRow
-	ld a, $3a
-	ld [hl], a
-	ret
-
-.FillRow:
-	ld e, c
-.row_loop
-	ld a, e
-	and a
 	ret z
-	ld a, d
-	ld [hli], a
-	dec e
-	jr .row_loop
-
-
-Pokedex_Pics_Page_PlaceInBorder:
-	push hl
-	ld a, $75
-	ld [hli], a
-	ld d, $76
-	call .FillRow
-	ld a, $77
-	ld [hl], a
-	pop hl
-	ld de, SCREEN_WIDTH
-	add hl, de
-.loop
-	push hl
-	ld a, $78
-	ld [hli], a
-	ld d, $7f
-	call .FillRow
-	ld a, $79
-	ld [hl], a
-	pop hl
-	ld de, SCREEN_WIDTH
-	add hl, de
-	dec b
-	jr nz, .loop
-	ld a, $7a
-	ld [hli], a
-	ld d, $7b
-	call .FillRow
-	ld a, $7c
-	ld [hl], a
+	hlcoord 14, 12
+	ld [hl], DEXPICS_TILE_SHINY
 	ret
-
-.FillRow:
-	ld e, c
-.row_loop
-	ld a, e
-	and a
-	ret z
-	ld a, d
-	ld [hli], a
-	dec e
-	jr .row_loop

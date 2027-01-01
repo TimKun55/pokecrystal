@@ -28,8 +28,7 @@ DEF SWAP_DARK_GHOST_TYPES EQU FALSE
 		; ensure they are swapped everywhere else they need to be, this JUST swaps them in the Pokedex
 
 
-	; Absolutely no room to have uncompressed PokedexGFX (PokedexLZ) (gfx/pokedex/pokedex.2bpp)?
-	; or Pokedex Slowpoke Search GFX (PokedexSlowpokeLZ)(gfx/pokedex/slowpoke.2bpp)?
+	; Absolutely no room to have uncompressed Pokedex Slowpoke Search GFX (PokedexSlowpokeLZ)(gfx/pokedex/slowpoke.2bpp)?
 DEF USE_COMPRESSED_POKEDEX_GFX EQU FALSE
 		; just be aware that using compression will cause ugly white flashes during some screen transitions in the Pokedex
 
@@ -95,4 +94,4 @@ DEF USE_COMPRESSED_POKEDEX_GFX EQU FALSE
 ; https://github.com/pret/pokecrystal/wiki/Expand-tilesets-from-192-to-255-tiles
 
 ; NOTE if yes, make sure the Pokédex math symbols are aligned with your charmap!
-	; see 'engine\pokedex\pokedex.asm' Pokedex_InvertTiles and Pokedex_LoadInversedFont
+	; see 'engine\pokedex\dex_entry.asm' DexEntry_LoadTiles

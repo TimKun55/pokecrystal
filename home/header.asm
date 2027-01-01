@@ -66,6 +66,14 @@ SECTION "lcd", ROM0[$0048]
 SECTION "timer", ROM0[$0050]
 	reti
 
+LCDDexGrid::
+; This fits exactly before the serial interrupt.
+	push af
+	scf ; not VBlank
+	call DexGridInterrupt
+	pop af
+	reti
+
 SECTION "serial", ROM0[$0058]
 	jp Serial
 

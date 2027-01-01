@@ -11,11 +11,10 @@ NewPokedexEntry:
 	call ClearTilemap
 	call UpdateSprites
 	call ClearSprites
+	ldh a, [hSCX]
+	push af
 	ld a, [wPokedexStatus]
 	push af
-	ldh a, [hSCX]
-	add POKEDEX_SCX
-	ldh [hSCX], a
 	xor a
 	ldh [hSCY], a
 	ld [wPokedexStatus], a
@@ -31,8 +30,8 @@ NewPokedexEntry:
 	; call RotateThreePalettesRight
 	ld c, 15
 	call FadeToWhite
-	ldh a, [hSCX]
-	add -POKEDEX_SCX
+	farcall DexEntry_StopScroll
+	pop af
 	ldh [hSCX], a
 	call .ReturnFromDexRegistration
 	pop af
@@ -43,6 +42,8 @@ NewPokedexEntry:
 	call ClearTilemap
 	call LoadFontsExtra
 	call LoadStandardFont
+	ld de, vTiles2
+	predef GetMonFrontpic
 	farcall Pokedex_PlaceFrontpicTopLeftCorner
 	call WaitBGMap2
 	farcall GetEnemyMonDVs

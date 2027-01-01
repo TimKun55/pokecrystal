@@ -1,0 +1,21 @@
+; Rows of the Option, Colours, Search and Unown pages, in menu.tilemap and menu.attrmap
+	const_def
+	const DEXMENUROW_PAPER
+	const DEXMENUROW_TOP
+	const DEXMENUROW_TITLE
+	const DEXMENUROW_BLANK
+	const DEXMENUROW_VALUE
+	const DEXMENUROW_MIDDLE
+	const DEXMENUROW_TEXT
+	const DEXMENUROW_TEXT_END
+	const DEXMENUROW_END
+DEF DEXMENUROW_UNOWN EQU const_value ; 15 rows of the Unown page
+DEF NUM_DEXMENU_ROWS EQU const_value + 15
+
+DEF DEXMENU_TILE_BALL EQU $21 ; 2 tiles, which use a different colour
+DEF DEXMENU_TILE_BLANK EQU $23
+DEF NUM_DEXMENU_TILES EQU 36
+
+DEF DEXUNOWN_FIRST_TILE EQU $55
+DEF DEXUNOWN_TILE_CURSOR EQU $74
+DEF NUM_DEXUNOWN_TILES EQU 32

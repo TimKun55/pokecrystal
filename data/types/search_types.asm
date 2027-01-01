@@ -1,5 +1,5 @@
 PokedexTypeSearchConversionTable:
-; entries correspond with PokedexTypeSearchStrings (see data/types/search_strings.asm)
+; in the order of the Search screen, which starts at 1
 	table_width 1
 	db NORMAL
 	db FIRE

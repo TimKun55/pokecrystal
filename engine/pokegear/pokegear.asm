@@ -2511,6 +2511,13 @@ FlyMap:
 	ld [wTownMapCursorCoordinates + 1], a
 	ret
 
+DEF DEXMAP_TILE_SELECT EQU $40 ; 3 tiles, after the ones of the map
+DEF DEXMAP_OBJ_LINE    EQU $7e
+
+; The last objects are the lines behind the header.
+DEF NUM_DEXMAP_LINES   EQU 6
+DEF DEXMAP_NEST_OAM_SIZE EQU (OAM_COUNT - NUM_DEXMAP_LINES) * OBJ_SIZE
+
 Pokedex_GetArea:
 ; e: Current landmark
 	ld a, [wTownMapPlayerIconLandmark]
@@ -2532,22 +2539,31 @@ Pokedex_GetArea:
 	ld hl, vTiles0 tile $78
 	ld c, 4
 	call Request2bpp
+	ld de, DexMapLineGFX
+	ld hl, vTiles0 tile DEXMAP_OBJ_LINE
+	lb bc, BANK(DexMapLineGFX), 1
+	call Request1bpp
+	ld de, DexMapSelectGFX
+	ld hl, vTiles2 tile DEXMAP_TILE_SELECT
+	lb bc, BANK(DexMapSelectGFX), 3
+	call Request1bpp
 	call LoadTownMapGFX
 	call Dex_FillKantoMap
 	call .PlaceString_MonsNest
-	call TownMapPals
+	call .SetPalettes
 	hlbgcoord 0, 0, vTilemap1
 	call TownMapBGUpdate
 	call Dex_FillJohtoMap
 	call .PlaceString_MonsNest
-	call TownMapPals
+	call .SetPalettes
 	hlbgcoord 0, 0
 	call TownMapBGUpdate
-	ld b, CGB_POKEGEAR_PALS
+	ld b, CGB_POKEDEX_MAP
 	call GetCGBLayout
 	call SetDefaultBGPAndOBP
 	xor a
 	ldh [hBGMapMode], a
+	call .DrawLines
 	xor a ; JOHTO_REGION
 	call .GetAndPlaceNest
 .loop
@@ -2593,11 +2609,11 @@ Pokedex_GetArea:
 	ldh a, [hWY]
 	cp SCREEN_HEIGHT_PX
 	ret z
-	call ClearSprites
+	call .ClearNests
 	ld a, SCREEN_HEIGHT_PX
 	ldh [hWY], a
 	xor a ; JOHTO_REGION
-	jr .GetAndPlaceNest
+	jmp .GetAndPlaceNest
 
 .right
 ; only reveal Kanto map if beaten league: disabled
@@ -2607,11 +2623,11 @@ Pokedex_GetArea:
 	ldh a, [hWY]
 	and a
 	ret z
-	call ClearSprites
+	call .ClearNests
 	xor a
 	ldh [hWY], a
 	ld a, KANTO_REGION
-	jr .GetAndPlaceNest
+	jmp .GetAndPlaceNest
 
 .BlinkNestIcons:
 	ldh a, [hVBlankCounter]
@@ -2621,13 +2637,54 @@ Pokedex_GetArea:
 	ld a, e
 	and $10
 	jr nz, .copy_sprites
-	jmp ClearSprites
+.ClearNests:
+	ld hl, wShadowOAM
+	ld bc, DEXMAP_NEST_OAM_SIZE
+	xor a
+	jmp ByteFill
 
 .copy_sprites
 	hlcoord 0, 0
 	ld de, wShadowOAM
-	ld bc, wShadowOAMEnd - wShadowOAM
+	ld bc, DEXMAP_NEST_OAM_SIZE
 	jmp CopyBytes
+
+.DrawLines:
+; Draw the lines of the background next to the name in the header, which has to be
+; in wTilemap. They are objects because the header's palette has no color left.
+	ld hl, wShadowOAM + DEXMAP_NEST_OAM_SIZE
+	lb bc, NUM_DEXMAP_LINES, 1 ; x
+.line_loop
+	ld a, c
+	srl a
+	srl a
+	srl a
+	ld e, a
+	ld d, 0
+	push hl
+	hlcoord 0, 0
+	add hl, de
+	ld a, [hl]
+	pop hl
+	cp ' '
+	ld a, 0
+	jr nz, .got_y
+	ld a, OAM_Y_OFS
+.got_y
+	ld [hli], a
+	ld a, c
+	add OAM_X_OFS
+	ld [hli], a
+	ld a, DEXMAP_OBJ_LINE
+	ld [hli], a
+	ld a, PAL_DEXMAP_LINE
+	ld [hli], a
+	ld a, c
+	add 30
+	ld c, a
+	dec b
+	jr nz, .line_loop
+	ret
 
 .PlaceString_MonsNest:
 	hlcoord 0, 0
@@ -2650,20 +2707,48 @@ Pokedex_GetArea:
 	call PlaceString
 ; add blurb to let people know they can press select to see current location
 	hlcoord 1, 2
-	ld a, $48 ; part of SELECT >
+	ld a, DEXMAP_TILE_SELECT
 	ld [hli], a
-	ld a, $49 ; part of SELECT >
+	inc a
 	ld [hli], a
-	ld a, $43 ; part of SELECT >
+	inc a
 	ld [hli], a
 	ld a, $2b ; custom arrow cap + YOU
-	ld [hli], a ; $78
+	ld [hli], a
 	ld [hl], $2c
-
-; show player coords
-; ; show player
-; 	lb de, $28, $34
 	ret
+
+.SetPalettes:
+; Palette 0 belongs to the header and the frame. The labels only use its black and
+; white in the Pokegear, which the roads' palette has too.
+	call TownMapPals
+	hlcoord 0, 1, wAttrmap
+	ld bc, SCREEN_WIDTH * (SCREEN_HEIGHT - 1)
+.attr_loop
+	ld a, [hl]
+	and a
+	jr nz, .not_label
+	ld [hl], 7 ; PAL_TOWNMAP_ROUTE
+.not_label
+	inc hl
+	dec bc
+	ld a, b
+	or c
+	jr nz, .attr_loop
+	xor a
+	hlcoord 0, 1, wAttrmap
+	ld bc, SCREEN_WIDTH
+	call ByteFill
+	ld de, SCREEN_WIDTH - 1
+	ld c, SCREEN_HEIGHT - 3
+.side_loop
+	ld [hl], a
+	add hl, de
+	ld [hli], a
+	dec c
+	jr nz, .side_loop
+	ld bc, SCREEN_WIDTH
+	jmp ByteFill
 
 .String_SNest:
 	db "'s Nest@"
@@ -2744,7 +2829,7 @@ Pokedex_GetArea:
 
 .clear_oam
 	ld hl, wShadowOAMSprite04
-	ld bc, wShadowOAMEnd - wShadowOAMSprite04
+	ld bc, DEXMAP_NEST_OAM_SIZE - 4 * OBJ_SIZE
 	xor a
 	jmp ByteFill
 
@@ -2780,10 +2865,7 @@ Pokedex_GetArea:
 	ret
 
 .clear
-	ld hl, wShadowOAM
-	ld bc, wShadowOAMEnd - wShadowOAM
-	xor a
-	call ByteFill
+	call .ClearNests
 	scf
 	ret
 
@@ -3033,6 +3115,11 @@ INCBIN "gfx/pokegear/dex_kanto.bin"
 
 PokedexNestIconGFX:
 INCBIN "gfx/pokegear/dexmap_nest_icon.2bpp"
+DexMapLineGFX:
+	ds TILE_1BPP_SIZE, %10000000
+DexMapSelectGFX:
+INCBIN "gfx/pokegear/dexmap_select.1bpp"
+	assert @ - DexMapSelectGFX == 3 * TILE_1BPP_SIZE
 FlyMapLabelBorderGFX:
 INCBIN "gfx/pokegear/flymap_label_border.1bpp"
 

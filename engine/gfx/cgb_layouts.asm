@@ -36,9 +36,6 @@ CGBLayoutJumptable:
 	dw _CGB_BattleColors
 	dw _CGB_PokegearPals
 	dw _CGB_SummaryScreenHPPals
-	dw _CGB_Pokedex
-	dw _CGB_Pokedex_EvoPage
-	dw _CGB_Pokedex_PicsPage
 	dw _CGB_SlotMachine
 	dw _CGB_Diploma
 	dw _CGB_MapPals
@@ -46,12 +43,10 @@ CGBLayoutJumptable:
 	dw _CGB_Evolution
 	dw _CGB_Generic
 	dw _CGB_MoveList
- 	dw _CGB_PokedexSearchOption
-	dw _CGB_PackPals
+ 	dw _CGB_PackPals
 	dw _CGB_TrainerCard
 	dw _CGB_TrainerCardJohto
 	dw _CGB_TrainerCardKanto
-	dw _CGB_PokedexUnownMode
 	dw _CGB_BillsPC
 	dw _CGB_UnownPuzzle
 	dw _CGB_GamefreakLogo
@@ -65,6 +60,8 @@ CGBLayoutJumptable:
 	dw _CGB_EggSummaryScreen
 	dw _CGB_MusicPlayer
 	dw _CGB_PCItemStorage
+	dw _CGB_PokedexNewEntry
+	dw _CGB_PokedexMap
 	assert_table_length NUM_CGB_LAYOUTS
 
 _CGB_BattleGrayscale:
@@ -277,7 +274,20 @@ InitPartyMenuBGPal0:
 	ld a, BANK(wBGPals1)
 	jmp FarCopyWRAM
 
+_CGB_PokedexMap:
+	call _CGB_PokegearPals.load
+	farcall DexMap_LoadPalettes
+	jr _CGB_PokegearPals.apply
+
 _CGB_PokegearPals:
+	call .load
+.apply
+	call ApplyPals
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
+.load
 	ld a, [wPlayerGender]
 	bit PLAYERGENDER_FEMALE_F, a
 	jr z, .male
@@ -295,11 +305,7 @@ _CGB_PokegearPals:
 	ld hl, PokegearOBPals
 	ld de, wOBPals1
 	ld bc, 2 palettes
-	call FarCopyColorWRAM
-	call ApplyPals
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
-	ret
+	jmp FarCopyColorWRAM
 
 _CGB_SummaryScreenHPPals:
 	ld de, wBGPals1
@@ -530,288 +536,9 @@ LoadSummaryScreenItemIconPalette:
 SummaryScreenPals:
 INCLUDE "gfx/summary/summary.pal"
 
-_CGB_Pokedex:
-	ld de, wBGPals1
-	; ld a, PREDEFPAL_POKEDEX
-	call CheckPokedexColor
-	call GetPredefPal
-	call LoadHLPaletteIntoDE ; dex interface palette
-	ldh a, [hCurPartySpecies]
-	cp $ff
-	jr nz, .is_pokemon
-	ld hl, PokedexQuestionMarkPalette
-	call LoadHLPaletteIntoDE ; green question mark palette
-	jr .got_palette
-
-.is_pokemon
-	call GetMonPalettePointer
-	ld a, [wPokedexShinyToggle]
-	bit 0, a
-	jr z, .not_shiny
-	inc hl
-	inc hl
-	inc hl
-	inc hl
-.not_shiny
-	call LoadPalette_White_Col1_Col2_Black ; mon palette
-
-; time of day icons for Area Page
-	ld a, BANK(wBGPals1)
-	ld hl, PokedexTimeOfDayIconPalette
-	ld de, wBGPals1 palette 2
-	ld bc, 1 palettes
-	call FarCopyWRAM
-
-; black background for Pal 7
-	ld de, wBGPals1 palette 7 ; First color slot of Pal 7	
-	call LoadSingleBlackPal ; loads black into slot 1 of pal 7, since it is normally white
-							; but pokedex has black background
-; mon type 1	
-	ld a, [wTempSpecies]
-	ldh [hCurSpecies], a	
-	call GetBaseData
-	ld a, [wBaseType1]
-	
-IF SWAP_DARK_GHOST_TYPES == TRUE
-	cp GHOST
-	jr nz, .check_dark
-	ld a, DARK
-	jr .done1
-.check_dark
-	cp DARK
-	jr nz, .done1
-	ld a, GHOST
-.done1
-ENDC
-
-	ld c, a ; farcall will clobber a for the bank
-	predef GetMonTypeIndex
-
-IF USE_GEN3_STYLE_TYPE_GFX == TRUE
-; load the 1st type pal 
-	; type index is already in c
-	ld de, wBGPals1 palette 7 + 2 ; slot 2 of pal 7
-	farcall LoadMonBaseTypePal	; loads type color into slot 2 of pal 7
-ENDC
-
-; mon type 2
-	ld a, [wBaseType2]
-	ld c, a ; farcall will clobber a for the bank
-	ld a, [wBaseType1]
-	cp c
-	jr z, .same_type
-
-IF SWAP_DARK_GHOST_TYPES == TRUE
-	ld a, c
-	cp GHOST
-	jr nz, .check_dark2
-	ld a, DARK
-	jr .done2
-.check_dark2
-	cp DARK
-	jr nz, .done2
-	ld a, GHOST
-.done2
-	ld c, a	
-ENDC
-	
-	predef GetMonTypeIndex
-
-IF USE_GEN3_STYLE_TYPE_GFX == TRUE
-; load the 2nd type pal 
-	; type index is already in c
-	ld de, wBGPals1 palette 7 + 4 ; slot 3 of pal 7
-	farcall LoadMonBaseTypePal ; loads type color into slot 3 of pal 7
-	jr .got_palette
-ENDC
-
-.same_type
-IF USE_GEN3_STYLE_TYPE_GFX == TRUE
-	ld de, wBGPals1 palette 7 + 4 ; slot 3 of pal 7
-	call LoadSingleBlackPal
-ENDC
-
-.got_palette
-	call WipeAttrmap
-	hlcoord 1, 1, wAttrmap
-	lb bc, 7, 7
-	ld a, $1 ; green question mark palette
-	call FillBoxCGB
-
-IF USE_GEN3_STYLE_TYPE_GFX == TRUE
-; mon base types
-	hlcoord 9, 4, wAttrmap
-	lb bc, 1, 8
-	ld a, 7 | OAM_BANK1 ; mon base type pals ; VRAM 1
-	call FillBoxCGB
-ENDC
-
-	call InitPartyMenuOBPals
-	ld hl, PokedexCursorPalette
-	ld de, wOBPals1 palette 7 ; green cursor palette
-	ld bc, 1 palettes
-	ld a, BANK(wOBPals1)
-	call FarCopyWRAM
-
-; category enclosure + page nums + A >
-	hlcoord 18, 5, wAttrmap
-	ld bc, 2
-	ld a, 0 | OAM_BANK1 ; dex pal PREDEFPAL_POKEDEX
-	call ByteFill
-	hlcoord 18, 7, wAttrmap
-	ld bc, 2
-	ld a, 0 | OAM_BANK1 ; dex pal PREDEFPAL_POKEDEX
-	call ByteFill
-
-	call ApplyAttrmap
-	call ApplyPals
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
-	ret
-
-_CGB_Pokedex_EvoPage:
-	call WipeAttrmap
-
-	ld de, wBGPals1
-	; ld a, PREDEFPAL_POKEDEX
-	call CheckPokedexColor
-	call GetPredefPal
-	call LoadHLPaletteIntoDE ; dex interface palette
-
-	ld de, wBGPals1 palette 6
-	ld a, PREDEFPAL_POKEDEX
-	call GetPredefPal
-	call LoadHLPaletteIntoDE ; dex interface palette	
-
-; main screen within border, vram 1
-	hlcoord 1, 1, wAttrmap
-	lb bc, 16, 19
-	ld a, 0 | OAM_BANK1 ; VRAM 1
-	call FillBoxCGB
-
-IF USE_GEN3_STYLE_TYPE_GFX == TRUE
-; mon slot 1 types
-	hlcoord 16, 2, wAttrmap
-	lb bc, 2, 4
-	ld a, 1 | OAM_BANK1 ; VRAM 1
-	call FillBoxCGB
-; mon slot 2 types
-	hlcoord 16, 5, wAttrmap
-	lb bc, 2, 4
-	ld a, 2 | OAM_BANK1 ; VRAM 1
-	call FillBoxCGB
-; mon slot 3 types
-	hlcoord 16, 8, wAttrmap
-	lb bc, 3, 4
-	ld a, 3 | OAM_BANK1 ; VRAM 1
-	call FillBoxCGB
-; mon slot 4 types
-	hlcoord 16, 12, wAttrmap
-	lb bc, 3, 4
-	ld a, 4 | OAM_BANK1 ; VRAM 1
-	call FillBoxCGB
-ENDC
-
-; flip bottom row of sprite icon borders
-	hlcoord 1, 4, wAttrmap
-	ld bc, 4
-	ld a, 0 | OAM_YFLIP | OAM_BANK1 ; VRAM 1
-	call ByteFill
-	hlcoord 1, 8, wAttrmap
-	ld bc, 4
-	call ByteFill	
-	hlcoord 1, 12, wAttrmap
-	ld bc, 4
-	call ByteFill	
-	hlcoord 1, 16, wAttrmap
-	ld bc, 4
-	call ByteFill				
-
-	call InitPartyMenuOBPals
-	call ApplyAttrmap
-	call ApplyPals
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
-	ret
-
-_CGB_Pokedex_EvoPage_PalsOnly:
-; The palette half of _CGB_Pokedex_EvoPage above, deliberately without the attrmap.
-; For when the Evo page has blacked itself out mid-draw and needs its colours back
-; once every row is in VRAM. Re-running the full layout instead re-applies
-; wAttrmap, which is rebuilt from scratch by WipeAttrmap/FillBoxCGB and stamped
-; back over the type icons' attributes that DisplayDexMonEvos writes straight
-; into VRAM as it places each slot - they come out white.
-	ld de, wBGPals1
-	call CheckPokedexColor
-	call GetPredefPal
-	call LoadHLPaletteIntoDE ; dex interface palette
-	ld de, wBGPals1 palette 6
-	ld a, PREDEFPAL_POKEDEX
-	call GetPredefPal
-	call LoadHLPaletteIntoDE ; dex interface palette
-	call ApplyPals
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
-	ret
-
-_CGB_Pokedex_PicsPage:
-	call WipeAttrmap
-	ld de, wBGPals1
-	; ld a, PREDEFPAL_POKEDEX
-	call CheckPokedexColor
-	call GetPredefPal
-	call LoadHLPaletteIntoDE ; dex interface palette
-; pokemon pals
-	ldh a, [hCurPartySpecies]
-	call GetMonPalettePointer
-	ld a, [wPokedexShinyToggle]
-	bit 0, a
-	jr z, .not_shiny
-	inc hl
-	inc hl
-	inc hl
-	inc hl
-.not_shiny
-	call LoadPalette_White_Col1_Col2_Black ; mon palette
-; secondary pokedex pal
-	ld de, wBGPals1 palette 6
-	ld a, PREDEFPAL_POKEDEX
-	call GetPredefPal
-	call LoadHLPaletteIntoDE ; dex interface palette	
-	
-	ld de, wBGPals1 palette 6
-	call LoadSingleBlackPal
-; black background
-	ld de, wBGPals1 palette 7	
-	call LoadSingleBlackPal
-
-; animated front pic
-	hlcoord 2, 2, wAttrmap
-	lb bc, 7, 7
-	ld a, 1 | OAM_BANK1 ; VRAM 1
-	call FillBoxCGB
-
-; ; back pic
-	hlcoord 12, 2, wAttrmap
-	lb bc, 6, 6
-	ld a, 1 | OAM_BANK1 ; VRAM 1
-	call FillBoxCGB
-
-; sprite box border
-	hlcoord 2, 14, wAttrmap
-	lb bc, 2, 2
-	ld a, 0 | OAM_BANK1 ; VRAM 1
-	call FillBoxCGB
-
-IF USING_INCREASED_SPRITE_ANIMATION == FALSE
-; > CRY, set VRAM	
-	hlcoord 14, 0, wAttrmap
-	lb bc, 1, 2
-	ld a, 0 | OAM_BANK1 ; VRAM 1
-	call FillBoxCGB
-ENDC
-
-	call InitPartyMenuOBPals
+_CGB_PokedexNewEntry:
+	ld e, TRUE
+	farcall DexEntry_LoadLayout
 	call ApplyAttrmap
 	call ApplyPals
 	ld a, TRUE
@@ -886,15 +613,6 @@ CheckPokedexColor:
 	ld a, PREDEFPAL_POKEDEX
 	ret
 
-PokedexQuestionMarkPalette:
-INCLUDE "gfx/pokedex/question_mark.pal"
-
-PokedexCursorPalette:
-INCLUDE "gfx/pokedex/cursor.pal"
-
-PokedexTimeOfDayIconPalette:
-INCLUDE "gfx/pokedex/time_of_day_icon.pal"
-
 _CGB_BillsPC:
 	newfarcall GetBoxTheme
 BillsPC_PreviewTheme:
@@ -962,26 +680,6 @@ BillsPC_PreviewTheme:
 .GotPalette:
 	call WipeAttrmap
 	hlcoord 1, 4, wAttrmap
-	lb bc, 7, 7
-	ld a, $1 ; mon palette
-	call FillBoxCGB
-	call InitPartyMenuOBPals
-	call ApplyAttrmap
-	call ApplyPals
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
-	ret
-
-_CGB_PokedexUnownMode:
-	ld de, wBGPals1
-	call CheckPokedexColor
-	call GetPredefPal
-	call LoadHLPaletteIntoDE
-	ldh a, [hCurPartySpecies]
-	call GetMonPalettePointer
-	call LoadPalette_White_Col1_Col2_Black
-	call WipeAttrmap
-	hlcoord 6, 7, wAttrmap
 	lb bc, 7, 7
 	ld a, $1 ; mon palette
 	call FillBoxCGB
@@ -1599,18 +1297,6 @@ _CGB_MoveList:
 	set 5, a ; flip on x axis
 	call ByteFill	
 
-	call ApplyAttrmap
-	call ApplyPals
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
-	ret
-
-_CGB_PokedexSearchOption:
-	ld de, wBGPals1
-	call CheckPokedexColor
-	call GetPredefPal
-	call LoadHLPaletteIntoDE
-	call WipeAttrmap
 	call ApplyAttrmap
 	call ApplyPals
 	ld a, TRUE
