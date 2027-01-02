@@ -210,6 +210,7 @@ BattleTurn:
 	ld [wBattleHasJustStarted], a
 	ld [wCurDamage], a
 	ld [wCurDamage + 1], a
+	ld [wCriticalHit], a
 
 	call HandleBerserkGene
 	call UpdateBattleMonInParty

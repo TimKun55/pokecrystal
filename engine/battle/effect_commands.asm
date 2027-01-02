@@ -118,6 +118,7 @@ BattleCommand_CheckTurn:
 
 	xor a
 	ld [wAttackMissed], a
+	ld [wCriticalHit], a
 	ld [wEffectFailed], a
 	ld [wBattleAnimParam], a
 	ld [wAlreadyDisobeyed], a
@@ -565,9 +566,6 @@ MoveDisabled:
 HitConfusion:
 	ld hl, HurtItselfText
 	call StdBattleTextbox
-
-	xor a
-	ld [wCriticalHit], a
 
 	call HitSelfInConfusion
 	call ConfusionDamageCalc
