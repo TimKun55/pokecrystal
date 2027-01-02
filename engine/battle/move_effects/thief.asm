@@ -138,6 +138,7 @@ _BattleCommand_Thief:
 	res SUBSTATUS_ENCORED, [hl]
 
 .not_choice_item
+	call UpdateMachoBraceSpeed
 	call GetItemName
 	ld hl, StoleText
 	jp StdBattleTextbox

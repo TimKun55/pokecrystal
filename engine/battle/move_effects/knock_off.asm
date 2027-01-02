@@ -93,9 +93,22 @@ _BattleCommand_KnockOff:
 	res SUBSTATUS_ENCORED, [hl]
 .not_choice_item
 
+	call UpdateMachoBraceSpeed
 	call GetItemName
 	ld hl, KnockedOffText
 	jmp StdBattleTextbox
+
+UpdateMachoBraceSpeed:
+; If the item that was taken is a Macho Brace, work out both sides' stats again.
+	ld a, [wNamedObjectIndex]
+	cp MACHO_BRACE
+	ret nz
+	call .other_side
+.other_side
+	ldh a, [hBattleTurn]
+	xor 1
+	ldh [hBattleTurn], a
+	farjp CalcUserStats
 
 GetItemFlag:
 ; Return the bit for party member a, as used in wKnockedOffItems.
