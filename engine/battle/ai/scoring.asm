@@ -1822,6 +1822,10 @@ AI_Smart_Disable:
 	ret
 
 .notencourage
+	ld a, [wLastPlayerCounterMove]
+	and a
+	jr z, .discourage
+	call AIGetEnemyMove
 	ld a, [wEnemyMoveStruct + MOVE_POWER]
 	and a
 	ret nz
