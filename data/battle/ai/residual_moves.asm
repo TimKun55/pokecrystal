@@ -18,4 +18,5 @@ ResidualMoves:
 	dw MEAN_LOOK
 	dw ATTRACT
 	dw TOXIC_SPIKES
+	dw WILL_O_WISP
 	dw -1 ; end
