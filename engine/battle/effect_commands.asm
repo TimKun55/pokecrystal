@@ -911,6 +911,9 @@ CheckUserIsCharging:
 	ret
 
 BattleCommand_DoTurn:
+	call CheckUserIsCharging
+	ret nz
+
 ; DevNote - lock into choice item move here
 	call GetUserItem
 	ld a, b
@@ -933,10 +936,6 @@ BattleCommand_DoTurn:
 	ld a, 255
 	ld [wEnemyEncoreCount], a
 .continue
-
-	call CheckUserIsCharging
-	ret nz
-
 	ld hl, wBattleMonPP
 	ld de, wPlayerSubStatus3
 	ld bc, wPlayerTurnsTaken
@@ -6281,6 +6280,11 @@ ClearLastMove:
 	call GetBattleVarAddr
 	xor a
 	ld [hl], a
+
+; A Choice item has no move left to lock the user into.
+	ld a, BATTLE_VARS_SUBSTATUS5
+	call GetBattleVarAddr
+	res SUBSTATUS_ENCORED, [hl]
 	ret
 
 ResetActorDisable:
