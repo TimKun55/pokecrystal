@@ -151,6 +151,8 @@ _BattleCommand_BeatUp:
 	jr .finish_beatup
 
 .wild
+	ld a, TRUE
+	ld [wBeatUpHitAtLeastOnce], a
 	ld a, [wEnemyMonSpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
