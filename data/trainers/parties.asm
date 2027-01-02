@@ -1274,11 +1274,11 @@ CooltrainerMGroup:
 	db -1 ; end
 
 	; COOLTRAINERM (17) (Route 25, scripted)
-	trainer_data "Kevin@", TRAINERTYPE_NORMAL
-	trainer_mon 55, RHYDON
-	trainer_mon 56, CHARIZARD
-	trainer_mon 56, BLASTOISE
-	trainer_mon 56, VENUSAUR
+	trainer_data "Kevin@", TRAINERTYPE_MOVES
+	trainer_mon 55, RHYDON,    ROCK_TOMB, TAKE_DOWN, ROCK_SLIDE, EARTHQUAKE
+	trainer_mon 56, CHARIZARD, WING_ATTACK, SLASH, FLAMETHROWER, DRAGON_PULSE
+	trainer_mon 56, BLASTOISE, BUBBLEBEAM, IRON_DEFENSE, SCALD, RAIN_DANCE
+	trainer_mon 56, VENUSAUR,  ANCIENTPOWER, EARTH_POWER, SOLARBEAM, SLUDGE_BOMB
 	db -1 ; end
 
 	; COOLTRAINERM (18) (Earl's Pokémon Academy B1F, scripted)
@@ -3313,9 +3313,9 @@ PicnickerGroup:
 	db -1 ; end
 
 	; PICNICKER (8) (Fast Ship B1F)
-	trainer_data "Debra@", TRAINERTYPE_NORMAL
-	trainer_mon 51, SEAKING
-	trainer_mon 51, GOLDUCK
+	trainer_data "Debra@", TRAINERTYPE_MOVES
+	trainer_mon 51, SEAKING, FURY_STRIKES, POISON_JAB, WATERFALL, BODY_SLAM
+	trainer_mon 51, GOLDUCK, PSYBEAM, POWER_GEM, AMNESIA, HYDRO_PUMP
 	db -1 ; end
 
 	; PICNICKER (9) (Route 34, rematch)
@@ -3412,10 +3412,10 @@ PicnickerGroup:
 	db -1 ; end
 
 	; PICNICKER (24) (Route 34, rematch)
-	trainer_data "Gina@", TRAINERTYPE_NORMAL
-	trainer_mon 48, SUNFLORA
-	trainer_mon 48, JUMPLUFF
-	trainer_mon 50, VENUSAUR
+	trainer_data "Gina@", TRAINERTYPE_MOVES
+	trainer_mon 48, SUNFLORA, FIRE_BLAST, ENERGY_BALL, EARTH_POWER, HEAT_WAVE
+	trainer_mon 48, JUMPLUFF, COTTON_SPORE, ACROBATICS, GIGA_DRAIN, ENERGY_BALL
+	trainer_mon 50, VENUSAUR, ANCIENTPOWER, HEALINGLIGHT, EARTH_POWER, ENERGY_BALL
 	db -1 ; end
 
 	; PICNICKER (25) (Route 34, rematch)
@@ -3547,11 +3547,11 @@ CamperGroup:
 	db -1 ; end
 
 	; CAMPER (19) (Route 34, rematch)
-	trainer_data "Todd@", TRAINERTYPE_NORMAL
-	trainer_mon 47, BLISSEY
-	trainer_mon 47, GRAVELER
-	trainer_mon 48, MAGCARGO
-	trainer_mon 49, GOLDUCK
+	trainer_data "Todd@", TRAINERTYPE_MOVES
+	trainer_mon 47, BLISSEY,  SING, BODY_SLAM, DAZZLINGLEAM, DEFENSE_CURL
+	trainer_mon 47, GRAVELER, SANDSTORM, ROCK_SLIDE, EARTHQUAKE, EXPLOSION
+	trainer_mon 48, MAGCARGO, AMNESIA, BODY_SLAM, FLAMETHROWER, POWER_GEM
+	trainer_mon 49, GOLDUCK,  PSYBEAM, POWER_GEM, AMNESIA, HYDRO_PUMP
 	db -1 ; end
 
 	; CAMPER (20) (Route 34, rematch)
@@ -3716,10 +3716,10 @@ HexManiacGroup:
 	db -1 ; end
 
 	; HEX_MANIAC (6) (Saffron Gym)
-	trainer_data "Doris@", TRAINERTYPE_NORMAL
-	trainer_mon 51, SLOWPOKE
-	trainer_mon 53, SLOWBRO
-	trainer_mon 53, SLOWBRO_GALARIAN
+	trainer_data "Doris@", TRAINERTYPE_MOVES
+	trainer_mon 51, SLOWPOKE,         AMNESIA, SURF, RAIN_DANCE, PSYCHIC_M
+	trainer_mon 53, SLOWBRO,          AMNESIA, POWER_GEM, SURF, PSYCHIC_M
+	trainer_mon 53, SLOWBRO_GALARIAN, SLUDGE_BOMB, POWER_GEM, AMNESIA, PSYCHIC_M
 	db -1 ; end
 
 BoarderGroup:
@@ -4412,13 +4412,13 @@ Lyra1Group:
 	db -1 ; end
 
 	; LYRA1 (10)
-	trainer_data "Lyra@", TRAINERTYPE_NICKNAME | TRAINERTYPE_ITEM
-	trainer_mon 44, PIDGEOT,    "Flappy@",  SHARP_BEAK
-	trainer_mon 43, FARIGIRAF,  "Riki@",    TWISTEDSPOON
-	trainer_mon 45, ARCANINE,   "Wan@",     CHARCOAL
-	trainer_mon 45, AZUMARILL,  "Ruri@",    MYSTIC_WATER
-	trainer_mon 46, AMPHAROS,   "Meep@",    MAGNET
-	trainer_mon 47, MEGANIUM,   "Chicory@",  SITRUS_BERRY
+	trainer_data "Lyra@", TRAINERTYPE_NICKNAME | TRAINERTYPE_ITEM_MOVES
+	trainer_mon 44, PIDGEOT,   "Flappy@",  SHARP_BEAK,   AGILITY, ROOST, WING_ATTACK, STEEL_WING
+	trainer_mon 43, FARIGIRAF, "Riki@",    TWISTEDSPOON, ZEN_HEADBUTT, DAZZLINGLEAM, CRUNCH, HYPER_VOICE
+	trainer_mon 45, ARCANINE,  "Wan@",     CHARCOAL,     FLAME_WHEEL, PLAY_ROUGH, EXTREMESPEED, FLAME_CHARGE
+	trainer_mon 45, AZUMARILL, "Ruri@",    MYSTIC_WATER, DAZZLINGLEAM, TAKE_DOWN, RAIN_DANCE, AQUA_TAIL
+	trainer_mon 46, AMPHAROS,  "Meep@",    MAGNET,       THUNDERPUNCH, THUNDERBOLT, SAFEGUARD, DRAGONBREATH
+	trainer_mon 47, MEGANIUM,  "Chicory@", SITRUS_BERRY, ENERGY_BALL, BODY_SLAM, DRAGONBREATH, EARTH_POWER
 	db -1 ; end
 
 	; LYRA1 (11)

@@ -107,9 +107,10 @@ VenusaurEvosAttacks:
 	dbw 35, ENERGY_BALL
 	dbw 40, ANCIENTPOWER
 	dbw 44, HEALINGLIGHT
-	dbw 49, SOLARBEAM
-	dbw 53, SLUDGE_BOMB
-	dbw 57, GIGA_DRAIN
+	dbw 47, EARTH_POWER
+	dbw 50, SOLARBEAM
+	dbw 54, SLUDGE_BOMB
+	dbw 58, GIGA_DRAIN
 	dbw 62, GUNK_SHOT
 	end_learnset
 
@@ -733,6 +734,7 @@ JigglypuffEvosAttacks:
 	dbw 30, REST
 	dbw 34, BODY_SLAM
 	dbw 39, MOONBLAST
+	dbw 42, HYPER_VOICE
 	dbw 45, TAKE_DOWN
 	dbw 49, PLAY_ROUGH
 	end_learnset
@@ -744,6 +746,7 @@ WigglytuffEvosAttacks:
 	dbw 1, DISARM_VOICE
 	dbw 1, ROLLOUT
 	dbw 1, DOUBLESLAP
+	dbw 1, HYPER_VOICE
 	end_learnset
 
 ZubatEvosAttacks:
@@ -873,6 +876,7 @@ ParasectEvosAttacks:
 	dbw 51, SHADOW_BALL
 	dbw 54, X_SCISSOR
 	dbw 58, HEALINGLIGHT
+	dbw 61, POLTERGEIST
 	end_learnset
 
 VenonatEvosAttacks:
@@ -987,6 +991,7 @@ PersianEvosAttacks:
 	dbw 27, SWIFT
 	dbw 32, NASTY_PLOT
 	dbw 36, CHARM
+	dbw 39, POWER_GEM
 	dbw 42, SLAM
 	dbw 48, PLAY_ROUGH
 	dbw 52, NIGHT_SLASH
@@ -1028,6 +1033,7 @@ GolduckEvosAttacks:
 	dbw 32, AQUA_JET
 	dbw 35, PSYBEAM
 	dbw 40, NASTY_PLOT
+	dbw 43, POWER_GEM
 	dbw 45, AMNESIA
 	dbw 48, HYDRO_PUMP
 	dbw 52, PSYCHIC_M
@@ -1495,6 +1501,7 @@ SlowbroEvosAttacks:
 	dbw 28, ZEN_HEADBUTT
 	dbw 31, AMNESIA
 	dbw 31, HARDEN
+	dbw 39, POWER_GEM
 	dbw 43, SURF
 	dbw 47, RAIN_DANCE
 	dbw 54, PSYCHIC_M
@@ -1850,6 +1857,7 @@ HypnoEvosAttacks:
 	dbw 52, NASTY_PLOT
 	dbw 56, FUTURE_SIGHT
 	dbw 60, DARK_PULSE
+	dbw 64, NIGHT_DAZE
 	end_learnset
 
 KrabbyEvosAttacks:
@@ -2354,12 +2362,13 @@ JynxEvosAttacks:
 	dbw 28, ICE_PUNCH
 	dbw 31, MEAN_LOOK
 	dbw 34, PSYBEAM
-	dbw 38, BODY_SLAM
-	dbw 42, HAIL
-	dbw 46, NASTY_PLOT
-	dbw 50, PSYCHIC_M
-	dbw 54, BLIZZARD
-	dbw 58, PERISH_SONG
+	dbw 37, BODY_SLAM
+	dbw 40, HAIL
+	dbw 44, HYPER_VOICE
+	dbw 48, NASTY_PLOT
+	dbw 52, PSYCHIC_M
+	dbw 56, BLIZZARD
+	dbw 60, PERISH_SONG
 	end_learnset
 
 ElectabuzzEvosAttacks:
@@ -2649,11 +2658,12 @@ OmastarEvosAttacks:
 	dbw 32, ROLLOUT
 	dbw 36, PROTECT 
 	dbw 39, ICICLE_SPEAR
-	dbw 45, ANCIENTPOWER
-	dbw 47, POWER_GEM
-	dbw 49, HYDRO_PUMP
-	dbw 53, STONE_EDGE
-	dbw 57, CRUNCH
+	dbw 44, ANCIENTPOWER
+	dbw 48, POWER_GEM
+	dbw 51, HYDRO_PUMP
+	dbw 54, EARTH_POWER
+	dbw 57, STONE_EDGE
+	dbw 61, CRUNCH
 	end_learnset
 
 KabutoEvosAttacks:
@@ -2709,6 +2719,7 @@ AerodactylEvosAttacks:
 	dbw 30, ROCK_SLIDE
 	dbw 36, SCARY_FACE
 	dbw 42, TAKE_DOWN
+	dbw 45, DUAL_WINGBEAT
 	dbw 48, ANCIENTPOWER 
 	dbw 54, IRON_BASH
 	dbw 59, HYPER_BEAM
@@ -2813,6 +2824,7 @@ DratiniEvosAttacks:
 	dbw 12, TWISTER
 	dbw 16, AQUA_JET
 	dbw 21, DRAGON_RAGE
+	dbw 23, BREAK_SWIPE
 	dbw 25, SLAM
 	dbw 29, AQUA_TAIL
 	dbw 33, AGILITY
@@ -2832,6 +2844,7 @@ DragonairEvosAttacks:
 	dbw 12, TWISTER
 	dbw 16, AQUA_JET
 	dbw 21, DRAGON_RAGE
+	dbw 23, BREAK_SWIPE
 	dbw 25, SLAM
 	dbw 29, AQUA_TAIL
 	dbw 36, AGILITY
@@ -2850,6 +2863,7 @@ DragoniteEvosAttacks:
 	dbw 12, TWISTER
 	dbw 16, AQUA_JET
 	dbw 21, DRAGON_RAGE
+	dbw 23, BREAK_SWIPE
 	dbw 25, SLAM
 	dbw 29, AQUA_TAIL
 	dbw 36, AGILITY
@@ -2857,9 +2871,11 @@ DragoniteEvosAttacks:
 	dbw 47, DRAGON_PULSE
 	dbw 53, HYPER_BEAM
 	dbw 54, AERIAL_ACE
+	dbw 56, DUAL_WINGBEAT
 	dbw 58, DRAGON_DANCE
 	dbw 61, DRAGON_CLAW
 	dbw 65, HURRICANE
+	dbw 67, DRAGON_RUSH
 	dbw 70, OUTRAGE
 	end_learnset
 
@@ -2958,6 +2974,7 @@ MeganiumEvosAttacks:
 	dbw 37, LIGHT_SCREEN
 	dbw 43, BODY_SLAM
 	dbw 45, SAFEGUARD
+	dbw 47, EARTH_POWER
 	dbw 49, GIGA_DRAIN
 	dbw 53, OUTRAGE
 	dbw 57, SOLARBEAM
@@ -3573,6 +3590,7 @@ PolitoedEvosAttacks:
 	dbw 35, BUBBLEBEAM
 	dbw 40, SWAGGER
 	dbw 45, WATER_PULSE
+	dbw 48, EARTH_POWER
 	dbw 50, HYDRO_PUMP
 	dbw 55, PERISH_SONG
 	end_learnset
@@ -3754,6 +3772,7 @@ EspeonEvosAttacks:
 	dbw 25, BITE
 	dbw 30, PSYBEAM
 	dbw 36, HEALINGLIGHT
+	dbw 39, POWER_GEM
 	dbw 42, CALM_MIND
 	dbw 47, PSYCHIC_M
 	dbw 52, FUTURE_SIGHT
@@ -3775,6 +3794,7 @@ UmbreonEvosAttacks:
 	dbw 42, MEAN_LOOK
 	dbw 47, SCREECH 
 	dbw 52, FEINT_ATTACK
+	dbw 57, NIGHT_DAZE
 	end_learnset
 
 MurkrowEvosAttacks:
@@ -3797,6 +3817,7 @@ MurkrowEvosAttacks:
 	dbw 54, DRILL_PECK
 	dbw 56, SUCKER_PUNCH
 	dbw 58, NIGHT_SLASH
+	dbw 60, NIGHT_DAZE
 	dbw 62, HURRICANE
 	end_learnset
 
@@ -3814,6 +3835,7 @@ SlowkingEvosAttacks:
 	dbw 28, ZEN_HEADBUTT
 	dbw 31, AMNESIA
 	dbw 36, HARDEN
+	dbw 39, POWER_GEM
 	dbw 41, SURF
 	dbw 45, SWAGGER
 	dbw 49, RAIN_DANCE
@@ -3869,6 +3891,7 @@ GirafarigEvosAttacks:
 	dbw 32, ZEN_HEADBUTT
 	dbw 36, DAZZLINGLEAM
 	dbw 40, CRUNCH
+	dbw 43, HYPER_VOICE
 	dbw 46, PSYCHIC_M
 	dbw 51, NASTY_PLOT
 	end_learnset
@@ -3925,6 +3948,7 @@ DunsparceEvosAttacks:
 	dbw 18, ANCIENTPOWER
 	dbw 21, DIG
 	dbw 24, BULK_UP
+	dbw 25, BREAK_SWIPE
 	dbw 27, DRAGONBREATH
 	dbw 30, SLAM
 	dbw 33, GLARE
@@ -4408,6 +4432,7 @@ HoundourEvosAttacks:
 	dbw 43, NASTY_PLOT
 	dbw 47, FLAMETHROWER
 	dbw 53, DARK_PULSE
+	dbw 57, NIGHT_DAZE
 	end_learnset
 
 HoundoomEvosAttacks:
@@ -4428,6 +4453,7 @@ HoundoomEvosAttacks:
 	dbw 48, NASTY_PLOT
 	dbw 53, FLAMETHROWER
 	dbw 59, DARK_PULSE
+	dbw 65, NIGHT_DAZE
 	end_learnset
 
 KingdraEvosAttacks:
@@ -4446,6 +4472,7 @@ KingdraEvosAttacks:
 	dbw 48, HYDRO_PUMP
 	dbw 52, DRAGON_DANCE
 	dbw 56, DRAGON_PULSE
+	dbw 62, OUTRAGE
 	end_learnset
 
 PhanpyEvosAttacks:
@@ -4783,6 +4810,7 @@ TyranitarEvosAttacks:
 	dbw 39, CRUNCH
 	dbw 45, EARTHQUAKE
 	dbw 51, STONE_EDGE
+	dbw 56, DARK_LARIAT
 	dbw 60, OUTRAGE
 	dbw 70, GIGA_IMPACT
 	end_learnset
@@ -4814,6 +4842,7 @@ HoOhEvosAttacks:
 	dbw 60, BRAVE_BIRD
 	dbw 66, SWIFT
 	dbw 77, PSYCHIC_M
+	dbw 82, FLARE_BLITZ
 	dbw 88, ANCIENTPOWER
 	dbw 99, FUTURE_SIGHT
 	end_learnset
@@ -4975,9 +5004,11 @@ DusclopsEvosAttacks:
 	dbw 25, PURSUIT
 	dbw 30, CURSE
 	dbw 33, WILL_O_WISP
+	dbw 37, SHADOW_PUNCH
 	dbw 40, SHADOW_CLAW
 	dbw 42, HEX
 	dbw 49, MEAN_LOOK
+	dbw 54, POLTERGEIST
 	dbw 58, SHADOW_BALL
 	dbw 61, FUTURE_SIGHT
 	end_learnset
@@ -5002,6 +5033,7 @@ BagonEvosAttacks:
 	dbw 10, LEER
 	dbw 16, HEADBUTT
 	dbw 20, FOCUS_ENERGY
+	dbw 22, BREAK_SWIPE
 	dbw 25, EMBER
 	dbw 31, DRAGONBREATH
 	dbw 35, ZEN_HEADBUTT
@@ -5009,6 +5041,7 @@ BagonEvosAttacks:
 	dbw 40, SCARY_FACE
 	dbw 46, CRUNCH
 	dbw 50, DRAGON_PULSE
+	dbw 52, DRAGON_RUSH
 	dbw 55, OUTRAGE
 	end_learnset
 
@@ -5020,6 +5053,7 @@ ShelgonEvosAttacks:
 	dbw 10, LEER
 	dbw 16, HEADBUTT
 	dbw 20, FOCUS_ENERGY
+	dbw 22, BREAK_SWIPE
 	dbw 25, EMBER
 	dbw 29, PROTECT
 	dbw 32, DRAGONBREATH
@@ -5028,6 +5062,7 @@ ShelgonEvosAttacks:
 	dbw 43, SCARY_FACE
 	dbw 50, CRUNCH
 	dbw 55, DRAGON_PULSE
+	dbw 58, DRAGON_RUSH
 	dbw 61, OUTRAGE
 	end_learnset
 
@@ -5038,6 +5073,7 @@ SalamenceEvosAttacks:
 	dbw 10, LEER
 	dbw 16, HEADBUTT
 	dbw 20, FOCUS_ENERGY
+	dbw 22, BREAK_SWIPE
 	dbw 25, EMBER
 	dbw 29, PROTECT
 	dbw 32, DRAGONBREATH
@@ -5046,8 +5082,10 @@ SalamenceEvosAttacks:
 	dbw 43, SCARY_FACE
 	dbw 49, FLY
 	dbw 53, CRUNCH
+	dbw 55, DUAL_WINGBEAT
 	dbw 57, DRAGON_DANCE
 	dbw 61, DRAGON_PULSE
+	dbw 65, DRAGON_RUSH
 	dbw 70, OUTRAGE
 	end_learnset
 
@@ -5153,11 +5191,13 @@ GibleEvosAttacks:
 	dbw 13, SANDSTORM
 	dbw 15, TAKE_DOWN
 	dbw 19, SAND_TOMB
+	dbw 22, BREAK_SWIPE
 	dbw 25, SLASH
 	dbw 27, DRAGONBREATH
 	dbw 31, DIG
 	dbw 33, DRAGON_CLAW
 	dbw 37, DRAGON_PULSE
+	dbw 41, DRAGON_RUSH
 	dbw 44, OUTRAGE
 	end_learnset
 
@@ -5170,11 +5210,13 @@ GabiteEvosAttacks:
 	dbw 13, SANDSTORM
 	dbw 15, TAKE_DOWN
 	dbw 19, SAND_TOMB
+	dbw 22, BREAK_SWIPE
 	dbw 28, SLASH
 	dbw 33, DRAGONBREATH
 	dbw 36, DRAGON_CLAW
 	dbw 40, DIG
 	dbw 49, DRAGON_PULSE
+	dbw 52, DRAGON_RUSH
 	dbw 56, OUTRAGE
 	end_learnset
 
@@ -5186,12 +5228,14 @@ GarchompEvosAttacks:
 	dbw 13, SANDSTORM
 	dbw 15, TAKE_DOWN
 	dbw 19, SAND_TOMB
+	dbw 22, BREAK_SWIPE
 	dbw 28, SLASH
 	dbw 33, DRAGONBREATH
 	dbw 36, DRAGON_CLAW
 	dbw 40, DIG
 	dbw 47, CRUNCH
 	dbw 55, DRAGON_PULSE
+	dbw 58, DRAGON_RUSH
 	dbw 62, EARTHQUAKE
 	dbw 68, OUTRAGE
 	end_learnset
@@ -5295,6 +5339,7 @@ WeavileEvosAttacks:
 	dbw 52, X_SCISSOR
 	dbw 56, NIGHT_SLASH
 	dbw 60, ICICLE_CRASH
+	dbw 64, DARK_LARIAT
 	end_learnset
 
 MagnezoneEvosAttacks:
@@ -5516,6 +5561,7 @@ GliscorEvosAttacks:
 	dbw 32, ACROBATICS
 	dbw 36, SLASH
 	dbw 45, WING_ATTACK
+	dbw 47, DUAL_WINGBEAT
 	dbw 50, EARTHQUAKE
 	dbw 55, X_SCISSOR
 	dbw 60, SWORDS_DANCE
@@ -5582,9 +5628,11 @@ DusknoirEvosAttacks:
 	dbw 25, PURSUIT
 	dbw 30, CURSE
 	dbw 33, WILL_O_WISP
+	dbw 37, SHADOW_PUNCH
 	dbw 40, SHADOW_CLAW
 	dbw 42, HEX
 	dbw 49, MEAN_LOOK
+	dbw 54, POLTERGEIST
 	dbw 58, SHADOW_BALL
 	dbw 61, FUTURE_SIGHT
 	end_learnset
@@ -5642,6 +5690,7 @@ GolettEvosAttacks:
 	dbw 13, NIGHT_SHADE
 	dbw 17, IRON_DEFENSE
 	dbw 21, MEGA_PUNCH
+	dbw 23, SHADOW_PUNCH
 	dbw 25, MAGNITUDE
 	dbw 28, SHADOW_CLAW
 	dbw 30, DYNAMICPUNCH
@@ -5650,6 +5699,7 @@ GolettEvosAttacks:
 	dbw 45, EARTHQUAKE
 	dbw 50, DRAIN_PUNCH
 	dbw 55, SHADOW_BALL
+	dbw 60, POLTERGEIST
 	end_learnset
 
 GolurkEvosAttacks:
@@ -5662,6 +5712,7 @@ GolurkEvosAttacks:
 	dbw 13, NIGHT_SHADE
 	dbw 17, IRON_DEFENSE
 	dbw 21, MEGA_PUNCH
+	dbw 23, SHADOW_PUNCH
 	dbw 25, MAGNITUDE
 	dbw 28, SHADOW_CLAW
 	dbw 30, DYNAMICPUNCH
@@ -5670,6 +5721,7 @@ GolurkEvosAttacks:
 	dbw 42, IRON_BASH
 	dbw 50, EARTHQUAKE
 	dbw 60, DRAIN_PUNCH
+	dbw 65, POLTERGEIST
 	dbw 70, SHADOW_BALL
 	end_learnset
 
@@ -5896,6 +5948,7 @@ PersianAlolanEvosAttacks:
 	dbw 56, CHARM
 	dbw 61, NIGHT_SLASH
 	dbw 65, DARK_PULSE
+	dbw 69, NIGHT_DAZE
 	end_learnset
 
 GeodudeAlolanEvosAttacks:
@@ -5982,6 +6035,7 @@ GrimerAlolanEvosAttacks:
 	dbw 40, GUNK_SHOT
 	dbw 43, PAIN_SPLIT
 	dbw 46, TOXIC_SPIKES
+	dbw 49, DARK_LARIAT
 	end_learnset
 
 MukAlolanEvosAttacks:
@@ -6001,6 +6055,7 @@ MukAlolanEvosAttacks:
 	dbw 37, SCREECH
 	dbw 40, GUNK_SHOT
 	dbw 46, PAIN_SPLIT
+	dbw 49, DARK_LARIAT
 	dbw 52, TOXIC_SPIKES
 	end_learnset
 
@@ -6011,6 +6066,7 @@ ExeggutorAlolanEvosAttacks:
 	dbw 1, CONFUSION
 	dbw 1, DRAGON_PULSE
 	dbw 17, DRAGON_RAGE
+	dbw 22, BREAK_SWIPE
 	dbw 27, ZEN_HEADBUTT
 	dbw 37, ENERGY_BALL
 	dbw 47, OUTRAGE
@@ -6036,6 +6092,7 @@ MarowakAlolanEvosAttacks:
 	dbw 49, ROCK_SMASH
 	dbw 53, FLARE_BLITZ
 	dbw 59, PAIN_SPLIT
+	dbw 62, POLTERGEIST
 	dbw 65, OUTRAGE
 	end_learnset
 
@@ -6133,6 +6190,7 @@ SlowbroGalarianEvosAttacks:
 	dbw 31, GUNK_SHOT
 	dbw 32, ZEN_HEADBUTT
 	dbw 36, SAFEGUARD
+	dbw 39, POWER_GEM
 	dbw 43, AMNESIA
 	dbw 49, PSYCHIC_M
 	dbw 55, RAIN_DANCE
@@ -6757,11 +6815,13 @@ AnnihilapeEvosAttacks:
 	dbw 27, RAGE
 	dbw 31, REVERSAL
 	dbw 35, FEINT_ATTACK
+	dbw 37, SHADOW_PUNCH
 	dbw 39, THRASH
 	dbw 44, SCREECH
 	dbw 48, OUTRAGE
 	dbw 53, MEGA_PUNCH
 	dbw 58, CLOSE_COMBAT
+	dbw 62, POLTERGEIST
 	end_learnset
 
 FarigirafEvosAttacks:
@@ -6777,6 +6837,7 @@ FarigirafEvosAttacks:
 	dbw 32, ZEN_HEADBUTT
 	dbw 36, DAZZLINGLEAM
 	dbw 40, CRUNCH
+	dbw 43, HYPER_VOICE
 	dbw 46, PSYCHIC_M
 	dbw 51, NASTY_PLOT
 	end_learnset
@@ -6792,6 +6853,7 @@ DudunsparceEvosAttacks:
 	dbw 18, ANCIENTPOWER
 	dbw 21, DIG
 	dbw 24, BULK_UP
+	dbw 25, BREAK_SWIPE
 	dbw 27, DRAGONBREATH
 	dbw 30, SLAM
 	dbw 33, GLARE
@@ -6819,6 +6881,7 @@ SwabluEvosAttacks:
 	dbw 34, COTTON_SPORE
 	dbw 38, DRAGON_PULSE
 	dbw 42, PERISH_SONG
+	dbw 44, HYPER_VOICE
 	dbw 46, MOONBLAST
 	end_learnset
 
@@ -6836,9 +6899,11 @@ AltariaEvosAttacks:
 	dbw 34, COTTON_SPORE
 	dbw 34, DRAGONBREATH
 	dbw 40, DRAGON_PULSE
+	dbw 46, HYPER_VOICE
 	dbw 52, MOONBLAST
 	dbw 56, PERISH_SONG
 	dbw 59, HURRICANE
+	dbw 63, OUTRAGE
 	end_learnset
 
 SnoruntEvosAttacks:
@@ -6904,12 +6969,14 @@ AxewEvosAttacks:
 	dbw 10, DRAGON_RAGE
 	dbw 16, SCARY_FACE
 	dbw 20, SLASH
+	dbw 22, BREAK_SWIPE
 	dbw 24, FALSE_SWIPE
 	dbw 28, DRAGONBREATH
 	dbw 32, DRAGON_CLAW
 	dbw 36, DRAGON_DANCE
 	dbw 41, DRAGON_PULSE
 	dbw 46, SWORDS_DANCE
+	dbw 51, DRAGON_RUSH
 	dbw 56, OUTRAGE
 	dbw 61, GIGA_IMPACT
 	end_learnset
@@ -6923,12 +6990,14 @@ FraxureEvosAttacks:
 	dbw 10, DRAGON_RAGE
 	dbw 16, SCARY_FACE
 	dbw 20, SLASH
+	dbw 22, BREAK_SWIPE
 	dbw 24, FALSE_SWIPE
 	dbw 28, DRAGONBREATH
 	dbw 34, DRAGON_CLAW
 	dbw 39, DRAGON_DANCE
 	dbw 42, DRAGON_PULSE
 	dbw 48, SWORDS_DANCE
+	dbw 54, DRAGON_RUSH
 	dbw 60, OUTRAGE
 	dbw 66, GIGA_IMPACT
 	end_learnset
@@ -6941,12 +7010,14 @@ HaxorusEvosAttacks:
 	dbw 10, DRAGON_RAGE
 	dbw 16, SCARY_FACE
 	dbw 20, SLASH
+	dbw 22, BREAK_SWIPE
 	dbw 24, FALSE_SWIPE
 	dbw 28, DRAGONBREATH
 	dbw 34, DRAGON_CLAW
 	dbw 39, DRAGON_DANCE
 	dbw 42, DRAGON_PULSE
 	dbw 50, SWORDS_DANCE
+	dbw 58, DRAGON_RUSH
 	dbw 66, OUTRAGE
 	dbw 74, GIGA_IMPACT
 	end_learnset

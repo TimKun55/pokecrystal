@@ -28,6 +28,7 @@ MovedexAlphabeticalOrder:
 	dw BONE_CLUB
 	dw BONEMERANG
 	dw BRAVE_BIRD
+	dw BREAK_SWIPE
 	dw BUBBLEBEAM
 	dw BUG_BITE
 	dw BUG_BUZZ
@@ -48,6 +49,7 @@ MovedexAlphabeticalOrder:
 	dw CRUNCH
 	dw CURSE
 	dw CUT
+	dw DARK_LARIAT
 	dw DARK_PULSE
 	dw DAZZLINGLEAM
 	dw DEFENSE_CURL
@@ -65,11 +67,13 @@ MovedexAlphabeticalOrder:
 	dw DRAGON_DANCE
 	dw DRAGON_PULSE
 	dw DRAGON_RAGE
+	dw DRAGON_RUSH
 	dw DRAGONBREATH
 	dw DRAIN_KISS
 	dw DRAIN_PUNCH
 	dw DREAM_EATER
 	dw DRILL_PECK
+	dw DUAL_WINGBEAT
 	dw DYNAMICPUNCH
 	dw EARTH_POWER
 	dw EARTHQUAKE
@@ -124,6 +128,7 @@ MovedexAlphabeticalOrder:
 	dw HYDRO_PUMP
 	dw HYPER_BEAM
 	dw HYPER_FANG
+	dw HYPER_VOICE
 	dw HYPNOSIS
 	dw ICE_BEAM
 	dw ICE_PUNCH
@@ -162,6 +167,7 @@ MovedexAlphabeticalOrder:
 	dw MOONBLAST
 	dw MUD_SLAP
 	dw NASTY_PLOT
+	dw NIGHT_DAZE
 	dw NIGHT_SHADE
 	dw NIGHT_SLASH
 	dw NIGHTMARE
@@ -177,6 +183,7 @@ MovedexAlphabeticalOrder:
 	dw POISON_JAB
 	dw POISON_STING
 	dw POISONPOWDER
+	dw POLTERGEIST
 	dw POWDER_SNOW
 	dw POWER_GEM
 	dw POWER_WHIP
@@ -218,6 +225,7 @@ MovedexAlphabeticalOrder:
 	dw SEISMIC_TOSS
 	dw SHADOW_BALL
 	dw SHADOW_CLAW
+	dw SHADOW_PUNCH
 	dw SIGNAL_BEAM
 	dw SILVER_WIND
 	dw SING

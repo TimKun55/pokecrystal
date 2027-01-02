@@ -148,6 +148,7 @@ ROMX $34
 ROMX $35
 	"Pic Animations 2"
 ROMX $36
+	"Battle Core 2" ; has farjp targets, which must be below $80
 ROMX $37
 	"Tileset Data 6"
 ROMX $38

@@ -287,4 +287,12 @@ MoveNames::
 	li "Mirror Shot"
 	li "Seed Bomb"
 	li "Cross Poison"
+	li "Break Swipe"
+	li "Dragon Rush"
+	li "Shadow Punch"
+	li "Poltergeist"
+	li "Night Daze"
+	li "Dark Lariat"
+	li "Hyper Voice"
+	li "DualWingbeat"
 	assert_list_length NUM_ATTACKS

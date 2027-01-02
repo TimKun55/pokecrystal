@@ -265,7 +265,7 @@ MovedexDescriptions:
 	dw MovedexCloseCombatText ; CLOSE_COMBAT
 	dw MovedexBraveBirdText ; BRAVE_BIRD
 	dw 0 ; ROOST
-	dw 0 ; VENOSHOCK
+	dw MovedexVenoshockText ; VENOSHOCK
 	dw MovedexToxicSpikesText ; TOXIC_SPIKES
 	dw 0 ; EARTH_POWER
 	dw 0 ; BONEMERANG
@@ -277,7 +277,7 @@ MovedexDescriptions:
 	dw MovedexFlareBlitzText ; FLARE_BLITZ
 	dw MovedexDiveText ; DIVE
 	dw 0 ; POWER_WHIP
-	dw MovedexTakeDownText ; WILD_CHARGE
+	dw MovedexWildChargeText ; WILD_CHARGE
 	dw MovedexFlinchText ; EXTRASENSORY
 	dw 0 ; ICE_SHARD
 	dw MovedexSuckerPunchText ; SUCKER_PUNCH
@@ -292,11 +292,28 @@ MovedexDescriptions:
 	dw 0 ; SPIRIT_BREAK
 	dw 0 ; MIRROR_SHOT
 	dw 0 ; SEED_BOMB
-	dw MovedexKarateChopText ; CROSS_POISON
+	dw MovedexCrossPoisonText ; CROSS_POISON
+	dw 0 ; BREAK_SWIPE
+	dw MovedexDragonRushText ; DRAGON_RUSH
+	dw 0 ; SHADOW_PUNCH
+	dw 0 ; POLTERGEIST
+	dw 0 ; NIGHT_DAZE
+	dw 0 ; DARK_LARIAT
+	dw 0 ; HYPER_VOICE
+	dw 0 ; DUAL_WINGBEAT
 	assert_table_length NUM_ATTACKS
 
 MovedexKarateChopText:
 	db   "Lands critical"
+	next "hits 1 in 4 times,"
+	next "not 1 in 15.@"
+	db 0
+
+MovedexCrossPoisonText:
+	db   "A slash that may"
+	next "cause Poison."
+
+	page "Lands critical"
 	next "hits 1 in 4 times,"
 	next "not 1 in 15.@"
 	db 0
@@ -359,6 +376,14 @@ MovedexStompText:
 
 MovedexTakeDownText:
 	db   "A reckless tackle."
+
+	page "The user loses 1/4"
+	next "of the damage it"
+	next "deals.@"
+	db 0
+
+MovedexWildChargeText:
+	db   "A charged tackle."
 
 	page "The user loses 1/4"
 	next "of the damage it"
@@ -602,6 +627,12 @@ MovedexHexText:
 	db   "Does double damage"
 	next "if the foe has a"
 	next "status problem.@"
+	db 0
+
+MovedexVenoshockText:
+	db   "Does double damage"
+	next "to a foe with"
+	next "Poison.@"
 	db 0
 
 MovedexHiJumpKickText:
@@ -1118,6 +1149,11 @@ MovedexHailText:
 
 MovedexFlinchText:
 	db   "An attack that may"
+	next "cause Flinching.@"
+	db 0
+
+MovedexDragonRushText:
+	db   "A wild charge. May"
 	next "cause Flinching.@"
 	db 0
 

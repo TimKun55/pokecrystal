@@ -288,6 +288,14 @@ MoveDescriptions::
 	dw MirrorShotDescription
 	dw SeedBombDescription
 	dw CrossPoisonDescription
+	dw BreakSwipeDescription
+	dw DragonRushDescription
+	dw ShadowPunchDescription
+	dw PoltergeistDescription
+	dw NightDazeDescription
+	dw DarkLariatDescription
+	dw HyperVoiceDescription
+	dw DualWingbeatDescription
 	assert_table_length NUM_ATTACKS
 
 EnergyBallDescription:
@@ -1237,3 +1245,35 @@ SeedBombDescription:
 CrossPoisonDescription:
 	db   "Often lands a crit"
 	line "and may poison.@"
+
+BreakSwipeDescription:
+	db   "Swings a strong"
+	line "tail. Atk ▼1.@"
+
+DragonRushDescription:
+	db   "A wild charge. May"
+	line "cause flinching.@"
+
+ShadowPunchDescription:
+	db   "A shadowy punch"
+	line "that never misses.@"
+
+PoltergeistDescription:
+	db   "Attacks by hurling"
+	line "haunted objects.@"
+
+NightDazeDescription:
+	db   "Lets loose a dark"
+	line "wave. Acc ▼1.@"
+
+DarkLariatDescription:
+	db   "Swings both arms"
+	line "to strike the foe.@"
+
+HyperVoiceDescription:
+	db   "A loud, resounding"
+	line "cry hits the foe.@"
+
+DualWingbeatDescription:
+	db   "Strikes twice with"
+	line "beating wings.@"
