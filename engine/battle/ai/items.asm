@@ -472,6 +472,9 @@ AI_Items:
 	jp .Use
 
 .XAttack:
+	ld d, PHYSICAL
+	call .HasAttack
+	jp nz, .DontUse
 	call .XItem
 	jp c, .DontUse
 	call EnemyUsedXAttack
@@ -484,12 +487,17 @@ AI_Items:
 	jp .Use
 
 .XSpeed:
+	call AICompareSpeed
+	jp c, .DontUse ; already faster
 	call .XItem
 	jp c, .DontUse
 	call EnemyUsedXSpeed
 	jp .Use
 
 .XSpAtk:
+	ld d, SPECIAL
+	call .HasAttack
+	jp nz, .DontUse
 	call .XItem
 	jp c, .DontUse
 	call EnemyUsedXSpAtk
@@ -500,6 +508,36 @@ AI_Items:
 	jp c, .DontUse
 	call EnemyUsedXSpDef
 	jp .Use
+
+.HasAttack:
+; Return z if the enemy has an attack of category d.
+	push bc
+	ld a, [wEnemyMoveStruct]
+	push af ; the move already chosen for this turn
+	ld hl, wEnemyMonMoves
+	lb bc, 1, NUM_MOVES
+.next_move
+	ld a, [hli]
+	and a
+	jr z, .checked_moves
+	call AIGetEnemyMove
+	ld a, [wEnemyMoveStruct + MOVE_TYPE]
+	and ~TYPE_MASK
+	cp d
+	jr z, .has_attack
+	dec c
+	jr nz, .next_move
+	jr .checked_moves
+.has_attack
+	dec b
+.checked_moves
+	pop af
+	and a
+	call nz, AIGetEnemyMove
+	ld a, b
+	and a
+	pop bc
+	ret
 
 .XItem:
 	ld a, [wEnemyTurnsTaken]
