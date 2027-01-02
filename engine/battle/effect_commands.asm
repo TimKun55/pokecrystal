@@ -1926,7 +1926,10 @@ BattleCommand_LowerSub:
 	inc a
 	ld [wBattleAnimParam], a
 	ld hl, SUBSTITUTE
-	jp LoadAnim
+	call LoadAnim
+	xor a ; Triple Kick counts its kicks here
+	ld [wBattleAnimParam], a
+	ret
 
 .mimic_anims
 	call BattleCommand_LowerSubNoAnim
@@ -2084,20 +2087,8 @@ BattleCommand_FailureText:
 	call IsFlyDigOrDive
 	jr z, .fly_dig
 
-; Move effect:
-	inc hl
-	ld a, [hl]
-
-	cp EFFECT_MULTI_HIT
-	jr z, .multihit
-	cp EFFECT_DOUBLE_HIT
-	jr z, .multihit
-	cp EFFECT_BEAT_UP
-	jr z, .multihit	
-	jp EndMoveEffect
-
-.multihit
-	call BattleCommand_RaiseSub
+	call CheckMultiHitMove
+	call z, BattleCommand_RaiseSub
 	jp EndMoveEffect
 
 .fly_dig
