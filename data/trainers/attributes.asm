@@ -117,7 +117,7 @@ TrainerClassAttributes:
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Scientist
-	db NO_ITEM, NO_ITEM ; items
+	db X_SP_ATK, NO_ITEM ; items
 	db 25 ; base reward
 	dw AI_BASIC | AI_SETUP | AI_TYPES | AI_STATUS | AI_RISKY
 	dw CONTEXT_USE | SWITCH_SOMETIMES
@@ -141,7 +141,7 @@ TrainerClassAttributes:
 	dw CONTEXT_USE | SWITCH_OFTEN
 
 ; Bird Keeper
-	db NO_ITEM, NO_ITEM ; items
+	db X_SPEED, NO_ITEM ; items
 	db 6 ; base reward
 	dw AI_BASIC | AI_TYPES | AI_OFFENSIVE | AI_OPPORTUNIST | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
@@ -159,13 +159,13 @@ TrainerClassAttributes:
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Cooltrainerm
-	db NO_ITEM, NO_ITEM ; items
+	db X_SPEED, NO_ITEM ; items
 	db 12 ; base reward
 	dw AI_BASIC | AI_SETUP | AI_SMART | AI_AGGRESSIVE | AI_CAUTIOUS | AI_STATUS | AI_RISKY
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Cooltrainerf
-	db NO_ITEM, NO_ITEM ; items
+	db X_SPEED, NO_ITEM ; items
 	db 12 ; base reward
 	dw AI_BASIC | AI_SETUP | AI_SMART | AI_AGGRESSIVE | AI_CAUTIOUS | AI_STATUS | AI_RISKY
 	dw CONTEXT_USE | SWITCH_SOMETIMES
@@ -183,13 +183,13 @@ TrainerClassAttributes:
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Gruntm
-	db NO_ITEM, NO_ITEM ; items
+	db GUARD_SPEC, NO_ITEM ; items
 	db 10 ; base reward
 	dw AI_BASIC | AI_SETUP | AI_TYPES | AI_OPPORTUNIST | AI_CAUTIOUS | AI_STATUS | AI_RISKY
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Gentleman
-	db NO_ITEM, NO_ITEM ; items
+	db FULL_HEAL, NO_ITEM ; items
 	db 18 ; base reward
 	dw AI_BASIC | AI_SETUP | AI_AGGRESSIVE | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
@@ -237,7 +237,7 @@ TrainerClassAttributes:
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Sailor
-	db NO_ITEM, NO_ITEM ; items
+	db X_ATTACK, NO_ITEM ; items
 	db 10 ; base reward
 	dw AI_BASIC | AI_OFFENSIVE | AI_OPPORTUNIST | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
@@ -261,13 +261,13 @@ TrainerClassAttributes:
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Hiker
-	db NO_ITEM, NO_ITEM ; items
+	db X_DEFEND, NO_ITEM ; items
 	db 8 ; base reward
 	dw AI_BASIC | AI_OFFENSIVE | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Biker
-	db NO_ITEM, NO_ITEM ; items
+	db DIRE_HIT, NO_ITEM ; items
 	db 8 ; base reward
 	dw AI_BASIC | AI_TYPES | AI_STATUS | AI_RISKY
 	dw CONTEXT_USE | SWITCH_SOMETIMES
@@ -279,7 +279,7 @@ TrainerClassAttributes:
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Burglar
-	db NO_ITEM, NO_ITEM ; items
+	db DIRE_HIT, NO_ITEM ; items
 	db 22 ; base reward
 	dw AI_BASIC | AI_OFFENSIVE | AI_CAUTIOUS | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
@@ -297,7 +297,7 @@ TrainerClassAttributes:
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Blackbelt T
-	db NO_ITEM, NO_ITEM ; items
+	db X_ATTACK, NO_ITEM ; items
 	db 6 ; base reward
 	dw AI_BASIC | AI_OFFENSIVE | AI_STATUS | AI_RISKY
 	dw CONTEXT_USE | SWITCH_SOMETIMES
@@ -309,7 +309,7 @@ TrainerClassAttributes:
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Psychic T
-	db NO_ITEM, NO_ITEM ; items
+	db X_SP_ATK, NO_ITEM ; items
 	db 8 ; base reward
 	dw AI_BASIC | AI_TYPES | AI_OPPORTUNIST | AI_CAUTIOUS | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
@@ -339,7 +339,7 @@ TrainerClassAttributes:
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Hex Maniac
-	db NO_ITEM, NO_ITEM ; items
+	db X_SP_DEF, NO_ITEM ; items
 	db 10 ; base reward
 	dw AI_BASIC | AI_SETUP | AI_TYPES | AI_CAUTIOUS | AI_STATUS | AI_RISKY
 	dw CONTEXT_USE | SWITCH_SOMETIMES
@@ -387,13 +387,13 @@ TrainerClassAttributes:
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Officer
-	db NO_ITEM, NO_ITEM ; items
+	db FULL_HEAL, NO_ITEM ; items
 	db 10 ; base reward
 	dw AI_BASIC | AI_TYPES | AI_OPPORTUNIST | AI_STATUS
 	dw CONTEXT_USE | SWITCH_SOMETIMES
 
 ; Gruntf
-	db NO_ITEM, NO_ITEM ; items
+	db GUARD_SPEC, NO_ITEM ; items
 	db 10 ; base reward
 	dw AI_BASIC | AI_TYPES | AI_OPPORTUNIST | AI_CAUTIOUS | AI_STATUS | AI_RISKY
 	dw CONTEXT_USE | SWITCH_SOMETIMES
