@@ -327,8 +327,21 @@ AI_Items:
 	db -1 ; end
 
 .FullHeal:
-	call .Status
+; Always cure sleep. Cure any other status or confusion half the time.
+	ld a, [wEnemyMonStatus]
+	and SLP_MASK
+	jr nz, .UseFullHeal
+	ld a, [wEnemyMonStatus]
+	and a
+	jr nz, .MaybeFullHeal
+	ld a, [wEnemySubStatus3]
+	bit SUBSTATUS_CONFUSED, a
+	jp z, .DontUse
+.MaybeFullHeal
+	call Random
+	add a
 	jp c, .DontUse
+.UseFullHeal
 	call EnemyUsedFullHeal
 	jp .Use
 
