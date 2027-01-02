@@ -1399,9 +1399,10 @@ BattleCheckTypeMatchup:
 .get_type
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVar ; preserves hl, de, and bc
-	and TYPE_MASK
 	; fallthrough
 CheckTypeMatchup:
+; The type in a may still have its category bits.
+	and TYPE_MASK
 	push hl
 	push de
 	push bc
