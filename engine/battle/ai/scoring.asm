@@ -3275,15 +3275,15 @@ AI_Risky:
 .checkko
 	call AIDamageCalc
 
-	ld a, [wCurDamage + 1]
-	ld e, a
-	ld a, [wCurDamage]
-	ld d, a
 	ld a, [wBattleMonHP + 1]
-	cp e
+	ld e, a
 	ld a, [wBattleMonHP]
+	ld d, a
+	ld a, [wCurDamage + 1]
+	cp e
+	ld a, [wCurDamage]
 	sbc d
-	jr nc, .nextmove
+	jr c, .nextmove
 
 	pop hl
 rept 5
