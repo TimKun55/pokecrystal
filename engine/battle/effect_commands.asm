@@ -3092,7 +3092,7 @@ ConfusionDamageCalc:
 ; Item boosts don't apply to confusion damage
 	ld a, [wIsConfusionDamage]
 	and a
-	jr nz, .DoneItem
+	jmp nz, .continue
 
  	farcall CheckRedsPikachu
 
