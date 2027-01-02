@@ -3183,8 +3183,9 @@ AI_Status:
 	ld c, FIRE
 	cp EFFECT_BURN
 	jr z, .immunity
+	ld c, ELECTRIC
 	cp EFFECT_PARALYZE
-	jr z, .typeimmunity
+	jr z, .immunity
 
 	ld a, [wEnemyMoveStruct + MOVE_POWER]
 	and a
