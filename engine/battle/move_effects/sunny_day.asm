@@ -1,8 +1,4 @@
 BattleCommand_StartSun:
-	ld a, WEATHER_SUN
-	ld [wBattleWeather], a
-	ld a, 5
-	ld [wWeatherCount], a
-	call AnimateCurrentMove
+	ld b, WEATHER_SUN
 	ld hl, SunGotBrightText
-	jp StdBattleTextbox
+	jr StartWeather
