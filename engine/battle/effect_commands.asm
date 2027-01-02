@@ -2569,6 +2569,14 @@ LightBallDefBoost:
 	ret
 
 UnevolvedEviolite:
+; check if the defender's item is Eviolite
+	push bc
+	call GetOpponentItem
+	ld a, b
+	cp HELD_EVIOLITE
+	pop bc
+	ret nz
+
 ; get the defender's species
 	ld a, MON_SPECIES
 	call BattlePartyAttr
@@ -2580,35 +2588,18 @@ UnevolvedEviolite:
 
 .got_species
 ; check if the defender has any evolutions
-	push hl
 	newfarcall GetSpeciesEvolutions
 ; a := the first byte of the species' *EvosAttacks data
 	ld a, BANK("Evolutions and Attacks")
 	call GetFarByte
 ; if a == 0, there are no evolutions, so don't boost stats
 	and a
-	pop hl
 	ret z
-
-; check if the defender's item is Eviolite
-	push bc
-	call GetOpponentItem
-	ld a, b
-	cp HELD_EVIOLITE
-	pop bc
-	ret nz
 
 ; boost the relevant defense stat in bc by 50%
 ; no cap here: Reflect or Light Screen may already have doubled it past
 ; MAX_STAT_VALUE, and TruncateHL_BC scales it down afterwards
-	ld h, b
-	ld l, c
-	srl b
-	rr c
-	add hl, bc
-	ld b, h
-	ld c, l
-	ret
+	jmp HailDefBoost.start_boost
 
 BattleCommand_DamageStats:
 	ldh a, [hBattleTurn]
