@@ -3239,12 +3239,17 @@ AI_Status:
 	call AIGetEnemyMove
 
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+	ld c, POISON
 	cp EFFECT_TOXIC
-	jr z, .poisonimmunity
+	jr z, .immunity
 	cp EFFECT_POISON
-	jr z, .poisonimmunity
+	jr z, .immunity
+	ld c, GRASS
 	cp EFFECT_LEECH_SEED
-	jr z, .leechseedimmunity
+	jr z, .immunity
+	ld c, FIRE
+	cp EFFECT_BURN
+	jr z, .immunity
 	cp EFFECT_PARALYZE
 	jr z, .typeimmunity
 
@@ -3254,21 +3259,13 @@ AI_Status:
 
 	jr .typeimmunity
 
-.poisonimmunity
+.immunity
+; Pokemon of type c are immune.
 	ld a, [wBattleMonType1]
-	cp POISON
+	cp c
 	jr z, .immune
 	ld a, [wBattleMonType2]
-	cp POISON
-	jr z, .immune
-	jr .typeimmunity
-
-.leechseedimmunity
-	ld a, [wBattleMonType1]
-	cp GRASS
-	jr z, .immune
-	ld a, [wBattleMonType2]
-	cp GRASS
+	cp c
 	jr z, .immune
 
 .typeimmunity
