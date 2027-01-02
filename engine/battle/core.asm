@@ -3121,9 +3121,8 @@ MaybePlayFinalPokemonMusic:
 	; IsGymLeader includes both Johto and Kanto. Other bosses keep their music.
 	call IsGymLeader
 	jr c, .eligible
-	ld a, [wOtherTrainerClass]
 	ld hl, .EliteFour
-	call IsInArray
+	call IsBossTrainerCommon
 	jr nc, .done
 .eligible
 	ld hl, wEnemyMonHP
