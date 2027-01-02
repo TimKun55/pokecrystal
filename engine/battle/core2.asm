@@ -23,7 +23,6 @@ HandleLeftovers:
 	callfar GetUserItem
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
-	call GetItemName
 	ld a, b
 	cp HELD_LEFTOVERS
 	ret nz
@@ -48,6 +47,7 @@ HandleLeftovers:
 	ret z
 
 .restore
+	call GetItemName
 	farcall GetSixteenthMaxHP
 	farcall SwitchTurnCore
 	farcall RestoreHP
