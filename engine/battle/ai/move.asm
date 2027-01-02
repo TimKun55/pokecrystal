@@ -65,6 +65,7 @@ AIChooseMove:
 
 ; Apply AI scoring layers depending on the trainer class.
 .ApplyLayers:
+	farcall AI_ChoiceItem
 	ld hl, TrainerClassAttributes + TRNATTR_AI_MOVE_WEIGHTS
 
 	; If we have a battle in BattleTower just load the Attributes of the first trainer class in wTrainerClass (Falkner)
