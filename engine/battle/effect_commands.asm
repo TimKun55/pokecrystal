@@ -2637,8 +2637,6 @@ PlayerAttackDamage:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
-	
-	call HailDefBoost
 
 	ld a, [wEnemyScreens]
 	bit SCREENS_REFLECT, a
@@ -2663,8 +2661,6 @@ PlayerAttackDamage:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
-	
-	call SandstormSpDefBoost
 
 	ld a, [wEnemyScreens]
 	bit SCREENS_LIGHT_SCREEN, a
@@ -2686,14 +2682,17 @@ PlayerAttackDamage:
 .lightball
 ; Note: Returns player special attack at hl in hl.
 	call LightBallBoost
+	push hl
+	call SandstormSpDefBoost
 	jr .done
 
 .thickclub
 ; Note: Returns player attack at hl in hl.
 	call ThickClubBoost
+	push hl
+	call HailDefBoost
 
 .done
-	push hl
 	call DittoMetalPowder
 	call UnevolvedEviolite
 	call LightBallDefBoost
@@ -2874,8 +2873,6 @@ EnemyAttackDamage:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
-	
-	call HailDefBoost
 
 	ld a, [wPlayerScreens]
 	bit SCREENS_REFLECT, a
@@ -2900,8 +2897,6 @@ EnemyAttackDamage:
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
-	
-	call SandstormSpDefBoost
 
 	ld a, [wPlayerScreens]
 	bit SCREENS_LIGHT_SCREEN, a
@@ -2921,13 +2916,16 @@ EnemyAttackDamage:
 
 .lightball
 	call LightBallBoost
+	push hl
+	call SandstormSpDefBoost
 	jr .done
 
 .thickclub
 	call ThickClubBoost
+	push hl
+	call HailDefBoost
 
 .done
-	push hl
 	call DittoMetalPowder
 	call UnevolvedEviolite
 	pop hl
