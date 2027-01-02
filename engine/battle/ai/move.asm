@@ -88,7 +88,7 @@ AIChooseMove:
 	pop bc
 
 	ld a, c
-	cp 16 ; up to 16 scoring layers
+	cp NUM_AI_LAYERS
 	jr z, .DecrementScores
 
 	push bc
@@ -212,9 +212,3 @@ AIScoringPointers:
 	dw AI_Cautious
 	dw AI_Status
 	dw AI_Risky
-	dw AI_None
-	dw AI_None
-	dw AI_None
-	dw AI_None
-	dw AI_None
-	dw AI_None
