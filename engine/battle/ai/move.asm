@@ -12,6 +12,9 @@ AIChooseMove:
 	ret nz
 
 ; No use picking a move if there's no choice.
+	ld a, [wEnemySubStatus5]
+	bit SUBSTATUS_ENCORED, a
+	ret nz
 	farcall CheckEnemyLockedIn
 	ret nz
 

@@ -43,8 +43,6 @@ BattleCommand_Encore:
 	inc a
 	inc a
 	ld [de], a
-	call CheckOpponentWentFirst
-	jr nz, .finish_move
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .force_last_enemy_move
