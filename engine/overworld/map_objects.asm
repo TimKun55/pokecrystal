@@ -3033,16 +3033,29 @@ InitSprites:
 	push hl
 	ld a, d
 	and $f
-	push af
+	jr z, .player
 	call .GetObjectStructPointer
 	call .InitSprite
-	pop af
-	jr nz, .not_player
-	newfarcall DrawPartyFollower
-.not_player
+.drawn
 	pop hl
 	pop bc
 	jr .next_sprite
+
+.player
+; Draw the follower behind the player, except while it hops, so the
+; player's feet don't cover it from the tile above.
+	ld a, [wFollowerHopHeight]
+	and a
+	push af
+	jr z, .draw_player
+	newfarcall DrawPartyFollower
+.draw_player
+	ld bc, wPlayerStruct
+	call .InitSprite
+	pop af
+	jr nz, .drawn
+	newfarcall DrawPartyFollower
+	jr .drawn
 
 .InitSprite:
 	ld hl, OBJECT_SPRITE_TILE
