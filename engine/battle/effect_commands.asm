@@ -5688,10 +5688,6 @@ IsFlyDigOrDive:
 	cp_move DIVE
 	ret
 
-BattleCommand_Unused3C:
-; effect0x3c
-	ret
-
 BattleCommand_TrapTarget:
 	ld a, [wAttackMissed]
 	and a

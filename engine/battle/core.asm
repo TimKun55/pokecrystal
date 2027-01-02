@@ -3726,15 +3726,6 @@ GetEnemyMonDVs:
 	ld a, [wCurOTMon]
 	jp GetPartyLocation
 
-GetTempMonPersonality:
-	ld hl, wTempMonPersonality
-	ret
-
-GetCurPartyMonPersonality:
-	ld hl, wPartyMon1Personality
-	ldh a, [hCurPartyMon]
-	jp GetPartyLocation
-
 ResetPlayerStatLevels:
 	ld a, BASE_STAT_LEVEL
 	ld b, NUM_LEVEL_STATS
@@ -8001,10 +7992,6 @@ GoodComeBackText:
 	text_far _GoodComeBackText
 	text_end
 
-TextJump_ComeBack: ; unreferenced
-	ld hl, ComeBackText
-	ret
-
 ComeBackText:
 	text_far _ComeBackText
 	text_end
@@ -8245,9 +8232,6 @@ StartBattle:
 	scf
 	ret
 
-CallDoBattle: ; unreferenced
-	jmp DoBattle
-
 BattleIntro:
 	call LoadTrainerOrWildMonPic
 	xor a
@@ -8404,56 +8388,6 @@ InitEnemyWildmon:
 	hlcoord 12, 0
 	lb bc, 7, 7
 	predef PlaceGraphic
-	ret
-
-FillEnemyMovesFromMoveIndicesBuffer: ; unreferenced
-	ld hl, wEnemyMonMoves
-	ld de, wListMoves_MoveIndicesBuffer
-	ld b, NUM_MOVES
-.loop
-	ld a, [de]
-	inc de
-	ld [hli], a
-	and a
-	jr z, .clearpp
-
-	push bc
-	push hl
-
-	push hl
-	ld hl, Moves + MOVE_PP - MOVE_LENGTH
-	ld bc, MOVE_LENGTH
-	call AddMoveTimes
-	ld a, BANK(Moves)
-	call GetFarByte
-	pop hl
-
-	ld bc, wEnemyMonPP - (wEnemyMonMoves + 1)
-	add hl, bc
-	ld [hl], a
-
-	pop hl
-	pop bc
-
-	dec b
-	jr nz, .loop
-	ret
-
-.clear
-	xor a
-	ld [hli], a
-
-.clearpp
-	push bc
-	push hl
-	ld bc, wEnemyMonPP - (wEnemyMonMoves + 1)
-	add hl, bc
-	xor a
-	ld [hl], a
-	pop hl
-	pop bc
-	dec b
-	jr nz, .clear
 	ret
 
 ExitBattle:
