@@ -90,7 +90,7 @@ BattleCommandPointers:
 	dw BattleCommand_Protect
 	dw BattleCommand_Spikes
 	dw BattleCommand_Foresight
-	dw BattleCommand_BulkUp ; PerishSong
+	dw BattleCommand_RaiseStats ; PerishSong
 	dw BattleCommand_StartSandstorm
 	dw BattleCommand_Endure
 	dw BattleCommand_CheckRollout
@@ -151,7 +151,7 @@ BattleCommandPointers:
 	dw BattleCommand_SwitchTurn
 	dw BattleCommand_FakeOut
 	dw BattleCommand_BellyDrum
-	dw BattleCommand_CalmMind
+	dw BattleCommand_RaiseStats
 	dw BattleCommand_Rage
 	dw BattleCommand_DoubleFlyingDamage
 	dw BattleCommand_DoubleUndergroundDamage
@@ -178,7 +178,7 @@ BattleCommandPointers:
 	dw BattleCommand_StartLoop
 	dw BattleCommand_Curl
 	dw BattleCommand_Burn
-	dw BattleCommand_Growth
+	dw BattleCommand_RaiseStats
 	dw BattleCommand_BugBite
 	dw BattleCommand_CloseCombat
 	dw BattleCommand_Venoshock

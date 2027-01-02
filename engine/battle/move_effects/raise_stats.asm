@@ -8,7 +8,21 @@ BattleCommand_RaiseStats:
 	ld hl, .DragonDance
 	cp EFFECT_DRAGON_DANCE
 	jr z, .got_stats
+	ld hl, .BulkUp
+	cp EFFECT_BULK_UP
+	jr z, .got_stats
+	ld hl, .CalmMind
+	cp EFFECT_CALM_MIND
+	jr z, .got_stats
 	ld hl, .QuiverDance
+	cp EFFECT_GROWTH
+	jr nz, .got_stats
+; Growth sharply raises stats in sunny weather.
+	ld hl, .Growth
+	ld a, [wBattleWeather]
+	cp WEATHER_SUN
+	jr nz, .got_stats
+	ld hl, .SunnyGrowth
 .got_stats
 
 	ld de, wPlayerStatLevels
@@ -25,6 +39,7 @@ BattleCommand_RaiseStats:
 	cp -1
 	jr z, .cantraise
 	push hl
+	and $f
 	ld l, a
 	ld h, 0
 	add hl, de
@@ -60,5 +75,13 @@ BattleCommand_RaiseStats:
 	db ATTACK, ACCURACY, -1
 .DragonDance:
 	db ATTACK, SPEED, -1
+.BulkUp:
+	db ATTACK, DEFENSE, -1
+.CalmMind:
+	db SP_ATTACK, SP_DEFENSE, -1
+.Growth:
+	db ATTACK, SP_ATTACK, -1
+.SunnyGrowth:
+	db $10 | ATTACK, $10 | SP_ATTACK, -1
 .QuiverDance:
 	db SP_ATTACK, SP_DEFENSE, SPEED, -1

@@ -6477,13 +6477,7 @@ INCLUDE "engine/battle/move_effects/present.asm"
 
 INCLUDE "engine/battle/move_effects/safeguard.asm"
 
-INCLUDE "engine/battle/move_effects/calmmind.asm"
-
-INCLUDE "engine/battle/move_effects/bulkup.asm"
-
 INCLUDE "engine/battle/move_effects/raise_stats.asm"
-
-INCLUDE "engine/battle/move_effects/growth.asm"
 
 SafeCheckSafeguard:
 	push hl
