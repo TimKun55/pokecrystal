@@ -3061,9 +3061,13 @@ AI_Aggressive:
 
 	call AIGetEnemyMove
 
-; Gyro Ball has a base power of 1, but AIDamageCalc knows its real power.
+; These have a base power of 1, but AIDamageCalc knows their real power.
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 	cp EFFECT_GYRO_BALL
+	jr z, .discourage
+	cp EFFECT_REVERSAL
+	jr z, .discourage
+	cp EFFECT_MAGNITUDE
 	jr z, .discourage
 
 ; Ignore this move if its power is 0 or 1.
@@ -3109,8 +3113,15 @@ AIDamageCalc:
 	farjp BattleCommand_ConstantDamage
 
 .notconstant
+	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+	cp EFFECT_REVERSAL
+	jr z, .reversal
 	callfar EnemyAttackDamage
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+	cp EFFECT_MAGNITUDE
+	jr nz, .not_magnitude
+	ld d, 70 ; about the average
+.not_magnitude
 	cp EFFECT_GYRO_BALL
 	jr nz, .got_power
 	callfar _BattleCommand_GyroBallPower
@@ -3121,6 +3132,10 @@ AIDamageCalc:
 	cp EFFECT_KNOCK_OFF
 	ret nz
 	farjp _BattleCommand_KnockOffBoost
+
+.reversal
+	callfar BattleCommand_ConstantDamage
+	farjp BattleCommand_Stab
 
 INCLUDE "data/battle/ai/constant_damage_effects.asm"
 
