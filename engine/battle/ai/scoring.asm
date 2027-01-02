@@ -203,6 +203,11 @@ AI_Types:
 	inc de
 	call AIGetEnemyMove
 
+; Status moves that depend on the matchup are handled by AI_Status.
+	ld a, [wEnemyMoveStruct + MOVE_POWER]
+	and a
+	jr z, .checkmove
+
 	push hl
 	push bc
 	push de
@@ -221,9 +226,6 @@ AI_Types:
 	jr c, .noteffective
 
 ; effective
-	ld a, [wEnemyMoveStruct + MOVE_POWER]
-	and a
-	jr z, .checkmove
 	dec [hl]
 	jr .checkmove
 
