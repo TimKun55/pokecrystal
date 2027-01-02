@@ -3567,16 +3567,10 @@ DoSubstituteDamage:
 	call z, AppearUserLowerSub
 	call BattleCommand_SwitchTurn
 
+	call CheckMultiHitMove
+	jr z, .ok
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVarAddr
-	cp EFFECT_MULTI_HIT
-	jr z, .ok
-	cp EFFECT_DOUBLE_HIT
-	jr z, .ok
-	cp EFFECT_TRIPLE_KICK
-	jr z, .ok
-	cp EFFECT_BEAT_UP
-	jr z, .ok
 	xor a
 	ld [hl], a
 .ok
