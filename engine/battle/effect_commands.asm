@@ -4334,6 +4334,11 @@ RaiseStat:
 .cant_raise_stat
 	ld a, $2
 	ld [wFailedMessage], a
+; A damaging move has still hit.
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVar
+	and a
+	ret nz
 	ld a, $1
 	ld [wAttackMissed], a
 	ret
