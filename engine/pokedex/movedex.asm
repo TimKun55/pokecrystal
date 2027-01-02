@@ -929,11 +929,17 @@ Movedex_PrintMoveData:
 	ld a, [wStringBuffer2 + MOVE_CHANCE]
 	call .PrintPercent
 
-; Effects from EFFECT_MIRROR_MOVE on don't use the accuracy value.
+; Effects from EFFECT_MIRROR_MOVE on only use the accuracy value if they do
+; damage, apart from EFFECT_ALWAYS_HIT.
 	ld a, [wStringBuffer2 + MOVE_EFFECT]
 	cp EFFECT_MIRROR_MOVE
-	ld a, 0
-	jr nc, .got_accuracy
+	jr c, .use_accuracy
+	sub EFFECT_ALWAYS_HIT
+	jr z, .got_accuracy
+	ld a, [wStringBuffer2 + MOVE_POWER]
+	and a
+	jr z, .got_accuracy
+.use_accuracy
 	ld a, [wStringBuffer2 + MOVE_ACC]
 .got_accuracy
 	hlcoord 5, 8

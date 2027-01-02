@@ -655,8 +655,18 @@ ChooseMoveToLearn:
 	call AddMoveTimes
 	ld a, BANK(Moves)
 	call GetFarByte
+; Effects from EFFECT_MIRROR_MOVE on only use the accuracy value if they do
+; damage, apart from EFFECT_ALWAYS_HIT.
 	cp EFFECT_MIRROR_MOVE
-	jr nc, .perfect_accuracy
+	jr c, .use_accuracy
+	cp EFFECT_ALWAYS_HIT
+	jr z, .perfect_accuracy
+	inc hl ; MOVE_POWER
+	ld a, BANK(Moves)
+	call GetFarByte
+	and a
+	jr z, .perfect_accuracy
+.use_accuracy
 	ld a, [wMenuSelection]
 	ld bc, MOVE_LENGTH
 	ld hl, (Moves + MOVE_ACC) - MOVE_LENGTH
