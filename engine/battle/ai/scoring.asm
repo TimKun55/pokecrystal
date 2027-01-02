@@ -1610,7 +1610,8 @@ AI_Smart_PerishSong:
 	jr c, .no
 
 ; 50% chance to encourage this move if the player can't switch out.
-	ld a, [wPlayerSubStatus5]
+; The Pokemon that used the trapping move has the flag.
+	ld a, [wEnemySubStatus5]
 	bit SUBSTATUS_CANT_RUN, a
 	jr nz, .yes
 
