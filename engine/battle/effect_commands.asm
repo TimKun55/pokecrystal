@@ -3079,7 +3079,7 @@ ConfusionDamageCalc:
 ; Item boosts don't apply to confusion damage
 	ld a, [wIsConfusionDamage]
 	and a
-	jmp nz, .continue
+	jr nz, .continue
 
  	farcall CheckRedsPikachu
 
@@ -3087,14 +3087,14 @@ ConfusionDamageCalc:
 
 	ld a, b
 	and a
-	jr z, .DoneItem
+	jr z, .continue
 
 	ld hl, TypeBoostItems
 
 .NextItem:
 	ld a, [hli]
 	cp -1
-	jr z, .DoneItem
+	jr z, .other_items
 
 ; Item effect
 	cp b
@@ -3107,8 +3107,42 @@ ConfusionDamageCalc:
 	call GetBattleVar
 	and TYPE_MASK
 	cp b
-	jr nz, .DoneItem
+	jr nz, .continue
+	jr .boost
 
+.other_items
+; DevNote - Life Orb - x1.3 damage but take recoil (dealt with in CheckFaint)
+	ld c, 30
+	ld a, b
+	cp HELD_LIFE_ORB
+	jr z, .boost
+; DevNote - choice band, choice specs - x1.5 physical or special damage but permanent encore
+	ld c, 50
+	cp HELD_CHOICE_BAND
+	jr z, .physical
+	cp HELD_CHOICE_SPECS
+	jr z, .special
+; DevNote - muscle band, wise glasses - x1.1 physical or special damage
+	ld c, 10
+	cp HELD_MUSCLE_BAND
+	jr z, .physical
+	cp HELD_WISE_GLASSES
+	jr nz, .continue
+
+.special
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp SPECIAL
+	jr c, .continue
+	jr .boost
+
+.physical
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp SPECIAL
+	jr nc, .continue
+
+.boost
 ; * 100 + item effect amount
 	ld a, c
 	add 100
@@ -3120,79 +3154,6 @@ ConfusionDamageCalc:
 	ldh [hDivisor], a
 	ld b, 4
 	call Divide
-
-.DoneItem:
-
-; DevNote - Life Orb - x1.3 damage but take recoil (dealt with in CheckFaint)
-    push hl
-    call GetUserItem
-	ld a, b
-	cp HELD_LIFE_ORB
-	pop hl
-	jr nz, .choiceBand
-    ld a, 13
-	ldh [hMultiplier], a
-	call Multiply
-	ld a, 10
-	ldh [hDivisor], a
-	ld b, 4
-	call Divide
-
-.choiceBand
-; DevNote - choice band - x1.5 physical damage but permanent encore
-	push hl
-	call GetUserItem
-	ld a, b
-	cp HELD_CHOICE_BAND
-	pop hl
-	jr nz, .choiceSpecs
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	cp SPECIAL
-	jr nc, .choiceSpecs
-	call FiftyPercentBoost
-
-.choiceSpecs
-; DevNote - choice specs - x1.5 special damage but permanent encore
-	push hl
-	call GetUserItem
-	ld a, b
-	cp HELD_CHOICE_SPECS
-	pop hl
-	jr nz, .muscleBand
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	cp SPECIAL
-	jr c, .muscleBand
-	call FiftyPercentBoost
-
-.muscleBand
-; DevNote - muscle band - x1.1 damage
-    push hl
-	call GetUserItem
-	ld a, b
-	cp HELD_MUSCLE_BAND
-	pop hl
-	jr nz, .wiseGlasses
-    ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	cp SPECIAL
-	jr nc, .wiseGlasses
-	call TenPercentBoost
-
-.wiseGlasses
-; DevNote - wise glasses - x1.1 damage
-    push hl
-	call GetUserItem
-	ld a, b
-	cp HELD_WISE_GLASSES
-	pop hl
-	jr nz, .continue
-    ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	cp SPECIAL
-	jr c, .continue
-	call TenPercentBoost
 
 .continue
 ; Critical hits
@@ -3303,24 +3264,6 @@ DEF DAMAGE_CAP EQU MAX_DAMAGE - MIN_DAMAGE
 	ldh [hQuotient + 3], a
 
 	ret
-
-FiftyPercentBoost:
-    ld a, 3
-	ldh [hMultiplier], a
-	call Multiply
-	ld a, 2
-	ldh [hDivisor], a
-	ld b, 4
-	jmp Divide
-
-TenPercentBoost:
-    ld a, 11
-	ldh [hMultiplier], a
-	call Multiply
-	ld a, 10
-	ldh [hDivisor], a
-	ld b, 4
-	jmp Divide
 
 INCLUDE "data/types/type_boost_items.asm"
 
