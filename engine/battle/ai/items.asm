@@ -786,7 +786,11 @@ EnemyUsedXItem:
 	push bc
 	call PrintText_UsedItemOn
 	pop bc
+	xor a
+	ld [wAttackMissed], a
+	ld [wEffectFailed], a
 	farcall RaiseStat
+	farcall BattleCommand_StatUpMessage
 	jp AIUpdateHUD
 
 ; Parameter
