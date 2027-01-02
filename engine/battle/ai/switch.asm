@@ -100,6 +100,14 @@ CheckPlayerMoveTypeMatchups:
 	ld b, NUM_MOVES + 1
 	ld c, 0
 
+; Only the locked move counts under Encore or with a Choice item.
+	ld a, [wEnemySubStatus5]
+	bit SUBSTATUS_ENCORED, a
+	jr z, .got_moves
+	ld de, wCurEnemyMove
+	ld b, 1 + 1
+.got_moves
+
 	ld a, [wTypeMatchup]
 	push af
 .loop2
